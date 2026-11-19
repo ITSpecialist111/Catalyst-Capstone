@@ -1,0 +1,22 @@
+{
+  "name": "capstone-v3-catalyst",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node src/showcase.cjs pressure",
+    "routine": "node src/showcase.cjs routine",
+    "portfolio": "node src/portfolio.cjs",
+    "evaluate": "node src/evaluate.cjs",
+    "factory:check": "node scripts/check-factory.cjs",
+    "ledger:check": "node scripts/check-ledger.cjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/communication-call-automation": "1.6.0",
+    "@azure/identity": "4.14.1",
+    "jose": "6.2.18"
+  }
+}
