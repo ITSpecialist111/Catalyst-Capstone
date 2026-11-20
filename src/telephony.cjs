@@ -37,7 +37,7 @@ function config(env) {
   } else if (mode === 'teams-test') {
     if (!guid(target) || get('CONSENT') !== 'recipient-opted-in') bad();
   } else bad();
-  const endpoint = 'https://acs-capstone-v3-dia943d.communication.azure.com';
+  const endpoint = 'https://acs-capstone-v3-dia943d.europe.communication.azure.com';
   const speech = get('SPEECH_ENDPOINT'), origin = get('PUBLIC_ORIGIN');
   if (!/^https:\/\/[a-z0-9-]+\.cognitiveservices\.azure\.com$/.test(speech) ||
       !/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(origin)) bad();

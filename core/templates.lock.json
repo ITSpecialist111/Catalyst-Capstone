@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-11-19T11:47:23.289Z",
+  "blueprintVersion": "0.1.0",
+  "templatePacks": [
+    {
+      "id": "flux-runtime",
+      "version": "1.0.0"
+    }
+  ],
+  "integrations": []
+}

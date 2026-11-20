@@ -1,0 +1,25 @@
+{
+  "name": "catalyst-site-operations",
+  "displayName": "Catalyst | Study Operations Supervisor",
+  "version": "0.1.0",
+  "description": "Assemble a cited workday and propose scoped follow-up from synthetic EU clinical trial site records.",
+  "role": {"id":"catalyst","title":"Study operations supervisor","domain":"Clinical trial site operations","personaSummary":"Own follow-through, not patient decisions or sponsor signatures."},
+  "features": [],
+  "integrations": {},
+  "fluxCore": {
+    "manifest": {
+      "schemaVersion": 1, "id": "catalyst", "packIds": ["trial-operations"],
+      "missions": {"workday": ["startup.check","recruitment.review","monitoring.schedule","query.route","ctis.prepare"]}
+    },
+    "packs": [{
+      "id": "trial-operations",
+      "capabilities": [
+        {"id":"startup.check","kind":"tool","connection":"synthetic-site","description":"Find outstanding site activation documentation; route blockers to the site lead."},
+        {"id":"recruitment.review","kind":"specialist","connection":"synthetic-site","description":"Flag aggregate recruitment shortfall for site staff; never determine patient eligibility."},
+        {"id":"monitoring.schedule","kind":"service","connection":"synthetic-site","description":"Schedule a reversible internal remote-review task for an open monitoring trigger."},
+        {"id":"query.route","kind":"tool","connection":"synthetic-site","description":"Route an administrative clarification to the data manager without changing source records."},
+        {"id":"ctis.prepare","kind":"specialist","connection":"synthetic-site","description":"Prepare a change-cover checklist; leave transmission and signature with the sponsor."}
+      ]
+    }]
+  }
+}

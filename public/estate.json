@@ -1,0 +1,664 @@
+{
+  "version": 1,
+  "source": "offline-synthetic-site-fixtures",
+  "contracts": [
+    {
+      "id": "startup.check",
+      "kind": "tool",
+      "connection": "synthetic-site",
+      "description": "Find outstanding site activation documentation; route blockers to the site lead."
+    },
+    {
+      "id": "recruitment.review",
+      "kind": "specialist",
+      "connection": "synthetic-site",
+      "description": "Flag aggregate recruitment shortfall for site staff; never determine patient eligibility."
+    },
+    {
+      "id": "monitoring.schedule",
+      "kind": "service",
+      "connection": "synthetic-site",
+      "description": "Schedule a reversible internal remote-review task for an open monitoring trigger."
+    },
+    {
+      "id": "query.route",
+      "kind": "tool",
+      "connection": "synthetic-site",
+      "description": "Route an administrative clarification to the data manager without changing source records."
+    },
+    {
+      "id": "ctis.prepare",
+      "kind": "specialist",
+      "connection": "synthetic-site",
+      "description": "Prepare a change-cover checklist; leave transmission and signature with the sponsor."
+    }
+  ],
+  "sites": [
+    {
+      "id": "BE-01",
+      "country": "Belgium",
+      "scenario": "pressure",
+      "workflow": "fixture-BE-01",
+      "signals": [
+        "document",
+        "cohortBehind",
+        "monitoringFlag",
+        "queryOutstanding",
+        "amendmentReady"
+      ],
+      "work": [
+        {
+          "capabilityId": "startup.check",
+          "state": "awaiting-human",
+          "owner": "site-lead",
+          "sources": [
+            "operator/records.json#/pressure/document",
+            "operator/workcards.json#/startup.check"
+          ],
+          "summary": "Clarify the missing delegation log; site activation remains blocked."
+        },
+        {
+          "capabilityId": "recruitment.review",
+          "state": "awaiting-human",
+          "owner": "site-clinician",
+          "sources": [
+            "operator/records.json#/pressure/cohortBehind",
+            "operator/workcards.json#/recruitment.review"
+          ],
+          "summary": "Review aggregate shortfall and draft a staff briefing; no patient has been identified or contacted."
+        },
+        {
+          "capabilityId": "monitoring.schedule",
+          "state": "scheduled-locally",
+          "owner": null,
+          "sources": [
+            "operator/records.json#/pressure/monitoringFlag",
+            "operator/workcards.json#/monitoring.schedule"
+          ],
+          "summary": "Place one reversible remote-review task on the local work board."
+        },
+        {
+          "capabilityId": "query.route",
+          "state": "awaiting-human",
+          "owner": "data-manager",
+          "sources": [
+            "operator/records.json#/pressure/queryOutstanding",
+            "operator/workcards.json#/query.route"
+          ],
+          "summary": "Draft a clarification for the site data manager. The source record remains unchanged."
+        },
+        {
+          "capabilityId": "ctis.prepare",
+          "state": "awaiting-human",
+          "owner": "sponsor-signatory",
+          "sources": [
+            "operator/records.json#/pressure/amendmentReady",
+            "operator/workcards.json#/ctis.prepare"
+          ],
+          "summary": "Assemble an amendment cover checklist. Sponsor sign-off is required; nothing was transmitted."
+        }
+      ],
+      "holds": [],
+      "checkpoints": [
+        {
+          "seq": 1,
+          "kind": "shift-started"
+        },
+        {
+          "seq": 2,
+          "kind": "plan-selected"
+        },
+        {
+          "seq": 3,
+          "kind": "work-assigned",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 4,
+          "kind": "work-assigned",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 5,
+          "kind": "work-assigned",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 6,
+          "kind": "work-assigned",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 7,
+          "kind": "work-assigned",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 8,
+          "kind": "scope-verified",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 9,
+          "kind": "resources-attached",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 10,
+          "kind": "source-read",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 11,
+          "kind": "resources-released",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 12,
+          "kind": "evidence-bound",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 13,
+          "kind": "review-pending",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 14,
+          "kind": "role-opened",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 15,
+          "kind": "scope-verified",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 16,
+          "kind": "resources-attached",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 17,
+          "kind": "source-read",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 18,
+          "kind": "resources-released",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 19,
+          "kind": "role-released",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 20,
+          "kind": "evidence-bound",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 21,
+          "kind": "review-pending",
+          "capabilityId": "recruitment.review"
+        },
+        {
+          "seq": 22,
+          "kind": "scope-verified",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 23,
+          "kind": "resources-attached",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 24,
+          "kind": "source-read",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 25,
+          "kind": "resources-released",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 26,
+          "kind": "evidence-bound",
+          "capabilityId": "monitoring.schedule"
+        },
+        {
+          "seq": 27,
+          "kind": "scope-verified",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 28,
+          "kind": "resources-attached",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 29,
+          "kind": "source-read",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 30,
+          "kind": "resources-released",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 31,
+          "kind": "evidence-bound",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 32,
+          "kind": "review-pending",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 33,
+          "kind": "role-opened",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 34,
+          "kind": "scope-verified",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 35,
+          "kind": "resources-attached",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 36,
+          "kind": "source-read",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 37,
+          "kind": "resources-released",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 38,
+          "kind": "role-released",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 39,
+          "kind": "evidence-bound",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 40,
+          "kind": "review-pending",
+          "capabilityId": "ctis.prepare"
+        },
+        {
+          "seq": 41,
+          "kind": "usage-counted"
+        },
+        {
+          "seq": 42,
+          "kind": "board-assembled"
+        }
+      ]
+    },
+    {
+      "id": "NL-01",
+      "country": "Netherlands",
+      "scenario": "routine",
+      "workflow": "fixture-NL-01",
+      "signals": [
+        "document",
+        "cohortBehind",
+        "monitoringFlag",
+        "queryOutstanding",
+        "amendmentReady"
+      ],
+      "work": [
+        {
+          "capabilityId": "startup.check",
+          "state": "checked",
+          "owner": null,
+          "sources": [
+            "operator/records.json#/routine/document",
+            "operator/workcards.json#/startup.check"
+          ],
+          "summary": "Start-up checklist is complete in the fixture; no activation was performed."
+        }
+      ],
+      "holds": [],
+      "checkpoints": [
+        {
+          "seq": 1,
+          "kind": "shift-started"
+        },
+        {
+          "seq": 2,
+          "kind": "plan-selected"
+        },
+        {
+          "seq": 3,
+          "kind": "work-assigned",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 4,
+          "kind": "scope-verified",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 5,
+          "kind": "resources-attached",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 6,
+          "kind": "source-read",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 7,
+          "kind": "resources-released",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 8,
+          "kind": "evidence-bound",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 9,
+          "kind": "usage-counted"
+        },
+        {
+          "seq": 10,
+          "kind": "board-assembled"
+        }
+      ]
+    },
+    {
+      "id": "DE-01",
+      "country": "Germany",
+      "scenario": "missing",
+      "workflow": "fixture-DE-01",
+      "signals": [
+        "document",
+        "cohortBehind",
+        "monitoringFlag",
+        "queryOutstanding",
+        "amendmentReady"
+      ],
+      "work": [
+        {
+          "capabilityId": "startup.check",
+          "state": "awaiting-human",
+          "owner": "site-lead",
+          "sources": [
+            "operator/records.json#/missing/document",
+            "operator/workcards.json#/startup.check"
+          ],
+          "summary": "Clarify the missing delegation log; site activation remains blocked."
+        },
+        {
+          "capabilityId": "query.route",
+          "state": "awaiting-human",
+          "owner": "data-manager",
+          "sources": [
+            "operator/records.json#/missing/queryOutstanding",
+            "operator/workcards.json#/query.route"
+          ],
+          "summary": "Draft a clarification for the site data manager. The source record remains unchanged."
+        }
+      ],
+      "holds": [
+        "Missing cohortBehind signal: do not infer; route to the study lead."
+      ],
+      "checkpoints": [
+        {
+          "seq": 1,
+          "kind": "shift-started"
+        },
+        {
+          "seq": 2,
+          "kind": "plan-selected"
+        },
+        {
+          "seq": 3,
+          "kind": "work-assigned",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 4,
+          "kind": "work-assigned",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 5,
+          "kind": "scope-verified",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 6,
+          "kind": "resources-attached",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 7,
+          "kind": "source-read",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 8,
+          "kind": "resources-released",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 9,
+          "kind": "evidence-bound",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 10,
+          "kind": "review-pending",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 11,
+          "kind": "scope-verified",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 12,
+          "kind": "resources-attached",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 13,
+          "kind": "source-read",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 14,
+          "kind": "resources-released",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 15,
+          "kind": "evidence-bound",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 16,
+          "kind": "review-pending",
+          "capabilityId": "query.route"
+        },
+        {
+          "seq": 17,
+          "kind": "missing-signal"
+        },
+        {
+          "seq": 18,
+          "kind": "usage-counted"
+        },
+        {
+          "seq": 19,
+          "kind": "board-assembled"
+        }
+      ]
+    },
+    {
+      "id": "ES-01",
+      "country": "Spain",
+      "scenario": "routine",
+      "workflow": "fixture-ES-01",
+      "signals": [
+        "document",
+        "cohortBehind",
+        "monitoringFlag",
+        "queryOutstanding",
+        "amendmentReady"
+      ],
+      "work": [
+        {
+          "capabilityId": "startup.check",
+          "state": "checked",
+          "owner": null,
+          "sources": [
+            "operator/records.json#/routine/document",
+            "operator/workcards.json#/startup.check"
+          ],
+          "summary": "Start-up checklist is complete in the fixture; no activation was performed."
+        }
+      ],
+      "holds": [],
+      "checkpoints": [
+        {
+          "seq": 1,
+          "kind": "shift-started"
+        },
+        {
+          "seq": 2,
+          "kind": "plan-selected"
+        },
+        {
+          "seq": 3,
+          "kind": "work-assigned",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 4,
+          "kind": "scope-verified",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 5,
+          "kind": "resources-attached",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 6,
+          "kind": "source-read",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 7,
+          "kind": "resources-released",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 8,
+          "kind": "evidence-bound",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 9,
+          "kind": "usage-counted"
+        },
+        {
+          "seq": 10,
+          "kind": "board-assembled"
+        }
+      ]
+    },
+    {
+      "id": "PL-01",
+      "country": "Poland",
+      "scenario": "routine",
+      "workflow": "fixture-PL-01",
+      "signals": [
+        "document",
+        "cohortBehind",
+        "monitoringFlag",
+        "queryOutstanding",
+        "amendmentReady"
+      ],
+      "work": [
+        {
+          "capabilityId": "startup.check",
+          "state": "checked",
+          "owner": null,
+          "sources": [
+            "operator/records.json#/routine/document",
+            "operator/workcards.json#/startup.check"
+          ],
+          "summary": "Start-up checklist is complete in the fixture; no activation was performed."
+        }
+      ],
+      "holds": [],
+      "checkpoints": [
+        {
+          "seq": 1,
+          "kind": "shift-started"
+        },
+        {
+          "seq": 2,
+          "kind": "plan-selected"
+        },
+        {
+          "seq": 3,
+          "kind": "work-assigned",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 4,
+          "kind": "scope-verified",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 5,
+          "kind": "resources-attached",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 6,
+          "kind": "source-read",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 7,
+          "kind": "resources-released",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 8,
+          "kind": "evidence-bound",
+          "capabilityId": "startup.check"
+        },
+        {
+          "seq": 9,
+          "kind": "usage-counted"
+        },
+        {
+          "seq": 10,
+          "kind": "board-assembled"
+        }
+      ]
+    }
+  ]
+}

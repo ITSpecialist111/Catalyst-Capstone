@@ -1,0 +1,452 @@
+{
+  "siteId": "BE-01",
+  "scenario": "pressure",
+  "workflowId": "sample-shift",
+  "sample": true,
+  "board": [
+    {
+      "capabilityId": "startup.check",
+      "owner": "site-lead",
+      "state": "awaiting-human",
+      "summary": "Clarify the missing delegation log; site activation remains blocked.",
+      "sources": [
+        "operator/records.json#/pressure/document",
+        "operator/workcards.json#/startup.check"
+      ],
+      "autonomy": "L3"
+    },
+    {
+      "capabilityId": "recruitment.review",
+      "owner": "site-clinician",
+      "state": "awaiting-human",
+      "summary": "Review aggregate shortfall and draft a staff briefing; no patient has been identified or contacted.",
+      "sources": [
+        "operator/records.json#/pressure/cohortBehind",
+        "operator/workcards.json#/recruitment.review"
+      ],
+      "autonomy": "L2"
+    },
+    {
+      "capabilityId": "monitoring.schedule",
+      "owner": null,
+      "state": "scheduled-locally",
+      "summary": "Place one reversible remote-review task on the local work board.",
+      "sources": [
+        "operator/records.json#/pressure/monitoringFlag",
+        "operator/workcards.json#/monitoring.schedule"
+      ],
+      "autonomy": "L4"
+    },
+    {
+      "capabilityId": "query.route",
+      "owner": "data-manager",
+      "state": "awaiting-human",
+      "summary": "Draft a clarification for the site data manager. The source record remains unchanged.",
+      "sources": [
+        "operator/records.json#/pressure/queryOutstanding",
+        "operator/workcards.json#/query.route"
+      ],
+      "autonomy": "L3"
+    },
+    {
+      "capabilityId": "ctis.prepare",
+      "owner": "sponsor-signatory",
+      "state": "awaiting-human",
+      "summary": "Assemble an amendment cover checklist. Sponsor sign-off is required; nothing was transmitted.",
+      "sources": [
+        "operator/records.json#/pressure/amendmentReady",
+        "operator/workcards.json#/ctis.prepare"
+      ],
+      "autonomy": "L3"
+    }
+  ],
+  "events": [
+    {
+      "kind": "tool-called",
+      "capabilityId": "startup.check"
+    },
+    {
+      "kind": "specialist-created",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "kind": "specialist-released",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "kind": "service-called",
+      "capabilityId": "monitoring.schedule"
+    },
+    {
+      "kind": "tool-called",
+      "capabilityId": "query.route"
+    },
+    {
+      "kind": "specialist-created",
+      "capabilityId": "ctis.prepare"
+    },
+    {
+      "kind": "specialist-released",
+      "capabilityId": "ctis.prepare"
+    }
+  ],
+  "holds": [],
+  "trace": [
+    {
+      "seq": 1,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "shift-started"
+    },
+    {
+      "seq": 2,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "plan-selected"
+    },
+    {
+      "seq": 3,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "work-assigned",
+      "capabilityId": "startup.check",
+      "reason": "Every shift checks whether the site activation file is complete.",
+      "tool": "Read document status",
+      "knowledge": "Site activation checklist",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 4,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "work-assigned",
+      "capabilityId": "recruitment.review",
+      "reason": "An aggregate recruitment shortfall needs a staff briefing.",
+      "tool": "Read aggregate recruitment signal",
+      "knowledge": "Recruitment handoff rule",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 5,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "work-assigned",
+      "capabilityId": "monitoring.schedule",
+      "reason": "An open monitoring flag permits a reversible internal review task.",
+      "tool": "Read monitoring flag",
+      "knowledge": "Remote review work-board rule",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 6,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "work-assigned",
+      "capabilityId": "query.route",
+      "reason": "An outstanding administrative query must be routed to its owner.",
+      "tool": "Read outstanding query signal",
+      "knowledge": "Data query routing rule",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 7,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "work-assigned",
+      "capabilityId": "ctis.prepare",
+      "reason": "The amendment packet is ready for checklist preparation, not submission.",
+      "tool": "Read amendment readiness",
+      "knowledge": "Sponsor amendment checklist",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 8,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "scope-verified",
+      "capabilityId": "startup.check"
+    },
+    {
+      "seq": 9,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-attached",
+      "capabilityId": "startup.check",
+      "tool": "Read document status",
+      "knowledge": "Site activation checklist",
+      "knowledgeRef": "operator/workcards.json#/startup.check",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 10,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "source-read",
+      "capabilityId": "startup.check",
+      "tool": "Read document status",
+      "sourceRef": "operator/records.json#/pressure/document"
+    },
+    {
+      "seq": 11,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-released",
+      "capabilityId": "startup.check"
+    },
+    {
+      "seq": 12,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "evidence-bound",
+      "capabilityId": "startup.check"
+    },
+    {
+      "seq": 13,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "review-pending",
+      "capabilityId": "startup.check",
+      "owner": "site-lead"
+    },
+    {
+      "seq": 14,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "role-opened",
+      "capabilityId": "recruitment.review",
+      "purpose": "Flag aggregate recruitment shortfall for site staff; never determine patient eligibility."
+    },
+    {
+      "seq": 15,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "scope-verified",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "seq": 16,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-attached",
+      "capabilityId": "recruitment.review",
+      "tool": "Read aggregate recruitment signal",
+      "knowledge": "Recruitment handoff rule",
+      "knowledgeRef": "operator/workcards.json#/recruitment.review",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 17,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "source-read",
+      "capabilityId": "recruitment.review",
+      "tool": "Read aggregate recruitment signal",
+      "sourceRef": "operator/records.json#/pressure/cohortBehind"
+    },
+    {
+      "seq": 18,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-released",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "seq": 19,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "role-released",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "seq": 20,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "evidence-bound",
+      "capabilityId": "recruitment.review"
+    },
+    {
+      "seq": 21,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "review-pending",
+      "capabilityId": "recruitment.review",
+      "owner": "site-clinician"
+    },
+    {
+      "seq": 22,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "scope-verified",
+      "capabilityId": "monitoring.schedule"
+    },
+    {
+      "seq": 23,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-attached",
+      "capabilityId": "monitoring.schedule",
+      "tool": "Read monitoring flag",
+      "knowledge": "Remote review work-board rule",
+      "knowledgeRef": "operator/workcards.json#/monitoring.schedule",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 24,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "source-read",
+      "capabilityId": "monitoring.schedule",
+      "tool": "Read monitoring flag",
+      "sourceRef": "operator/records.json#/pressure/monitoringFlag"
+    },
+    {
+      "seq": 25,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-released",
+      "capabilityId": "monitoring.schedule"
+    },
+    {
+      "seq": 26,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "evidence-bound",
+      "capabilityId": "monitoring.schedule"
+    },
+    {
+      "seq": 27,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "scope-verified",
+      "capabilityId": "query.route"
+    },
+    {
+      "seq": 28,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-attached",
+      "capabilityId": "query.route",
+      "tool": "Read outstanding query signal",
+      "knowledge": "Data query routing rule",
+      "knowledgeRef": "operator/workcards.json#/query.route",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 29,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "source-read",
+      "capabilityId": "query.route",
+      "tool": "Read outstanding query signal",
+      "sourceRef": "operator/records.json#/pressure/queryOutstanding"
+    },
+    {
+      "seq": 30,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-released",
+      "capabilityId": "query.route"
+    },
+    {
+      "seq": 31,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "evidence-bound",
+      "capabilityId": "query.route"
+    },
+    {
+      "seq": 32,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "review-pending",
+      "capabilityId": "query.route",
+      "owner": "data-manager"
+    },
+    {
+      "seq": 33,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "role-opened",
+      "capabilityId": "ctis.prepare",
+      "purpose": "Prepare a change-cover checklist; leave transmission and signature with the sponsor."
+    },
+    {
+      "seq": 34,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "scope-verified",
+      "capabilityId": "ctis.prepare"
+    },
+    {
+      "seq": 35,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-attached",
+      "capabilityId": "ctis.prepare",
+      "tool": "Read amendment readiness",
+      "knowledge": "Sponsor amendment checklist",
+      "knowledgeRef": "operator/workcards.json#/ctis.prepare",
+      "connector": "synthetic-site"
+    },
+    {
+      "seq": 36,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "source-read",
+      "capabilityId": "ctis.prepare",
+      "tool": "Read amendment readiness",
+      "sourceRef": "operator/records.json#/pressure/amendmentReady"
+    },
+    {
+      "seq": 37,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "resources-released",
+      "capabilityId": "ctis.prepare"
+    },
+    {
+      "seq": 38,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "role-released",
+      "capabilityId": "ctis.prepare"
+    },
+    {
+      "seq": 39,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "evidence-bound",
+      "capabilityId": "ctis.prepare"
+    },
+    {
+      "seq": 40,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "review-pending",
+      "capabilityId": "ctis.prepare",
+      "owner": "sponsor-signatory"
+    },
+    {
+      "seq": 41,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "usage-counted"
+    },
+    {
+      "seq": 42,
+      "workflowId": "sample-shift",
+      "siteId": "BE-01",
+      "kind": "board-assembled"
+    }
+  ],
+  "ledger": {
+    "modelCalls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "inferenceUsd": 0,
+    "durationMs": null,
+    "tasks": 5,
+    "temporaryRoles": 2,
+    "basis": "Deterministic bindings; no model client in this process. Excludes compute, storage and people."
+  }
+}

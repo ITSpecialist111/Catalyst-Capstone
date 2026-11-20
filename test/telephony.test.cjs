@@ -210,7 +210,7 @@ test('real ACS SDK serializes one allowlisted invite, synthetic TTS play and tar
       credential: {async getToken() { return {token: 'fixture-only', expiresOnTimestamp: Date.now() + 60_000}; }},
       httpClient: {async sendRequest(req) {
         const u = new URL(req.url);
-        assert.equal(u.origin, 'https://acs-capstone-v3-dia943d.communication.azure.com');
+        assert.equal(u.origin, 'https://acs-capstone-v3-dia943d.europe.communication.azure.com');
         const body = req.body && JSON.parse(req.body);
         wire.push({path: u.pathname, body});
         const creating = u.pathname.endsWith('/callConnections');

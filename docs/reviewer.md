@@ -1,0 +1,10 @@
+# Reviewing one synthetic draft
+
+The demo intentionally starts with **no trusted reviewers**. Being able to run the supervisor is not approval authority. With no roster, decisions remain held.
+
+1. A local operator establishes a protected `.local/reviewers.json` mapping a reviewer ID to `role`, `scopeId`, and an **Ed25519 public key** in PEM format. Roles used in this case: `site-lead`, `site-clinician`, `data-manager`, `sponsor-signatory`. The Belgian scope is `protocol-7.site-be-01`. The reviewer keeps the private key separately. Never put private signing keys, real participant records or credentials in this workspace.
+2. The reviewer reads the finding and its reference in the shift receipt. For the sponsor draft, inspect the exact challenge: `node src/review.cjs challenge <receipt.json> ctis.prepare accept-draft`. The other allowed disposition is `return-draft`. Sign the **exact UTF-8 bytes printed, without a trailing newline** using the reviewer's external signer. Do not pipe through a shell that re-encodes the string. The application cannot sign on anyone's behalf.
+3. Supply `{ "reviewer": "<roster-id>", "decision": "accept-draft", "signature": "<base64 signature>" }` as a local envelope file. Run `node src/review.cjs record <receipt.json> ctis.prepare <envelope.json>` during the 15-minute window. A wrong role, site, altered draft, wrong decision, missing signature, expired request or replay is rejected.
+4. `node src/review.cjs resume <receipt.json>` re-verifies recorded decisions against the roster and reports the current state. The original shift report is preserved. Accepting a draft does not contact a participant, release a site, amend a source record or submit to CTIS. A returned draft requires a newly issued action for changes.
+
+**Trust boundary:** the local operator, system clock, filesystem and public-key roster are trusted. A local administrator can remove files; these are not immutable storage or a validated electronic-records system. Test keys exist only in memory during tests. No human approval is simulated in the presenter demo.

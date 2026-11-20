@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.20/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.20",
+  "version": "1.0.0",
+  "id": "4c5925d8-ec3b-46c0-a0db-9d25a8a72844",
+  "developer": {
+    "name": "Catalyst Study Operations",
+    "websiteUrl": "https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/teams",
+    "privacyUrl": "https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/teams/privacy",
+    "termsOfUseUrl": "https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/teams/terms"
+  },
+  "name": {
+    "short": "Catalyst",
+    "full": "Catalyst Study Operations Board"
+  },
+  "description": {
+    "short": "Explore a synthetic study-site work board and its human handoffs.",
+    "full": "Review a fixed, synthetic Catalyst shift receipt: site context, specialist count, tasks and pending human handoffs. Open Mission Control in a separate browser for operator work. This tab does not access tenant records, approve decisions, start shifts or send messages."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#B11F4B",
+  "showLoadingIndicator": true,
+  "staticTabs": [
+    {
+      "entityId": "catalyst-site-board",
+      "name": "Site work board",
+      "contentUrl": "https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/teams?scoutTheme={theme}",
+      "websiteUrl": "https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control",
+      "scopes": ["personal"]
+    }
+  ],
+  "validDomains": ["ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io"]
+}

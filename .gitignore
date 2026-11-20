@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.local/
+receipts/
+node_modules/
+*.pem
+*.key
+a365.config.json
+a365.generated.config.json
+*.private.json
+*.source-lab.code-workspace

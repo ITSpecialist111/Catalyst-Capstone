@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "catalyst",
+  "packIds": [
+    "trial-operations"
+  ],
+  "missions": {
+    "workday": [
+      "startup.check",
+      "recruitment.review",
+      "monitoring.schedule",
+      "query.route",
+      "ctis.prepare"
+    ]
+  }
+}

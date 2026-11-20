@@ -1,0 +1,7 @@
+{
+  "BE-01":{"country":"Belgium","scenario":"pressure"},
+  "NL-01":{"country":"Netherlands","scenario":"routine"},
+  "DE-01":{"country":"Germany","scenario":"missing"},
+  "ES-01":{"country":"Spain","scenario":"routine"},
+  "PL-01":{"country":"Poland","scenario":"routine"}
+}

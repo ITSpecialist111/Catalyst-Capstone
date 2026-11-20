@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer src="/study-desk.js"></script>
+<title>Catalyst Mission Control</title><link rel="stylesheet" href="/mission-shell.css"><link rel="stylesheet" href="/mission.css"><script defer src="/constellation.js"></script><script defer src="/formation.js"></script><script defer src="/starfield.js"></script><script defer src="/panels.js"></script><script defer src="/shift-report.js"></script><script defer src="/operations.js"></script><script defer src="/outcomes.js"></script><script defer src="/channel-controls.js"></script><script defer src="/mission.js"></script></head>
+<body><script defer src="/did-stage.js"></script><script defer src="/archive-desk.js"></script><script defer src="/live-voice.js"></script><script defer src="/m365.js"></script>
+<div class="auth-overlay" id="authOverlay"><div class="auth-card">
+  <div class="mark">C</div><h2>Sign in to Catalyst</h2>
+  <p>Use your Microsoft work account to view Mission Control, study work records, and the clinical site supervisor.</p>
+  <button class="primary" id="login">Sign in with Microsoft</button>
+  <button id="preview">Preview a sample shift</button>
+  <span class="small" id="authStatus" role="status"></span>
+</div></div>
+<header id="masthead" hidden>
+  <div class="brand"><div class="mark">C</div><div><h1>Catalyst Mission Control</h1><div class="subtitle">Study operations supervisor · European clinical trial sites</div></div></div>
+  <nav class="top-actions" aria-label="Mission Control"><a id="returnDesk" data-desk href="/mission-control" hidden>All Mission Control</a>
+    <a data-desk href="/voice">Catalyst (Azure avatar)</a><a data-desk href="/voice/did">D-ID avatar</a><span class="signed-in" id="identity"></span>
+    <a href="#kanban">Site Kanban</a><a href="#starfield">Beta Starfield</a><a href="#agentMind">Agent Mind</a>
+    <a href="#iq">Microsoft IQ</a><a href="#graphProof">WorkIQ Proof</a><a href="#approvals">Approvals</a><a href="#calls">Teams Call</a>
+    <a href="#cost">Cost</a><a href="#economics">Economics</a><a href="#roi">Site Outcomes</a><a href="#digest">Digest</a><a href="#governance">Governance</a>
+    <a href="#studyIntake">Study intake</a><a href="#toolchain">Toolchain</a><a href="#readiness">Readiness</a><a href="#archive">Archive</a><button id="session">Sign out</button>
+    <button id="refresh" title="Read recent work, archive and channel status; do not start a shift or session">Refresh</button>
+  </nav>
+</header>
+<main id="console" hidden>
+  <section id="studyIntake" class="wide"><div class="section-head"><h2>Study intake · European site operations</h2><span class="pill">Case Study 7</span></div><div class="body">
+    <p><b>Is the Belgian site ready to activate?</b> A missing delegation log blocks activation in the pressure case. Catalyst gathers the evidence; the site lead resolves the gap and the sponsor retains sign-off.</p>
+    <p class="small">The case describes 120 trials and 900 sites. A 40% improvement from the seven-month activation baseline would be 4.2 months: a target, not a result. Explore five synthetic sites before deciding which shift to run.</p>
+    <div id="studyPortfolio"></div><p class="small">Presenter route: <a href="#starfield">watch Flux form</a> → <a href="#kanban">inspect the work</a> → <a href="#approvals">find the human owner</a> → <a href="#digest">take the brief</a>.</p>
+  </div></section>
+  <section class="wide" id="trustCenter">
+    <div class="section-head"><h2>Catalyst Trust Center</h2><span class="status-dot" id="modeBadge"></span></div>
+    <div class="body"><p class="small">What the study supervisor can do, who retains authority, and which systems supplied the evidence.</p>
+      <div class="trust-center-grid">
+        <div class="trust-card"><span class="status-dot" id="runBadge"></span><b>Mission Control &amp; Flux</b><p id="runBoundary"></p></div>
+        <div class="trust-card"><span class="status-dot partial">Synthetic</span><b>Clinical site signals</b><p>Document status, aggregate recruitment, monitoring flags and data queries are showcase fixtures.</p></div>
+        <div class="trust-card"><span class="status-dot partial">Human gate</span><b>Clinical and sponsor decisions</b><p>Staff review recruitment and the sponsor owns CTIS sign-off. No clinical record changes or regulatory submissions.</p></div>
+        <div class="trust-card"><span class="status-dot" id="avatarBadge">Sign-in required</span><b>Catalyst avatar</b><p>Azure Speech audio and video for the synthetic Belgian site briefing. Not a real-time conversation.</p></div>
+        <div class="trust-card"><span class="status-dot" id="callBadge">Not checked</span><b>Calling channel</b><p id="callBoundary">A configured integration is not an answered call. No participant contact is available.</p></div>
+      </div>
+      <div class="evidence-legend"><span class="status-dot ready">Observed</span><span class="status-dot partial">Illustrative</span><span class="status-dot blocked">Unavailable</span></div>
+    </div>
+  </section>
+  <section><div class="section-head"><h2>Today</h2><span class="small" id="date"></span></div><div class="body">
+    <div class="grid"><div class="metric"><b id="completed">—</b><span>checked or scheduled</span></div><div class="metric"><b id="progress">—</b><span>temporary roles created</span></div><div class="metric"><b id="blocked">—</b><span>human decisions pending</span></div></div>
+    <div class="workday-actions"><label>Site <select id="site"><option>BE-01</option><option>NL-01</option><option>DE-01</option><option>ES-01</option><option>PL-01</option></select></label>
+      <label>Signals <select id="scenario"><option>pressure</option><option>routine</option><option>missing</option></select></label><button id="run" class="primary">Start study shift</button></div>
+    <div class="call-result workday-result" id="status" role="status"></div>
+  </div></section>
+  <section id="digest"><div class="section-head"><h2>Study Digest</h2><span class="status-dot partial">No delivery</span></div>
+    <div class="body"><b id="heading">Awaiting a shift</b><p class="small" id="numbers"></p><div id="holds" class="small"></div>
+      <div id="reportActions" hidden><details id="reportDetails"><summary>View day-end report</summary><pre id="reportBody"></pre></details>
+        <button id="downloadReport">Download report (.md)</button> <button id="downloadWord">Download for Word (.rtf)</button></div>
+      <details><summary>Save a copy to Microsoft 365</summary><p>For an operator receipt only. This opens Microsoft consent and creates a new file in your own OneDrive app folder. No mail or channel delivery.</p>
+        <label><input id="driveConsent" type="checkbox"> Save this synthetic shift report to my OneDrive.</label> <button id="saveOneDrive" disabled>Save to OneDrive</button><p id="driveStatus" role="status"></p></details></div></section>
+  <section><div class="section-head"><h2>Job Description</h2><span class="pill">study operations</span></div><div class="body small">Catalyst coordinates the work between the sponsor, sites and data managers. It can put a reversible remote review on the work board. It cannot activate a site, determine patient eligibility or sign an amendment.</div></section>
+  <section><div class="section-head"><h2>Operating Cadence</h2><span class="pill">event driven</span></div><div class="body"><ul><li>Read the selected site's operational signals.</li><li>Attach only the capabilities this shift needs.</li><li>Return cited work, name the human owner and release temporary roles.</li></ul></div></section>
+  <section class="wide" id="cost"><div class="section-head"><h2>Cost of Catalyst</h2><span class="status-dot partial" id="costBadge">Awaiting shift</span></div><div class="body"><div id="costMetrics" class="cost-summary"></div><p class="small" id="costBasis"></p><a data-desk href="/mission-control/costs">Open cost dashboard</a></div></section>
+  <section id="costDriversDesk" class="wide"><div class="section-head"><h2>Cost Drivers &amp; Categories</h2></div><div id="costDrivers" class="body"></div></section>
+  <section id="economics" class="wide"><div class="section-head"><h2>Agent Unit Economics</h2></div><div id="unitEconomics" class="body"></div></section>
+  <section id="actualCost"><div class="section-head"><h2>Azure Cost Management</h2></div><div class="body"><p>Actual month-to-date cost for the dedicated v3 resource group only. Billed currency; excludes shared hosting and Speech.</p><button id="probeCost" disabled>Check Azure actuals</button><p id="costResult" role="status">Not queried.</p></div></section>
+  <section id="roi" class="wide"><div class="section-head"><h2>Site Outcomes Work Graph</h2><span class="pill">business case</span></div><div id="outcomeGraph" class="body"></div></section>
+  <section class="wide mindmap-section" id="starfield"><div class="section-head"><h2>Beta Starfield · Catalyst Flux</h2><label>Map scope <select id="sfScope"><option value="estate">Study estate</option><option value="shift">This shift only</option></select></label></div>
+    <div class="mindmap-shell">
+      <canvas id="network" role="img" aria-label="Orbital map of this shift. Use the filters and Inspect node selector to explore by keyboard."></canvas>
+      <div id="formationCaption" hidden><small id="formationPhase"></small><b id="formationTitle"></b><span id="formationWhy"></span></div>
+      <div class="mindmap-stats" id="sfStats" aria-label="Shift constellation counts"></div>
+      <div class="mindmap-controls" aria-label="Topology focus modes"><button data-layer="all" class="active" aria-pressed="true">All</button><button data-layer="execution">Shift execution</button><button data-layer="autonomy">Autonomy</button><button data-layer="workflow">Workflow</button><button data-layer="tools">Tools</button><button data-layer="gates">Governance</button><button data-layer="observability">Audit memory</button><button data-layer="run">Run trace</button><button data-layer="agents">Specialists</button><button data-layer="people">People</button><button data-layer="security">Security</button><button data-layer="evidence">Evidence</button></div>
+      <aside class="mindmap-activity"><div class="mindmap-activity-title"><b id="sfModeTitle">Operating graph</b><span id="sfCounts"></span></div><div id="sfBars"></div><div class="small" id="sfFrame"></div><ul id="sfTrace"></ul></aside>
+      <div class="mindmap-detail" aria-live="polite"><div class="type" id="sfType">Supervisor</div><h3 id="sfName">Catalyst</h3><p id="details">Select a star to inspect it.</p></div>
+      <div class="mindmap-legend" id="sfLegend" aria-label="Node types and counts"></div>
+      <div class="mindmap-viewport-tools" aria-label="Camera"><button id="sfOut" aria-label="Zoom out">−</button><span class="readout" id="sfZoom">96%</span><button id="sfIn" aria-label="Zoom in">+</button><button id="sfHome" title="Reset view" aria-label="Reset view">↺</button></div>
+    </div>
+    <div class="body sf-toolbar"><label>Inspect node <select id="sfPick"></select></label><button id="sfTour">Walk the pitch</button><button id="sfKickoff" class="primary" disabled>Start CorpGen shift</button><a id="watchShift" target="_blank" rel="noopener" hidden>Open this shift</a><button id="play">Replay events</button><button id="sfMotion">Pause motion</button><span class="small">Live shifts pace real operations for viewing. Replay is separate.</span></div>
+    <div class="body formation-actions"><button id="watchFormation">Watch formation</button><button id="nextFormation" hidden>Next checkpoint</button><span class="small">Follow the routing decision, creation, binding and release.</span></div>
+    <p id="sfBasis" class="body small" role="status"></p>
+    <div id="sfExecution" class="body counterpart" aria-live="polite" hidden></div>
+    <div class="body counterpart" id="sfProfile" hidden aria-label="Selected human profile"></div>
+    <div class="body"><details id="teamDirectory"><summary>Study team · counterpart profiles</summary><p class="small">Fictional role profiles, not directory identities. A mapped counterpart is not an approval or evidence of contact.</p><div id="sfTeam" class="profile-roster"></div></details></div>
+  </section>
+  <section class="wide" id="operatorFeed"><div class="section-head"><h2>Operator event feed</h2><span class="pill">current replica</span></div><div class="body">
+    <p class="small">Separate from the selected shift. Correlates supervisor checkpoints, confirmed Azure Voice Live operations and readiness probe results. A cached readiness result is not a new provider transaction. No transcripts, audio or identity tokens.</p>
+    <details id="feedOpen"><summary>Inspect recent operator events</summary><label>Source <select id="feedSource"><option value="">All sources</option><option>Supervisor</option><option>Azure Voice Live</option><option>Readiness probe</option></select></label>
+      <label>Trace <select id="feedTrace"><option value="">All correlations</option></select></label><p class="small" id="feedStatus">Sign in to inspect live events. Preview never reads the operator feed.</p><div class="agent-event-list" id="operatorTelemetry"></div></details>
+  </div></section>
+  <section class="wide" id="agentMind"><div class="section-head"><h2>Agent Mind: Tool Calling</h2><span class="status-dot" id="mindBadge"></span></div>
+    <div class="body agent-mind"><p id="mindBasis" class="small">Waiting for a shift. This feed is scoped to one supervisor trace.</p><div class="agent-filters"><button data-kind="all" class="active" aria-pressed="true">All</button><button data-kind="plan">Planning</button><button data-kind="tool">Tool bindings</button><button data-kind="result">Source reads</button><button data-kind="specialist">Specialist lifecycle</button><button data-kind="gates">Human gates</button><button data-kind="messages">Messages</button><button data-kind="llm">LLM turns</button><button data-kind="discovery">MCP discovery</button><button data-kind="mcp">MCP invoke</button><button data-kind="graph">Graph</button></div><div class="agent-event-list" id="events"></div></div></section>
+  <section class="wide" id="governance"><div class="section-head"><h2>Governance Observability &amp; Audit</h2><span class="status-dot partial">Scoped to shift</span></div><div class="body"><p class="small">Configured controls describe policy. The timeline below records only checkpoints reached by this supervisor. No clinical data, authentication payloads or private model reasoning are displayed.</p><div id="runTimeline" class="records"></div><label>Checkpoint <select id="traceEvent"></select></label> <label>Detail <select id="traceMode"><option value="human">Human</option><option value="raw">Redacted fields</option><option value="diagnostics">Diagnostics</option></select></label><pre id="traceDetail"></pre><details><summary>Board decisions and evidence</summary><div class="records" id="audit"></div></details></div></section>
+  <section class="wide"><div class="section-head"><h2>Specialist Sub-Agents &amp; Site Capabilities</h2><span class="pill">Catalyst orchestrates</span></div><div class="body subagent-grid" id="agents"></div></section>
+  <section id="avatar"><div class="section-head"><h2>Avatar Production Proof</h2><span class="status-dot partial">Batch briefing</span></div><div class="body"><p class="small">Watch Catalyst explain the Belgian activation hold and the sponsor's next decision.</p><div id="channels"></div><video id="video" controls playsinline hidden></video><p class="small" id="channelStatus" role="status"></p></div></section>
+  <section id="liveVoice" class="wide"><div class="section-head"><h2>Azure live voice &amp; avatar</h2><span class="pill">operator only</span></div><div class="body"><p>Ask Catalyst about the fictional Belgian site. Azure generates a spoken answer; the avatar option adds live video. No clinical records or tool access. Up to three questions in 90 seconds.</p>
+    <label>Session <select id="lvMode"><option value="avatar">Live presenter</option><option value="audio">Voice only</option></select></label>
+    <label>Briefing source <select id="lvBasis"><option value="case">Belgian reference case</option><option value="shift">My selected shift receipt</option></select></label>
+    <label><input id="lvConsent" type="checkbox"> I approve a billable Azure session for synthetic content only.</label>
+    <div><button id="lvStart" disabled>Start session</button><label>Shift prompt <select id="lvPrompt" disabled><option value="summary">Sponsor briefing</option><option value="flux">Explain Flux allocation</option><option value="handoffs">Human handoffs and evidence gaps</option></select></label>
+    <button id="lvAsk" disabled>Ask Catalyst</button><button id="lvMic" disabled>Record a question (5 seconds)</button><button id="lvEnd" disabled>End session</button></div>
+    <video id="lvVideo" playsinline controls></video><p id="lvStatus" role="status">Sign in to use live voice. Public preview does not open a session.</p><details><summary>Recent spoken replies · this tab only</summary><ol id="lvHistory"></ol></details></div></section>
+  <section id="didStage"><div class="section-head"><h2>D-ID Avatar Stage</h2></div><div class="body"><p>Catalyst answers the synthetic question through Azure Voice Live. D-ID presents that reply; no microphone, patient record or clinical tool is used. Service acceptance alone does not prove playback.</p><label><input id="didConsent" type="checkbox"> I approve one billable synthetic test with Azure Voice Live and D-ID.</label><div><button id="didConnect" disabled>Connect presenter</button><button id="didAsk" disabled>Ask about the delegation log</button><button id="didStop" disabled>End session</button></div><video id="didVideo" playsinline controls></video><p id="didStatus" role="status">Operator sign-in required. Public preview does not contact D-ID.</p></div></section>
+  <section id="calls"><div class="section-head"><h2>Teams Call Control</h2><span class="status-dot partial">Operator channel</span></div><div class="body"><p class="small">Check the calling service before planning a supervised operator test. Checking status does not place a call.</p><button id="telephone">Check telephone status</button><p class="small" id="phoneStatus" role="status"></p><div id="channelControls"></div></div></section>
+  <section class="wide" id="approvals"><div class="section-head"><h2>HITL Approvals</h2><a data-desk href="/approvals">Open review desk</a></div><div class="body"><p class="small">Handoffs are not approvals. An independent signature is required to accept or return a draft.</p><div class="records" id="humanQueue"></div><div id="signedReview"></div></div></section>
+  <section class="wide" id="kanban"><div class="section-head"><h2>Autonomous Kanban</h2><a data-desk href="/agentic-kanban">Open site board</a></div>  <div class="body"><div class="kanban-summary" id="kanbanSummary"></div><div class="kanban-board" id="board"></div></div></section>  <section id="instructions"><div class="section-head"><h2>Instructions Catalyst Follows</h2></div><div class="body" id="instructionRows"></div></section>
+  <section id="capabilities"><div class="section-head"><h2>Enterprise Capabilities</h2></div><div class="body" id="capabilityRows"></div></section>
+  <section id="readiness"><div class="section-head"><h2>Enterprise Readiness</h2></div><div class="body" id="readinessRows">Sign in to check the operator channels. Public preview does not contact a provider.</div></section>
+  <section id="iq"><div class="section-head"><h2>Microsoft IQ Command Layer</h2></div><div class="body"><p>Clinical shift briefing from the synthetic-site connector. No Work IQ, Fabric IQ or Foundry IQ provider supplied these results.</p><div id="iqRows"></div></div></section>
+  <section id="graphProof"><div class="section-head"><h2>Work IQ + Graph Production Proof</h2></div><div class="body"><p>Operator sign-in does not prove a mailbox, calendar or directory read. This probe can only read one configured synthetic SharePoint marker.</p><button id="probeGraph" disabled>Check synthetic Graph marker</button><p id="graphResult" role="status">No Graph proof requested.</p></div></section>
+  <section id="toolchain"><div class="section-head"><h2>Cognitive Toolchain</h2></div><div class="body" id="chainRows"></div></section>
+  <section id="operatingPlan"><div class="section-head"><h2>Site Operating Plan</h2></div><div class="body" id="planRows"></div></section>
+  <section id="tasks"><div class="section-head"><h2>Key Tasks</h2></div><div class="body" id="taskRows"></div></section>
+  <section id="evidenceGate"><div class="section-head"><h2>Evidence Quality Gate</h2></div><div class="body" id="gateRows"></div></section>
+  <section id="memory"><div class="section-head"><h2>Adaptive Memory</h2></div><div class="body" id="memoryRows"></div></section>
+  <section id="learning"><div class="section-head"><h2>Experiential Learning</h2></div><div class="body" id="learningRows"></div></section>
+  <section class="wide" id="rubric"><div class="section-head"><h2>Capstone Evidence Matrix</h2></div><div class="body" id="paperMatrix"></div></section>
+  <section class="wide" id="archive"><div class="section-head"><h2>Shift Archive</h2></div><div class="body"><p id="archiveStatus">Operator sign-in required.</p><div id="archiveList"></div></div></section>
+  <section class="wide"><div class="section-head"><h2>Completed Work Log</h2><span class="small">Current replica · recent shifts</span></div><div class="body records" id="activity"></div></section>
+  <section class="wide" id="dayEnd"><div class="section-head"><h2>End-of-Shift Breakdown</h2></div><div class="body" id="dayRows"></div></section>
+</main></body></html>

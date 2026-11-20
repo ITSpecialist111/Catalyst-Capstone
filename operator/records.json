@@ -1,0 +1,5 @@
+{
+  "pressure": {"document":"delegation-log","cohortBehind":true,"monitoringFlag":true,"queryOutstanding":true,"amendmentReady":true},
+  "routine": {"document":null,"cohortBehind":false,"monitoringFlag":false,"queryOutstanding":false,"amendmentReady":false},
+  "missing": {"document":"delegation-log","cohortBehind":null,"monitoringFlag":false,"queryOutstanding":true,"amendmentReady":false}
+}
