@@ -137,8 +137,8 @@ Nobody has capacity to own the follow-through, so it falls between people. That 
 async function s05() {
   const def = { kicker: 'Why it matters', title: 'A month shaved from a Phase III programme is worth tens of millions.', dark: true, minutes: '1:30',
     notes: `This is the number that makes a CFO lean forward. The case puts the value of each month removed from a Phase III programme at 20 to 40 million euros, earlier revenue plus recovered exclusivity. That figure is the case's own assertion, and I'm presenting it as such.
-For an independent sense of scale, Tufts CSDD estimates a day of delay costs roughly 500 to 600 thousand dollars in unrealised sales on average, and the direct cost of running a Phase III trial is on the order of 56 thousand dollars a day. Those are different measures. I'm not adding them to the case figure. They tell us the order of magnitude is credible: delay is expensive.
-Across 120 trials, even a modest improvement in start-up and recruitment reliability is worth several hundred million euros according to the case. The cost of inaction is trials extended or abandoned, and rising outsourcing cost as CRA attrition bites.` };
+For an independent sense of scale, Tufts CSDD estimates a day of delay costs roughly 500 to 600 thousand dollars in unrealised sales on average, and trade press citing Tufts puts the direct cost of running a Phase III trial at about 56 thousand dollars a day. Those are different measures. I'm not adding them to the case figure. They tell us the order of magnitude is credible: delay is expensive.
+The cost of inaction, in the case's words, is trials extended or abandoned, and rising outsourcing cost as CRA attrition bites.` };
   const s = base(def); head(s, def);
   s.addText('EUR 20–40M', { x: 0.5, y: 1.8, w: 5.3, h: 1.0, fontFace: HEAD, fontSize: 46, bold: true, color: K.amber, margin: 0, valign: 'middle' });
   s.addText('per month removed from a Phase III programme: earlier revenue plus recovered exclusivity. This is the case\'s stated value (a case assertion, not a measurement).', { x: 0.5, y: 3.0, w: 5.0, h: 1.2, fontFace: BODY, fontSize: 13, color: K.soft, margin: 0, valign: 'top' });
@@ -265,7 +265,7 @@ The data is synthetic. The behaviour, the counts and the governance are real cod
   const st = [['5', 'work items'], ['2', 'temporary specialists'], ['4', 'human decisions pending'], ['42', 'ordered checkpoints'], ['0', 'model calls']];
   st.forEach(([v, l], i) => { const x = 0.5 + i * 1.84; card(s, x, 1.85, 1.66, 1.9, { fill: K.panel, line: i === 2 ? K.amber : K.faint, noShadow: true }); stat(s, x + 0.12, 2.0, 1.4, v, l, { size: 42, vh: 0.85, lh: 0.7, lsize: 11, color: i === 2 ? K.amber : K.cyan }); });
   s.addText([{ text: 'Routine site: ', options: { bold: true, color: K.white } }, { text: '1 item, no specialist.   ', options: { color: K.soft } }, { text: 'Missing signal (DE-01): ', options: { bold: true, color: K.white } }, { text: 'a hold, never good news.', options: { color: K.soft } }], { x: 0.5, y: 4.0, w: 9, h: 0.35, fontFace: BODY, fontSize: 13, margin: 0 });
-  s.addText('Produced by the runtime on synthetic site data: BE-01 pressure shift. Presenter pacing is not included in any timing.', { x: 0.5, y: 4.5, w: 9, h: 0.35, fontFace: BODY, fontSize: 10.5, italic: true, color: K.soft, margin: 0 });
+  s.addText('Produced by the runtime on synthetic site data: BE-01 pressure shift.', { x: 0.5, y: 4.5, w: 9, h: 0.35, fontFace: BODY, fontSize: 10.5, italic: true, color: K.soft, margin: 0 });
   finish(s, def, '- BE-01 pressure shift: 5 work items; 2 temporary specialists; 4 human decisions pending; 42 ordered checkpoints; 0 model calls\n- Routine site: 1 item, no specialist. Missing signal (DE-01): a hold.\n- Synthetic data; real runtime behaviour.');
 }
 
@@ -341,7 +341,7 @@ That is the end of the business section. I'm going to hand over to the demo. If 
   const asks = [['1', 'Sponsor a 90-day shadow pilot', 'Two studies, five sites, read-only. No change to validated systems.'], ['2', 'Name the human gate owners and service levels', 'Executive sponsor, CMO delegates, data manager, site leads, sponsor signatory.'], ['3', 'Agree the baseline and measures first', 'Clinical Operations and Finance agree what we measure before we start.']];
   asks.forEach(([nn, t, d], i) => { const y = 1.55 + i * 1.05; s.addText(nn, { x: 0.5, y, w: 0.9, h: 0.9, fontFace: HEAD, fontSize: 48, bold: true, color: K.amber, margin: 0, valign: 'middle' });
     s.addText([{ text: t, options: { bold: true, fontSize: 18, color: K.white, breakLine: true } }, { text: d, options: { fontSize: 12, color: K.soft } }], { x: 1.5, y, w: 8, h: 0.9, fontFace: BODY, margin: 0, valign: 'middle' }); });
-  s.addText('Now: fifteen minutes of live demo.', { x: 0.5, y: 4.8, w: 9, h: 0.25, fontFace: BODY, fontSize: 12, bold: true, color: K.cyan, margin: 0 });
+  s.addText('Now: the live demo.', { x: 0.5, y: 4.8, w: 9, h: 0.25, fontFace: BODY, fontSize: 12, bold: true, color: K.cyan, margin: 0 });
   finish(s, def, '1. Sponsor a 90-day shadow pilot (two studies, five sites, read-only)\n2. Name the human gate owners and service levels\n3. Agree the baseline and measures with Clinical Operations and Finance first');
 }
 
@@ -448,7 +448,7 @@ Real: the runtime executes, the counts and checkpoints come from code, the gover
 Synthetic: Zennevalle Pharma, its sites, people, studies, the current values on the scoreboard, and the names of the systems. They are there to make the story concrete.
 Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.` };
   const s = base(def); head(s, def);
-  const cols = [['Real', K.green, ['Flux runtime executes and produces ordered checkpoints', 'Governance behaviour: hidden approval tools, final decisions, holds', 'Regulatory timelines and sources', 'Azure services: voice, avatar, calling, state']],
+  const cols = [['Real', K.green, ['Flux runtime executes and produces ordered checkpoints', 'Governance behaviour: hidden approval tools, final decisions, holds', 'Regulatory timelines and sources', 'Azure services provisioned: voice, avatar, state (Teams calling not yet connected)']],
     ['Synthetic', K.amber, ['Zennevalle Pharma NV, sites, people, studies', 'Scoreboard "current" values', 'Clinical-system and vendor names', 'Site signals and documents']],
     ['Not claimed', K.red, ['Patient data, CTIS submission, EDC writes', 'Realised savings, ROI or billed spend', 'GxP validation', 'EU AI Act classification']]];
   cols.forEach(([t, c, items], i) => { const x = 0.5 + i * 3.05; card(s, x, 1.55, 2.85, 3.4, { bar: c });
@@ -487,20 +487,158 @@ Thank you, and let's take your questions.` };
   finish(s, def, '- The follow-through, without the decision.\n- Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.\n- Questions?');
 }
 
+// ---------------------------------------------------------------- Capstone: visual and screenshot slides
+const VIS = (k) => path.join(__dirname, 'art', 'visual', k + '.png');
+const CROP = (k) => path.join(__dirname, 'shots', 'crops', k + '.png');
+function pic(key, title, notes, md2) {
+  return async () => {
+    const def = { kicker: 'Visual', title, notes, foot: false, minutes: '' };
+    const s = base(def);
+    s.background = { color: 'F4F3EF' };
+    s.addImage({ path: VIS(key), x: 0, y: 0, w: 10, h: 5.625, altText: title });
+    finish(s, def, md2 || `- ${title}`);
+  };
+}
+function shotImg(s, key, x, y, w, caption, o = {}) {
+  const sz = { 'portfolio-a': [1552, 520], 'portfolio-b': [1552, 555], 'flux-a': [1552, 760], 'flux-b': [1552, 725], gates: [1552, 934], approvals: [1552, 700], kanban: [1552, 586], starfield: [1552, 629], 'registry-a': [1552, 740], 'registry-b': [1552, 620], regulatory: [1029, 760], cost: [1552, 367], economics: [1552, 539], 'cost-dashboard': [1600, 900], voice: [1600, 900], did: [1600, 900], teams: [1552, 458], trends: [1552, 560] }[key];
+  const natural = w * sz[1] / sz[0];
+  const h = Math.min(natural, o.maxH || 2.75);
+  s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: K.ink }, line: { color: K.faint, width: 0.75 }, shadow: shadow() });
+  if (natural > h + 0.01) s.addImage({ path: CROP(key), x, y, w, h, sizing: { type: 'crop', x: 0, y: 0, w, h }, altText: caption });
+  else s.addImage({ path: CROP(key), x, y, w, h, altText: caption });
+  if (caption) s.addText(caption, { x, y: y + h + 0.08, w, h: 0.26, fontFace: BODY, fontSize: 9.5, italic: true, color: K.muted, margin: 0 });
+  return h;
+}
+function shotSlide(def, shots, bullets, mdText) {
+  return async () => {
+    const s = base(def); head(s, def);
+    shots.forEach((sh) => shotImg(s, sh.key, sh.x, sh.y, sh.w, sh.caption));
+    if (bullets && bullets.length) s.addText(bullets.map((b, i) => ({ text: b, options: { bullet: true, breakLine: i < bullets.length - 1 } })), { x: 0.5, y: 4.72, w: 9, h: 0.5, fontFace: BODY, fontSize: 10.5, color: K.text, valign: 'top', margin: 0, paraSpaceAfter: 2 });
+    finish(s, def, mdText || shots.map((sh) => `- Screenshot: ${sh.caption}`).join('\n'));
+  };
+}
+
+async function v08() {
+  const def = { kicker: 'Mission Control', title: 'Mission Control: the cockpit for a digital worker.', foot: false, minutes: '',
+    notes: `[Switch to the live Mission Control here.]
+If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view, and these are real screenshots of it running on synthetic Zennevalle data.
+Top left, portfolio command: 120 trials, 900 sites, with the scoreboard showing baseline, a synthetic current value and the target, and the target is always labelled not achieved. Top right, the Flux shift console: an ordered list of checkpoints and the temporary specialists opening and being released. Bottom left, the gate board: seven human gates, each with an owner, a level, an SLA and where autonomy stops. Bottom right, the site Kanban.
+The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.` };
+  const s = base(def); s.background = { color: 'F4F3EF' };
+  s.addText('Mission Control: the cockpit for a digital worker.', { x: 0.5, y: 0.3, w: 9, h: 0.6, fontFace: HEAD, fontSize: 22, bold: true, color: K.ink, margin: 0, valign: 'top' });
+  const tiles = [['portfolio-a', 0.5, 1.05, 'Portfolio command'], ['flux-a', 5.1, 1.05, 'Flux shift console'], ['gates', 0.5, 3.2, 'Gate board'], ['kanban', 5.1, 3.2, 'Site Kanban']];
+  const dims = { 'portfolio-a': [1552, 520], 'flux-a': [1552, 760], gates: [1552, 934], kanban: [1552, 931] };
+  for (const [k, x, y, cap] of tiles) {
+    const w = 4.4, hh = 1.7; const [pw, ph] = dims[k];
+    s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: hh + 0.08, fill: { color: K.ink }, line: { color: K.faint, width: 0.75 }, shadow: shadow() });
+    // Show the top of each screenshot, cropped to the tile's aspect ratio.
+    s.addImage({ path: CROP(k), x, y, w, h: hh, sizing: { type: 'crop', x: 0, y: 0, w: w, h: hh }, altText: cap });
+    s.addText(cap, { x, y: y + hh + 0.07, w, h: 0.22, fontFace: BODY, fontSize: 9.5, bold: true, color: K.faint, margin: 0 });
+  }
+  s.addText('Switch to the live demo.', { x: 0.5, y: 5.28, w: 4.5, h: 0.25, fontFace: 'Segoe Script', fontSize: 11, italic: true, color: K.faint, margin: 0 });
+  finish(s, def, '- Real screenshots of Mission Control on synthetic data: portfolio command, Flux shift console, gate board, site Kanban.');
+}
+
+const NEW = {
+  v01: pic('v01', 'Every month is worth tens of millions.', `Good morning. I'm going to take you through one question: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
+The case is a Brussels-area pharmaceutical sponsor with 120 concurrent trials across 900 European sites. Every month shaved from a Phase III programme is worth tens of millions of euros. Keep that sentence in your head.
+What I'll show you is called Catalyst: an autonomous study supervisor that owns the follow-through on site operations, right up to the point where a human has to decide. It never makes the decision. That boundary is the whole design.`),
+  v02: pic('v02', '120 trials. 900 sites.', `Four numbers from the case set the scene. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
+Notice what kind of problem this is. Nothing here is about discovering a molecule. It's coordination: who has the delegation log, which contract is stuck, which site is behind on enrolment, which query has been open for two weeks. At 900 sites that is a lot of people holding a lot of small loose ends.
+A note on honesty: these are the case's scenario figures. The seven months is a baseline we use, not an industry statistic.`),
+  v03: pic('v03', 'The most expensive clinical people are chasing paper.', `Three symptoms, one root cause. Start-up takes seven months because activation depends on documents, delegation logs, contracts and approvals, and someone has to notice which one is missing. Recruitment misses its target in about half of trials, and the shortfall is spotted late. Monitoring follows the calendar rather than the risk.
+The root cause is the same: clinical research associates, data managers and site leads spend most of their time on follow-through. Chasing a document, a query, a visit date. Nobody has capacity to own the follow-through, so it falls between people. That is the gap Catalyst fills. None of it needs software to make a medical decision.`),
+  v04: pic('v04', 'Some clocks cannot be compressed. The work around them can.', `This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
+On the left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. The real median from submission to decision was 118 days in the first quarter of 2025.
+On the right is where the seven months really leaks: documents, contracts, queries, scheduling. The forty percent target lives entirely on the right-hand side. It is about the time we control, not the time the regulator controls.`),
+  v05: pic('v05', 'Agents own the follow-through. Humans own the decision.', `Here is the idea in one sentence, and I'll ask you to hold me to it: agents own the follow-through, humans own the decision.
+The blue flow is everything Catalyst does on its own: monitoring, drafting, preparing, checking and routing. The orange wall is the human-in-the-loop gate. Signature, submission and participant contact stop there and a human decides.
+We express it as autonomy levels. Level two recommends and site staff decide. Level three acts and escalates blockers. Level four is autonomous, and only for reversible, internal actions such as scheduling a remote review. No level signs, submits or touches a participant. Be precise about this out loud: Catalyst prepares work up to the gate.`),
+  v06: pic('v06', 'Five operations. Each with an autonomy level and a hard stop.', `Five operations, taken straight from the case. For each one, think about where it stops.
+Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.`),
+  v07: pic('v07', 'Standing agents run all day. Flux specialists exist only for the task.', `This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
+On the left, standing agents: always on, idle cost, stale context carried from task to task, and standing permissions. On the right, a Flux specialist: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released.
+No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and the deterministic checks make zero model calls.`),
+  v08,
+  v09: pic('v09', 'Every shift leaves an ordered trace.', `Trust in a digital worker rests on evidence, so this shows what every shift leaves behind. Follow the chain: a signal, its scope, its source, a finding, a gate, a decision, a receipt, and at the end, audit ready.
+The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about GCP, an audit or the EU AI Act, this is the slide: the worker doesn't just do the job, she leaves the record that proves the job was done.`),
+  v10: pic('v10', 'Teams. Voice. Avatar. Same Catalyst, same gates, different human surfaces.', `[Show the Teams, voice and avatar path if you can.]
+There is one governed core, and three human surfaces: Teams, voice, and an avatar. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.`),
+  v11: pic('v11', 'The chassis is fixed. The domain is swappable.', `Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Clinical site operations is Catalyst. Finance is a digital CFO worker, which we built the same way. And the top layer is a next domain, an empty slot waiting for the next job.
+Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.`),
+  v12: pic('v12', 'Targets, not results.', `Here are the business case boundaries, drawn clearly. Three targets from the case. Site start-up from seven months to 4.2, forty percent faster, and the statutory clocks do not move. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. None is an achieved result, and the demo labels them that way.
+The only economic figure we compute is modest on purpose: illustrative preparation minutes at an assumed hourly rate, not savings, not ROI.
+The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline, so that in ninety days we argue about evidence rather than impressions.`),
+  v13: pic('v13', 'The follow-through, without the decision.', `Close on the idea. Look at the image: rows of identical site units, and a gate standing across the line of work. That is the point. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human.
+The next step is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline. Thank you, and let's take your questions.`),
+};
+
+const SD = {
+  portfolio: shotSlide({ kicker: 'Mission Control · Portfolio command', title: 'Portfolio command: 120 trials, 900 sites, and a scoreboard that never shows a target as achieved.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `This is the portfolio command panel from Mission Control, a real screenshot on synthetic data. The tiles are the portfolio: 120 trials, 900 sites, 684 active, 216 in start-up, 12 named studies. The phase bar and the therapeutic-area table are internally consistent.
+Below, the scoreboard. Each KPI shows a baseline, a synthetic current value and the target in separate cells, each with its provenance badge: case assertion, synthetic, or research-sourced. The targets say target, not achieved. The 118-day CTIS median is the real EU reference figure, labelled research-sourced.` },
+    [{ key: 'portfolio-a', x: 0.5, y: 1.55, w: 4.35, caption: 'Portfolio tiles, phases and areas' }, { key: 'portfolio-b', x: 5.15, y: 1.55, w: 4.35, caption: 'Scoreboard: baseline, synthetic current, target' }],
+    ['Every figure carries a provenance badge: synthetic, case assertion or research-sourced.', 'Targets are styled as targets and labelled "not achieved".']),
+  flux: shotSlide({ kicker: 'Mission Control · Flux shift console', title: 'One BE-01 pressure shift: 42 ordered checkpoints, 2 temporary specialists, 4 human gates, 0 model calls.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `A real run of the Flux shift console for the Belgian site under pressure, executed by the actual runtime. On the left, the ordered checkpoints: shift started, plan selected, work assigned, then for each task a scope check, the tool, knowledge and connector attaching, a source read, resources released. On the right, the two temporary specialists, each opened and released, and the attached resources, each with its release.
+Below is the receipt: five work items, with autonomy level, state, a named human owner and the finding with its source reference. Four are awaiting a human; the monitoring task is scheduled locally and reversible. Zero model calls, and nothing was approved, signed or submitted.` },
+    [{ key: 'flux-a', x: 0.5, y: 1.55, w: 4.35, caption: 'Ordered checkpoints and temporary specialists' }, { key: 'flux-b', x: 5.15, y: 1.55, w: 4.35, caption: 'Receipt: work items, owners and pending human decisions' }],
+    ['Every checkpoint carries a workflow ID, site scope, source and elapsed time.', 'Nothing is approved, signed or submitted by the shift.']),
+  gates: shotSlide({ kicker: 'Mission Control · Gates and approvals', title: 'Seven human gates: a named owner, an SLA, a level, and where autonomy stops.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `This is where the human-in-the-loop design becomes concrete. The gate board lists seven gates. Each has a named owner and an escalation, an SLA, a level, what Catalyst may do, and, most importantly, where autonomy stops. After the Flux shift, the pending gates appear here, linked to the approval queue.
+On the right, the approvals surface. Each card has the recipient, the tool and the reason a named human must approve. Approve, approve with edits, or decline. The decision is recorded by the human approver; the model has no way to record or send an approval.` },
+    [{ key: 'gates', x: 0.5, y: 1.5, w: 5.0, caption: 'Gate board' }, { key: 'approvals', x: 5.7, y: 1.5, w: 3.8, caption: 'Approval queue' }],
+    ['Decisions are recorded by the authenticated approver, never by Catalyst.']),
+  kanban: shotSlide({ kicker: 'Mission Control · Site Kanban and Starfield', title: 'Work is visible: a site Kanban and a Starfield of studies, sites, gates and specialists.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `Two ways to see the work. On the left, the site Kanban: queued, active, waiting, review and done. Cards come from the domain pack and the latest Flux receipt, each with an owner, the tools and the sub-agents involved. The next action at the top is the RFI response, because the twelve-day clock is the most urgent.
+On the right, the Starfield: 140 nodes in the operating graph, including Catalyst at the core, studies, sites, human gates, regulators and the Flux specialist layer. It is a way of seeing how everything connects, rather than a list.` },
+    [{ key: 'kanban', x: 0.5, y: 1.5, w: 4.6, caption: 'Site Kanban' }, { key: 'starfield', x: 5.3, y: 1.5, w: 4.2, caption: 'Starfield: the operating graph' }],
+    ['The next action at the top is chosen by clock: the 12-day RFI window.']),
+  registry: shotSlide({ kicker: 'Mission Control · Studies and sites', title: 'Twelve studies and five focus sites, with enrolment, KRIs and the missing document that holds BE-01.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `The study and site registry. On the left, twelve named studies, with phase, stage, health, and enrolment against plan. On the right, the focus sites. BE-01, our site under pressure, is enrolment-behind with a red enrolment-velocity indicator, a third of queries over fourteen days old, and a delegation log missing, which holds activation. DE-01 shows no signal for recruitment, and the board says so: a missing signal is a hold, never good news.` },
+    [{ key: 'registry-a', x: 0.5, y: 1.5, w: 4.35, caption: 'Named studies: health and enrolment vs plan' }, { key: 'registry-b', x: 5.15, y: 1.5, w: 4.35, caption: 'Focus sites: KRIs, queries, documents' }],
+    ['A missing signal at DE-01 is shown as a hold, not as good news.']),
+  regulatory: shotSlide({ kicker: 'Mission Control · Regulatory and CTIS calendar', title: 'The CTIS calendar uses the real statutory clocks, with sponsor sign-off shown as pending.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `The regulatory calendar. The four tiles are the real clocks: ten days to validate, 45 days for Part I, twelve days to answer a request for information, and the real median of 118 days to a decision. They carry source links. The entries below are synthetic, but they obey those clocks, and each shows its sponsor sign-off status. The RFI row shows days remaining. Catalyst tracks the clocks and prepares the packet; it cannot sign or transmit.` },
+    [{ key: 'regulatory', x: 0.5, y: 1.5, w: 4.7, caption: 'Statutory clocks and the CTIS calendar' }, { key: 'trends', x: 5.4, y: 1.5, w: 4.1, caption: 'Trends: start-up funnel, enrolment, query ageing, TMF' }],
+    ['Clocks and sources are real; the calendar entries are synthetic.']),
+  cost: shotSlide({ kicker: 'Mission Control · Cost and economics', title: 'Cost shown honestly: an estimate, 0 model calls, no claimed return.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `Cost of Catalyst. The run-rate is an estimate, marked estimate mode, because billed actuals need billing read access that has not been granted. Deterministic Flux shifts make no model calls; the model cost is the voice and chat channels.
+The unit economics panel is the one to read carefully. It says in its own header: no observed work items yet, assumption-based model only. The business-case figures on it, the annual net value and the value-to-cost ratio, come from assumed preparation minutes at an assumed hourly rate. They are a target-case estimate, not an observed or achieved result, and we do not claim a return. We would rather show a smaller, true number than a large, unsupported one.` },
+    [{ key: 'cost', x: 0.5, y: 1.5, w: 4.35, caption: 'Cost of Catalyst (estimate mode)' }, { key: 'economics', x: 5.15, y: 1.5, w: 4.35, caption: 'Unit economics: assumption-based model only' }],
+    ['The annual business-case figures are assumption-based targets, not observed results. No return is claimed.']),
+  avatar: shotSlide({ kicker: 'Surfaces · Avatar and voice', title: 'The same Catalyst on the voice and avatar pages: Azure and D-ID options, same prompts, same gates.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `Two presenter pages. Left, the Azure voice and avatar page; right, the D-ID avatar page. Both show Catalyst, prompt chips such as run a BE-01 pressure shift or who owns the next gate, and the conversation panel. These screenshots show the pages ready to connect, not a live avatar session.
+The design point stands: same Catalyst, same tools, same gates, a different surface. A live avatar session depends on the Azure voice and avatar services and, for D-ID, a current agent and browser key. We would rehearse the live session before the day rather than claim it here.` },
+    [{ key: 'voice', x: 0.5, y: 1.5, w: 4.35, caption: 'Azure voice and avatar page (ready to connect)' }, { key: 'did', x: 5.15, y: 1.5, w: 4.35, caption: 'D-ID avatar page (ready to connect)' }],
+    ['Screenshots show the pages before a session starts; they do not show a live avatar.']),
+  teams: shotSlide({ kicker: 'Surfaces · Teams autonomous calls', title: 'Teams call control: Catalyst can ring a named approver, with a brief that forbids acting during the call.', titleSize: 22, titleH: 0.9, minutes: '',
+    notes: `This is the Teams call control, the path for an autonomous call to a named approver when a human gate is waiting. The call brief is prepared in advance: open as Catalyst, say a gate is waiting, ask for the approver's direction, and do not contact a participant, sign for the sponsor, write to EDC or submit to CTIS during the call.
+Be straightforward with the panel about status: in this environment the panel shows setup incomplete, because Teams calling needs the Azure Communication Services connection and a Teams resource account, and a Teams administrator has to authorise the ACS resource. So we show the design and the controls, and we do not claim a live Teams call.` },
+    [{ key: 'teams', x: 0.5, y: 1.5, w: 9.0, caption: 'Teams call control: brief and status (setup incomplete in this environment)' }],
+    ['Status is honest: the bridge shows "setup incomplete". No live Teams call is claimed.']),
+};
+
 (async () => {
   const sec = (t) => md.push(`\n# ${t}\n`);
-  sec('Part 1: The problem and the business case (about 20 minutes)');
-  for (const f of [s01, s02, s03, s04, s05, s06, s07]) await f();
-  for (const f of [s08, s09, s10, s11, s12, s13, s14, s15, s16]) await f();
-  sec('Part 2: Live demo (15 minutes)');
-  await s17(); await s18();
-  sec('Part 3: Questions and technical backup');
-  await s19();
-  await qaSlide({ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint)();
-  await qaSlide({ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: 'The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.' }, qa2, K.amber)();
-  await qaSlide({ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan)();
-  await s23(); await s24(); await s25(); await s26();
+  const LIVE = process.env.DECK === 'live';
+  if (LIVE) {
+    sec('Live visual deck');
+    for (const k of ['v01', 'v02', 'v03', 'v04', 'v05', 'v06', 'v07', 'v08', 'v09', 'v10', 'v11', 'v12', 'v13']) await NEW[k]();
+  } else {
+    sec('Take-away deck: visual slides with detail behind them');
+    const order = [NEW.v01, NEW.v02, s05, NEW.v03, s04, s06, NEW.v04, s07, NEW.v05, NEW.v06, s09, NEW.v07, s10, s11, s12, NEW.v08,
+      SD.portfolio, SD.flux, SD.gates, SD.kanban, SD.registry, SD.regulatory, SD.cost, NEW.v09, s13, NEW.v10, SD.avatar, SD.teams, NEW.v11, s23,
+      s14, NEW.v12, s15, s16];
+    for (const f of order) await f();
+    sec('Questions and backup');
+    await qaSlide({ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint)();
+    await qaSlide({ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: 'The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.' }, qa2, K.amber)();
+    await qaSlide({ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan)();
+    await s24();
+    await NEW.v13();
+  }
   await pres.writeFile({ fileName: OUT });
-  fs.writeFileSync(MD, `# Catalyst: Capstone panel deck (Markdown copy)\n\nGenerated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Speaker notes included.\n${md.join('\n')}`);
+  fs.writeFileSync(MD, `# ${LIVE ? 'Catalyst: Capstone live visual deck' : 'Catalyst: Capstone take-away deck'} (Markdown copy)\n\nGenerated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Screenshots are real captures of Mission Control on synthetic data. Speaker notes included.\n${md.join('\n')}`);
   console.log('wrote', OUT, 'slides', n);
 })();

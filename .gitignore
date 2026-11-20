@@ -15,3 +15,6 @@ a365.generated.config.json
 deck/gdw/source.pptx
 deck/gdw/src-slides/
 deck/node_modules/
+
+# Regenerable screenshots of the local Mission Control (see deck/capture.js)
+deck/shots/
