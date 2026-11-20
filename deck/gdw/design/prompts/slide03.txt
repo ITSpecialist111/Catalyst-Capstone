@@ -1,0 +1,12 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B, royal blue #1F6FD0, glass blue #7FA3CC, slate, amber-gold #C9A45C dimension hairlines. Blueprint frame: thin navy rectangle inset 35 px from edges, faint second inner frame, corner brackets, crosshair ticks at mid-left, mid-right and bottom centre, hatched diagonal strip at left inner edge, long thin rules along the top edge. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Centred ALL-CAPS light-weight title, two lines, y65-165. Hero object centred (x370-1005, y190-720), isometric, soft shadow. Elbow leader lines with empty stubs at upper-left, upper-right and lower-left (no labels). Gold dimension lines with arrowheads along the left side, right side and bottom edges of the block.
+
+OBJECTS: A navy-black monolith block whose top face has royal-blue circuit-trace grooves (rounded rectilinear maze pattern); front-left face with vertical blue groove stripes; the right third is a translucent glass box divided into 12 cells (2 rows x 6) sitting in a recess; dark plinth base. On the plinth front face a short engraved caption in small blue-grey caps, skewed to the face, legible.
+
+TEXT (render exactly, verbatim, correct spelling): Title, navy, light sans, about 46 px, centred:
+MORGAN IS NOT A CHATBOT.
+MORGAN IS A GOVERNED DIGITAL WORKER.
+Engraved on base (small, 14 px): MORGAN IS A GOVERNED DIGITAL WORKER RUNNING THE ECIF LIFECYCLE ON THE MICROSOFT CLOUD.
+
+AVOID: watermark, extra text, misspellings, distorted letters, people, neon.

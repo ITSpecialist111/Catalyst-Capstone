@@ -1,0 +1,9 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat cool off-white background #F3F5F8 with faint grid patches and fine isometric lines. Palette: navy #0B1B3B, royal blue #1F6FD0, soft blue glow #4FA3FF inside glass, translucent frosted glass cubes with thin grey-blue edges. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Two-line headline top-left (x70-845, y60-170), regular sans ~56 px navy. Eight glass cubes ascend diagonally from bottom-left (x145,y505) to top-right (x1015-1240, y60-315), each larger than the last, each with a faint document/UI sketch and a soft blue glow inside. A dark navy rail ribbon runs diagonally under them from bottom-left to the right edge, with tick marks and tiny arrows; small connector cubes and short blue arrows link each cube to the rail. Faint grid patch at bottom-right (x1010-1240, y480-600).
+
+TEXT (render exactly, verbatim, correct spelling): Headline: "Evidence and Audit. Every action / leaves an undeniable trace."
+Cube face labels, caps, 16-20 px navy, slightly skewed to match each cube's front face, clearly legible, left to right: "ACTION LOG" (two lines), "VERIFY", "CHECKSUM", "STORE", "TIMESTAMP", "ARCHIVE", "REVIEW", and on the largest cube "AUDIT READY" (two lines) with a small padlock icon above and a magnifier icon below.
+No other text; rail ticks are plain marks, no letters.
+
+AVOID: watermark, extra text, misspellings, garbled letters on the rail, cropped labels, people, neon.

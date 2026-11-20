@@ -1,0 +1,15 @@
+STYLE: Clean enterprise blueprint vector illustration, 16:9 (1376x768), flat off-white background #F4F4F5. Palette: navy #0B1B3B text, royal blue #1F6FD0, slate-blue #6D86A8, near-black navy #1F2A3D, soft peach-amber glow, thin navy hairlines. Thin frame inset 35 px, faint dimension lines. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: One-line title top-left (x68-1280, y78). Left half: three-circle Venn made of translucent glass discs with blueprint arcs inside: top disc slate-blue (centre 450,285, r150), bottom-left near-black navy (330,520, r185), bottom-right royal blue (600,525, r160). The three-way overlap glows soft peach-amber with the word MORGAN. Thin vertical rule at x870 (y120-720). Right column text, left-aligned x900-1290, y180-660, four short paragraphs.
+
+TEXT (render exactly, verbatim, correct spelling; Segoe UI style sans):
+Title ~34 px: "WorkIQ. FoundryIQ. FabricIQ." in bold navy, then regular navy " Unifying the work, model, and business graphs."
+Venn labels (white, ~30 px): FoundryIQ (top disc); WorkIQ (bottom-left disc); FabricIQ (bottom-right disc). Centre: MORGAN (bold caps, burnt orange #9A4A1E, ~34 px).
+Right column ~40 px: 
+"WorkIQ is the work graph." (WorkIQ bold navy, rest slate)
+"FoundryIQ is the model and evaluation graph." (FoundryIQ bold)
+"FabricIQ is the business graph." (FabricIQ bold)
+"Morgan brings all three to one real process." ("brings all three" bold, rest regular)
+Wrap naturally in the right column.
+
+AVOID: watermark, extra text, "Foundry IQ" with a space, misspellings, people, neon.

@@ -1,0 +1,12 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B text, royal blue #1F6FD0, glass blue, grey #3F4A5C captions, amber-gold #C9A45C hairlines. Blueprint frame: thin navy rectangle inset 35 px, faint inner frame, corner brackets, crosshair ticks at mid-edges, hatched strip at left inner edge. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Centred ALL-CAPS title, two lines, y65-165. Thin vertical divider line at x=688 from y205 to y655. Left column (centred x~370): header "COPILOT" at y225, visual at x170-570 y280-620, caption at y672. Right column (centred x~1000): header "DIGITAL WORKER" at y225, visual x750-1290 y300-560, caption at y672.
+
+OBJECTS: Left visual: sparse scattered small dots (navy and blue), tiny blue shards, two small glass cubes, one dark navy cube, thin hexagonal corner brackets, thin arrows -- loose, disconnected, airy. Right visual: one chunky royal-blue isometric infinity-loop ring (figure-eight) built of segments with translucent glass sections, gold arc guide lines and thin circular dimension arrows, soft shadow.
+
+TEXT (render exactly, verbatim, correct spelling): all caps, light sans.
+Title (navy, ~44 px): COPILOTS ASSIST WITH TASKS. DIGITAL WORKERS / OWN THE ENTERPRISE LIFECYCLE.
+Headers (navy, ~46 px): COPILOT ; DIGITAL WORKER
+Captions (grey, ~26 px): ASSIST WITH TASKS ; OWN THE ENTERPRISE LIFECYCLE
+
+AVOID: watermark, extra text, misspellings, people, neon, 3D text.

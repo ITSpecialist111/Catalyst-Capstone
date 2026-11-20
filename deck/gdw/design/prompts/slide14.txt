@@ -1,0 +1,11 @@
+STYLE: Clean enterprise blueprint line-art illustration with flat colour fills, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B outlines, royal blue #1F6FD0 solids, amber-gold #C9A45C bases and pipes, white and pale-grey girders. Angular blueprint frame with trapezoid corner brackets and crosshair ticks. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Framed scene occupying x122-1255, y70-553, inside nested blueprint brackets (outer angular frame x40-1340, y40-640). One-point perspective grid receding to a vanishing point at upper right (1250,95). Rows of royal-blue cuboid "workers" with glass-fronted screens on amber bases, ranked along rails that recede to the vanishing point, shrinking with distance; foreground units large at left (x125-480, y260-540). Navy, gold and white pipes, girders and gantries crisscross the scene. Quote text centred below the frame (x190-1205, y595-730).
+
+OBJECTS: blue cuboid units with translucent screens, amber plinths, navy and gold conduits, white beams, fine perspective floor grid.
+
+TEXT (render exactly, verbatim, correct spelling): Quote, navy, medium-weight sans (Segoe UI), ~38 px, centred, three lines, with curly double quotes:
+“This is the next workforce layer of the Microsoft cloud: / governed digital workers that own real jobs, on / Microsoft infrastructure, with human control.”
+No other text.
+
+AVOID: watermark, extra captions, misspellings, people, photos, neon.

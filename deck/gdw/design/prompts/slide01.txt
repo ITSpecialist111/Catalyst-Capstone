@@ -1,0 +1,12 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B text, royal blue #1F6FD0, translucent glass blue #7FA3CC with soft blurred inner glow, slate grey #6B7280 solids, rare amber-gold #C9A45C hairlines. Hairline navy and dashed projection lines, soft contact shadows, glassy materials, calm corporate Microsoft look. No photos, no people, no neon, no gradients except inside glass, no watermark, no logo.
+
+LAYOUT: Large two-line headline top-left (x80-1025, y75-235). Lower 60% holds floating isometric objects: central-left cluster (x320-640, y320-660), blue glass slab on a dark slate U-shaped slab at top right (x1170-1376, y110-440), slate square ring at bottom right (x975-1280, y480-710), blue glass slab cut off at left edge (x0-170, y440-660). Diagonal dashed and solid thin navy projection lines cross the scene, a few in gold.
+
+OBJECTS: Cluster of four translucent blue glass cubes interlocked with two solid slate-grey cubes (one with X bracing) and a notched wedge. Right: blue glass slab hovering above a dark slate U-shaped slab. Bottom right: hollow square slate frame with thin gold inner rim. Faint gold-outlined empty prism ghosts.
+
+TEXT (render exactly, verbatim, correct spelling): Two lines, navy #0B1B3B, regular-weight sans-serif (Inter style), about 76 px, sentence case, left-aligned:
+Line 1: ECIF fails because nobody
+Line 2: owns the follow-through.
+No other text.
+
+AVOID: watermark, extra text, misspellings, people, photo textures, neon, shadows on text.

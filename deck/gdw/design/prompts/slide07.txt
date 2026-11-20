@@ -1,0 +1,12 @@
+STYLE: Clean enterprise blueprint vector wireframe illustration, 16:9 (1376x768), flat warm off-white background #F4F4F1. Palette: navy #0B1B3B, royal blue #1F6FD0, amber header #F3D9A0, peach #F8D9D2, alert orange #E4572E, greys. Thin navy outlines, offset hard shadows, dashed guide lines. No photos, no people, no neon, no watermark.
+
+LAYOUT: Large two-line title top-left (x85-1020, y75-185), first phrase bold. Thick frame x50-1325, y45-720. Browser-window wireframe x88-1078, y213-680 with a generic four-square colour logo top-left, tabs, camera, bell and avatar icons. Panels: left tall JOB CONTRACT (amber header, table, small flow chart, torn lower-left corner); centre top ECIF Kanban with four columns and arrows; two overlapping translucent blue squares over the Complete column; right top RISK & BLOCKERS (peach header, table rows, warning triangles, one orange cell); bottom row three panels: EVIDENCE HEALTH (gauge + bar chart), COST TRENDS (rising line chart with coin), AUDIT & READINESS (checklist + progress bar). Right of frame, handwritten note with small curved arrow into the dashboard.
+
+TEXT (render exactly, verbatim, correct spelling):
+Title ~54 px navy sans: "Mission Control:" bold, then " The physical cockpit" / "for managing a digital worker."
+Panel labels ~14 px: JOB CONTRACT; ECIF Kanban; RISK & BLOCKERS; EVIDENCE HEALTH; COST TRENDS; AUDIT & READINESS; WorkIQ Readiness.
+Kanban columns: Backlog; In Progress; Review; Complete.
+Handwritten script ~28 px near-black: "Show job contract, / ECIF Kanban, / blockers, evidence / health, cost, audit, / WorkIQ readiness."
+Gold script #B8862B below: "Say: “This is the / cockpit for a digital / worker.”"
+
+AVOID: watermark, extra text, misspellings, real logos, people.

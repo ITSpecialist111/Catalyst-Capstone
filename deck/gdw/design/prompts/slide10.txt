@@ -1,0 +1,11 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat off-white background #F4F4F5. Palette: navy #1E2B4A module, royal blue tubes, glass blue, amber-gold #E0A84A badges, grey-white cards, thin navy hairlines. Thin frame x22-1352, y20-748. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Bold two-line headline top-left (x65-1050, y60-170), ~50 px navy. Left: large navy rectangular module with a frosted glass panel (x160-585, y258-573), small input stubs on the left, three output ports on the right. From the ports, three bundles of tubes (white outline with bright blue core) fan out to the right: top one curves up, middle runs straight, bottom curves down, each ending at a gold square badge with a person icon (x1010-1048) and a frosted glass card (x1030-1187) at y205-320, 355-468, 505-617. Card icons: Teams-style purple-blue square with T (generic), voice waveform with arcs, wire-mesh polygon head profile. Labels right of cards at x1203. Boxed note bottom right (x988-1355, y655-745, thin outline, notched corner).
+
+TEXT (render exactly, verbatim, correct spelling):
+Headline: "Teams. Voice. Avatar. Same Morgan, same / governance, different human surfaces."
+On module: "MORGAN" (~40 px white-grey caps) and below "SINGLE GOVERNED / COGNITION CORE" (~22 px caps)
+Right labels, caps ~21 px navy: "TEAMS / SURFACE"; "VOICE / SURFACE"; "AVATAR / SURFACE"
+Note box (regular 18 px navy): "Show Teams/avatar/calling path. / Say: “Same Morgan, same tools, same / governance, different surface.”"
+
+AVOID: watermark, extra text, misspellings, real faces, people photos, neon.

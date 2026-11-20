@@ -1,0 +1,16 @@
+STYLE: Clean enterprise typographic slide, 16:9 (1376x768), flat near-white background #FAFAFA, text only, no illustration. Palette: navy #0B1B3B text, hairline light grey separators. Segoe UI / Inter style sans-serif. No photos, no people, no neon, no watermark, no logo, no stray words.
+
+LAYOUT: Everything left-aligned. Headline top-left x72, y55-110, bold ~58 px. Subhead x72, y158, regular ~32 px. Three columns at x75, x500, x922 (y255-480): each with a bold ~46 px two-line stat headline then a three-line regular ~31 px description. Hairline vertical separators at x472 and x895 (y250-480). Bold closing statement ~44 px at x78, y550-650, two lines.
+
+TEXT (render exactly, verbatim, correct spelling):
+Headline: Fast to value. Proven on the dashboard.
+Subhead: Mission Control measures Morgan against the only three numbers that matter.
+Column 1 bold: 2 weeks / time to value.
+Column 1 body: Fastest workstream live / in 2 weeks, 7 ECIF / workstreams covered.
+Column 2 bold: $500k cost / saved a year.
+Column 2 body: Adjusted value across 7 / workstreams, against a / $7.2k Morgan run-rate.
+Column 3 bold: 421 hours time / lost every month.
+Column 3 body: ECIF hours Morgan hands / back - 12+ hours per case / off sellers.
+Closing bold: Not just efficiency but an enhanced process, with better / outcomes, completed on time regularly.
+
+AVOID: watermark, any extra word such as "Clear", icons, charts, misspellings, decoration.

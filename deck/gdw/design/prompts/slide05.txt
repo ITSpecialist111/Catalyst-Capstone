@@ -1,0 +1,11 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B, royal blue #1F6FD0, glass blue, slate, amber-gold #C9A45C hairlines. Blueprint frame: thin navy rectangle inset 35 px, faint inner frame, corner brackets, crosshair ticks at mid-edges, hatched strip at left inner edge. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Centred two-line sentence-case title y60-170. Centre: transparent glass cylinder on a dark navy disc base (x600-780, y290-500). Three navy conduit pipes with thin gold centre lines run into/out of it: upper-left badge ring (x200-335, y200-320) pipe goes right and down to the cylinder; lower-left stack of document sheets (x150-340, y455-620) pipe goes right then up to the cylinder; cylinder to right pipe leads to a gear cluster (x970-1230, y320-545). Gold dimension lines with ticks beside the pipes. Labels near each node.
+
+OBJECTS: circular badge ring with a lanyard clip and a fingerprint; stacked translucent contract sheets with table rows and a signature; a gear cluster of three grey gears with blue shafts, a gold lever, a small dark navy cube and two glass blocks.
+
+TEXT (render exactly, verbatim, correct spelling):
+Title (navy, regular sans, ~52 px, centred): Identity. Job Contract. Tools. / A digital worker starts with a job.
+Labels (caps, ~24 px, navy): IDENTITY (under badge, x210-327, y375); JOB CONTRACT (under sheets, x170-372, y673); TOOLS (under gears, x1062-1148, y577).
+
+AVOID: watermark, extra text, misspellings, people, neon.

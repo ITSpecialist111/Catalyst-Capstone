@@ -1,0 +1,11 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat cool off-white background #F1F2F4. Palette: navy #0B1B3B, royal blue #1F6FD0 layers with glowing circuit detail, dark slate-navy slab #2A3550, thin navy leader lines. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Bold two-line headline top-left (x57-1230, y40-150), ~50 px navy, with a faint white halo. Left-centre: an exploded stack of three floating layers above a big dark square slab (x170-800, y450-735) with rectangular cut-outs and a thin rhombus ground outline. Top layer: flat blue plate (x328-630, y190-280); middle: royal-blue module with circuit panels (y260-355); lower: dark navy module with glowing chip (y370-510). Thin up/down arrows between layers; a left bracket line with arrows into each layer. Right-side labels with horizontal leader lines at x663. Pull quote at right with a thin vertical rule at x1003 and a horizontal leader to the diagram.
+
+TEXT (render exactly, verbatim, correct spelling):
+Headline: "CorpGen Chassis: Governance foundation is fixed. / Process domains are swappable."
+Leader labels (caps 15 px, navy): "FUTURE DOMAIN"; "MICROSOFT PROCESS WORKER / (Morgan ECIF)"; "FINANCE WORKER / (Morgan D-CFO)"
+On slab front, skewed engraved caps ~34 px grey-white: "GOVERNANCE / FOUNDATION"
+Quote (regular ~27 px, left-aligned, x1027-1315, y297-510): “Morgan D-CFO proves / the finance worker. / Morgan ECIF proves the / Microsoft process worker. / CorpGen is the reusable / chassis: governance fixed, / domain swappable.”
+
+AVOID: watermark, extra text, misspellings, distorted slab text, people, neon.

@@ -1,0 +1,14 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat cool off-white background #F1F2F4. Palette: navy #0B1B3B text, royal blue #1F6FD0, muted teal #5FA8A0, dark slate slab #2A3550, thin navy hairlines. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Bold two-line headline top-left (x57-1190, y40-150), ~50 px navy. Two identical mirrored chassis separated by a thin vertical divider at x=688 (y190-635). Column headers regular ~30 px at y204: left x57, right x730. Each chassis: dark slate GOVERNANCE FOUNDATION slab with cut-outs (left x120-590, y400-630; right x805-1275), above it two floating module layers and a small stacked tier on top. Left chassis top modules teal-green; right chassis top modules royal blue. Short callout labels with leader lines either side of each stack at y240, 300, 366 (caps ~14 px navy). Two-line caption at bottom (y685-730, regular ~23 px, navy).
+
+TEXT (render exactly, verbatim, correct spelling):
+Headline: "Morgan D-CFO. Morgan ECIF. / The governed-worker pattern scales across roles."
+Headers: "Morgan D-CFO" ; "Morgan ECIF"
+Left stack callouts (right side, once each): "FUTURE DOMAIN" (top); "FINANCE WORKER (Morgan D-CFO)" (lower)
+Right stack callouts (right side, once each): "FUTURE DOMAIN" (top); "MICROSOFT PROCESS WORKER (Morgan ECIF)" (lower)
+No callouts on the outer left side of either stack.
+Slabs (engraved skewed caps): "GOVERNANCE / FOUNDATION"
+Caption: "This strictly symmetric design proves the repeatability of the framework: the governed-worker pattern scales / seamlessly across different roles, maintaining a fixed governance foundation while adapting domain-specific modules."
+
+AVOID: watermark, extra text, misspellings (especially "WORGN"), people, neon.

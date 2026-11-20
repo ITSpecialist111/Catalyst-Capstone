@@ -1,0 +1,12 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat off-white background #F4F5F7 with faint isometric grid. Palette: navy #0B1B3B, royal blue #1F6FD0 with soft blue glow, glass panes, orange #E8731F gate, thin navy blueprint outlines. No photos, no people, no neon, no watermark, no logo.
+
+LAYOUT: Two-line headline y60-195, regular sans ~64 px navy, second line indented ~65 px. Below, scene y235-640: a thick royal-blue pipe enters from the left edge (x80, y430-540), arcs upward and travels right through three translucent glass panes (the third has a grid), and ends at a large upright orange translucent gate plate (x795-1045, y235-630). A narrow blue pipe emerges beyond the gate and runs right to a "STOP" arrow line. Left label block at x85-345, y320-400. Right label under STOP at x1075-1305. Caption block centred at bottom y685-735.
+
+TEXT (render exactly, verbatim, correct spelling):
+Headline: "Autonomous internally. Gated externally and / financially. Humans keep the judgement."
+Left label (centred, ~19 px): bold caps "MORGAN’S / AUTONOMOUS ACTIONS" then regular "(Monitoring, Drafting, Preparing, / Checking, Escalating)"
+On gate, white bold italic caps with dark outline, crisp: "HUMAN-IN-THE-LOOP / GOVERNANCE GATE"
+Right: "← STOP ←" bold caps navy ~22 px, long arrows each side (y472); below bold caps ~19 px: "EXTERNAL COMMITMENT & / DOLLAR-BEARING ACTION"
+Bottom caption ~19 px regular navy, centred, 3 lines: "Overclaiming autonomy." / "Be precise: Morgan is autonomous in monitoring, drafting, preparing, checking, and escalating." / "She is not autonomous in external commitment or dollar-bearing action."
+
+AVOID: watermark, extra text, misspellings, smeared or hidden gate text, people, neon.

@@ -1,0 +1,14 @@
+STYLE: Clean enterprise blueprint-isometric vector illustration, 16:9 (1376x768), flat warm off-white paper background #F4F4F1. Palette: navy #0B1B3B text, royal blue #1F6FD0, slate grey #4A5568, amber-gold #C9A45C wedges and hairlines, pale lavender-grey arcs. Fine hairline lines, no photos, no people, no neon, no gradients, no watermark, no logo.
+
+LAYOUT: Two huge overlapping thin-line circular dials like instrument gauges. Left dial (centre x470, y375, radius ~330) with tick scales; only its left half carries thick arc bands (royal blue, pale lavender, gold segments). Right dial (centre x860, y380, radius ~215), thin navy arcs with tick marks. Giant numerals centred: "12+" at x355-625 (navy), "$500K" at x715-1220 (slate), each ~170 px tall, light-regular sans (Segoe UI style). Small gold arrow/wedge markers at (220,325), (220,450) pointing into the left dial, and at (1000,270), (1000,490) on the right dial. Small annotation captions beside markers, ~20 px, navy.
+
+OBJECTS: concentric gauge rings, tick marks, gold wedge segments, thin leader arrows.
+
+TEXT (render exactly, verbatim, correct spelling):
+Centre numerals: "12+" and "$500K"
+Left captions, right-aligned, x30-145, y295-355: "100-300 cases / under better / control" (3 lines)
+Left caption 2, y415-490: "1,100-3,300 / seller hours / under better / control" (4 lines)
+Right caption 1, left-aligned, x1060-1215, y230-285: "$100K-$500K can be / exposed by missed / POE or bad evidence" (3 lines)
+Right caption 2, y480-535: "Human-in-the-loop / governance / under better control" (3 lines)
+
+AVOID: watermark, extra text, misspellings, other numbers, people, neon.

@@ -10,3 +10,8 @@ a365.config.json
 a365.generated.config.json
 *.private.json
 *.source-lab.code-workspace
+
+# Third-party source deck and its extracted slides (not for the repo)
+deck/gdw/source.pptx
+deck/gdw/src-slides/
+deck/node_modules/
