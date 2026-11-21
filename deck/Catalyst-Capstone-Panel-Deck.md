@@ -290,7 +290,7 @@ Last ninety seconds: ask Catalyst by voice, who owns the next gate?
 - Shift console slow: reopen a recent shift receipt
 - Avatar or voice misbehaves: voice-only or switch provider; or go to the audit trail
 - Unsure about a number: read the provenance badge aloud
-- Live: https://morgan-clone-director-pmwavw45.azurewebsites.net/mission-control
+- Live: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Public showcase: https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase
 
 **Speaker notes**
