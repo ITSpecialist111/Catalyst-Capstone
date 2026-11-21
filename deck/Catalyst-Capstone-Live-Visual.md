@@ -1,6 +1,6 @@
 # Catalyst: Capstone live visual deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; screenshots are real captures of Mission Control on synthetic data. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Speaker notes included.
 
 # Live visual deck
 
@@ -9,6 +9,7 @@ Generated with the PPTX from the same source. All sponsor data is synthetic (fic
 *Capstone · Case Study 7*
 
 - Every month is worth tens of millions.
+- Euros per Phase III month: the case premise, not a result.
 - Catalyst: an autonomous study supervisor for clinical-trial site operations.
 - Agents own the follow-through. Humans own the decision.
 
@@ -61,9 +62,8 @@ The root cause is the same: clinical research associates, data managers and site
 
 *The honest nuance*
 
-- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median to a decision 118 days (Q1 2025).
-- The controllable work: documents, contracts, queries, scheduling, recruitment signals.
-- The 40% start-up target lives on the controllable side.
+- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median, submission to decision, for scale: 109 days (Q2 2026, ACT EU).
+- The controllable work: documents, contracts, queries, scheduling, recruitment signals. The 40% start-up target lives here.
 
 - Picture: `art/photoreal/cutouts/gate_a_shadow.png` (object `!!gate`). Alt text: A closed glass interlock gate in a dark metal frame with an amber lamp.
 - Picture: `art/photoreal/cutouts/blister_b_shadow.png` (object `!!blister`). Alt text: A six-pocket foil blister card of grey capsules.
@@ -72,10 +72,11 @@ The root cause is the same: clinical research associates, data managers and site
 
 **Speaker notes**
 
-[Transition: PowerPoint Morph. The vial and the foil pack, the work, shrink and turn to the left; the gate, the part that does not move, fades in on the right. Morph scales and dissolves the render; it is not a 3D change.]
+[Transition: PowerPoint Morph. The vial and the foil pack, the work, shrink and move to the right; the gate, the part that does not move, fades in on the left. Morph scales and dissolves the render; it is not a 3D change.]
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. The real median from submission to decision was 118 days in the first quarter of 2025.
+At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In the ACT EU report for April to June 2026, the real median from submission to decision was 109 days, down from 118 days in a separate, earlier report covering January to March 2025. They are different reports, so I'm not averaging them.
 Below them is where the seven months really leaks: documents, contracts, queries, scheduling. The forty percent target lives entirely in that controllable work. It is about the time we control, not the time the regulator controls. In the picture, the gate is the part that does not move, and the vial and the foil pack, the work around it, are the part that can.
+[Source for the median: ACT EU, Monitoring the European clinical trials environment, April to June 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/31d5899d-b359-46d1-aa36-d6ac384a9c0a_en?filename=ACT%20EU%20KPI%20Report_June_2026.docx.pdf). Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
 
 ## Slide 5: Agents own the follow-through. Humans own the decision.
 
@@ -106,7 +107,7 @@ We express it as autonomy levels. Level two recommends and site staff decide. Le
 - Risk-based monitoring (L4): Reversible, internal tasks only.
 - Query resolution (L3): Cannot amend EDC data.
 - CTIS preparation (L3): Sponsor signs; nothing is transmitted.
-- Autonomy levels come from the case brief. They are design intent, not regulatory validation.
+- Autonomy levels are design intent, not regulatory validation.
 
 - Picture: `art/photoreal/S1_dock_1080.png` (object `!!scene`). Alt text: A scoped specialist module rests in its keyed seat beside the optical core.
 - Transition into this slide: Fade
@@ -116,16 +117,16 @@ We express it as autonomy levels. Level two recommends and site staff decide. Le
 Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.
 
-## Slide 7: Standing agents run all day. Flux specialists exist only for the task.
+## Slide 7: No standing agents. Flux specialists exist only for the task.
 
 *The engine: Flux*
 
-- Standing agents run all day. Flux specialists exist only for the task: spun up, scoped, then released.
+- No standing agents. Flux specialists exist only for the task.
 - No idle agents: Nothing runs between tasks.
 - No stale context: Each role starts clean.
 - No standing permissions: Access ends with the task.
-- 0 model calls: For deterministic checks.
-- Specialists are logical runtime roles, not separate containers.
+- 0 model calls: Flux makes none.
+- Logical runtime roles, not separate containers.
 
 - Picture: `art/photoreal/S2_release_1080.png` (object `!!scene`). Alt text: The specialist module has moved away from its contacts, exposing its docking rail.
 - Transition into this slide: Morph (by object, 1800 ms)
@@ -135,28 +136,29 @@ Site start-up, level three: tracks regulatory and contract documents and raises 
 [Transition: PowerPoint Morph between two renders of the same dock from the same camera: the module that was seated has moved out. Morph dissolves the raster; it is not a 3D change.]
 This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
 A module sits in its keyed seat only for the task: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released. What remains is a receipt.
-No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and the deterministic checks make zero model calls. The module is a metaphor for a scoped role.
+No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and Flux itself makes zero model calls: it is deterministic and has no model client. The module is a metaphor for a scoped role.
 
 ## Slide 8: Mission Control: the cockpit for a digital worker.
 
 *Live demo · 15 minutes*
 
 - Mission Control: the cockpit for a digital worker.
-- Four machined controls take the shape of real Mission Control components; then the camera enters the real screen, on synthetic data.
+- Four machined controls take the shape of Mission Control components; then the camera enters a Mission Control screen, on synthetic data.
+- The screen in the render is an earlier build of the interface.
 - Live app: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Switch to the live demo here.
 
-- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls sit on a graphite surface before their display faces are revealed.
-- Film: `art/photoreal/video/A4_widget_morph.mp4` (1920x1080, 4.5 s); poster frame, starts by itself on slide entry, muted, plays once and holds its last frame. Alt text: A KPI, pending gate card, graph and ticket emerge from four physical controls.
-- Film: `art/photoreal/video/A3_through_screen.mp4` (1920x1080, 5.0 s); poster frame, starts by itself on slide entry (after the previous film on this slide ends), muted, plays once and holds its last frame. Alt text: The monitor grows to fill the screen, ending on the real synthetic-data interface.
+- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls on a light grey surface before their display faces are revealed: a status light, a latched gate, an optic and a blank ticket. Illustrative CGI render.
+- Film: `art/photoreal/video/A4_widget_morph.mp4` (1920x1080, 4.5 s); poster frame, starts by itself on slide entry, muted, plays once and holds its last frame. Alt text: Film: four machined controls reshape into four display tiles, a KPI, a pending request, the operating graph and a work card, drawn from an earlier build of the interface. Illustrative CGI render.
+- Film: `art/photoreal/video/A3_through_screen.mp4` (1920x1080, 5.0 s); poster frame, starts by itself on slide entry (after the previous film on this slide ends), muted, plays once and holds its last frame. Alt text: Film: the camera dollies from an oblique view of a desk monitor to a front-on view that fills the frame with a Mission Control screen, an earlier build of the interface, on synthetic data. Illustrative CGI render.
 - Transition into this slide: Morph (by object, 1800 ms)
 
 **Speaker notes**
 
 [Transition: PowerPoint Morph. The dock scene scales and dissolves into the four physical controls, the first frame of the film that follows. Morph dissolves the raster; it is not a 3D change. The film that follows does reshape the geometry.]
 [Switch to the live Mission Control here.]
-If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: four machined controls take the shape of real Mission Control components, a KPI, a pending approval, the operating graph and a work card, and then the camera moves through the monitor into the real interface. It is a render for orientation. What you will see next is the real application, running on synthetic Zennevalle data.
-In the live app: top left, portfolio command: 120 trials, 900 sites, with the scoreboard showing baseline, a synthetic current value and the target, and the target is always labelled not achieved. Top right, the Flux shift console: an ordered list of checkpoints and the temporary specialists opening and being released. Bottom left, the gate board: seven human gates, each with an owner, a level, an SLA and where autonomy stops. Bottom right, the site Kanban.
+If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: four machined controls take the shape of Mission Control components, a KPI, a pending approval, the operating graph and a work card, and then the camera moves through the monitor into a Mission Control screen. It is a render for orientation, and it shows an earlier build of the interface. What you will see next is the real application, the redesigned Mission Control, running on synthetic Zennevalle data.
+In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, which has made zero model calls; and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
 The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.
 
 ## Slide 9: Every shift leaves an ordered trace.
@@ -173,7 +175,7 @@ The line to land: this is the cockpit for a digital worker. A person can supervi
 **Speaker notes**
 
 Trust in a digital worker rests on evidence, so this shows what every shift leaves behind. Follow the chain on the left: a signal, its scope, its source, a finding, a gate, a decision, a receipt, and at the end, audit ready. The strip of paper is that receipt.
-The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about GCP, an audit or the EU AI Act, this is the slide: the worker doesn't just do the job, she leaves the record that proves the job was done.
+The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about good clinical practice, an audit or EU AI Act transparency, this is the slide to show: the worker doesn't just do the job, it leaves a record an auditor can follow. That is evidence of traceability, not a compliance claim.
 
 ## Slide 10: Same Catalyst, same gates, different human surfaces.
 
@@ -182,14 +184,16 @@ The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site 
 - Teams. Voice. Avatar.
 - Same Catalyst, same gates, different human surfaces.
 - A request that needs an approval needs the same approval on every surface.
+- The monitor in the render shows an earlier build of the interface.
 
-- Picture: `art/photoreal/H4_cockpit_1080.png` (object `!!scene`). Alt text: An unoccupied laboratory desk with Mission Control on the monitor, keyboard, mouse and unmarked paper.
+- Picture: `art/photoreal/H4_cockpit_1080.png` (object `!!scene`). Alt text: A desk with a monitor showing an earlier build of Mission Control, a keyboard and a mouse. Illustrative CGI render.
 - Transition into this slide: Fade
 
 **Speaker notes**
 
-[Show the Teams, voice and avatar path if you can.]
+[Show the Teams, voice and avatar path only if it is configured; otherwise describe it and do not claim a live call or session.]
 There is one governed core, and three human surfaces: Teams, voice, and an avatar. The monitor on the desk stands for any of them. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.
+[The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
 
 ## Slide 11: The chassis is fixed. The domain is swappable.
 
@@ -207,7 +211,7 @@ There is one governed core, and three human surfaces: Teams, voice, and an avata
 
 **Speaker notes**
 
-Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Clinical site operations is Catalyst. Finance is a digital CFO worker, which we built the same way. And the top layer is a next domain, an empty slot waiting for the next job.
+Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Finance is a digital CFO worker, which we built the same way. Clinical site operations is Catalyst. And the top layer is a next domain, an empty slot waiting for the next job.
 On the right, a module leaves its seat on the same optical core and returns: the domain is swappable, the chassis never moves. Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.
 
 ## Slide 12: Targets, not results.
@@ -216,19 +220,18 @@ On the right, a module leaves its seat on the same optical core and returns: the
 
 - Targets, not results.
 - Site start-up: 7 → 4.2 months (case target). 40% faster activation. Statutory clocks do not move.
-- Recruitment: 75% of trials (case target). From about half today. A measured baseline comes first.
+- Recruitment: 75% of trials on target (case target). From about half today (case baseline). A measured baseline comes first.
 - Monitoring: −30% cost (case target). Risk-based, not calendar-driven.
 - Case targets from the brief. None is an achieved result.
 - A 90-day shadow pilot, named gate owners, and an agreed baseline.
-- The controls in the picture have no display faces yet: targets, not results.
 
-- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls sit on a graphite surface before their display faces are revealed.
+- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Detail of a render: two machined controls on a light grey surface, a dark one with a small amber light and a pale one with a vent grille; neither has a display face yet. Illustrative CGI render.
 - Transition into this slide: Fade
 
 **Speaker notes**
 
 Here are the business case boundaries, drawn clearly. Three targets from the case. Site start-up from seven months to 4.2, forty percent faster, and the statutory clocks do not move. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. None is an achieved result, and the demo labels them that way. The controls in the picture have no display faces yet, on purpose: nothing has been measured.
-The only economic figure we compute is modest on purpose: illustrative preparation minutes at an assumed hourly rate, not savings, not ROI.
+The only economic figure the product computes is modest on purpose: a modelled estimate of about US$765 a month of preparation-time value, at 60 percent confidence, against about US$244 a month to run, labelled Estimated. It is modelled, not billed spend, and it is not savings or ROI.
 The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline, so that in ninety days we argue about evidence rather than impressions.
 
 ## Slide 13: The follow-through, without the decision.

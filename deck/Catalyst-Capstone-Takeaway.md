@@ -1,6 +1,6 @@
 # Catalyst: Capstone take-away deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; screenshots are real captures of Mission Control on synthetic data. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Screenshots are real captures of the redesigned Mission Control (Catalyst Deck build f982c94, local server, synthetic data); the people shown are fictional and their portraits are AI-generated illustrations. Speaker notes included.
 
 # Take-away deck: visual slides with detail behind them
 
@@ -9,6 +9,7 @@ Generated with the PPTX from the same source. All sponsor data is synthetic (fic
 *Capstone · Case Study 7*
 
 - Every month is worth tens of millions.
+- Euros per Phase III month: the case premise, not a result.
 - Catalyst: an autonomous study supervisor for clinical-trial site operations.
 - Agents own the follow-through. Humans own the decision.
 
@@ -77,7 +78,7 @@ The root cause is the same: clinical research associates, data managers and site
 - Start-up takes 7 months (documents, delegation logs, contracts, approvals)
 - Recruitment misses in half of trials (case baseline)
 - Monitoring follows the calendar, not the risk
-- CRAs spend most of their time chasing; nobody owns the follow-through
+- In the case, CRAs spend most of their time chasing; nobody owns the follow-through
 
 - Decorative icons: 3 (marked decorative; the text beside them carries the meaning)
 
@@ -96,22 +97,22 @@ Nobody has capacity to own the follow-through, so it falls between people. That 
 - 23 Jul 2025: ICH E6(R3) in force in the EU
 - 15 Jan 2027: E6(R3) Annex 2 effective
 - 2 Dec 2027: EU AI Act high-risk (Annex III) obligations after omnibus delay
-- Real median CTIS submission-to-decision: 118 days (Q1 2025, ACT EU)
+- Real median CTIS submission-to-decision: 109 days (Q2 2026, ACT EU KPI report for April to June 2026, p. 2); down from 118 days in a separate, earlier report (Q1 2025)
 
 **Speaker notes**
 
 Why this conversation, and why now? Because the regulatory ground has shifted under us in three steps.
-CTIS has been mandatory for new applications since January 2023, and by January 2025 every trial had to be under the Clinical Trials Regulation. Performance is now published: the real median from submission to decision was 118 days in the first quarter of 2025.
+CTIS has been mandatory for new applications since January 2023, and by January 2025 every trial had to be under the Clinical Trials Regulation. Performance is now published: in the ACT EU report for April to June 2026, the real median from submission to decision for new initial applications was 109 days. That is down from 118 days in a separate, earlier report covering January to March 2025. They are different reports, so I'm not averaging them.
 Then ICH E6(R3) came into force in the EU on 23 July 2025. It asks for risk-based, proportionate quality management. A calendar-driven monitoring model is hard to defend against that. Annex 2 follows on 15 January 2027, about eight weeks from now.
 The EU AI Act adds a layer: AI literacy obligations have applied since February 2025, and the high-risk obligations were pushed to December 2027 by the omnibus. So the window to build trust in how AI is used in trials is now, before the deadlines bite.
+[Source for the median: ACT EU, Monitoring the European clinical trials environment, April to June 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/31d5899d-b359-46d1-aa36-d6ac384a9c0a_en?filename=ACT%20EU%20KPI%20Report_June_2026.docx.pdf). Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
 
 ## Slide 7: Some clocks cannot be compressed. The work around them can.
 
 *The honest nuance*
 
-- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median to a decision 118 days (Q1 2025).
-- The controllable work: documents, contracts, queries, scheduling, recruitment signals.
-- The 40% start-up target lives on the controllable side.
+- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median, submission to decision, for scale: 109 days (Q2 2026, ACT EU).
+- The controllable work: documents, contracts, queries, scheduling, recruitment signals. The 40% start-up target lives here.
 
 - Picture: `art/photoreal/cutouts/gate_a_shadow.png` (object `!!gate`). Alt text: A closed glass interlock gate in a dark metal frame with an amber lamp.
 - Picture: `art/photoreal/cutouts/blister_b_shadow.png` (object `!!blister`). Alt text: A six-pocket foil blister card of grey capsules.
@@ -120,21 +121,22 @@ The EU AI Act adds a layer: AI literacy obligations have applied since February 
 **Speaker notes**
 
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. The real median from submission to decision was 118 days in the first quarter of 2025.
+At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In the ACT EU report for April to June 2026, the real median from submission to decision was 109 days, down from 118 days in a separate, earlier report covering January to March 2025. They are different reports, so I'm not averaging them.
 Below them is where the seven months really leaks: documents, contracts, queries, scheduling. The forty percent target lives entirely in that controllable work. It is about the time we control, not the time the regulator controls. In the picture, the gate is the part that does not move, and the vial and the foil pack, the work around it, are the part that can.
+[Source for the median: ACT EU, Monitoring the European clinical trials environment, April to June 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/31d5899d-b359-46d1-aa36-d6ac384a9c0a_en?filename=ACT%20EU%20KPI%20Report_June_2026.docx.pdf). Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
 
 ## Slide 8: Some clocks cannot be compressed. The work around them can.
 
 *The honest nuance · ~1:30*
 
-- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; RFI reply within 12 days or the application lapses; real median 118 days
+- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; RFI reply within 12 days or the application lapses; for scale, the real median to a decision 109 days (Q2 2026, ACT EU)
 - Controllable: missing delegation logs and documents, contract and budget loops, site paperwork, query ageing, late recruitment signals, manual monitoring visits
 - The 40% start-up target lives on the controllable side.
 
 **Speaker notes**
 
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off.
+On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off. The real median to a decision, 109 days in the ACT EU report for April to June 2026, is a reference point and not something we claim to move.
 On the right is where the seven months really leaks: a missing delegation log, a contract and budget loop that stalls, ethics and site paperwork nobody chased, queries that age, recruitment signals that arrive late, visits scheduled by hand.
 The forty percent target lives entirely on the right-hand side. It's about the time we control, not the time the regulator controls.
 
@@ -165,7 +167,7 @@ We express it as autonomy levels. Level two recommends and site staff decide. Le
 - Risk-based monitoring (L4): Reversible, internal tasks only.
 - Query resolution (L3): Cannot amend EDC data.
 - CTIS preparation (L3): Sponsor signs; nothing is transmitted.
-- Autonomy levels come from the case brief. They are design intent, not regulatory validation.
+- Autonomy levels are design intent, not regulatory validation.
 
 - Picture: `art/photoreal/H2_core_1080.png` (object `!!scene`). Alt text: A clear optical sphere sits on a graphite base surrounded by removable, teal-indicated modules.
 
@@ -195,16 +197,16 @@ Risk-based monitoring, level 4: turns an operational risk flag into a reversible
 Query resolution, level 3: routes a draft clarification with its source to the data manager. It cannot amend data in the EDC.
 CTIS preparation, level 3: assembles the amendment cover checklist and a challenge for the sponsor to review. Only the sponsor signatory can sign, and nothing is transmitted.
 
-## Slide 12: Standing agents run all day. Flux specialists exist only for the task.
+## Slide 12: No standing agents. Flux specialists exist only for the task.
 
 *The engine: Flux*
 
-- Standing agents run all day. Flux specialists exist only for the task: spun up, scoped, then released.
+- No standing agents. Flux specialists exist only for the task.
 - No idle agents: Nothing runs between tasks.
 - No stale context: Each role starts clean.
 - No standing permissions: Access ends with the task.
-- 0 model calls: For deterministic checks.
-- Specialists are logical runtime roles, not separate containers.
+- 0 model calls: Flux makes none.
+- Logical runtime roles, not separate containers.
 
 - Picture: `art/photoreal/S1_dock_1080.png` (object `!!scene`). Alt text: A scoped specialist module rests in its keyed seat beside the optical core.
 
@@ -212,16 +214,16 @@ CTIS preparation, level 3: assembles the amendment cover checklist and a challen
 
 This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
 A module sits in its keyed seat only for the task: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released. What remains is a receipt.
-No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and the deterministic checks make zero model calls. The module is a metaphor for a scoped role.
+No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and Flux itself makes zero model calls: it is deterministic and has no model client. The module is a metaphor for a scoped role.
 
 ## Slide 13: Specialists exist only for the task: spun up, scoped, then released.
 
 *The engine: Flux · ~1:30*
 
-- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released (the picture shows the dock after the release)
+- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released
 - No idle agents; no stale context; no standing permissions
-- Specialists are logical runtime roles, not separate containers
-- 0 model calls for deterministic checks
+- Logical runtime roles, not separate containers
+- 0 model calls: Flux makes none
 
 - Picture: `art/photoreal/S2_release_1080.png` (object `!!scene`). Alt text: The specialist module has moved away from its contacts, exposing its docking rail.
 - Transition into this slide: Morph (by object, 1800 ms)
@@ -230,9 +232,9 @@ No idle agents, no stale context, no standing permissions. Be precise about the 
 
 [Transition: PowerPoint Morph from the previous slide: the dock scene is carried over and scaled into the window on the right, and the seated module becomes the released one. Morph moves and dissolves the raster; it is not a 3D change.]
 This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-Left to right in the lifecycle. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt. The picture shows the dock after the release: the module has moved out of its seat.
+Top to bottom in the lifecycle. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt. The picture shows the dock after the release: the module has moved out of its seat.
 Three benefits. No idle agents, so no idle cost. No stale context carried from one task to the next, so no drift. And no standing permissions: an agent can only touch what it was handed for the length of the task.
-Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And the deterministic checks make zero model calls, so tokens are only spent where reasoning is actually needed.
+Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And Flux makes zero model calls, because it is deterministic; tokens are only spent in the separate chat and voice channels, where reasoning is actually needed.
 
 ## Slide 14: Every shift is a traceable chain from signal to human decision.
 
@@ -246,11 +248,11 @@ Be precise about the claim: these specialists are logical runtime roles, not sep
 **Speaker notes**
 
 Here's the whole flow on one line. Site signals come in: a document status, an aggregate recruitment figure, a monitoring flag. The study supervisor selects only the allowed subset of work for that site. Flux opens scoped specialists. They return findings, each linked to its source record and to the knowledge rule that produced it, onto a work board. Anything that needs judgement becomes a gate with a named owner. And the human decision is recorded.
-The point for a risk or audit colleague is the last line. Every step is an ordered checkpoint with a workflow ID, a site scope, a source and an elapsed time. It's a GCP-style audit trail by construction, not by reconstruction.
+The point for a risk or audit colleague is the last line. Every step is an ordered checkpoint with a workflow ID, a site scope, a source and an elapsed time. It's an audit trail in the spirit of good clinical practice by construction, not by reconstruction, and it makes no compliance claim by itself.
 
 ## Slide 15: One pressure shift at BE-01: five tasks, two temporary specialists, four human decisions.
 
-*One real shift · ~1:00*
+*One shift · real runtime, synthetic data · ~1:00*
 
 - BE-01 pressure shift: 5 work items; 2 temporary specialists; 4 human decisions pending; 42 ordered checkpoints; 0 model calls
 - Routine site: 1 item, no specialist. Missing signal (DE-01): a hold.
@@ -273,31 +275,31 @@ The data is synthetic. The behaviour, the counts and the governance are real cod
 - A blank ticket
 - No display faces yet.
 
-- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls sit on a graphite surface before their display faces are revealed.
+- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls on a light grey surface before their display faces are revealed: a status light, a latched gate, an optic and a blank ticket. Illustrative CGI render.
 
 **Speaker notes**
 
-A digital worker needs a cockpit, so here is what that means in two steps. First, four physical controls on a graphite surface: a status light, a latched gate, an optic and a blank ticket. They stand for four things a supervisor needs at a glance. They have no display faces yet.
+A digital worker needs a cockpit, so here is what that means in two steps. First, four physical controls on a light grey surface: a status light, a latched gate, an optic and a blank ticket. They stand for four things a supervisor needs at a glance. They have no display faces yet.
 [This is an illustrative CGI render, not a product photograph. The next slide is a PowerPoint Morph into the same scene.]
 
-## Slide 17: Each becomes a real Mission Control component.
+## Slide 17: Each becomes an interface component.
 
 *Mission Control · the cockpit*
 
-- Each becomes a real Mission Control component.
+- Each becomes an interface component.
 - A KPI card
 - A pending human request
 - The operating graph
 - A work card
-- Crops of the real Mission Control, on synthetic data.
+- Illustrative components, drawn from an earlier build of the interface (synthetic data).
 
-- Picture: `art/photoreal/S6_widget_after_1080.png` (object `!!scene`). Alt text: Four flattened components display a KPI, a pending request, the graph and a Kanban ticket.
+- Picture: `art/photoreal/S6_widget_after_1080.png` (object `!!scene`). Alt text: Four flat glass and metal display tiles on a light grey surface showing a KPI, a pending request, the operating graph and a work card, drawn from an earlier build of the interface. Illustrative CGI render.
 - Transition into this slide: Morph (by object, 1800 ms)
 
 **Speaker notes**
 
 [Transition: PowerPoint Morph. The four controls dissolve into four display tiles from the same camera. Morph dissolves the raster; it is not a 3D change.]
-Each control becomes a real component of Mission Control: a KPI card, a pending human request, the operating graph, and a work card for one unit of work. The tiles show crops of the real Mission Control on synthetic data, so what you see on the tiles is what you will see in the live app. The number of nodes in the graph is a count of graph nodes, not of trials or sites.
+Each control becomes a component of Mission Control: a KPI card, a pending human request, the operating graph, and a work card for one unit of work. The tiles are crops of an earlier build of Mission Control on synthetic data. The same four components exist in the redesigned interface you will see in the live app, a headline number with its provenance badge, a request waiting in Gates, the Network graph and a card on the Work board, but they look different there. The number of nodes in the graph is a count of graph nodes, not of trials or sites.
 [For the live deck: the film A4_widget_morph reshapes the geometry of these four controls in 3D.]
 
 ## Slide 18: Mission Control: the cockpit for a digital worker.
@@ -305,139 +307,160 @@ Each control becomes a real component of Mission Control: a KPI card, a pending 
 *Live demo · 15 minutes*
 
 - Mission Control: the cockpit for a digital worker.
-- The camera moves through the monitor into the real screen, on synthetic data.
+- The camera moves through the monitor into a Mission Control screen, on synthetic data.
+- The screen in the render is an earlier build of the interface.
 - Live app: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Switch to the live demo here.
 
-- Film: `art/photoreal/video/A3_through_screen.mp4` (1920x1080, 5.0 s); poster frame, starts by itself on slide entry, muted, plays once and holds its last frame. Alt text: The monitor grows to fill the screen, ending on the real synthetic-data interface.
+- Film: `art/photoreal/video/A3_through_screen.mp4` (1920x1080, 5.0 s); poster frame, starts by itself on slide entry, muted, plays once and holds its last frame. Alt text: Film: the camera dollies from an oblique view of a desk monitor to a front-on view that fills the frame with a Mission Control screen, an earlier build of the interface, on synthetic data. Illustrative CGI render.
 
 **Speaker notes**
 
 [Switch to the live Mission Control here.]
-If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: the camera moves through the monitor into the real interface. It is a render for orientation. What you will see next is the real application, running on synthetic Zennevalle data.
-In the live app: top left, portfolio command: 120 trials, 900 sites, with the scoreboard showing baseline, a synthetic current value and the target, and the target is always labelled not achieved. Top right, the Flux shift console: an ordered list of checkpoints and the temporary specialists opening and being released. Bottom left, the gate board: seven human gates, each with an owner, a level, an SLA and where autonomy stops. Bottom right, the site Kanban.
+If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: the camera moves through the monitor into a Mission Control screen. It is a render for orientation, and it shows an earlier build of the interface. What you will see next is the real application, the redesigned Mission Control, running on synthetic Zennevalle data.
+In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, which has made zero model calls; and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
 The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.
 
 ## Slide 19: Mission Control: the cockpit for a digital worker.
 
 *Mission Control*
 
-- Real screenshots of Mission Control on synthetic data: portfolio command, Flux shift console, gate board, site Kanban.
+- Real screenshots of the redesigned Mission Control on synthetic data: Overview, Flux, Gates, Network (crops of four screens).
+- Fictional people with AI-generated portraits.
 
-- Picture: `shots/crops/portfolio-a.png`. Alt text: Portfolio command
-- Picture: `shots/crops/flux-a.png`. Alt text: Flux shift console
-- Picture: `shots/crops/gates.png`. Alt text: Gate board
-- Picture: `shots/crops/kanban.png`. Alt text: Site Kanban
+- Picture: `shots/ui/tile-overview.png`. Alt text: Detail of Catalyst Overview: the waiting-on-you hero with the most urgent decisions and the story strip of studies, sites, Flux shifts, gates and evidence.
+- Picture: `shots/ui/tile-flux.png`. Alt text: Detail of Flux after a shift: the shift lifecycle with temporary specialists opening and releasing.
+- Picture: `shots/ui/tile-gates.png`. Alt text: Detail of Gates: the inbox of requests waiting on a person and the open decision card.
+- Picture: `shots/ui/tile-network.png`. Alt text: Detail of the Network Starfield: illustrative portraits of people around Catalyst, with studies and sites as marks.
 
 **Speaker notes**
 
 [Switch to the live Mission Control here.]
-If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view, and these are real screenshots of it running on synthetic Zennevalle data.
-Top left, portfolio command: 120 trials, 900 sites, with the scoreboard showing baseline, a synthetic current value and the target, and the target is always labelled not achieved. Top right, the Flux shift console: an ordered list of checkpoints and the temporary specialists opening and being released. Bottom left, the gate board: seven human gates, each with an owner, a level, an SLA and where autonomy stops. Bottom right, the site Kanban.
+If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view, and these are real screenshots of the redesigned interface running on synthetic Zennevalle data. The tiles are crops of four screens. It is simple first: the Overview opens with what is waiting on a person, every number carries a provenance badge, and every headline unfolds into the detail behind it.
+Top left, Overview: the Waiting-on-you hero, and the strip that runs from studies and sites through Flux shifts and gates to evidence. Top right, Flux: a shift lifecycle in which temporary specialists open for a task and are released. Bottom left, Gates: the decisions waiting on a person, with a decision card, the clock and the owner of record. Bottom right, Network: the Starfield, with AI-generated portraits of the fictional people around Catalyst, and the agents, gates, studies and sites.
 The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.
 
-## Slide 20: Portfolio command: 120 trials, 900 sites, and a scoreboard that never shows a target as achieved.
+## Slide 20: Overview: what is waiting on a person comes first, and every number says where it came from.
 
-*Mission Control · Portfolio command*
+*Mission Control · Overview*
 
-- Screenshot: Portfolio tiles, phases and areas
-- Screenshot: Scoreboard: baseline, synthetic current, target
+- Every number has a provenance badge (Synthetic, Estimated and Measured here; Target and Sourced on other screens).
+- Catalyst prepared each decision and stopped at the gate. Nothing is decided on the person’s behalf.
+- Screenshot: Overview: the first screen. Every number has a provenance badge.
+- Screenshot: One click unfolds a headline into the numbers behind it.
 
-- Picture: `shots/crops/portfolio-a.png`. Alt text: Portfolio tiles, phases and areas
-- Picture: `shots/crops/portfolio-b.png`. Alt text: Scoreboard: baseline, synthetic current, target
-
-**Speaker notes**
-
-This is the portfolio command panel from Mission Control, a real screenshot on synthetic data. The tiles are the portfolio: 120 trials, 900 sites, 684 active, 216 in start-up, 12 named studies. The phase bar and the therapeutic-area table are internally consistent.
-Below, the scoreboard. Each KPI shows a baseline, a synthetic current value and the target in separate cells, each with its provenance badge: case assertion, synthetic, or research-sourced. The targets say target, not achieved. The 118-day CTIS median is the real EU reference figure, labelled research-sourced.
-
-## Slide 21: One BE-01 pressure shift: 42 ordered checkpoints, 2 temporary specialists, 4 human gates, 0 model calls.
-
-*Mission Control · Flux shift console*
-
-- Screenshot: Ordered checkpoints and temporary specialists
-- Screenshot: Receipt: work items, owners and pending human decisions
-
-- Picture: `shots/crops/flux-a.png`. Alt text: Ordered checkpoints and temporary specialists
-- Picture: `shots/crops/flux-b.png`. Alt text: Receipt: work items, owners and pending human decisions
+- Picture: `shots/ui/overview.png`. Alt text: Catalyst Overview: a hero for the decisions waiting on a person, with the three most urgent as rows with portraits, four supporting numbers (work in flight, weekly cost, modelled value, the engine) and a provenance badge on every figure.
+- Picture: `shots/ui/overview-unfolded.png`. Alt text: The Overview waiting-on-you headline unfolded into its key numbers (sign-offs, reviews, over SLA, oldest wait, next deadline, decided so far), each with a provenance badge: one click opens the detail behind a number.
 
 **Speaker notes**
 
-A real run of the Flux shift console for the Belgian site under pressure, executed by the actual runtime. On the left, the ordered checkpoints: shift started, plan selected, work assigned, then for each task a scope check, the tool, knowledge and connector attaching, a source read, resources released. On the right, the two temporary specialists, each opened and released, and the attached resources, each with its release.
-Below is the receipt: five work items, with autonomy level, state, a named human owner and the finding with its source reference. Four are awaiting a human; the monitoring task is scheduled locally and reversible. Zero model calls, and nothing was approved, signed or submitted.
+This is the first screen of the redesigned Mission Control, a real capture on synthetic Zennevalle data, with AI-generated portraits of fictional people. It is simple first. The hero is the one thing that matters to a person: the decisions waiting on you. In this capture there are six open requests across the focus sites, one level-three sign-off and five level-two reviews, none over its SLA; the BE-01 shift on the Flux slide raised four of them. The three most urgent are shown as rows, each with the owner of record. Underneath are four supporting numbers: work in flight, what it costs per week, the modelled value per month, and the engine, which has made zero model calls. Work in flight counts the active, waiting and review cards, ten in this capture; the queued and done cards are not in flight. The tool-call list further down says Live, every 5 seconds: that is a refresh indicator, and the data is synthetic.
+Every number carries a provenance badge. Synthetic means it comes from the synthetic domain pack. Estimated means modelled from stated assumptions. Measured means counted by running code. Target and Sourced are the other two kinds. And every headline unfolds: on the right, one click opens the waiting-on-you hero into the numbers behind it, the sign-offs and the reviews, how many are over their SLA, the oldest wait, the next deadline and how many have been decided so far.
+The sentence on the screen is the one to read aloud: Catalyst prepared each one and stopped at the gate. Nothing has been decided for you.
 
-## Slide 22: Seven human gates: a named owner, an SLA, a level, and where autonomy stops.
+## Slide 21: Flux: one BE-01 shift, two temporary specialists, four requests waiting for a person, 0 model calls.
 
-*Mission Control · Gates and approvals*
+*Mission Control · Flux*
 
-- Screenshot: Gate board
-- Screenshot: Approval queue
+- Counts are from this capture: a real click on Start shift, run by the actual runtime on synthetic data.
+- Nothing is approved, signed or submitted by the shift.
+- Screenshot: Flux after Start shift: specialists open for a task, then release.
+- Screenshot: The receipt: 0 model calls; 4 requests waiting for a person.
 
-- Picture: `shots/crops/gates.png`. Alt text: Gate board
-- Picture: `shots/crops/approvals.png`. Alt text: Approval queue
-
-**Speaker notes**
-
-This is where the human-in-the-loop design becomes concrete. The gate board lists seven gates. Each has a named owner and an escalation, an SLA, a level, what Catalyst may do, and, most importantly, where autonomy stops. After the Flux shift, the pending gates appear here, linked to the approval queue.
-On the right, the approvals surface. Each card has the recipient, the tool and the reason a named human must approve. Approve, approve with edits, or decline. The decision is recorded by the human approver; the model has no way to record or send an approval.
-
-## Slide 23: Work is visible: a site Kanban and a Starfield of studies, sites, gates and specialists.
-
-*Mission Control · Site Kanban and Starfield*
-
-- Screenshot: Site Kanban
-- Screenshot: Starfield: the operating graph
-
-- Picture: `shots/crops/kanban.png`. Alt text: Site Kanban
-- Picture: `shots/crops/starfield.png`. Alt text: Starfield: the operating graph
+- Picture: `shots/ui/flux.png`. Alt text: Flux after a real Start shift for BE-01 under pressure: five capability lanes, two of them temporary specialists that opened, read one source each and were released, with who each result is waiting on.
+- Picture: `shots/ui/flux-receipt.png`. Alt text: The Flux receipt for the BE-01 shift: zero model calls, five work items, two temporary specialists, four requests waiting for a named person and no holds, with the board of findings and who decides each.
 
 **Speaker notes**
 
-Two ways to see the work. On the left, the site Kanban: queued, active, waiting, review and done. Cards come from the domain pack and the latest Flux receipt, each with an owner, the tools and the sub-agents involved. The next action at the top is the RFI response, because the twelve-day clock is the most urgent.
-On the right, the Starfield: 140 nodes in the operating graph, including Catalyst at the core, studies, sites, human gates, regulators and the Flux specialist layer. It is a way of seeing how everything connects, rather than a list.
+A real run of Flux, started by a real click on Start shift for the Belgian site under pressure and executed by the actual runtime on synthetic data. On the left is the shift lifecycle: Flux core on top, which is deterministic and decides nothing for a person, then five capability lanes, two of which are temporary specialists. Each of those opened for one task, read one source and was released. The lifecycle is replayed for readability: the shift itself took a few milliseconds. The run form above this crop reports 42 ordered checkpoints, and each result says who it is waiting on, apart from the monitoring task, which is scheduled locally and reversible.
+The L2, L3 and L4 tags on the lanes are the capability's autonomy level; the level on a gate in Gates is the gate's own. On the right is the receipt: zero model calls, five work items, two temporary specialists, four requests waiting for a named person, and no holds. The board lists the findings and who decides each. Zero model calls is true by construction: Flux is deterministic and has no model client. Nothing was approved, signed or submitted.
 
-## Slide 24: Twelve studies and five focus sites, with enrolment, KRIs and the missing document that holds BE-01.
+## Slide 22: Gates: every decision has a named owner, a clock and a rule for what happens if nobody acts.
 
-*Mission Control · Studies and sites*
+*Mission Control · Gates*
 
-- Screenshot: Named studies: health and enrolment vs plan
-- Screenshot: Focus sites: KRIs, queries, documents
+- By design, an authenticated person approves, edits or declines; the model cannot record an approval.
+- The open card is an L3 sponsor sign-off: Catalyst prepared it; nothing is sent until a person decides.
+- Screenshot: Gates: decision card, clock, owner of record, escalation contact.
+- Screenshot: Gate catalogue: seven gates, four in view; owner and clock for each.
 
-- Picture: `shots/crops/registry-a.png`. Alt text: Named studies: health and enrolment vs plan
-- Picture: `shots/crops/registry-b.png`. Alt text: Focus sites: KRIs, queries, documents
-
-**Speaker notes**
-
-The study and site registry. On the left, twelve named studies, with phase, stage, health, and enrolment against plan. On the right, the focus sites. BE-01, our site under pressure, is enrolment-behind with a red enrolment-velocity indicator, a third of queries over fourteen days old, and a delegation log missing, which holds activation. DE-01 shows no signal for recruitment, and the board says so: a missing signal is a hold, never good news.
-
-## Slide 25: The CTIS calendar uses the real statutory clocks, with sponsor sign-off shown as pending.
-
-*Mission Control · Regulatory and CTIS calendar*
-
-- Screenshot: Statutory clocks and the CTIS calendar
-- Screenshot: Trends: start-up funnel, enrolment, query ageing, TMF
-
-- Picture: `shots/crops/regulatory.png`. Alt text: Statutory clocks and the CTIS calendar
-- Picture: `shots/crops/trends.png`. Alt text: Trends: start-up funnel, enrolment, query ageing, TMF
+- Picture: `shots/ui/gates.png`. Alt text: Gates: the list of requests waiting on a person, most urgent first, and the open decision card with what Catalyst proposes, the clock, the named owner and the escalation contact with portraits, and what happens if nobody acts.
+- Picture: `shots/ui/gates-catalogue.png`. Alt text: Gates, Gate catalogue tab: the autonomy levels L2, L3 and L4 and the gates, each with an owner, an escalation contact, a clock, what Catalyst may do and where it stops.
 
 **Speaker notes**
 
-The regulatory calendar. The four tiles are the real clocks: ten days to validate, 45 days for Part I, twelve days to answer a request for information, and the real median of 118 days to a decision. They carry source links. The entries below are synthetic, but they obey those clocks, and each shows its sponsor sign-off status. The RFI row shows days remaining. Catalyst tracks the clocks and prepares the packet; it cannot sign or transmit.
+This is where the human-in-the-loop design becomes concrete. On the left is the Gates screen: the requests waiting on a person, most urgent first, and the open decision card. The card shows what Catalyst proposes, why it needs a person, the evidence, the clock, the owner of record and the escalation contact, and what happens if nobody acts. In this capture it is a level-three sponsor sign-off on a CTIS amendment checklist: Catalyst assembled it, and nothing has been transmitted and no signature has been applied while sign-off is pending. [Presenter note: the evidence chip on this card reads 10 days to validate and 45 for Part I, the initial-application clocks, while the Regulatory screen draws this amendment, a substantial modification, at 6 and 38 days. If asked, 6 and 38 are the statutory clocks for a substantial modification, and the chip on the card is a fixture that should be aligned in the product.] If nobody acts, the request stays open and, past its SLA, Catalyst drafts a firm nudge and escalates to the named contact. Nothing is approved, declined, sent or signed on anyone's behalf.
+On the right is the gate catalogue: seven gates, each with an owner, an escalation contact, a clock, what Catalyst may do and where it stops; the cards above the table summarise them by autonomy level, four at L2, three at L3 and none at L4. The level on a gate is the gate's own, while the L2, L3 and L4 tags on the Flux lanes are the capability's autonomy level, so the same piece of work can carry two levels. The decision is recorded by an authenticated human approver: approve, edit and approve, or decline. In this build the cards go to the Sponsor approver, who stands in for the owner of record. The model has no way to record or send an approval. The people shown are fictional, with AI-generated portraits.
 
-## Slide 26: Cost shown honestly: an estimate, 0 model calls, no claimed return.
+## Slide 23: Work and Network: the board mirrors Flux, and the Starfield shows who is connected to what.
 
-*Mission Control · Cost and economics*
+*Mission Control · Work and Network*
 
-- Screenshot: Cost of Catalyst (estimate mode)
-- Screenshot: Unit economics: assumption-based model only
+- Cards move only when Flux does: nothing on the board can be dragged, and decisions are made in Gates.
+- A pink ring with a lock marks a person who owns a human gate with a request open.
+- Screenshot: Work: the board mirrors Flux. Decisions are made in Gates.
+- Screenshot: Network: the Starfield. Most portraits are AI-generated.
 
-- Picture: `shots/crops/cost.png`. Alt text: Cost of Catalyst (estimate mode)
-- Picture: `shots/crops/economics.png`. Alt text: Unit economics: assumption-based model only
+- Picture: `shots/ui/work.png`. Alt text: Work: the board of cards in five lanes (queued, active, waiting, review, done), mirroring the Flux shift state, with owners and portraits. Decisions are made in Gates, never here.
+- Picture: `shots/ui/network.png`. Alt text: Network: the Starfield, with people as illustrative portraits and agents, gates, studies and sites as marks around Catalyst; a pink ring with a lock marks a person who owns a human gate with a request open.
 
 **Speaker notes**
 
-Cost of Catalyst. The run-rate is an estimate, marked estimate mode, because billed actuals need billing read access that has not been granted. Deterministic Flux shifts make no model calls; the model cost is the voice and chat channels.
-The unit economics panel is the one to read carefully. It says in its own header: no observed work items yet, assumption-based model only. The business-case figures on it, the annual net value and the value-to-cost ratio, come from assumed preparation minutes at an assumed hourly rate. They are a target-case estimate, not an observed or achieved result, and we do not claim a return. We would rather show a smaller, true number than a large, unsupported one.
+Two ways to see the work. On the left, Work: the board has five lanes, queued, active, waiting, review and done, and it mirrors the state of the Flux shift. Cards carry an owner, the tools and the specialists involved. Nothing on the board can be dragged, because decisions are made in Gates, never here. Above the board, outside this crop, Catalyst shows its next best action, chosen from the board; in this capture it is the RFI response: the twelve-day clock runs to 28 November, and the Sponsor Signatory must sign off before anything is submitted. The Power App, FlightDeck, is not configured in this build, so this is the in-app view of the same records.
+On the right, Network: the Starfield. Most people are shown as AI-generated portraits of fictional people, and a few as initials; the agents, gates, studies and sites are marks around Catalyst. A pink ring with a lock marks a person who owns a human gate with a request open. It is a way of seeing how everything connects, rather than a list.
+
+## Slide 24: Operations lens: the portfolio against the case targets, and the studies and sites behind it.
+
+*Mission Control · Operations lens*
+
+- Every case target is a target: none has been achieved, and every current value is synthetic.
+- The Operations lens sits behind the lens switch; Catalyst is the other lens.
+- Screenshot: Portfolio: baseline, synthetic current value, target. Never "achieved".
+- Screenshot: Studies and sites: enrolment against plan, and the signals behind it.
+
+- Picture: `shots/ui/portfolio.png`. Alt text: Portfolio: the case KPI furthest from its target as a bullet bar from baseline to target, three more case KPIs, studies by health, and the plain statement of what the page does not claim.
+- Picture: `shots/ui/studies.png`. Alt text: Studies and sites: studies needing attention, enrolment against plan, TMF completeness, and the named studies grouped by health with enrolment against plan.
+
+**Speaker notes**
+
+Switch the lens and Mission Control becomes the sponsor's operations view. On the left, Portfolio: the case targets, each drawn from its baseline to its target with a synthetic current value in between. The one furthest from its target comes first, the monitoring cost index. Every target says target, not achieved, and the page ends with a plain statement of what it does not claim. The current values are synthetic: they show how the scoreboard works and are not a measured result from any real trial.
+On the right, Studies and sites: the studies needing attention, enrolment against plan, TMF completeness, and the twelve named studies grouped by health. They are twelve of the 120 trials. Among the headline tiles, two of the five focus sites need attention: BE-01 under pressure, and DE-01 with a missing signal. A missing signal is shown as a hold, never as good news.
+
+## Slide 25: Regulatory: sourced EU median 109 days (Q2 2026), with each CTIS clock drawn as a ribbon.
+
+*Mission Control · Regulatory*
+
+- The 109-day median is Sourced (ACT EU, April to June 2026); the earlier 118-day report is shown separately, never blended.
+- The Annex 2 date is Sourced; its days-away count runs from the synthetic demo date, and every submission is synthetic.
+- Screenshot: Regulatory: EU median 109 days (Q2 2026), sourced.
+- Screenshot: CTIS clocks: solid running, dashed forecast, hatched RFI window.
+
+- Picture: `shots/ui/regulatory.png`. Alt text: Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median of 109 days (ACT EU, April to June 2026) with the earlier 118-day report shown separately, and the ICH E6(R3) Annex 2 countdown.
+- Picture: `shots/ui/regulatory-clocks.png`. Alt text: Regulatory, CTIS clocks: one ribbon per submission, solid where done or running, dashed where forecast, hatched for the RFI response window, with the demo date and the end-of-year clock stop marked.
+
+**Speaker notes**
+
+The tiles at the top are the dates that matter, counted from the demo date: CTIS items due in the next fourteen days, clocks paused by a request for information, items awaiting sponsor sign-off, the EU median from submission to decision for new initial applications, and the countdown to ICH E6(R3) Annex 2 on 15 January 2027. The median and the Annex 2 date carry the Sourced badge. The median is 109 days, from the ACT EU report for April to June 2026; the earlier report, 118 days for January to March 2025, is shown separately and never blended. The days-away figure counts from the demo date, which is synthetic, and the items awaiting sponsor sign-off are calendar entries, so the count can differ from the number of requests in Gates.
+Below, the CTIS clocks, one ribbon per submission: solid where done or running, dashed where forecast, hatched for the RFI response window, with the demo date and the end-of-year clock stop marked. The submissions are synthetic, and the clocks drawn are the demo's model of the Clinical Trials Regulation timelines, for example six days to validate and 38 for Part I for a substantial modification, and twelve days to answer a request for information. Check any specific clock against the regulation for its submission type before relying on it. The readiness checks lower on the same screen are design postures, not compliance claims. Catalyst tracks the clocks and prepares the packet; it cannot sign or transmit.
+[Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
+
+## Slide 26: Impact and Cost: estimates, not savings, bills or ROI.
+
+*Mission Control · Impact and Cost*
+
+- Modelled estimates, rounded (all Estimated): about US$765 of modelled value a month; about US$244 of modelled cost to run a month; about 3.1x; 60% confidence applied; basis 218 site work items a month × US$5.85 × 60% confidence, preparation time only
+- Azure billing is not queried: nothing is billed, saved or achieved
+- Screenshot: Impact: each orb is a use case, sized by modelled value (per month).
+- Screenshot: Cost breakdown, per week (about US$56): hatched bars are modelled.
+
+- Picture: `shots/ui/impact-orbs.png`. Alt text: Impact, Orbs view: each orb is a use case sized by its modelled value and grouped by domain; hatched orbs support other use cases and claim no value. Click one for its formula, evidence and owners.
+- Picture: `shots/ui/cost-breakdown.png`. Alt text: Cost with its breakdown open: the weekly run rate as a waterfall by category, largest first, drawn hatched because every bar is modelled, with the categories that had no spend this week listed below.
+
+**Speaker notes**
+
+Impact and Cost are the same numbers from two sides, and they tie out. The figures across the top are the modelled ones: about US$765 a month of value, from 218 site work items a month at US$5.85 each of preparation time, at 60 percent confidence, against about US$244 a month to run Catalyst. That is about 3.1 times. All of it is labelled Estimated on screen.
+Below, on the left, the Impact orbs: each orb is a use case, sized by its modelled value and grouped by domain. Hatched orbs support other use cases and claim no value. Click one for its formula, evidence and owners. On the right, Cost with its breakdown open: the weekly run rate as a waterfall by category, largest first, drawn hatched because every bar is modelled.
+Read the banner at the top of the Cost screen aloud: Azure billing was not queried, so nothing on the page is a bill. Impact says it too: nothing is measured, billed or achieved, and the value is preparation time, not an outcome such as an activation or a closed query. Assisted hours are equivalent effort, not time handed back, and the cost per completed task reads No signal. Some categories, such as model inference and the avatar, carry a modelled baseline, so they show a cost even though no voice session ran in this build: it is a rate-card model, not measured usage. Flux shifts make zero model calls. We would rather show a smaller, true number than a large, unsupported one.
 
 ## Slide 27: Every shift leaves an ordered trace.
 
@@ -452,7 +475,7 @@ The unit economics panel is the one to read carefully. It says in its own header
 **Speaker notes**
 
 Trust in a digital worker rests on evidence, so this shows what every shift leaves behind. Follow the chain on the left: a signal, its scope, its source, a finding, a gate, a decision, a receipt, and at the end, audit ready. The strip of paper is that receipt.
-The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about GCP, an audit or the EU AI Act, this is the slide: the worker doesn't just do the job, she leaves the record that proves the job was done.
+The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about good clinical practice, an audit or EU AI Act transparency, this is the slide to show: the worker doesn't just do the job, it leaves a record an auditor can follow. That is evidence of traceability, not a compliance claim.
 
 ## Slide 28: A CMO can say yes because the software can never grant itself authority.
 
@@ -472,7 +495,7 @@ The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site 
 If you're the Chief Medical Officer, this is the slide that matters. Each risk on the left has a control on the right, and the controls are in code, not in a policy document.
 Participant harm: recruitment works on aggregate signals only, no health records, no outreach. Unauthorised regulatory action: CTIS preparation stops at the sponsor signatory and nothing is transmitted. Data integrity: no writes to the EDC, queries are drafts for the data manager.
 Self-approval is the one I want you to remember. The tools that record or send an approval are hidden from the model and denied by the dispatcher. A decision needs an authenticated human approver, and once made it is final.
-Missing evidence becomes a hold, never an assumption. And every finding carries a source reference and a provenance label, which is what GCP and EU AI Act transparency expectations ask for.
+Missing evidence becomes a hold, never an assumption. And every finding carries a source reference and a provenance label, which supports the transparency expectations of good clinical practice and the EU AI Act. We do not claim compliance.
 
 ## Slide 29: Same Catalyst, same gates, different human surfaces.
 
@@ -481,41 +504,50 @@ Missing evidence becomes a hold, never an assumption. And every finding carries 
 - Teams. Voice. Avatar.
 - Same Catalyst, same gates, different human surfaces.
 - A request that needs an approval needs the same approval on every surface.
+- The monitor in the render shows an earlier build of the interface.
 
-- Picture: `art/photoreal/H4_cockpit_1080.png` (object `!!scene`). Alt text: An unoccupied laboratory desk with Mission Control on the monitor, keyboard, mouse and unmarked paper.
+- Picture: `art/photoreal/H4_cockpit_1080.png` (object `!!scene`). Alt text: A desk with a monitor showing an earlier build of Mission Control, a keyboard and a mouse. Illustrative CGI render.
 
 **Speaker notes**
 
-[Show the Teams, voice and avatar path if you can.]
+[Show the Teams, voice and avatar path only if it is configured; otherwise describe it and do not claim a live call or session.]
 There is one governed core, and three human surfaces: Teams, voice, and an avatar. The monitor on the desk stands for any of them. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.
+[The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
 
-## Slide 30: The same Catalyst on the voice and avatar pages: Azure and D-ID options, same prompts, same gates.
+## Slide 30: Voice and Mind: tool calls are listed in the rail and kept in the flight recorder.
 
-*Surfaces · Avatar and voice*
+*Mission Control · Voice and Mind*
 
-- Screenshot: Azure voice and avatar page (ready to connect)
-- Screenshot: D-ID avatar page (ready to connect)
+- This local build has no Azure voice endpoint: the tile says so, and no live avatar session is claimed.
+- Each call shows whether its connector is simulated or in-process; in-process calls still read synthetic data.
+- Screenshot: Voice: tool calls land in the rail (all sources; no session running).
+- Screenshot: Mind: flight recorder for the BE-01 shift: ordered events, four gates.
 
-- Picture: `shots/crops/voice.png`. Alt text: Azure voice and avatar page (ready to connect)
-- Picture: `shots/crops/did.png`. Alt text: D-ID avatar page (ready to connect)
-
-**Speaker notes**
-
-Two presenter pages. Left, the Azure voice and avatar page; right, the D-ID avatar page. Both show Catalyst, prompt chips such as run a BE-01 pressure shift or who owns the next gate, and the conversation panel. These screenshots show the pages ready to connect, not a live avatar session.
-The design point stands: same Catalyst, same tools, same gates, a different surface. A live avatar session depends on the Azure voice and avatar services and, for D-ID, a current agent and browser key. We would rehearse the live session before the day rather than claim it here.
-
-## Slide 31: Teams call control: Catalyst can ring a named approver, with a brief that forbids acting during the call.
-
-*Surfaces · Teams autonomous calls*
-
-- Screenshot: Teams call control: brief and status (setup incomplete in this environment)
-
-- Picture: `shots/crops/teams.png`. Alt text: Teams call control: brief and status (setup incomplete in this environment)
+- Picture: `shots/ui/voice.png`. Alt text: Voice: the avatar tile, which opens only on a click, beside the tool-call rail listing each call with its connector and whether it was simulated or in-process. This local build has no Azure voice endpoint, so the tile says so, and the rail shows all sources because no voice session is running.
+- Picture: `shots/ui/mind.png`. Alt text: Mind: the flight recorder filtered to BE-01, narrative view: the ordered events of a Flux shift at BE-01 (pressure scenario), its five tool calls, and the four human gates it raised with the named people who own them.
 
 **Speaker notes**
 
-This is the Teams call control, the path for an autonomous call to a named approver when a human gate is waiting. The call brief is prepared in advance: open as Catalyst, say a gate is waiting, ask for the approver's direction, and do not contact a participant, sign for the sponsor, write to EDC or submit to CTIS during the call.
-Be straightforward with the panel about status: in this environment the panel shows setup incomplete, because Teams calling needs the Azure Communication Services connection and a Teams resource account, and a Teams administrator has to authorise the ACS resource. So we show the design and the controls, and we do not claim a live Teams call.
+Two screens, one idea: you can see what Catalyst is doing. On the left, Voice: an avatar tile that opens only on a click, beside the rail of tool calls. Every call is listed with its connector and whether it was simulated or in-process; the same Flux read can be tagged simulated in Flux and in-process here, and both mean the connector runs inside the app on synthetic data. In this capture no voice session is running, so the rail has been switched to All sources to show calls: by default it lists only calls from voice, and stays empty until someone talks. The tile says Voice Live is not configured: this local build has no Azure voice endpoint and no speech avatar, so there is no talking face. That is the honest state, and we do not claim a live avatar session here. The presenter is a synthetic, AI-generated avatar of a fictional role, not a real person. It can be the Azure speech avatar or the D-ID humanoid: same prompts, same tools, same gates.
+On the right, Mind, the flight recorder, filtered to the BE-01 shift. The same recorded events can be read as a narrative, a waterfall or raw. Here are the shift's ordered events and the four human gates it raised, each with the named person who owns it. Tool calls are Measured, and the count of model calls by Flux is zero by construction, because Flux has no model client. It is the audit trail: if a call or a number cannot be traced here, it does not count.
+
+## Slide 31: Teams call control: built, but setup is incomplete in this build, so no live call is claimed.
+
+*Mission Control · Voice, Call me in Teams*
+
+- The Call me in Teams button stays off until the readiness checks pass.
+- On this local build all five are missing: Azure Communication Services, a public callback host, a realtime voice model, a Teams resource account and the tenant step.
+- A call starts only when you press the button.
+- By design (not in this view): The call brief, prepared in advance, forbids signing, EDC writes or CTIS submission during the call.
+- By design (not in this view): No live Teams call is claimed.
+- Screenshot: Teams call control: setup is incomplete here, so the button is off.
+
+- Picture: `shots/ui/voice-teams.png`. Alt text: Voice, Call me in Teams: the readiness checks for a Teams call (Azure Communication Services, public callback host, realtime voice model, Teams resource account, tenant step) all marked missing on this local build, and the call button disabled.
+
+**Speaker notes**
+
+This is the Teams call control on the Voice screen: click-to-call, where Catalyst phones a person you choose, for example a named approver when a human gate is waiting. A call starts only when you press the button. The call brief is prepared in advance: open as Catalyst, say a gate is waiting, ask for the approver's direction, and do not contact a participant, sign for the sponsor, write to EDC or submit to CTIS during the call.
+Be straightforward with the panel about status. In this capture the readiness checks for a Teams call are all missing, so the button is off: Teams calling needs an Azure Communication Services connection, a public callback host, a realtime voice model, a Teams resource account and a Teams administrator's step to authorise the ACS resource. This is a local build, so we show the design and the controls, and we do not claim a live Teams call.
 
 ## Slide 32: The chassis is fixed. The domain is swappable.
 
@@ -532,37 +564,37 @@ Be straightforward with the panel about status: in this environment the panel sh
 
 **Speaker notes**
 
-Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Clinical site operations is Catalyst. Finance is a digital CFO worker, which we built the same way. And the top layer is a next domain, an empty slot waiting for the next job.
+Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Finance is a digital CFO worker, which we built the same way. Clinical site operations is Catalyst. And the top layer is a next domain, an empty slot waiting for the next job.
 On the right, a module leaves its seat on the same optical core and returns: the domain is swappable, the chassis never moves. Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.
 
 ## Slide 33: Built on the Microsoft stack, with the governance in code.
 
 *Technical backup*
 
-- Experience: Mission Control (App Service, Entra sign-in), Teams and calling, voice and avatar pages
+- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (not yet connected), voice and avatar pages
 - Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy
-- Services: Azure OpenAI, Voice Live, Speech avatar; ACS; D-ID option; Cosmos, Storage, App Insights, Log Analytics
-- Live: Flux runtime, governance behaviour, Azure services. Synthetic: sponsor data and clinical-system connectors.
+- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, not yet connected); D-ID option; Cosmos, Storage, App Insights, Log Analytics
+- Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.
 
 **Speaker notes**
 
 For the technical panel members. Three layers.
 The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
-Be ready to say what is live and what is not: the Flux runtime, the governance behaviour and the Azure services are real; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
+Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured, and a local build such as the one in the screenshots has no Azure voice endpoint and no Teams calling set up; Teams calling is designed but not yet connected; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
 
 ## Slide 34: What it is worth, and what we will not claim until a pilot measures it.
 
 *The business case · ~1:30*
 
 - Case targets (not achieved): start-up 7 → 4.2 months (-40%); trials meeting recruitment target about 50% → 75%; monitoring cost -30%
-- Modelled preparation time (illustrative): BE-01 pressure shift 100 → 63 minutes; USD 80.00 → 50.40 at an assumed USD 48/hour; modelled gross difference USD 29.60
-- Not savings; not ROI; no billed spend is claimed
+- Modelled pilot economics (estimates, not results): about US$765 a month of modelled value against about US$244 a month of modelled running cost, about 3.1x; basis 218 site work items a month × US$5.85 × 60% confidence, preparation time only
+- Not savings; not ROI; Azure billing not queried; no billed spend is claimed
 
 **Speaker notes**
 
 Here is the business case with its boundaries drawn clearly.
 On the left, the three targets from the case. Site start-up from seven months to 4.2, forty percent faster. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. Not one is an achieved result, and the demo labels them that way.
-On the right, the only economic figure the demo actually computes, and it's modest on purpose. For the Belgian pressure shift we model preparation time: 100 minutes manual versus 63 minutes assisted, at an assumed 48 dollars an hour. That's 80 dollars versus about 50, a modelled gross difference of about 30 dollars for the shift. It is an illustration of method. It is not savings, it is not ROI, and we do not show billed cloud spend because we have not been granted billing read access.
+On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of 218 site work items. Each is worth US$5.85 of preparation time, and we take a 60 percent confidence haircut. That gives about US$765 a month of modelled value. Against it, the modelled cost to run Catalyst is about US$244 a month, from counted usage and a rate card. That is about 3.1 times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
 The honest message for a CFO: the value case rests on the case's figures, and the pilot exists to turn them into measurements.
 
 ## Slide 35: Targets, not results.
@@ -571,18 +603,17 @@ The honest message for a CFO: the value case rests on the case's figures, and th
 
 - Targets, not results.
 - Site start-up: 7 → 4.2 months (case target). 40% faster activation. Statutory clocks do not move.
-- Recruitment: 75% of trials (case target). From about half today. A measured baseline comes first.
+- Recruitment: 75% of trials on target (case target). From about half today (case baseline). A measured baseline comes first.
 - Monitoring: −30% cost (case target). Risk-based, not calendar-driven.
 - Case targets from the brief. None is an achieved result.
 - A 90-day shadow pilot, named gate owners, and an agreed baseline.
-- The controls in the picture have no display faces yet: targets, not results.
 
-- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Four physical controls sit on a graphite surface before their display faces are revealed.
+- Picture: `art/photoreal/S5_widget_before_1080.png` (object `!!scene`). Alt text: Detail of a render: two machined controls on a light grey surface, a dark one with a small amber light and a pale one with a vent grille; neither has a display face yet. Illustrative CGI render.
 
 **Speaker notes**
 
 Here are the business case boundaries, drawn clearly. Three targets from the case. Site start-up from seven months to 4.2, forty percent faster, and the statutory clocks do not move. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. None is an achieved result, and the demo labels them that way. The controls in the picture have no display faces yet, on purpose: nothing has been measured.
-The only economic figure we compute is modest on purpose: illustrative preparation minutes at an assumed hourly rate, not savings, not ROI.
+The only economic figure the product computes is modest on purpose: a modelled estimate of about US$765 a month of preparation-time value, at 60 percent confidence, against about US$244 a month to run, labelled Estimated. It is modelled, not billed spend, and it is not savings or ROI.
 The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline, so that in ninety days we argue about evidence rather than impressions.
 
 ## Slide 36: Earn autonomy in stages: shadow first, then supervised, then scale.
@@ -616,7 +647,7 @@ So what do we need from you? Three decisions, and none of them is a technology p
 One: sponsor a ninety-day shadow pilot on two studies. Read-only, no change to validated systems.
 Two: name the human gate owners and their service levels. This is the part that makes the design real. Catalyst routes to named people with a time limit, so someone has to be named: for example the Head of Clinical Development as executive sponsor, the CMO's delegates for approval, the data manager, the site leads and the sponsor signatory.
 Three: agree the baseline and the measures with Clinical Operations and Finance before we start, so that in ninety days we are arguing about evidence rather than impressions.
-That is the end of the business section. I'm going to hand over to the demo. If you remember one thing: agents own the follow-through, humans own the decision.
+That is the end of the business section. The demo screens are earlier in this deck, and the questions and backup follow. If you remember one thing: agents own the follow-through, humans own the decision.
 
 
 # Questions and backup
@@ -625,11 +656,11 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 
 *Business and risk (1 of 2)*
 
-- **What is the return?** Targets, not results: start-up 7 to 4.2 months, 75% of trials meeting recruitment, -30% monitoring cost. The case values a Phase III month at EUR 20–40M. The pilot exists to measure it; today we claim only modelled preparation time.
+- **What is the return?** Targets, not results: start-up 7 to 4.2 months, 75% recruitment, −30% monitoring cost. A Phase III month is worth EUR 20–40M (case assertion). We show only a modelled estimate (about US$765 of value, at 60% confidence, vs US$244 of cost a month); the pilot measures it.
 - **Why not another CTMS or RBQM module?** Those systems record and score. Catalyst is the follow-through layer across them: it notices, assembles evidence and routes to the named human. It sits on top; it does not replace them.
 - **What happens when it is wrong?** It cannot act past a gate: no EDC writes, no participant contact, no CTIS transmission. Every finding is source-linked, a human decides, and missing evidence becomes a hold.
 - **Who is accountable?** The named human gate owner. Catalyst prepares; the sponsor signatory signs; the CMO holds approval authority.
-- **What does it do to our CRAs?** It removes the chasing, not the judgement, and frees time for risk-based work. Whether that translates to redeployment is something the pilot should test, not something we assert.
+- **What does it do to our CRAs?** It is designed to take the chasing, not the judgement, and could free time for risk-based work. Whether that happens, and whether it means redeployment, is something the pilot should test, not something we assert.
 - **How fast can we start?** A 90-day shadow pilot: read-only, two studies, five sites, no change to validated systems. The first deliverable is an agreed baseline.
 
 **Speaker notes**
@@ -640,45 +671,46 @@ Practise these answers out loud. Each one names the limit first, then what the p
 
 *Business and risk (2 of 2)*
 
-- **Does it shorten CTIS approval?** No. Statutory clocks (10 + 45 + 45 days; real median 118 days in Q1 2025) do not move. We cut avoidable delay around them: complete packages and RFI replies inside the 12-day limit.
-- **What does it cost to run?** Deterministic shifts use zero model calls. Model spend appears only where reasoning is used (voice, drafting). Billed Azure actuals are not claimed until billing read access is granted.
+- **Does it shorten CTIS approval?** No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was 109 days in the April to June 2026 ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.
+- **What does it cost to run?** Modelled at about US$244 a month for the pilot (counted usage × a rate card, labelled Estimated). Flux shifts make zero model calls. Azure billing is not queried: nothing is billed or claimed.
 - **Is the EU AI Act a problem?** It needs a formal classification per use case. Design stance: a human decides, transparency where participants are touched, no profiling of participants. AI literacy has applied since Feb 2025; Annex III obligations are now 2 Dec 2027.
 - **Is it GxP-validated?** No. This is a reference implementation on synthetic data. Validation belongs to the pilot-to-production path.
-- **Where does the data live?** The demo uses synthetic data only. In production: the sponsor tenant, an EU region, health data under ethics-committee approvals, blinded data kept separate.
-- **Why Belgium, and why now?** ICH E6(R3) has been in force since 23 Jul 2025 and CTIS performance is published. Sponsors are expected to show risk-based quality management.
+- **Where does the data live?** The demo uses synthetic data only. In production: the sponsor tenant and an EU region. Catalyst needs no health records (recruitment uses aggregate signals); any study data stays under ethics-committee approvals, with blinded data kept separate.
+- **Why Belgium, and why now?** The case sponsor is Brussels-area, so Belgium is its home market. ICH E6(R3) has been in force since 23 Jul 2025 and CTIS performance is published, so sponsors are expected to show risk-based quality management.
 
 **Speaker notes**
 
-The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.
+The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 109 days from the ACT EU report for April to June 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried.
+[Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
 
 ## Slide 40: Questions from the technical side.
 
 *Technology and governance*
 
-- **Is this an LLM agent?** The shift is a deterministic runtime: typed signals select a mission subset and Flux opens scoped specialists with typed tools. LLMs are used only in separate channels such as voice and drafting.
+- **Is this an LLM agent?** The shift is a deterministic runtime: typed signals select a mission subset and Flux opens scoped specialists with typed tools; its drafts are assembled by rules from source records. LLMs are used only in separate chat and voice channels.
 - **How do you stop hallucinated routing?** Routing is code, not prompt. The supervisor selects from a fixed manifest; unknown tools are denied; a missing signal produces a hold.
 - **How are specialists isolated?** Each opens with a scope (tenant, site), one tool, one knowledge source and one connector, checked at open and released at close. They are logical runtime roles, not containers.
 - **What stops the model approving?** Approval-recording and card-sending tools are hidden from the model and denied by the dispatcher. A decision needs an authenticated approver identity, and it is final.
-- **Does it scale to 900 sites?** Not proven: five scoped sites is not a load test. The target design is per-site scopes with queue-driven workers that scale to zero. The pilot would prove it.
-- **How do you observe it?** Ordered checkpoints with correlation IDs, audit events, Application Insights, and a provenance stamp on every source.
+- **Does it scale to 900 sites?** Not proven: five scoped sites is not a load test. The target design is per-site scopes with queue-driven workers that scale to zero. The pilot would test the design; a load test comes before 900 sites.
+- **How do you observe it?** Mind, the flight recorder, shows every tool call and its connector. Ordered checkpoints carry correlation IDs; audit events and Application Insights back them; every figure has a provenance badge.
 
 **Speaker notes**
 
-Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
+Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
 
 ## Slide 41: Real, synthetic, and not claimed.
 
 *Honesty slide*
 
-- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure services
-- Synthetic: the sponsor, sites, people, studies; scoreboard current values; system names; site signals
-- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; GxP validation; AI Act classification
+- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured (not in the local build shown; Teams calling not yet connected)
+- Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals
+- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a live avatar session or Teams call
 
 **Speaker notes**
 
 Keep this slide close. It answers the credibility question before it's asked.
-Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services really run.
-Synthetic: Zennevalle Pharma, its sites, people, studies, the current values on the scoreboard, and the names of the systems. They are there to make the story concrete.
+Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. The screenshots come from a local build with no Azure voice endpoint and no Teams calling, which is why the Voice screen says not configured.
+Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
 Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.
 
 ## Slide 42: The follow-through, without the decision.

@@ -16,7 +16,7 @@ deck/gdw/source.pptx
 deck/gdw/src-slides/
 deck/node_modules/
 
-# Regenerable screenshots of the local Mission Control (see deck/capture.js)
+# Regenerable screenshots of the local Mission Control (see deck/capture-ui.js)
 deck/shots/
 
 # 4K photoreal originals (about 30 MB each, regenerated from the Blender projects). The 1080 plates, cut-outs and films are tracked.
