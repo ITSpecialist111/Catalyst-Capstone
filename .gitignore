@@ -18,3 +18,6 @@ deck/node_modules/
 
 # Regenerable screenshots of the local Mission Control (see deck/capture.js)
 deck/shots/
+
+# 4K photoreal originals (about 30 MB each, regenerated from the Blender projects). The 1080 plates, cut-outs and films are tracked.
+deck/art/photoreal/*_2160.png
