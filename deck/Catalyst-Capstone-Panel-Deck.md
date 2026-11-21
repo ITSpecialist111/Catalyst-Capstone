@@ -91,28 +91,28 @@ The cost of inaction, in the case's words, is trials extended or abandoned, and 
 - 23 Jul 2025: ICH E6(R3) in force in the EU
 - 15 Jan 2027: E6(R3) Annex 2 effective
 - 2 Dec 2027: EU AI Act high-risk (Annex III) obligations after omnibus delay
-- Real median CTIS submission-to-decision: 109 days (Q2 2026, ACT EU KPI report for April to June 2026, p. 2); down from 118 days in a separate, earlier report (Q1 2025)
+- Real median CTIS submission-to-decision: 101 days (Q3 2026, ACT EU KPI report for July to September 2026, p. 2); down from 109 days (Q2 2026) and 118 days (Q1 2025) in separate, earlier reports
 
 **Speaker notes**
 
 Why this conversation, and why now? Because the regulatory ground has shifted under us in three steps.
-CTIS has been mandatory for new applications since January 2023, and by January 2025 every trial had to be under the Clinical Trials Regulation. Performance is now published: in the ACT EU report for April to June 2026, the real median from submission to decision for new initial applications was 109 days. That is down from 118 days in a separate, earlier report covering January to March 2025. They are different reports, so I'm not averaging them.
+CTIS has been mandatory for new applications since January 2023, and by January 2025 every trial had to be under the Clinical Trials Regulation. Performance is now published: in the ACT EU report for July to September 2026, the real median from submission to decision for new initial applications was 101 days. That is down from 109 days in the previous quarter's report (April to June 2026) and 118 days in the January to March 2025 report. They are different reports, so I'm not averaging them.
 Then ICH E6(R3) came into force in the EU on 23 July 2025. It asks for risk-based, proportionate quality management. A calendar-driven monitoring model is hard to defend against that. Annex 2 follows on 15 January 2027, about eight weeks from now.
 The EU AI Act adds a layer: AI literacy obligations have applied since February 2025, and the high-risk obligations were pushed to December 2027 by the omnibus. So the window to build trust in how AI is used in trials is now, before the deadlines bite.
-[Source for the median: ACT EU, Monitoring the European clinical trials environment, April to June 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/31d5899d-b359-46d1-aa36-d6ac384a9c0a_en?filename=ACT%20EU%20KPI%20Report_June_2026.docx.pdf). Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
+[Source for the median: ACT EU, Monitoring the European clinical trials environment, July to September 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/1271bfdd-8830-479c-8e3a-2ada45477c30_en?filename=ACT%20EU%20KPI%20Report_September_2026.pdf). Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
 ## Slide 7: Some clocks cannot be compressed. The work around them can.
 
 *The honest nuance · ~1:30*
 
-- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; RFI reply within 12 days or the application lapses; for scale, the real median to a decision 109 days (Q2 2026, ACT EU)
+- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; RFI reply within 12 days or the application lapses; for scale, the real median to a decision 101 days (Q3 2026, ACT EU)
 - Controllable: missing delegation logs and documents, contract and budget loops, site paperwork, query ageing, late recruitment signals, manual monitoring visits
 - The 40% start-up target lives on the controllable side.
 
 **Speaker notes**
 
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off. The real median to a decision, 109 days in the ACT EU report for April to June 2026, is a reference point and not something we claim to move.
+On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off. The real median to a decision, 101 days in the ACT EU report for July to September 2026, is a reference point and not something we claim to move.
 On the right is where the seven months really leaks: a missing delegation log, a contract and budget loop that stalls, ethics and site paperwork nobody chased, queries that age, recruitment signals that arrive late, visits scheduled by hand.
 The forty percent target lives entirely on the right-hand side. It's about the time we control, not the time the regulator controls.
 
@@ -288,7 +288,7 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 
 Run-of-show for the demo, with timings. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
 Zero to two minutes: Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Open one headline to show that it unfolds into the numbers behind it, and point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
-Two to four: switch to the Operations lens. Portfolio shows the case targets, each with its baseline, a synthetic current value and the target, and never "achieved". Studies and sites shows BE-01 under pressure and DE-01 with the missing recruitment signal. If there is time, Regulatory shows the CTIS clocks and the ACT EU median of 109 days from the April to June 2026 report, marked Sourced.
+Two to four: switch to the Operations lens. Portfolio shows the case targets, each with its baseline, a synthetic current value and the target, and never "achieved". Studies and sites shows BE-01 under pressure and DE-01 with the missing recruitment signal. If there is time, Regulatory shows the CTIS clocks and the ACT EU median of 101 days from the July to September 2026 report, marked Sourced.
 Four to eight: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
 Eight to ten: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Say plainly: the model cannot press approve.
 Ten to twelve: Impact, then Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: hatched bars are modelled, not billed.
@@ -353,7 +353,7 @@ Practise these answers out loud. Each one names the limit first, then what the p
 
 *Business and risk (2 of 2)*
 
-- **Does it shorten CTIS approval?** No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was 109 days in the April to June 2026 ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.
+- **Does it shorten CTIS approval?** No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was 101 days in the July to September 2026 ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.
 - **What does it cost to run?** Modelled at about US$244 a month for the pilot (counted usage × a rate card, labelled Estimated). Flux shifts make zero model calls. Azure billing is not queried: nothing is billed or claimed.
 - **Is the EU AI Act a problem?** It needs a formal classification per use case. Design stance: a human decides, transparency where participants are touched, no profiling of participants. AI literacy has applied since Feb 2025; Annex III obligations are now 2 Dec 2027.
 - **Is it GxP-validated?** No. This is a reference implementation on synthetic data. Validation belongs to the pilot-to-production path.
@@ -362,8 +362,8 @@ Practise these answers out loud. Each one names the limit first, then what the p
 
 **Speaker notes**
 
-The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 109 days from the ACT EU report for April to June 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried.
-[Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
+The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 101 days from the ACT EU report for July to September 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried.
+[Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
 ## Slide 22: Questions from the technical side.
 

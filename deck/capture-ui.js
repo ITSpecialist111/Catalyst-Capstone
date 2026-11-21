@@ -6,11 +6,13 @@
 //   node deck\capture-ui.js --no-seed                keep the server's current activity (Flux receipts expire after 15 minutes)
 //   node deck\capture-ui.js --list                   print the shot ids
 //
-// What it needs: the stable Deck worktree (a built copy of the final Catalyst code) running as a DEVELOPMENT server, which fakes the
+// What it needs: a built copy of the final Catalyst code (the Catalyst-Integrate checkout by default; set CATALYST_DECK_WORKTREE to use a clean
+// worktree, which keeps stale local state out of the pictures) running as a DEVELOPMENT server, which fakes the
 // signed-in person so every panel renders and no real person or token is ever on screen. Start it fresh before a capture batch (the
 // server keeps its activity in memory, and every extra Flux shift nudges the modelled cost):
 //
-//   cd <deck worktree>
+//   cd <the worktree you are capturing from>
+//   npm run build   (the capture reads the built dist)
 //   $env:NODE_ENV='development'; $env:PORT='4470'; $env:MORGAN_COST_AZURE_QUERY='off'; $env:AUTONOMOUS_WORKDAY_ENABLED='false'
 //   node scripts/start-production.cjs
 //
@@ -26,13 +28,14 @@ const sharp = require('sharp');
 const { execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
+const { actEu: A } = require('./facts');
 
 const argv = process.argv.slice(2);
 const opt = (name, fallback) => { const at = argv.indexOf(`--${name}`); return at >= 0 && argv[at + 1] && !argv[at + 1].startsWith('--') ? argv[at + 1] : fallback; };
 const flag = (name) => argv.includes(`--${name}`);
 
 const BASE = opt('base', process.env.BASE || 'http://localhost:4470');
-const WORKTREE = process.env.CATALYST_DECK_WORKTREE || 'C:\\Users\\graham\\Documents\\GitHub\\Catalyst-Deck';
+const WORKTREE = process.env.CATALYST_DECK_WORKTREE || path.resolve(__dirname, '..', '..', 'Catalyst-Integrate');
 const CHROME = process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const OUT = opt('out', path.join(__dirname, 'shots', 'ui'));
 const VIEW = { width: 1440, height: 900 };
@@ -86,11 +89,11 @@ const SHOTS = [
     alt: 'Voice, Call me in Teams: the readiness checks for a Teams call (Azure Communication Services, public callback host, realtime voice model, Teams resource account, tenant step) all marked missing on this local build, and the call button disabled.',
     caption: 'Teams call control: setup is incomplete here, so the button is off.' },
   { id: 'regulatory', route: 'operations/regulatory',
-    alt: 'Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median of 109 days (ACT EU, April to June 2026) with the earlier 118-day report shown separately, and the ICH E6(R3) Annex 2 countdown.',
-    caption: 'Regulatory: EU median 109 days (Q2 2026), sourced.' },
+    alt: `Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median of ${A.days} days (ACT EU, ${A.period}) with the earlier ${A.earlier.days}-day report shown separately, and the ICH E6(R3) Annex 2 countdown.`,
+    caption: `Regulatory: EU median ${A.days} days (${A.quarter}), sourced.` },
   { id: 'regulatory-clocks', route: 'operations/regulatory', prepare: async (page, h) => { await h.scrollTo(page, 'CTIS clocks', 62, 'h2'); },
     alt: 'Regulatory, CTIS clocks: one ribbon per submission, solid where done or running, dashed where forecast, hatched for the RFI response window, with the demo date and the end-of-year clock stop marked.',
-    caption: 'CTIS clocks: solid running, dashed forecast, hatched RFI window.' },
+    caption: 'CTIS clocks: solid done or running, dashed forecast, hatched RFI window.' },
   { id: 'portfolio', route: 'operations/portfolio',
     alt: 'Portfolio: the case KPI furthest from its target as a bullet bar from baseline to target, three more case KPIs, studies by health, and the plain statement of what the page does not claim.',
     caption: 'Portfolio: baseline, synthetic current value, target. Never "achieved".' },

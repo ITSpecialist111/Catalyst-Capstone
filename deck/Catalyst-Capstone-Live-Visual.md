@@ -62,7 +62,7 @@ The root cause is the same: clinical research associates, data managers and site
 
 *The honest nuance*
 
-- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median, submission to decision, for scale: 109 days (Q2 2026, ACT EU).
+- Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median, submission to decision, for scale: 101 days (Q3 2026, ACT EU).
 - The controllable work: documents, contracts, queries, scheduling, recruitment signals. The 40% start-up target lives here.
 
 - Picture: `art/photoreal/cutouts/gate_a_shadow.png` (object `!!gate`). Alt text: A closed glass interlock gate in a dark metal frame with an amber lamp.
@@ -74,9 +74,9 @@ The root cause is the same: clinical research associates, data managers and site
 
 [Transition: PowerPoint Morph. The vial and the foil pack, the work, shrink and move to the right; the gate, the part that does not move, fades in on the left. Morph scales and dissolves the render; it is not a 3D change.]
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In the ACT EU report for April to June 2026, the real median from submission to decision was 109 days, down from 118 days in a separate, earlier report covering January to March 2025. They are different reports, so I'm not averaging them.
+At the top left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In the ACT EU report for July to September 2026, the real median from submission to decision was 101 days, down from 109 days in the previous quarter's report (April to June 2026) and 118 days in the January to March 2025 report. They are different reports, so I'm not averaging them.
 Below them is where the seven months really leaks: documents, contracts, queries, scheduling. The forty percent target lives entirely in that controllable work. It is about the time we control, not the time the regulator controls. In the picture, the gate is the part that does not move, and the vial and the foil pack, the work around it, are the part that can.
-[Source for the median: ACT EU, Monitoring the European clinical trials environment, April to June 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/31d5899d-b359-46d1-aa36-d6ac384a9c0a_en?filename=ACT%20EU%20KPI%20Report_June_2026.docx.pdf). Later report: ACT EU has since published a July to September 2026 report (data to 30 September 2026) with a median of 101 days. The slides cite the April to June 2026 report (109 days) and name it. The reports are separate and are never averaged or blended, so say "in the April to June 2026 report", not "the latest".]
+[Source for the median: ACT EU, Monitoring the European clinical trials environment, July to September 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/1271bfdd-8830-479c-8e3a-2ada45477c30_en?filename=ACT%20EU%20KPI%20Report_September_2026.pdf). Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
 ## Slide 5: Agents own the follow-through. Humans own the decision.
 
