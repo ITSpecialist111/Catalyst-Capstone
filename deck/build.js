@@ -1,16 +1,46 @@
 'use strict';
-// Single source for the Catalyst Capstone panel deck: builds the PPTX and a Markdown copy (speaker notes included).
+// Single source for the Catalyst Capstone decks: builds the PPTX files and their Markdown copies (speaker notes included).
+//
+//   node deck\build.js                       all three decks: Live-Visual, Takeaway and Panel (written into deck\)
+//   node deck\build.js live                  only the Live-Visual deck; also `takeaway`, `panel` (names can be combined)
+//   node deck\build.js live --out X.pptx     write one deck elsewhere; its .md copy follows the .pptx name
+//   DECK=live node deck\build.js [out.pptx]  the older single-deck form, still accepted (no DECK = take-away deck)
+//
+// Photoreal plates, cut-outs and films come from art/photoreal (read only, see photoreal.js). pptxgenjs has no Morph or
+// video-timing API, so after each deck is written postprocess_pptx.py adds them (needs Python 3 with lxml). Film poster frames and
+// lengths come from ffmpeg/ffprobe on PATH; a film that is missing keeps its still. Nothing is written into art/photoreal; derived
+// images are cached in node_modules/.cache/deck-build.
+// Slide content lives in this file (detail slides, screenshot slides) and in photoreal-slides.js (the photoreal slides).
 const pptxgen = require('pptxgenjs');
 const React = require('react');
 const ReactDOMServer = require('react-dom/server');
 const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const fa = require('react-icons/fa');
+const PR = require('./photoreal');
 
-const OUT = process.argv[2] || path.join(__dirname, 'Catalyst-Capstone-Panel-Deck.pptx');
-const MD = OUT.replace(/\.pptx$/i, '.md');
-const ART = (n) => path.join(__dirname, 'art', n);
+const DECKS = {
+  live: { file: 'Catalyst-Capstone-Live-Visual.pptx', mdTitle: 'Catalyst: Capstone live visual deck' },
+  takeaway: { file: 'Catalyst-Capstone-Takeaway.pptx', mdTitle: 'Catalyst: Capstone take-away deck' },
+  panel: { file: 'Catalyst-Capstone-Panel-Deck.pptx', mdTitle: 'Catalyst: Capstone panel deck' },
+};
+
+// ---------------------------------------------------------------- Mission Control screenshots (OLD UI)
+// The one place that maps screenshot keys to files. The redesigned UI will be re-captured later: replace the files in
+// shots/crops (or point `dir` somewhere else); sizes are read from the files, so nothing else needs to change.
+const SCREENSHOTS = {
+  dir: path.join(__dirname, 'shots', 'crops'),
+  file(key) { return path.join(this.dir, key + '.png'); },
+  size(key) { const b = fs.readFileSync(this.file(key)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }, // PNG IHDR
+};
+const CROP = (k) => SCREENSHOTS.file(k);
+
+// ---------------------------------------------------------------- Live demo link (shown as text, hyperlink and QR code)
+const DEMO_URL = 'https://catalyst-mission-control.azurewebsites.net/mission-control';
+const DEMO_HOST = 'catalyst-mission-control.azurewebsites.net/mission-control';
+const SHOWCASE_URL = 'https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase';
 
 const K = { ink: '0A1A33', panel: '12305A', faint: '1E4478', cyan: '5CC8E8', soft: '9FDDF2', amber: 'F5B942', white: 'FFFFFF',
   paper: 'F3F6FA', card: 'FFFFFF', text: '0A1A33', muted: '5B6B82', line: 'D5DEE9', green: '2E9E7B', red: 'C8453F' };
@@ -27,32 +57,55 @@ async function icon(name, color) {
   return iconCache[key];
 }
 
-const pres = new pptxgen();
-pres.layout = 'LAYOUT_16x9';
-pres.title = 'Catalyst: autonomous clinical-trial site operations (Capstone Case Study 7)';
-pres.author = 'Capstone panel';
-
-const slides = [];
-let n = 0;
-const md = [];
+// ---------------------------------------------------------------- per-deck state
+let pres, n, md, post, info, kind;
+function startDeck(k) {
+  kind = k;
+  pres = new pptxgen();
+  pres.layout = 'LAYOUT_16x9';
+  pres.title = 'Catalyst: autonomous clinical-trial site operations (Capstone Case Study 7)';
+  pres.author = 'Capstone panel';
+  n = 0;
+  md = [];
+  post = { slides: {}, dedupe: true }; // handed to postprocess_pptx.py: transitions, film timing
+  info = {}; // per slide: pictures (file + alt), films, transition, for the Markdown copy
+}
+const slideInfo = (i) => (info[i] = info[i] || { pics: [], films: [], icons: 0, transition: '' });
+const CGI_NOTE = 'Illustrative CGI render. Synthetic data.';
+// Footer for slides that carry a render but no standard footer (covers).
+function cgiNote(s, color, x, y, w = 4.4) {
+  s.addText(CGI_NOTE, { x, y, w, h: 0.22, fontFace: BODY, fontSize: 9, italic: true, color, margin: 0, objectName: 'cgi-note' });
+}
 
 function base(def) {
   const s = pres.addSlide();
   n += 1;
-  s.background = { color: def.dark ? K.ink : K.paper };
+  s._n = n;
+  s._def = def;
+  s.background = { color: def.bg || (def.dark ? K.ink : K.paper) };
+  // Every picture is recorded (file + alt text) for the Markdown copy; icons are decorative.
+  const add = s.addImage.bind(s);
+  s.addImage = (o) => {
+    const si = slideInfo(s._n);
+    if (o.altText === '__decorative__') si.icons += 1;
+    else si.pics.push({ file: o.src ? path.relative(__dirname, o.src) : o.path ? path.relative(__dirname, o.path) : 'embedded image', alt: o.altText || '', name: o.objectName || '' });
+    return add(o);
+  };
   if (def.foot !== false) {
     s.addText(FOOT, { x: 0.5, y: 5.28, w: 7.5, h: 0.22, fontFace: BODY, fontSize: 8, color: def.dark ? K.soft : K.muted, margin: 0 });
     s.addText(String(n), { x: 9.0, y: 5.28, w: 0.5, h: 0.22, fontFace: BODY, fontSize: 8, color: def.dark ? K.soft : K.muted, align: 'right', margin: 0 });
+    if (def.render) s.addText(CGI_NOTE, { x: 5.4, y: 5.28, w: 3.5, h: 0.22, fontFace: BODY, fontSize: 8, italic: true, color: def.dark ? K.soft : K.muted, align: 'right', margin: 0, objectName: 'cgi-note' });
   }
   return s;
 }
 function head(s, def) {
-  s.addText(def.kicker.toUpperCase(), { x: 0.5, y: 0.3, w: 9, h: 0.25, fontFace: BODY, fontSize: 10, bold: true, charSpacing: 4, color: def.dark ? K.cyan : K.faint, margin: 0 });
-  s.addText(def.title, { x: 0.5, y: 0.55, w: def.titleW || 9, h: def.titleH || 0.95, fontFace: HEAD, fontSize: def.titleSize || 26, bold: true, color: def.dark ? K.white : K.ink, valign: 'top', margin: 0 });
+  const nm = def.pair ? { kick: '!!kicker', head: '!!headline' } : {}; // same names on both slides of a Morph pair
+  s.addText(def.kicker.toUpperCase(), { x: 0.5, y: 0.3, w: 9, h: 0.25, fontFace: BODY, fontSize: 10, bold: true, charSpacing: 4, color: def.dark ? K.cyan : K.faint, margin: 0, objectName: nm.kick });
+  s.addText(def.title, { x: 0.5, y: 0.55, w: def.titleW || 9, h: def.titleH || 0.95, fontFace: HEAD, fontSize: def.titleSize || 26, bold: true, color: def.dark ? K.white : K.ink, valign: 'top', margin: 0, objectName: nm.head });
 }
 async function bubble(s, name, x, y, d, bg, fg) {
   s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } });
-  s.addImage({ data: await icon(name, fg), x: x + d * 0.25, y: y + d * 0.25, w: d * 0.5, h: d * 0.5 });
+  s.addImage({ data: await icon(name, fg), x: x + d * 0.25, y: y + d * 0.25, w: d * 0.5, h: d * 0.5, altText: '__decorative__' });
 }
 const shadow = () => ({ type: 'outer', color: '000000', blur: 6, offset: 2, angle: 135, opacity: 0.12 });
 function card(s, x, y, w, h, o = {}) {
@@ -63,8 +116,41 @@ function stat(s, x, y, w, value, label, o = {}) {
   s.addText(value, { x, y, w, h: o.vh || 0.8, fontFace: HEAD, fontSize: o.size || 44, bold: true, color: o.color || K.cyan, margin: 0, valign: 'middle' });
   s.addText(label, { x, y: y + (o.vh || 0.8), w, h: o.lh || 0.55, fontFace: BODY, fontSize: o.lsize || 11.5, color: o.lcolor || K.soft, margin: 0, valign: 'top' });
 }
+
+// Transitions (applied by postprocess_pptx.py): Morph where adjacent slides share `!!`-named objects, Fade elsewhere.
+function transition(s, type, ms) {
+  post.slides[s._n] = Object.assign(post.slides[s._n] || {}, { transition: { type, ms: ms || (type === 'morph' ? 1800 : 700) } });
+  slideInfo(s._n).transition = type === 'morph' ? `Morph (by object, ${ms || 1800} ms)` : 'Fade';
+}
+// Films: embedded with a poster frame (first frame), started automatically on slide entry, muted. `loop:false` plays once and
+// holds the last frame; `chain:true` waits for the previous film on the slide to end. Returns false (and the slide keeps its
+// still) when the file is absent, so slides can list a film before the render exists.
+function film(s, o) {
+  const f = PR.film(o.key);
+  if (!f) { console.log(`  film ${o.key} not found: slide ${s._n} keeps its still`); return false; }
+  const meta = PR.filmInfo(f.file);
+  const cover = PR.posterOf(f.file);
+  if (!cover) { console.log(`  film ${o.key}: ffmpeg unavailable, poster frame missing: slide ${s._n} keeps its still`); return false; }
+  const name = o.name || 'film';
+  const alt = o.alt || f.alt || `Film ${o.key} (illustrative CGI render).`;
+  s.addMedia({ type: 'video', path: f.file, cover, x: o.x, y: o.y, w: o.w, h: o.h, objectName: name });
+  const loop = o.loop === true;
+  post.slides[s._n] = post.slides[s._n] || {};
+  (post.slides[s._n].videos = post.slides[s._n].videos || []).push({ name, alt, loop, chain: !!o.chain, durMs: meta.durMs });
+  slideInfo(s._n).films.push({ file: path.relative(__dirname, f.file), alt, loop, chain: !!o.chain, draft: f.draft, size: `${meta.width}x${meta.height}`, dur: (meta.durMs / 1000).toFixed(1) });
+  return true;
+}
 function reg(def, bodyMd) {
-  md.push(`## Slide ${n}: ${def.title}\n\n*${def.kicker}${def.minutes ? ` · ~${def.minutes}` : ''}*\n\n${bodyMd.trim()}\n\n**Speaker notes**\n\n${def.notes.trim()}\n`);
+  const si = slideInfo(n);
+  const missing = si.pics.filter((p) => !p.alt.trim());
+  if (missing.length) throw new Error(`slide ${n} (${def.title}): picture without alt text: ${missing.map((p) => p.file).join(', ')}`);
+  const lines = [];
+  for (const p of si.pics) lines.push(`- Picture: \`${p.file.replace(/\\/g, '/')}\`${p.name ? ` (object \`${p.name}\`)` : ''}. Alt text: ${p.alt}`);
+  for (const f of si.films) lines.push(`- Film: \`${f.file.replace(/\\/g, '/')}\` (${f.size}, ${f.dur} s${f.draft ? ', draft' : ''}); poster frame, starts by itself on slide entry${f.chain ? ' (after the previous film on this slide ends)' : ''}, muted, ${f.loop ? 'loops' : 'plays once and holds its last frame'}. Alt text: ${f.alt}`);
+  if (si.icons) lines.push(`- Decorative icons: ${si.icons} (marked decorative; the text beside them carries the meaning)`);
+  if (si.transition) lines.push(`- Transition into this slide: ${si.transition}`);
+  const pic = lines.length ? `\n\n${lines.join('\n')}` : '';
+  md.push(`## Slide ${n}: ${def.title.replace(/\n/g, ' ')}\n\n*${def.kicker}${def.minutes ? ` · ~${def.minutes}` : ''}*\n\n${bodyMd.trim()}${pic}\n\n**Speaker notes**\n\n${def.notes.trim()}\n`);
 }
 function finish(s, def, bodyMd) {
   s.addNotes(def.notes.trim());
@@ -79,10 +165,11 @@ The case is a Brussels-area pharmaceutical sponsor with 120 concurrent trials ac
 What I'll show you is called Catalyst. It is an autonomous study supervisor. It owns the follow-through on site operations, right up to the point where a human has to decide. It never makes the decision. That boundary is the whole design.` };
   const s = base(def);
   s.addText('CAPSTONE · CASE STUDY 7', { x: 0.6, y: 0.55, w: 5, h: 0.3, fontFace: BODY, fontSize: 11, bold: true, charSpacing: 5, color: K.cyan, margin: 0 });
-  s.addText('Every month is worth tens of millions.', { x: 0.6, y: 1.05, w: 5.2, h: 1.7, fontFace: HEAD, fontSize: 38, bold: true, color: K.white, margin: 0, valign: 'top' });
-  s.addText('Catalyst: an autonomous study supervisor for clinical-trial site operations. Agents own the follow-through. Humans own the decision.', { x: 0.6, y: 3.3, w: 5.0, h: 1.0, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
-  s.addText('Belgian pharmaceutical sponsor · BE · NL · DE · ES · PL\nEU CTR · CTIS · GDPR · ICH E6(R3) · EU AI Act', { x: 0.6, y: 4.45, w: 5.2, h: 0.6, fontFace: BODY, fontSize: 11, color: K.cyan, margin: 0 });
-  s.addImage({ path: ART('estate.png'), x: 5.5, y: 0.55, w: 4.3, h: 3.17 * 1.28 });
+  s.addText('Every month is worth tens of millions.', { x: 0.6, y: 1.05, w: 4.8, h: 1.7, fontFace: HEAD, fontSize: 38, bold: true, color: K.white, margin: 0, valign: 'top' });
+  s.addText('Catalyst: an autonomous study supervisor for clinical-trial site operations. Agents own the follow-through. Humans own the decision.', { x: 0.6, y: 3.3, w: 4.7, h: 1.0, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
+  s.addText('Belgian pharmaceutical sponsor · BE · NL · DE · ES · PL\nEU CTR · CTIS · GDPR · ICH E6(R3) · EU AI Act', { x: 0.6, y: 4.45, w: 4.7, h: 0.6, fontFace: BODY, fontSize: 11, color: K.cyan, margin: 0 });
+  V.plateCover(s, await PR.plate('H1'), { x: 5.55, y: 0, w: 4.45, h: 5.625 }, 0.62, 0.5, 'scene-work');
+  cgiNote(s, K.soft, 0.6, 5.25);
   finish(s, def, '- Every month is worth tens of millions.\n- Catalyst: an autonomous study supervisor for clinical-trial site operations.\n- Agents own the follow-through. Humans own the decision.');
 }
 
@@ -190,12 +277,14 @@ The forty percent target lives entirely on the right-hand side. It's about the t
 
 // ---------------------------------------------------------------- Part 2: the business solution
 async function s08() {
-  const def = { kicker: 'The idea', title: 'Agents own the follow-through.\nHumans own the decision.', dark: true, titleSize: 30, titleH: 1.2, titleW: 9, minutes: '1:00',
+  const def = { kicker: 'The idea', title: 'Agents own the follow-through.\nHumans own the decision.', dark: true, render: true, titleSize: 30, titleH: 1.2, titleW: 9, minutes: '1:00',
     notes: `Here's the idea in one sentence, and I'll ask you to hold me to it: agents own the follow-through, humans own the decision.
 Catalyst notices, assembles the evidence, drafts, schedules reversible internal work, and routes to the named person. It stops at every point where judgement, accountability or the law requires a human.
 We express that as autonomy levels. Level 2 means recommend: the agent proposes and site staff decide. Level 3 means act, but escalate blockers. Level 4 means autonomous, which we only allow for reversible, internal actions such as scheduling a remote review. Notice there is no level where the agent signs, submits, or touches a participant.` };
   const s = base(def); head(s, def);
-  s.addImage({ path: ART('gate.png'), x: 5.2, y: 1.9, w: 4.4, h: 4.4 * 420 / 760 });
+  // The glass gate needs a light studio ground (on navy it disappears), so it stands on a grey panel like the plates.
+  s.addShape(pres.shapes.RECTANGLE, { x: 5.4, y: 1.6, w: 4.6, h: 3.6, fill: { color: 'E7E9EB' }, line: { color: 'E7E9EB', width: 0 } });
+  await V.cut(s, 'gate', 'b', { cx: 7.7, bottom: 4.95, objH: 3.2 }, { name: 'gate-human' });
   const lv = [['L2', 'Recommend', 'Agent proposes; site staff decide'], ['L3', 'Act, escalate blockers', 'Agent acts within scope; humans clear blockers'], ['L4', 'Autonomous', 'Reversible, internal actions only']];
   lv.forEach(([l, t, d], i) => { const y = 2.2 + i * 0.85; s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y, w: 0.8, h: 0.72, fill: { color: i === 2 ? K.cyan : K.faint }, line: { color: K.cyan, width: 1 } });
     s.addText(l, { x: 0.5, y, w: 0.8, h: 0.72, fontFace: HEAD, fontSize: 22, bold: true, color: i === 2 ? K.ink : K.white, align: 'center', valign: 'middle', margin: 0 });
@@ -226,19 +315,28 @@ CTIS preparation, level 3: assembles the amendment cover checklist and a challen
   finish(s, def, '| Operation | Level | Catalyst does | Autonomy stops at |\n|---|---|---|---|\n| Site start-up | L3 | Tracks regulatory and contract documents; raises a blocker; drafts submissions | Site lead owns missing evidence; cannot activate a site |\n| Recruitment | L2 | Flags an aggregate shortfall; drafts a staff briefing | No health-record access, prescreening, eligibility decision or participant contact |\n| Risk-based monitoring | L4 | Reversible remote-review task from an operational flag | No clinical risk prediction; no external booking |\n| Query resolution | L3 | Routes a draft clarification and source to the data manager | Cannot amend EDC data or adjudicate a medical query |\n| CTIS preparation | L3 | Assembles amendment cover checklist and sponsor review challenge | Only the sponsor signatory signs; nothing is transmitted |');
 }
 
-async function s10() {
-  const def = { kicker: 'The engine: Flux', title: 'Specialists exist only for the task: spun up, scoped, then released.', dark: true, minutes: '1:30',
+// o.morph: Morph from the previous slide (the take-away deck puts the flux slide, a render of the dock, right before this one).
+async function s10(o = {}) {
+  const def = { kicker: 'The engine: Flux', title: 'Specialists exist only for the task: spun up, scoped, then released.', dark: true, render: true, pair: !!o.morph, minutes: '1:30',
     notes: `This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-Left to right. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt.
+Left to right in the lifecycle. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt. The picture shows the dock after the release: the module has moved out of its seat.
 Three benefits. No idle agents, so no idle cost. No stale context carried from one task to the next, so no drift. And no standing permissions: an agent can only touch what it was handed for the length of the task.
 Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And the deterministic checks make zero model calls, so tokens are only spent where reasoning is actually needed.` };
   const s = base(def); head(s, def);
-  s.addImage({ path: ART('lifecycle.png'), x: 0.5, y: 1.6, w: 9, h: 9 * 360 / 1200 });
-  const labels = ['1  Dock waiting', '2  Role opens, scoped to one site', '3  Tool, knowledge, connector attach', '4  Evidence returns; role released'];
-  labels.forEach((t, i) => s.addText(t, { x: 0.5 + i * 2.25, y: 3.7, w: 2.2, h: 0.55, fontFace: BODY, fontSize: 10.5, bold: true, color: K.soft, align: 'center', margin: 0, valign: 'top' }));
+  if (o.morph) {
+    transition(s, 'morph', 1800);
+    def.notes = `[Transition: PowerPoint Morph from the previous slide: the dock scene is carried over and scaled into the window on the right, and the seated module becomes the released one. Morph moves and dissolves the raster; it is not a 3D change.]\n${def.notes}`;
+  }
+  V.plateAt(s, await PR.plate('S2'), { x: 4.85, y: 1.65, w: 4.65, h: 2.615625 }, '!!scene');
+  const labels = ['Dock waiting', 'Role opens, scoped to one site', 'Tool, knowledge, connector attach', 'Evidence returns; role released'];
+  labels.forEach((t, i) => {
+    const y = 1.65 + i * 0.66;
+    s.addText(String(i + 1), { x: 0.5, y, w: 0.4, h: 0.5, fontFace: HEAD, fontSize: 22, bold: true, color: K.cyan, margin: 0, valign: 'middle' });
+    s.addText(t, { x: 1.0, y, w: 3.7, h: 0.5, fontFace: BODY, fontSize: 12.5, bold: true, color: K.white, margin: 0, valign: 'middle' });
+  });
   const b = [['No idle agents', 'Nothing runs between tasks.'], ['No stale context', 'Each role starts clean.'], ['No standing permissions', 'Access ends with the task.'], ['0 model calls', 'For deterministic checks.']];
-  b.forEach(([t, d], i) => { const x = 0.5 + i * 2.25; s.addText([{ text: t, options: { bold: true, fontSize: 12, color: K.amber, breakLine: true } }, { text: d, options: { fontSize: 10.5, color: K.soft } }], { x, y: 4.45, w: 2.15, h: 0.7, fontFace: BODY, margin: 0, valign: 'top' }); });
-  finish(s, def, '- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released\n- No idle agents; no stale context; no standing permissions\n- Specialists are logical runtime roles, not separate containers\n- 0 model calls for deterministic checks');
+  b.forEach(([t, d], i) => { const x = 0.5 + i * 2.25; s.addText([{ text: t, options: { bold: true, fontSize: 12, color: K.amber, breakLine: true } }, { text: d, options: { fontSize: 10.5, color: K.soft } }], { x, y: 4.5, w: 2.15, h: 0.7, fontFace: BODY, margin: 0, valign: 'top' }); });
+  finish(s, def, '- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released (the picture shows the dock after the release)\n- No idle agents; no stale context; no standing permissions\n- Specialists are logical runtime roles, not separate containers\n- 0 model calls for deterministic checks');
 }
 
 async function s11() {
@@ -381,19 +479,24 @@ And one rule for the whole demo: never improvise a number. Every figure has a pr
   for (let i = 0; i < rows.length; i++) { const y = 1.3 + i * 0.82; card(s, 0.5, y, 9, 0.7, { bar: K.faint }); await bubble(s, rows[i][0], 0.7, y + 0.09, 0.52, K.ink, K.cyan);
     s.addText(rows[i][1], { x: 1.4, y, w: 2.6, h: 0.72, fontFace: HEAD, fontSize: 13, bold: true, color: K.ink, margin: 0, valign: 'middle' });
     s.addText(rows[i][2], { x: 4.1, y, w: 5.3, h: 0.72, fontFace: BODY, fontSize: 11.5, color: K.text, margin: 0, valign: 'middle' }); }
-  s.addText('Live: catalyst-mission-control.azurewebsites.net/mission-control   ·   Public showcase: ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io', { x: 0.5, y: 4.78, w: 9, h: 0.3, fontFace: BODY, fontSize: 8, color: K.muted, margin: 0 });
-  finish(s, def, '- Sign-in fails: use the public showcase (fixed synthetic example, no login)\n- Shift console slow: reopen a recent shift receipt\n- Avatar or voice misbehaves: voice-only or switch provider; or go to the audit trail\n- Unsure about a number: read the provenance badge aloud\n- Live: https://catalyst-mission-control.azurewebsites.net/mission-control\n- Public showcase: https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase');
+  s.addText([
+    { text: 'Live: ', options: { bold: true, breakLine: false } },
+    { text: DEMO_HOST, options: { hyperlink: { url: DEMO_URL, tooltip: 'Open Mission Control' }, breakLine: true } },
+    { text: 'Public showcase: ', options: { bold: true, breakLine: false } },
+    { text: 'ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io', options: { hyperlink: { url: SHOWCASE_URL, tooltip: 'Open the public showcase (no login)' } } },
+  ], { x: 0.5, y: 4.6, w: 9, h: 0.5, fontFace: BODY, fontSize: 10, color: K.muted, margin: 0, valign: 'top', paraSpaceAfter: 2 });
+  finish(s, def, '- Sign-in fails: use the public showcase (fixed synthetic example, no login)\n- Shift console slow: reopen a recent shift receipt\n- Avatar or voice misbehaves: voice-only or switch provider; or go to the audit trail\n- Unsure about a number: read the provenance badge aloud\n- Live: ' + DEMO_URL + '\n- Public showcase: ' + SHOWCASE_URL);
 }
 
 // ---------------------------------------------------------------- Part 4: Q&A
 async function s19() {
-  const def = { kicker: 'Questions', title: 'Two rooms, one set of answers.', dark: true, titleSize: 34, minutes: '',
+  const def = { kicker: 'Questions', title: 'Two rooms, one set of answers.', dark: true, render: true, titleSize: 32, titleW: 4.6, titleH: 1.3, minutes: '',
     notes: `Over to you. I expect two kinds of question, from the business side and from the technical side, and the answers should be the same in both rooms: what we're claiming, what we're not, and where the boundary sits.
 The next slides are a cheat sheet. If a question gets close to a claim we can't support, such as savings, validation, regulatory acceptance, say so plainly. It's the most credible thing you can do.` };
   const s = base(def); head(s, def);
-  s.addImage({ path: ART('estate.png'), x: 5.4, y: 0.9, w: 4.3, h: 3.17 * 1.28 });
+  V.plateCover(s, await PR.plate('H4'), { x: 5.4, y: 0, w: 4.6, h: 5.2 }, 0.62, 0.5, 'scene-cockpit');
   s.addText([{ text: 'Business and risk', options: { bold: true, color: K.amber, fontSize: 22, breakLine: true } }, { text: 'Return, accountability, people, cost, regulators', options: { color: K.soft, fontSize: 14, breakLine: true } }, { text: ' ', options: { fontSize: 10, breakLine: true } },
-    { text: 'Technology and governance', options: { bold: true, color: K.cyan, fontSize: 22, breakLine: true } }, { text: 'Determinism, isolation, approvals, scale, data, observability', options: { color: K.soft, fontSize: 14 } }], { x: 0.5, y: 2.0, w: 4.7, h: 2.6, fontFace: BODY, margin: 0, valign: 'top' });
+    { text: 'Technology and governance', options: { bold: true, color: K.cyan, fontSize: 22, breakLine: true } }, { text: 'Determinism, isolation, approvals, scale, data, observability', options: { color: K.soft, fontSize: 14 } }], { x: 0.5, y: 2.3, w: 4.6, h: 2.7, fontFace: BODY, margin: 0, valign: 'top' });
   finish(s, def, '- Business and risk: return, accountability, people, cost, regulators\n- Technology and governance: determinism, isolation, approvals, scale, data, observability');
 }
 
@@ -477,34 +580,25 @@ If you only remember one pattern, it's this: agree with the limit, then say what
 }
 
 async function s26() {
-  const def = { kicker: 'Close', title: 'The follow-through,\nwithout the decision.', dark: true, foot: false, titleSize: 30, titleH: 1.3, titleW: 5.2, minutes: '',
+  const def = { kicker: 'Close', title: 'The follow-through,\nwithout the decision.', dark: true, foot: false, titleSize: 28, titleH: 1.3, titleW: 4.8, minutes: '',
     notes: `Close on the idea. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human. The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline.
 Thank you, and let's take your questions.` };
   const s = base(def); head(s, def);
   s.addText('Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.', { x: 0.5, y: 2.3, w: 4.8, h: 0.9, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
   s.addText('Questions?', { x: 0.5, y: 3.15, w: 4.8, h: 0.6, fontFace: HEAD, fontSize: 24, bold: true, color: K.amber, margin: 0 });
-  s.addImage({ path: ART('estate.png'), x: 5.4, y: 0.7, w: 4.3, h: 3.17 * 1.28 });
+  V.plateCover(s, await PR.plate('S7'), { x: 5.4, y: 0, w: 4.6, h: 5.625 }, 0.5, 0.5, 'scene-interlock');
+  cgiNote(s, K.soft, 0.5, 5.25);
   finish(s, def, '- The follow-through, without the decision.\n- Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.\n- Questions?');
 }
 
-// ---------------------------------------------------------------- Capstone: visual and screenshot slides
-const VIS = (k) => path.join(__dirname, 'art', 'visual', k + '.png');
-const CROP = (k) => path.join(__dirname, 'shots', 'crops', k + '.png');
-function pic(key, title, notes, md2) {
-  return async () => {
-    const def = { kicker: 'Visual', title, notes, foot: false, minutes: '' };
-    const s = base(def);
-    s.background = { color: 'F4F3EF' };
-    s.addImage({ path: VIS(key), x: 0, y: 0, w: 10, h: 5.625, altText: title });
-    finish(s, def, md2 || `- ${title}`);
-  };
-}
+// ---------------------------------------------------------------- Capstone: screenshot slides
 function shotImg(s, key, x, y, w, caption, o = {}) {
-  const sz = { 'portfolio-a': [1552, 520], 'portfolio-b': [1552, 555], 'flux-a': [1552, 760], 'flux-b': [1552, 725], gates: [1552, 934], approvals: [1552, 700], kanban: [1552, 586], starfield: [1552, 629], 'registry-a': [1552, 740], 'registry-b': [1552, 620], regulatory: [1029, 760], cost: [1552, 367], economics: [1552, 539], 'cost-dashboard': [1600, 900], voice: [1600, 900], did: [1600, 900], teams: [1552, 458], trends: [1552, 560] }[key];
-  const natural = w * sz[1] / sz[0];
+  const [pw, ph] = SCREENSHOTS.size(key);
+  const natural = w * ph / pw; // height at the full width, aspect preserved
   const h = Math.min(natural, o.maxH || 2.75);
   s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: h + 0.08, fill: { color: K.ink }, line: { color: K.faint, width: 0.75 }, shadow: shadow() });
-  if (natural > h + 0.01) s.addImage({ path: CROP(key), x, y, w, h, sizing: { type: 'crop', x: 0, y: 0, w, h }, altText: caption });
+  // A taller screenshot is cropped from the top: the image is placed at its natural size, the frame shows the first h inches.
+  if (natural > h + 0.01) s.addImage({ path: CROP(key), x, y, w, h: natural, sizing: { type: 'crop', x: 0, y: 0, w, h }, altText: caption });
   else s.addImage({ path: CROP(key), x, y, w, h, altText: caption });
   if (caption) s.addText(caption, { x, y: y + h + 0.08, w, h: 0.26, fontFace: BODY, fontSize: 9.5, italic: true, color: K.muted, margin: 0 });
   return h;
@@ -518,6 +612,7 @@ function shotSlide(def, shots, bullets, mdText) {
   };
 }
 
+// The four-screenshot Mission Control mosaic (real captures, old UI). Used by the take-away deck.
 async function v08() {
   const def = { kicker: 'Mission Control', title: 'Mission Control: the cockpit for a digital worker.', foot: false, minutes: '',
     notes: `[Switch to the live Mission Control here.]
@@ -527,51 +622,16 @@ The line to land: this is the cockpit for a digital worker. A person can supervi
   const s = base(def); s.background = { color: 'F4F3EF' };
   s.addText('Mission Control: the cockpit for a digital worker.', { x: 0.5, y: 0.3, w: 9, h: 0.6, fontFace: HEAD, fontSize: 22, bold: true, color: K.ink, margin: 0, valign: 'top' });
   const tiles = [['portfolio-a', 0.5, 1.05, 'Portfolio command'], ['flux-a', 5.1, 1.05, 'Flux shift console'], ['gates', 0.5, 3.2, 'Gate board'], ['kanban', 5.1, 3.2, 'Site Kanban']];
-  const dims = { 'portfolio-a': [1552, 520], 'flux-a': [1552, 760], gates: [1552, 934], kanban: [1552, 931] };
   for (const [k, x, y, cap] of tiles) {
-    const w = 4.4, hh = 1.7; const [pw, ph] = dims[k];
+    const w = 4.4, hh = 1.7; const [pw, ph] = SCREENSHOTS.size(k);
     s.addShape(pres.shapes.RECTANGLE, { x: x - 0.04, y: y - 0.04, w: w + 0.08, h: hh + 0.08, fill: { color: K.ink }, line: { color: K.faint, width: 0.75 }, shadow: shadow() });
-    // Show the top of each screenshot, cropped to the tile's aspect ratio.
-    s.addImage({ path: CROP(k), x, y, w, h: hh, sizing: { type: 'crop', x: 0, y: 0, w: w, h: hh }, altText: cap });
+    // Show the top of each screenshot: placed at its natural height for this width, cropped to the tile.
+    s.addImage({ path: CROP(k), x, y, w, h: w * ph / pw, sizing: { type: 'crop', x: 0, y: 0, w, h: hh }, altText: cap });
     s.addText(cap, { x, y: y + hh + 0.07, w, h: 0.22, fontFace: BODY, fontSize: 9.5, bold: true, color: K.faint, margin: 0 });
   }
   s.addText('Switch to the live demo.', { x: 0.5, y: 5.28, w: 4.5, h: 0.25, fontFace: 'Segoe Script', fontSize: 11, italic: true, color: K.faint, margin: 0 });
   finish(s, def, '- Real screenshots of Mission Control on synthetic data: portfolio command, Flux shift console, gate board, site Kanban.');
 }
-
-const NEW = {
-  v01: pic('v01', 'Every month is worth tens of millions.', `Good morning. I'm going to take you through one question: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
-The case is a Brussels-area pharmaceutical sponsor with 120 concurrent trials across 900 European sites. Every month shaved from a Phase III programme is worth tens of millions of euros. Keep that sentence in your head.
-What I'll show you is called Catalyst: an autonomous study supervisor that owns the follow-through on site operations, right up to the point where a human has to decide. It never makes the decision. That boundary is the whole design.`),
-  v02: pic('v02', '120 trials. 900 sites.', `Four numbers from the case set the scene. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
-Notice what kind of problem this is. Nothing here is about discovering a molecule. It's coordination: who has the delegation log, which contract is stuck, which site is behind on enrolment, which query has been open for two weeks. At 900 sites that is a lot of people holding a lot of small loose ends.
-A note on honesty: these are the case's scenario figures. The seven months is a baseline we use, not an industry statistic.`),
-  v03: pic('v03', 'The most expensive clinical people are chasing paper.', `Three symptoms, one root cause. Start-up takes seven months because activation depends on documents, delegation logs, contracts and approvals, and someone has to notice which one is missing. Recruitment misses its target in about half of trials, and the shortfall is spotted late. Monitoring follows the calendar rather than the risk.
-The root cause is the same: clinical research associates, data managers and site leads spend most of their time on follow-through. Chasing a document, a query, a visit date. Nobody has capacity to own the follow-through, so it falls between people. That is the gap Catalyst fills. None of it needs software to make a medical decision.`),
-  v04: pic('v04', 'Some clocks cannot be compressed. The work around them can.', `This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
-On the left are the statutory clocks: validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer or the application lapses in every member state concerned. No software shortens those, and we do not claim it will. The real median from submission to decision was 118 days in the first quarter of 2025.
-On the right is where the seven months really leaks: documents, contracts, queries, scheduling. The forty percent target lives entirely on the right-hand side. It is about the time we control, not the time the regulator controls.`),
-  v05: pic('v05', 'Agents own the follow-through. Humans own the decision.', `Here is the idea in one sentence, and I'll ask you to hold me to it: agents own the follow-through, humans own the decision.
-The blue flow is everything Catalyst does on its own: monitoring, drafting, preparing, checking and routing. The orange wall is the human-in-the-loop gate. Signature, submission and participant contact stop there and a human decides.
-We express it as autonomy levels. Level two recommends and site staff decide. Level three acts and escalates blockers. Level four is autonomous, and only for reversible, internal actions such as scheduling a remote review. No level signs, submits or touches a participant. Be precise about this out loud: Catalyst prepares work up to the gate.`),
-  v06: pic('v06', 'Five operations. Each with an autonomy level and a hard stop.', `Five operations, taken straight from the case. For each one, think about where it stops.
-Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.`),
-  v07: pic('v07', 'Standing agents run all day. Flux specialists exist only for the task.', `This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-On the left, standing agents: always on, idle cost, stale context carried from task to task, and standing permissions. On the right, a Flux specialist: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released.
-No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and the deterministic checks make zero model calls.`),
-  v08,
-  v09: pic('v09', 'Every shift leaves an ordered trace.', `Trust in a digital worker rests on evidence, so this shows what every shift leaves behind. Follow the chain: a signal, its scope, its source, a finding, a gate, a decision, a receipt, and at the end, audit ready.
-The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about GCP, an audit or the EU AI Act, this is the slide: the worker doesn't just do the job, she leaves the record that proves the job was done.`),
-  v10: pic('v10', 'Teams. Voice. Avatar. Same Catalyst, same gates, different human surfaces.', `[Show the Teams, voice and avatar path if you can.]
-There is one governed core, and three human surfaces: Teams, voice, and an avatar. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.`),
-  v11: pic('v11', 'The chassis is fixed. The domain is swappable.', `Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Clinical site operations is Catalyst. Finance is a digital CFO worker, which we built the same way. And the top layer is a next domain, an empty slot waiting for the next job.
-Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.`),
-  v12: pic('v12', 'Targets, not results.', `Here are the business case boundaries, drawn clearly. Three targets from the case. Site start-up from seven months to 4.2, forty percent faster, and the statutory clocks do not move. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. None is an achieved result, and the demo labels them that way.
-The only economic figure we compute is modest on purpose: illustrative preparation minutes at an assumed hourly rate, not savings, not ROI.
-The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline, so that in ninety days we argue about evidence rather than impressions.`),
-  v13: pic('v13', 'The follow-through, without the decision.', `Close on the idea. Look at the image: rows of identical site units, and a gate standing across the line of work. That is the point. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human.
-The next step is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline. Thank you, and let's take your questions.`),
-};
 
 const SD = {
   portfolio: shotSlide({ kicker: 'Mission Control · Portfolio command', title: 'Portfolio command: 120 trials, 900 sites, and a scoreboard that never shows a target as achieved.', titleSize: 22, titleH: 0.9, minutes: '',
@@ -619,26 +679,92 @@ Be straightforward with the panel about status: in this environment the panel sh
     ['Status is honest: the bridge shows "setup incomplete". No live Teams call is claimed.']),
 };
 
-(async () => {
-  const sec = (t) => md.push(`\n# ${t}\n`);
-  const LIVE = process.env.DECK === 'live';
-  if (LIVE) {
-    sec('Live visual deck');
-    for (const k of ['v01', 'v02', 'v03', 'v04', 'v05', 'v06', 'v07', 'v08', 'v09', 'v10', 'v11', 'v12', 'v13']) await NEW[k]();
-  } else {
-    sec('Take-away deck: visual slides with detail behind them');
-    const order = [NEW.v01, NEW.v02, s05, NEW.v03, s04, s06, NEW.v04, s07, NEW.v05, NEW.v06, s09, NEW.v07, s10, s11, s12, NEW.v08,
-      SD.portfolio, SD.flux, SD.gates, SD.kanban, SD.registry, SD.regulatory, SD.cost, NEW.v09, s13, NEW.v10, SD.avatar, SD.teams, NEW.v11, s23,
-      s14, NEW.v12, s15, s16];
-    for (const f of order) await f();
-    sec('Questions and backup');
-    await qaSlide({ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint)();
-    await qaSlide({ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: 'The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.' }, qa2, K.amber)();
-    await qaSlide({ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan)();
-    await s24();
-    await NEW.v13();
+// ---------------------------------------------------------------- the photoreal slides live in photoreal-slides.js
+const V = require('./photoreal-slides')({
+  get pres() { return pres; },
+  K, HEAD, BODY, FOOT, CGI_NOTE, DEMO_URL, DEMO_HOST, SCREENSHOTS,
+  base, finish, transition, film, shadow, slideInfo,
+  get kind() { return kind; },
+  get n() { return n; },
+});
+
+// ---------------------------------------------------------------- deck assembly
+const sec = (t) => md.push(`\n# ${t}\n`);
+
+async function buildLive() {
+  startDeck('live');
+  sec('Live visual deck');
+  for (const f of V.liveOrder) await f();
+}
+
+async function buildTakeaway() {
+  startDeck('takeaway');
+  sec('Take-away deck: visual slides with detail behind them');
+  // Morph pairs: opening picture -> portfolio, the dock (S1) -> the lifecycle slide (S2), controls (S5) -> components (S6).
+  const order = [() => V.work(), () => V.portfolio({ morph: true }), s05, () => V.paper(), s04, s06, () => V.clocks(), s07, () => V.idea(), () => V.ops({ plate: 'H2' }), s09,
+    () => V.flux({ plate: 'S1' }), () => s10({ morph: true }), s11, s12, () => V.controls(), () => V.components({ morph: true }), () => V.cockpit({ noA4: true }), v08,
+    SD.portfolio, SD.flux, SD.gates, SD.kanban, SD.registry, SD.regulatory, SD.cost, () => V.trace(), s13, () => V.surfaces(), SD.avatar, SD.teams, () => V.chassis(), s23,
+    s14, () => V.targets(), s15, s16];
+  for (const f of order) await f();
+  sec('Questions and backup');
+  await qaSlide({ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint)();
+  await qaSlide({ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: 'The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.' }, qa2, K.amber)();
+  await qaSlide({ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan)();
+  await s24();
+  await V.close();
+}
+
+async function buildPanel() {
+  startDeck('panel');
+  sec('Part 1: The problem and the business case (about 20 minutes)');
+  for (const f of [s01, s02, s03, s04, s05, s06, s07]) await f();
+  for (const f of [s08, s09, s10, s11, s12, s13, s14, s15, s16]) await f();
+  sec('Part 2: Live demo (15 minutes)');
+  await s17(); await s18();
+  sec('Part 3: Questions and technical backup');
+  await s19();
+  await qaSlide({ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint)();
+  await qaSlide({ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: 'The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 118 days from the ACT EU report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance.' }, qa2, K.amber)();
+  await qaSlide({ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot proves it. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan)();
+  await s23(); await s24(); await s25(); await s26();
+}
+
+const BUILDERS = { live: buildLive, takeaway: buildTakeaway, panel: buildPanel };
+const MD_INTRO = {
+  live: 'Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; screenshots are real captures of Mission Control on synthetic data. Speaker notes included.',
+  takeaway: 'Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; screenshots are real captures of Mission Control on synthetic data. Speaker notes included.',
+  panel: 'Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility. Speaker notes included.',
+};
+
+// Write the deck, then add Morph transitions and film autoplay (postprocess_pptx.py), then the Markdown copy.
+async function finalize(k, out) {
+  await pres.writeFile({ fileName: out });
+  const spec = path.join(PR.CACHE, path.basename(out) + '.post.json');
+  fs.writeFileSync(spec, JSON.stringify(post));
+  let ran = false;
+  for (const py of ['python', 'py', 'python3']) {
+    try { execFileSync(py, [path.join(__dirname, 'postprocess_pptx.py'), out, spec], { stdio: 'inherit' }); ran = true; break; } catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
-  await pres.writeFile({ fileName: OUT });
-  fs.writeFileSync(MD, `# ${LIVE ? 'Catalyst: Capstone live visual deck' : 'Catalyst: Capstone take-away deck'} (Markdown copy)\n\nGenerated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Screenshots are real captures of Mission Control on synthetic data. Speaker notes included.\n${md.join('\n')}`);
-  console.log('wrote', OUT, 'slides', n);
-})();
+  if (!ran) throw new Error('Python 3 (with lxml) is required for Morph transitions and film autoplay: postprocess_pptx.py could not run');
+  const md0 = out.replace(/\.pptx$/i, '.md');
+  fs.writeFileSync(md0, `# ${DECKS[k].mdTitle} (Markdown copy)\n\n${MD_INTRO[k]}\n${md.join('\n')}`);
+  const mb = (fs.statSync(out).size / 1048576).toFixed(1);
+  console.log(`wrote ${path.basename(out)}: ${n} slides, ${mb} MB (+ ${path.basename(md0)})`);
+}
+
+(async () => {
+  const args = process.argv.slice(2);
+  const oi = args.indexOf('--out');
+  const outArg = oi >= 0 ? args.splice(oi, 2)[1] : null;
+  let want = args.filter((a) => BUILDERS[a]);
+  const legacy = args.find((a) => /\.pptx$/i.test(a)); // older form: [out.pptx], DECK=live selects the live deck
+  if (!want.length) want = legacy || process.env.DECK ? [process.env.DECK === 'live' ? 'live' : process.env.DECK === 'panel' ? 'panel' : 'takeaway'] : ['live', 'takeaway', 'panel'];
+  if (outArg && want.length > 1) throw new Error('--out needs a single deck name');
+  for (const k of want) {
+    console.log(`building ${k} ...`);
+    await BUILDERS[k]();
+    await finalize(k, outArg || legacy || path.join(__dirname, DECKS[k].file));
+  }
+  const unused = PR.unusedAssets();
+  if (unused.length) console.log('photoreal assets not used by any deck: ' + unused.join(', '));
+})().catch((e) => { console.error(e); process.exit(1); });

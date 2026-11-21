@@ -1,6 +1,6 @@
 # Catalyst: Capstone panel deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility. Speaker notes included.
 
 # Part 1: The problem and the business case (about 20 minutes)
 
@@ -11,6 +11,8 @@ Generated with the PPTX from the same source. All sponsor data is synthetic (fic
 - Every month is worth tens of millions.
 - Catalyst: an autonomous study supervisor for clinical-trial site operations.
 - Agents own the follow-through. Humans own the decision.
+
+- Picture: `art/photoreal/H1_work_1080.png` (object `scene-work`). Alt text: Three unbranded sample vials stand behind a foil blister of capsules beside a dark tablet.
 
 **Speaker notes**
 
@@ -25,6 +27,8 @@ What I'll show you is called Catalyst. It is an autonomous study supervisor. It 
 - 20 minutes: the problem and the business case
 - 15 minutes: live demo (one site, one shift, four human decisions)
 - Remainder: questions (business and risk; technology and governance)
+
+- Decorative icons: 3 (marked decorative; the text beside them carries the meaning)
 
 **Speaker notes**
 
@@ -55,6 +59,8 @@ A note on honesty: these are the case's scenario figures. The seven months is a 
 - Monitoring follows the calendar, not the risk
 - CRAs spend most of their time chasing; nobody owns the follow-through
 
+- Decorative icons: 3 (marked decorative; the text beside them carries the meaning)
+
 **Speaker notes**
 
 Three symptoms, one root cause. Site start-up takes seven months because activation depends on dozens of documents, delegation logs, contracts and approvals, and someone has to notice which one is missing. Recruitment misses its target in about half of trials, and the shortfall is usually seen late. Monitoring is driven by the calendar rather than by risk, so visits happen when scheduled, not when a site actually needs attention.
@@ -72,8 +78,8 @@ Nobody has capacity to own the follow-through, so it falls between people. That 
 **Speaker notes**
 
 This is the number that makes a CFO lean forward. The case puts the value of each month removed from a Phase III programme at 20 to 40 million euros, earlier revenue plus recovered exclusivity. That figure is the case's own assertion, and I'm presenting it as such.
-For an independent sense of scale, Tufts CSDD estimates a day of delay costs roughly 500 to 600 thousand dollars in unrealised sales on average, and the direct cost of running a Phase III trial is on the order of 56 thousand dollars a day. Those are different measures. I'm not adding them to the case figure. They tell us the order of magnitude is credible: delay is expensive.
-Across 120 trials, even a modest improvement in start-up and recruitment reliability is worth several hundred million euros according to the case. The cost of inaction is trials extended or abandoned, and rising outsourcing cost as CRA attrition bites.
+For an independent sense of scale, Tufts CSDD estimates a day of delay costs roughly 500 to 600 thousand dollars in unrealised sales on average, and trade press citing Tufts puts the direct cost of running a Phase III trial at about 56 thousand dollars a day. Those are different measures. I'm not adding them to the case figure. They tell us the order of magnitude is credible: delay is expensive.
+The cost of inaction, in the case's words, is trials extended or abandoned, and rising outsourcing cost as CRA attrition bites.
 
 ## Slide 6: The regulator has already moved. Sponsors are now measured on speed and quality.
 
@@ -108,14 +114,15 @@ On the left are the statutory clocks. Validation within ten days, Part I and Par
 On the right is where the seven months really leaks: a missing delegation log, a contract and budget loop that stalls, ethics and site paperwork nobody chased, queries that age, recruitment signals that arrive late, visits scheduled by hand.
 The forty percent target lives entirely on the right-hand side. It's about the time we control, not the time the regulator controls.
 
-## Slide 8: Agents own the follow-through.
-Humans own the decision.
+## Slide 8: Agents own the follow-through. Humans own the decision.
 
 *The idea · ~1:00*
 
 - Agents own the follow-through. Humans own the decision.
 - L2 recommend; L3 act and escalate blockers; L4 autonomous for reversible, internal actions only
 - No level signs, submits or contacts a participant.
+
+- Picture: `art/photoreal/cutouts/gate_b_shadow.png` (object `gate-human`). Alt text: A closed glass interlock gate in a dark metal frame with an amber lamp.
 
 **Speaker notes**
 
@@ -148,15 +155,17 @@ CTIS preparation, level 3: assembles the amendment cover checklist and a challen
 
 *The engine: Flux · ~1:30*
 
-- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released
+- Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released (the picture shows the dock after the release)
 - No idle agents; no stale context; no standing permissions
 - Specialists are logical runtime roles, not separate containers
 - 0 model calls for deterministic checks
 
+- Picture: `art/photoreal/S2_release_1080.png` (object `!!scene`). Alt text: The specialist module has moved away from its contacts, exposing its docking rail.
+
 **Speaker notes**
 
 This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-Left to right. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt.
+Left to right in the lifecycle. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt. The picture shows the dock after the release: the module has moved out of its seat.
 Three benefits. No idle agents, so no idle cost. No stale context carried from one task to the next, so no drift. And no standing permissions: an agent can only touch what it was handed for the length of the task.
 Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And the deterministic checks make zero model calls, so tokens are only spent where reasoning is actually needed.
 
@@ -166,6 +175,8 @@ Be precise about the claim: these specialists are logical runtime roles, not sep
 
 - Site signals → study supervisor → Flux specialists → work board → human gate
 - Every step is an ordered checkpoint: workflow ID, site scope, source, elapsed time
+
+- Decorative icons: 5 (marked decorative; the text beside them carries the meaning)
 
 **Speaker notes**
 
@@ -293,6 +304,8 @@ Last ninety seconds: ask Catalyst by voice, who owns the next gate?
 - Live: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Public showcase: https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase
 
+- Decorative icons: 4 (marked decorative; the text beside them carries the meaning)
+
 **Speaker notes**
 
 Contingencies, so a hiccup never becomes the story.
@@ -308,6 +321,8 @@ And one rule for the whole demo: never improvise a number. Every figure has a pr
 
 - Business and risk: return, accountability, people, cost, regulators
 - Technology and governance: determinism, isolation, approvals, scale, data, observability
+
+- Picture: `art/photoreal/H4_cockpit_1080.png` (object `scene-cockpit`). Alt text: An unoccupied laboratory desk with Mission Control on the monitor, keyboard, mouse and unmarked paper.
 
 **Speaker notes**
 
@@ -408,14 +423,15 @@ Quick-fire answers for the moments when someone leans in. Each is one line you c
 Show me the savings. There are none measured yet, only targets and a modelled preparation difference. Where does seven months come from? It's the case's baseline, not an industry statistic. Can it cut CTIS time? Not the statutory part. Will regulators accept it? We have not asked, and acceptance would depend on validation and the sponsor's quality system. Is the recruitment target realistic? It's the case target; the pilot should test it against a measured baseline. Could it replace the CRA? No. It takes the chasing, and the CRA keeps the judgement.
 If you only remember one pattern, it's this: agree with the limit, then say what the pilot would do about it.
 
-## Slide 26: The follow-through,
-without the decision.
+## Slide 26: The follow-through, without the decision.
 
 *Close*
 
 - The follow-through, without the decision.
 - Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.
 - Questions?
+
+- Picture: `art/photoreal/S7_interlock_1080.png` (object `scene-interlock`). Alt text: A lit amber pilot and the vacant key slot on a closed interlock.
 
 **Speaker notes**
 
