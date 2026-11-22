@@ -225,6 +225,20 @@ function posterOf(file) {
   return fs.existsSync(out) ? 'image/png;base64,' + fs.readFileSync(out).toString('base64') : null;
 }
 
+// ---------------------------------------------------------------- scrim
+// A horizontal graphite-to-clear gradient (a PNG in the build cache) for the left edge of a full-bleed plate, so slide type stays legible
+// whatever the render does there. Stops are [position 0-1, opacity 0-1] pairs; the object is decorative.
+async function scrim(stops) {
+  const st = stops || [[0, 0.78], [0.45, 0.5], [0.8, 0.12], [1, 0]];
+  const key = crypto.createHash('sha1').update(JSON.stringify(st)).digest('hex').slice(0, 8);
+  const file = path.join(CACHE, `scrim-${key}.png`);
+  if (!fs.existsSync(file)) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">${st.map(([o, a]) => `<stop offset="${o}" stop-color="#0F1213" stop-opacity="${a}"/>`).join('')}</linearGradient></defs><rect width="1920" height="1080" fill="url(#g)"/></svg>`;
+    await sharp(Buffer.from(svg)).png().toFile(file);
+  }
+  return { file };
+}
+
 // ---------------------------------------------------------------- unused-asset report
 // Cut-outs are reported per object (both poses, plain and shadow series count as one); drafts are ignored.
 function unusedAssets() {
@@ -237,4 +251,4 @@ function unusedAssets() {
   return [...all].filter((f) => !used.has(f) && !usedFam.has(f)).sort();
 }
 
-module.exports = { ROOT, CACHE, plate, cutout, place, film, filmInfo, posterOf, lumaOf, manifestAlt, unusedAssets, tool };
+module.exports = { ROOT, CACHE, plate, cutout, place, film, filmInfo, posterOf, lumaOf, manifestAlt, scrim, unusedAssets, tool };

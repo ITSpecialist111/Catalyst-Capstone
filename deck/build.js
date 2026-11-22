@@ -22,7 +22,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const fa = require('react-icons/fa');
 const PR = require('./photoreal');
-const { actEu: A, pilot: P, text: T } = require('./facts');
+const { actEu: A, pilot: P, economics: E, text: T } = require('./facts');
 
 const DECKS = {
   live: { file: 'Catalyst-Capstone-Live-Visual.pptx', mdTitle: 'Catalyst: Capstone live visual deck' },
@@ -177,16 +177,16 @@ function finish(s, def, bodyMd) {
 
 // ---------------------------------------------------------------- Part 1: the problem
 async function s01() {
-  const def = { kicker: 'Capstone · Case Study 7', title: 'Every month is worth tens of millions.', dark: true, foot: false, minutes: '0:30',
-    notes: `Good morning. I'm going to take you through one question: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
+  const def = { kicker: 'The stakes', title: 'Every month is worth tens of millions.', dark: true, foot: false, minutes: '0:30',
+    notes: `That morning is the reason we are here, and it has a price. The question I'd like us to answer in the next twenty minutes is this: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
 The case is a Brussels-area pharmaceutical sponsor with 120 concurrent trials across 900 European sites. Every month shaved from a Phase III programme is worth tens of millions of euros. That's the sentence I'd like you to keep in your head for the next twenty minutes.
 What I'll show you is called Catalyst. It is an autonomous study supervisor. It owns the follow-through on site operations, right up to the point where a human has to decide. It never makes the decision. That boundary is the whole design.` };
   const s = base(def);
-  s.addText('CAPSTONE · CASE STUDY 7', { x: 0.6, y: 0.55, w: 5, h: 0.3, fontFace: BODY, fontSize: 11, bold: true, charSpacing: 5, color: K.cyan, margin: 0 });
+  s.addText('THE STAKES', { x: 0.6, y: 0.55, w: 5, h: 0.3, fontFace: BODY, fontSize: 11, bold: true, charSpacing: 5, color: K.cyan, margin: 0 });
   s.addText('Every month\nis worth tens\nof millions.', { x: 0.6, y: 1.05, w: 4.8, h: 1.7, fontFace: HEAD, fontSize: 38, bold: true, color: K.white, margin: 0, valign: 'top' });
-  s.addText('Euros per Phase III month: the case premise, not a result.', { x: 0.6, y: 2.98, w: 4.7, h: 0.3, fontFace: BODY, fontSize: 11, italic: true, color: K.soft, margin: 0, valign: 'top' });
-  s.addText('Catalyst: an autonomous study supervisor for clinical-trial site operations. Agents own the follow-through. Humans own the decision.', { x: 0.6, y: 3.5, w: 4.7, h: 1.0, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
-  s.addText('Belgian pharmaceutical sponsor · BE · NL · DE · ES · PL\nEU CTR · CTIS · GDPR · ICH E6(R3) · EU AI Act', { x: 0.6, y: 4.55, w: 4.7, h: 0.6, fontFace: BODY, fontSize: 11, color: K.cyan, margin: 0 });
+  s.addText('Euros per Phase III month: the case premise, not a result.', { x: 0.6, y: 2.98, w: 4.7, h: 0.3, fontFace: BODY, fontSize: 12, italic: true, color: K.soft, margin: 0, valign: 'top' });
+  s.addText('Catalyst: an autonomous study supervisor for\nclinical-trial site operations. Agents own the\nfollow-through. Humans own the decision.', { x: 0.6, y: 3.5, w: 4.7, h: 1.0, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
+  s.addText('Belgian pharmaceutical sponsor · BE · NL · DE · ES · PL\nRegulatory frame: EU CTR · CTIS · GDPR · ICH E6(R3) · EU AI Act', { x: 0.6, y: 4.55, w: 4.7, h: 0.6, fontFace: BODY, fontSize: 11, color: K.cyan, margin: 0 });
   V.plateCover(s, await PR.plate('H1'), { x: 5.55, y: 0, w: 4.45, h: 5.625 }, 0.62, 0.5, 'scene-work');
   cgiNote(s, K.soft, 0.6, 5.25);
   finish(s, def, '- Every month is worth tens of millions.\n- Euros per Phase III month: the case premise, not a result.\n- Catalyst: an autonomous study supervisor for clinical-trial site operations.\n- Agents own the follow-through. Humans own the decision.');
@@ -213,7 +213,7 @@ The rest is yours. I expect both kinds of question, business and technical, and 
 
 async function s03() {
   const def = { kicker: 'The scale of the problem', title: 'One sponsor, 120 trials, 900 sites.\nA coordination problem, not a science problem.', titleSize: 24, dark: true, minutes: '1:00',
-    notes: `Let me set the scene with four numbers from the case. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
+    notes: `Back to that Monday: it was one site. Here is how many you have. Let me set the scene with four numbers from the case. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
 Notice what kind of problem this is. Nothing here is about discovering a molecule. It's about coordination: who has the delegation log, which contract is stuck, which site is behind on enrolment, which query has been open for two weeks. At 900 sites, that is a lot of people holding a lot of small loose ends.
 A note on honesty: these are the case's scenario figures. The seven months is a baseline we use, not an industry statistic we're quoting.` };
   const s = base(def); head(s, def);
@@ -226,7 +226,7 @@ A note on honesty: these are the case's scenario figures. The seven months is a 
 async function s04() {
   const def = { kicker: 'The problem', title: 'Your most expensive clinical\npeople are chasing paper.', minutes: '1:30',
     notes: `Three symptoms, one root cause. Site start-up takes seven months because activation depends on dozens of documents, delegation logs, contracts and approvals, and someone has to notice which one is missing. Recruitment misses its target in about half of trials, and the shortfall is usually seen late. Monitoring is driven by the calendar rather than by risk, so visits happen when scheduled, not when a site actually needs attention.
-The root cause is the same in all three: clinical research associates, data managers and site leads spend most of their time on follow-through. Chasing a document. Chasing a query. Chasing a visit date.
+The root cause is the same in all three: in the case, clinical research associates spend most of their time on follow-through, and data managers and site leads are drawn into the same loops. Chasing a document. Chasing a query. Chasing a visit date.
 Nobody has capacity to own the follow-through, so it falls between people. That is the gap Catalyst fills. Notice that none of this needs a software system to make a medical decision.` };
   const s = base(def); head(s, def);
   const cols = [['FaFileAlt', 'Seven months\nto start up', 'Activation depends on documents, delegation logs, contracts and approvals. Someone must notice which one is missing, then chase it.'],
@@ -282,7 +282,7 @@ async function s07() {
     notes: `This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
 On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off. The real median to a decision, ${A.days} days in the ACT EU report for ${A.period}, is a reference point and not something we claim to move.
 On the right is where the seven months really leaks: a missing delegation log, a contract and budget loop that stalls, ethics and site paperwork nobody chased, queries that age, recruitment signals that arrive late, visits scheduled by hand.
-The forty percent target lives entirely on the right-hand side. It's about the time we control, not the time the regulator controls.` };
+The forty percent target lives entirely on the right-hand side: seven months to 4.2 is 2.8 months off the total, and all of it has to come from the controllable work. It's about the time we control, not the time the regulator controls, and whether it is achievable is what a pilot tests.` };
   const s = base(def); head(s, def);
   card(s, 0.5, 1.65, 4.4, 3.2, { bar: K.red });
   s.addText('Fixed by regulation', { x: 0.75, y: 1.8, w: 4, h: 0.4, fontFace: HEAD, fontSize: 16, bold: true, color: K.ink, margin: 0 });
@@ -413,7 +413,7 @@ async function s14() {
   const def = { kicker: 'The business case', title: 'What it is worth, and what we will not claim until a pilot measures it.', minutes: '1:30',
     notes: `Here is the business case with its boundaries drawn clearly.
 On the left, the three targets from the case. Site start-up from seven months to 4.2, forty percent faster. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. Not one is an achieved result, and the demo labels them that way.
-On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of ${P.items} site work items. Each is worth US$${P.usdPerItem.toFixed(2)} of preparation time, and we take a ${P.confidencePct} percent confidence haircut. That gives about US$${P.valuePerMonth} a month of modelled value. Against it, the modelled cost to run Catalyst is about US$${P.costPerMonth} a month, from counted usage and a rate card. That is about ${P.ratio} times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
+On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of ${P.items} site work items, a five-site proxy. Each is worth US$${P.usdPerItem.toFixed(2)} of preparation time, and we count ${P.confidencePct} percent of that, a confidence adjustment. That gives about US$${P.valuePerMonth} a month of modelled value. Against it, the modelled platform run cost is about US$${P.costPerMonth} a month, from counted usage and a rate card; it leaves out people time, validation and implementation. That is about ${P.ratio} times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
 The honest message for a CFO: the value case rests on the case's figures, and the pilot exists to turn them into measurements.` };
   const s = base(def); head(s, def);
   const targets = [['Site start-up', '7 mo', '4.2 mo', 1.0, 0.6], ['Trials meeting recruitment target', '50%', '75%', 0.5, 0.75], ['Monitoring cost index', '100', '70', 1.0, 0.7]];
@@ -429,7 +429,79 @@ The honest message for a CFO: the value case rests on the case's figures, and th
     { text: `US$${P.valuePerMonth} ÷ US$${P.costPerMonth}`, options: { fontFace: HEAD, fontSize: 18, bold: true, color: K.white, breakLine: true } }, { text: `about US$${P.valuePerMonth} a month of modelled value, about US$${P.costPerMonth} a month to run`, options: { fontSize: 11, color: K.soft, breakLine: true } },
     { text: `${P.items} site work items × US$${P.usdPerItem.toFixed(2)} × ${P.confidencePct}% confidence. Preparation time only.`, options: { fontSize: 11, color: K.soft, breakLine: true } },
     { text: 'Not savings. Not ROI. Azure billing not queried; no billed spend is claimed.', options: { fontSize: 11, bold: true, color: K.amber } }], { x: 5.5, y: 2.05, w: 3.9, h: 2.8, fontFace: BODY, margin: 0, valign: 'middle', paraSpaceAfter: 6 });
-  finish(s, def, `- Case targets (not achieved): start-up 7 → 4.2 months (-40%); trials meeting recruitment target about 50% → 75%; monitoring cost -30%\n- Modelled pilot economics (estimates, not results): ${T.economics}; basis ${T.basis}\n- Not savings; not ROI; Azure billing not queried; no billed spend is claimed`);
+  finish(s, def, `- Case targets (not achieved): start-up 7 to 4.2 months (-40%); trials meeting recruitment target about 50% to 75%; monitoring cost -30%\n- Modelled pilot economics (estimates, not results): ${T.economics}; basis ${T.basis}\n- Not savings; not ROI; Azure billing not queried; no billed spend is claimed`);
+}
+
+// The Monday story, line by line: each sentence of the opening maps to something Catalyst is designed to do and to the screen that shows it.
+async function sMap() {
+  const def = { kicker: 'Back to the opening', title: 'The Monday story, line by line.', titleH: 0.5, minutes: '1:00',
+    notes: `This slide is for the reader. It takes the opening story one line at a time and shows what Catalyst is designed to do behind each line, and which screen in the demo shows it.
+Nothing in the story is a result. It is design intent, told as a picture, and every row is something you can see on synthetic data: in the demo someone starts a shift at the Belgian site BE-01, and it produces five work items, two temporary specialists and four decisions waiting for named people, none of them decided. Each draft is a preview on a pending gate, not a finished document. The decision windows of 24, 24, 48 and 72 hours are the ones in the gate catalogue; the owners are the Site Lead, the Data Manager, the Site Clinician and the Sponsor Signatory.
+The last row is the one to remember: no signature, no submission and no participant contact, and the model cannot record an approval. A person must.` };
+  const s = base(def); head(s, def);
+  s.addText([{ text: 'Design intent, not a result. ', options: { bold: true, color: K.ink } }, { text: 'In the demo someone starts the shift, each draft is a preview on a pending gate, and nothing is signed, sent or submitted.', options: { color: K.text } }],
+    { x: 0.5, y: 1.08, w: 9, h: 0.4, fontFace: BODY, fontSize: 10.5, italic: true, margin: 0, valign: 'top' });
+  const H = (t) => ({ text: t, options: { bold: true, color: K.white, fill: { color: K.ink }, fontFace: BODY, fontSize: 10 } });
+  const C = (t, o = {}) => ({ text: t, options: { fontFace: BODY, fontSize: 9.5, color: K.text, valign: 'middle', ...o } });
+  const data = [
+    ['Nothing is on fire.', 'Each shift reads typed site signals and opens only the specialists they call for. A routine site gets one item, no specialist and nothing for a person.', 'Overview, Flux'],
+    ['A missing document was spotted.', 'Site start-up (L3) tracks regulatory and contract documents and raises a specific blocker to the Site Lead. It cannot activate a site.', 'Gates, Work'],
+    ['The briefing is already drafted.', 'Recruitment (L2) flags an aggregate shortfall and drafts a staff briefing, shown in the demo as a preview on its gate. No health records, no participant contact.', 'Gates'],
+    ['The query has its clarification ready.', 'Query resolution (L3) drafts an administrative clarification for the Data Manager, a preview on its gate in the demo. It cannot amend EDC data.', 'Gates, Work'],
+    ['The checklist is assembled.', 'CTIS preparation (L3) prepares the amendment cover checklist for the Sponsor Signatory, a pending gate in the demo. Only the Sponsor Signatory signs; nothing is transmitted.', 'Gates, Regulatory'],
+    ['One small thing was just done.', 'Risk-based monitoring (L4) places one reversible, internal remote-review task on the work board.', 'Work'],
+    ['Four decisions, each with an owner, the evidence and a clock.', 'Every gate names an owner of record and an escalation contact, lists its evidence and has a decision window (24, 24, 48 and 72 hours in the demo).', 'Gates, Overview'],
+    ['Nothing was signed or submitted.', 'Hard stops: no signature, no submission, no participant contact. The model cannot record an approval; a person must.', 'Gates, Mind'],
+  ];
+  // Short words, and the last two words of a cell, stay with what follows them: no row ends a line on "the" or leaves one word alone.
+  const glue = (t) => t.replace(/\b(a|an|the|to|of|on|in|no|or|and|by|for|its) (?=\S)/gi, '$1\u00A0').replace(/ (\S+)$/, '\u00A0$1');
+  const rows = [[H('In the story'), H('What Catalyst is designed to do'), H('Where you see it')], ...data.map(([a, b, c]) => [C(a, { bold: true }), C(glue(b)), C(c, { color: K.faint, bold: true })])];
+  s.addTable(rows, { x: 0.5, y: 1.68, w: 9, colW: [2.35, 5.35, 1.3], valign: 'middle', rowH: [0.28, ...data.map(() => 0.38)], border: { type: 'solid', pt: 0.75, color: K.line }, fill: { color: K.card }, margin: [0.02, 0.1, 0.02, 0.1] });
+  finish(s, def, '| In the story | What Catalyst is designed to do | Where you see it |\n|---|---|---|\n' + data.map(([a, b, c]) => `| ${a} | ${b} | ${c} |`).join('\n') + '\n\nDesign intent, not a result. In the demo someone starts the shift, each draft is a preview on a pending gate, and nothing is signed, sent or submitted.');
+}
+
+// Token economics in detail: three kinds of number, each with its own provenance, then the honest reading of where the money goes.
+async function sTok() {
+  const R = E.rates, M = E.mix, cap = (t) => t[0].toUpperCase() + t.slice(1);
+  const def = { kicker: 'The economics · tokens', title: 'Where the tokens go, and the modelled cost.', titleH: 0.5, minutes: '1:30',
+    notes: `This is the detail behind the economics slide, with each number's provenance in its own column.
+On the left, the zero. A Flux shift makes zero model calls and uses zero tokens, by construction: the coordination is deterministic code and Flux has no model client, so its ledger records zero on every shift receipt. The Cost screen reads that ledger, which is why it shows the Measured badge; it is not an Azure meter. In the middle, the rate card the model multiplies counts by. These are assumptions, not Azure's prices, and the turn price is per model turn, not per token. On the right, what the model produces: about US$${E.weekly.toFixed(0)} a week, about US$${P.costPerMonth} a month of modelled platform run cost, and where it goes. It leaves out people time, validation and implementation.
+Read the unit economics as a CFO would. ${T.unit[0].toUpperCase() + T.unit.slice(1)}. On modelled run cost alone, Catalyst breaks even at ${T.breakEven}. ${T.proxy}
+The dark box at the bottom is the honest part. Where it goes: ${T.readiness}. So the claim is not that waiting is free; it is that the work costs almost nothing and any saving would come from fewer idle hours. ${T.scaleToZero} What it leaves out: people time, validation and implementation. What it is not: a bill.
+None of this is a bill. The Cost screen says Azure billing was not queried. If someone asks where these shares sit on the Cost screen, the four baselines map to its categories Model inference (chat and Voice Live), Avatar and Speech, Compute and hosting, and Storage and observability; read the live shares there, because they move with what has been run.` };
+  const s = base(def); head(s, def);
+  const cols = [{ x: 0.5, w: 2.75, tag: 'BY CONSTRUCTION · LEDGER', color: K.green }, { x: 3.4, w: 2.5, tag: 'ASSUMED · RATE CARD', color: K.faint }, { x: 6.05, w: 3.45, tag: 'ESTIMATED · MODELLED RUN COST', color: K.amber }];
+  const y = 1.25, h = 2.55;
+  cols.forEach((c) => { card(s, c.x, y, c.w, h, { bar: c.color }); s.addText(c.tag, { x: c.x + 0.22, y: y + 0.1, w: c.w - 0.3, h: 0.22, fontFace: BODY, fontSize: 9, bold: true, charSpacing: 1.5, color: K.faint, margin: 0 }); });
+  const body = (text, o = {}) => ({ text, options: { fontFace: BODY, fontSize: 9.5, color: K.text, breakLine: true, paraSpaceAfter: 3, ...o } });
+  const NB = '\u00A0';
+  s.addText([
+    { text: '0', options: { fontFace: BODY, fontSize: 34, bold: true, color: K.ink, breakLine: true } },
+    body('model calls, tokens and inference spend in a Flux shift: it has no model client, and its ledger records zero.', { bold: true }),
+    body(`BE-01 pressure shift: 5${NB}work items, 2${NB}temporary specialists, 4${NB}human${NB}decisions.`),
+    body('Deterministic code costs no tokens and cannot hallucinate a route.', { breakLine: false }),
+  ], { x: 0.72, y: y + 0.36, w: 2.3, h: h - 0.42, fontFace: BODY, margin: 0, valign: 'top' });
+  const rate = (a, b) => [{ text: a, options: { fontFace: BODY, fontSize: 9.5, color: K.text, breakLine: false } }, { text: b, options: { fontFace: BODY, fontSize: 9.5, bold: true, color: K.ink, breakLine: true, paraSpaceAfter: 5 } }];
+  s.addText([
+    ...rate('Model turn: ', `US$${R.turn}`), ...rate('Tool call: ', `US$${R.tool}`), ...rate('Hosted-agent readiness: ', `US$${R.hostedBaselineDaily.toFixed(2)}/day`),
+    ...rate('Avatar readiness: ', `US$${R.avatarDaily.toFixed(2)}/day`), ...rate('Compute and hosting: ', `US$${R.computeDaily.toFixed(2)}/day`), ...rate('Storage and telemetry: ', `US$${R.storageDaily.toFixed(2)}/day`),
+    { text: 'A price per model turn, not per token. Rates are assumptions in the model, not Azure prices.', options: { fontFace: BODY, fontSize: 9, italic: true, color: K.muted } },
+  ], { x: 3.62, y: y + 0.4, w: 2.2, h: h - 0.46, fontFace: BODY, margin: 0, valign: 'top' });
+  s.addText([
+    { text: `≈US$${P.costPerMonth}`, options: { fontFace: HEAD, fontSize: 28, bold: true, color: K.ink, breakLine: false } }, { text: ' a month', options: { fontFace: BODY, fontSize: 11, color: K.muted, breakLine: true } },
+    body(`Platform run cost, US$${E.weekly} a week: hosted-agent readiness ${M.inference}%, compute and hosting ${M.compute}%, avatar readiness ${M.avatar}%, storage and telemetry ${M.storage}%, Flux shifts 0%.`),
+    body(`${cap(T.unit)}.`),
+    body(`Run-cost break-even: ${T.breakEven}.`, { breakLine: false }),
+  ], { x: 6.27, y: y + 0.36, w: 3.1, h: h - 0.42, fontFace: BODY, margin: 0, valign: 'top' });
+  const honest = [
+    ['Where it goes. ', `${cap(T.readiness)}, so any saving would come from fewer idle hours. Scale-to-zero workers are the intended production pattern: design intent, not built or measured here.`],
+    ['What it leaves out. ', `People time, validation and implementation. ${T.proxy}`],
+    ['What it is not. ', 'A bill. Modelled, not billed: Azure billing was not queried.'],
+  ];
+  card(s, 0.5, 3.98, 9, 1.08, { fill: K.ink, line: K.ink, noShadow: true });
+  s.addText(honest.flatMap(([lead, text], i) => [{ text: lead, options: { bold: true, color: K.amber } }, { text, options: { color: K.soft, breakLine: i < honest.length - 1 } }]),
+    { x: 0.7, y: 4.0, w: 8.6, h: 1.04, fontFace: BODY, fontSize: 9.5, margin: 0, valign: 'middle', paraSpaceAfter: 3 });
+  finish(s, def, `| By construction: the Flux ledger | Assumed: the rate card | Estimated: the model |\n|---|---|---|\n| 0 model calls, 0 tokens, US$0 inference in a shift: Flux has no model client and its ledger records zero (BE-01 pressure shift: 5 work items, 2 temporary specialists, 4 human decisions) | Model turn US$${R.turn} (a price per model turn, not per token); tool call US$${R.tool}; hosted-agent readiness US$${R.hostedBaselineDaily.toFixed(2)} a day; avatar readiness US$${R.avatarDaily.toFixed(2)} a day; compute and hosting US$${R.computeDaily.toFixed(2)} a day; storage and telemetry US$${R.storageDaily.toFixed(2)} a day | About US$${P.costPerMonth} a month of platform run cost (US$${E.weekly} a week): hosted-agent readiness ${M.inference}%, compute and hosting ${M.compute}%, avatar readiness ${M.avatar}%, storage and telemetry ${M.storage}%, Flux shifts 0%; ${T.unit}; run-cost break-even ${T.breakEven} |\n\n${honest.map(([lead, text]) => `**${lead.trim()}** ${text}`).join('\n\n')}`);
 }
 
 async function s15() {
@@ -543,7 +615,7 @@ const qa1 = [['What is the return?', `Targets, not results: start-up 7 to 4.2 mo
   ['What does it do to our CRAs?', 'It is designed to take the chasing, not the judgement, and could free time for risk-based work. Whether that happens, and whether it means redeployment, is something the pilot should test, not something we assert.'],
   ['How fast can we start?', 'A 90-day shadow pilot: read-only, two studies, five sites, no change to validated systems. The first deliverable is an agreed baseline.']];
 const qa2 = [['Does it shorten CTIS approval?', `No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was ${A.days} days in the ${A.period} ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.`],
-  ['What does it cost to run?', `Modelled at about US$${P.costPerMonth} a month for the pilot (counted usage × a rate card, labelled Estimated). Flux shifts make zero model calls. Azure billing is not queried: nothing is billed or claimed.`],
+  ['What does it cost to run?', `Modelled at about US$${P.costPerMonth} a month of platform run cost for the pilot (counted usage × a rate card, labelled Estimated; people time, validation and implementation are not in it). Flux shifts make zero model calls. Azure billing is not queried: these are modelled figures, not a bill, and no actual spend is claimed.`],
   ['Is the EU AI Act a problem?', 'It needs a formal classification per use case. Design stance: a human decides, transparency where participants are touched, no profiling of participants. AI literacy has applied since Feb 2025; Annex III obligations are now 2 Dec 2027.'],
   ['Is it GxP-validated?', 'No. This is a reference implementation on synthetic data. Validation belongs to the pilot-to-production path.'],
   ['Where does the data live?', 'The demo uses synthetic data only. In production: the sponsor tenant and an EU region. Catalyst needs no health records (recruitment uses aggregate signals); any study data stays under ethics-committee approvals, with blinded data kept separate.'],
@@ -559,7 +631,7 @@ const qa3 = [['Is this an LLM agent?', 'The shift is a deterministic runtime: ty
 const QA_DEFS = [
   [{ kicker: 'Business and risk (1 of 2)', title: 'Questions from the executive side.', minutes: '', notes: 'Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.' }, qa1, K.faint],
   [{ kicker: 'Business and risk (2 of 2)', title: 'Regulation, cost and data.', minutes: '', notes: `The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of ${A.days} days from the ACT EU report for ${A.period}, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$${P.costPerMonth} a month, and say it is an estimate: Azure billing is not queried.\n[${T.currencyCheck}]` }, qa2, K.amber],
-  [{ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan],
+  [{ kicker: 'Technology and governance', title: 'Questions from the technical side.', minutes: '', notes: 'Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the intended design scales to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.' }, qa3, K.cyan],
 ];
 
 async function s23(o = {}) {
@@ -616,14 +688,15 @@ If you only remember one pattern, it's this: agree with the limit, then say what
 
 async function s26() {
   const def = { kicker: 'Close', title: 'The follow-through,\nwithout the decision.', dark: true, foot: false, titleSize: 28, titleH: 1.3, titleW: 4.8, minutes: '',
-    notes: `Close on the idea. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human. The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline.
+    notes: `Close on the idea, and on the morning we started with: Monday, six o'clock, and only the decisions left. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human. The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline.
 Thank you, and let's take your questions.` };
   const s = base(def); head(s, def);
-  s.addText('Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.', { x: 0.5, y: 2.3, w: 4.8, h: 0.9, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
-  s.addText('Questions?', { x: 0.5, y: 3.15, w: 4.8, h: 0.6, fontFace: HEAD, fontSize: 24, bold: true, color: K.amber, margin: 0 });
+  s.addText('Only the decisions are left.', { x: 0.5, y: 2.0, w: 4.8, h: 0.3, fontFace: BODY, fontSize: 13, bold: true, color: K.cyan, margin: 0 });
+  s.addText('Next step: a 90-day shadow pilot,\nnamed gate owners, an agreed baseline.', { x: 0.5, y: 2.55, w: 4.8, h: 0.9, fontFace: BODY, fontSize: 15, color: K.soft, margin: 0, valign: 'top' });
+  s.addText('Questions?', { x: 0.5, y: 3.5, w: 4.8, h: 0.6, fontFace: HEAD, fontSize: 24, bold: true, color: K.amber, margin: 0 });
   V.plateCover(s, await PR.plate('S7'), { x: 5.4, y: 0, w: 4.6, h: 5.625 }, 0.5, 0.5, 'scene-interlock');
   cgiNote(s, K.soft, 0.5, 5.25);
-  finish(s, def, '- The follow-through, without the decision.\n- Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.\n- Questions?');
+  finish(s, def, '- The follow-through, without the decision.\n- Only the decisions are left.\n- Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.\n- Questions?');
 }
 
 // ---------------------------------------------------------------- Capstone: screenshot slides (redesigned Mission Control)
@@ -726,7 +799,7 @@ Read the banner at the top of the Cost screen aloud: Azure billing was not queri
     const capBreakdown = 'Cost breakdown, per week (about US$56): hatched bars are modelled.';
     shotImg(s, 'impact-orbs', 0.5, 2.28, 4.35, capOrbs, { maxH: 2.55 });
     shotImg(s, 'cost-breakdown', 5.15, 2.28, 4.35, capBreakdown, { maxH: 2.55 });
-    finish(s, def, `- Modelled estimates, rounded (all Estimated): about US$${P.valuePerMonth} of modelled value a month; about US$${P.costPerMonth} of modelled cost to run a month; about ${P.ratio}x; ${P.confidencePct}% confidence applied; basis ${T.basis}\n- Azure billing is not queried: nothing is billed, saved or achieved\n- Screenshot: ${capOrbs}\n- Screenshot: ${capBreakdown}`);
+    finish(s, def, `- Modelled estimates, rounded (all Estimated): about US$${P.valuePerMonth} of modelled value a month; about US$${P.costPerMonth} of modelled cost to run a month; about ${P.ratio}x; ${P.confidencePct}% confidence applied; basis ${T.basis}\n- Azure billing is not queried: these are modelled figures, not a bill; nothing is saved or achieved\n- Screenshot: ${capOrbs}\n- Screenshot: ${capBreakdown}`);
   },
   voice: shotSlide({ kicker: 'Mission Control · Voice and Mind', title: 'Voice and Mind: tool calls are listed in the rail and kept in the flight recorder.', titleSize: 22, titleH: 0.9, minutes: '',
     notes: `Two screens, one idea: you can see what Catalyst is doing. On the left, Voice: an avatar tile that opens only on a click, beside the rail of tool calls. Every call is listed with its connector and whether it was simulated or in-process; the same Flux read can be tagged simulated in Flux and in-process here, and both mean the connector runs inside the app on synthetic data. In this capture no voice session is running, so the rail has been switched to All sources to show calls: by default it lists only calls from voice, and stays empty until someone talks. The tile says Voice Live is not configured: this local build has no Azure voice endpoint and no speech avatar, so there is no talking face. That is the honest state, and we do not claim a live avatar session here. The presenter is a synthetic, AI-generated avatar of a fictional role, not a real person. It can be the Azure speech avatar or the D-ID humanoid: same prompts, same tools, same gates.
@@ -770,23 +843,29 @@ async function buildLive() {
 async function buildTakeaway() {
   startDeck('takeaway');
   sec('Take-away deck: visual slides with detail behind them');
-  // Morph pairs: opening picture -> portfolio, the dock (S1) -> the lifecycle slide (S2), controls (S5) -> components (S6).
-  const order = [() => V.work(), () => V.portfolio({ morph: true }), s05, () => V.paper(), s04, s06, () => V.clocks(), s07, () => V.idea(), () => V.ops({ plate: 'H2' }), s09,
-    () => V.flux({ plate: 'S1' }), () => s10({ morph: true }), s11, s12, () => V.controls(), () => V.components({ morph: true }), () => V.cockpit({ noA4: true }), v08,
-    SD.overview, SD.flux, SD.gates, SD.work, SD.operations, SD.regulatory, SD.cost, () => V.trace(), s13, () => V.surfaces({ takeaway: true }), SD.voice, SD.teams, () => V.chassis(), () => s23({ takeaway: true }),
-    s14, () => V.targets(), s15, () => s16({ takeaway: true })];
+  // The reading order follows the talk: the Monday story, the problem and the stats, the idea and the efficiencies, the engine and the token economics,
+  // then the demo screens and the close. Morph pairs: the Monday phone (hook -> today), tubes -> vials (portfolio -> work), the dock (flux -> s10),
+  // controls -> components.
+  const order = [() => V.hook(), () => V.today({ morph: true }),
+    () => V.portfolio(), () => V.work({ morph: true }), s05, () => V.paper(), s04, s06, () => V.clocks(), s07, () => V.idea(),
+    () => V.targets(), s14,
+    () => V.ops({ plate: 'H2' }), s09,
+    () => V.flux({ plate: 'S1' }), () => s10({ morph: true }), () => V.tokens(), sTok, s11, s12,
+    () => V.controls(), () => V.components({ morph: true }), () => V.cockpit({ noA4: true }), v08,
+    SD.overview, SD.flux, SD.gates, SD.work, SD.operations, SD.regulatory, SD.cost, () => V.trace(), s13, () => V.surfaces({ takeaway: true }), SD.voice, SD.teams, sMap, () => V.chassis(), () => s23({ takeaway: true }),
+    s15, () => s16({ takeaway: true })];
   for (const f of order) await f();
   sec('Questions and backup');
   for (const [d, q, c] of QA_DEFS) await qaSlide(d, q, c)();
   await s24({ takeaway: true });
-  await V.close();
+  await V.close({ plate: 'S7' });
 }
 
 async function buildPanel() {
   startDeck('panel');
   sec('Part 1: The problem and the business case (about 20 minutes)');
-  for (const f of [s01, s02, s03, s04, s05, s06, s07]) await f();
-  for (const f of [s08, s09, s10, s11, s12, s13, s14, s15, s16]) await f();
+  for (const f of [() => V.hook(), () => V.today({ morph: true }), s01, s02, s03, s04, s05, s06, s07]) await f();
+  for (const f of [s08, s09, s10, sTok, s11, s12, s13, s14, s15, s16]) await f();
   sec('Part 2: Live demo (15 minutes)');
   await s17(); await s18();
   sec('Part 3: Questions and technical backup');
@@ -796,12 +875,13 @@ async function buildPanel() {
 }
 
 const BUILDERS = { live: buildLive, takeaway: buildTakeaway, panel: buildPanel };
+const STORY_NOTE = 'The opening Monday-morning story is an illustrative scene of design intent, not a result.';
 const MD_INTRO = {
-  live: 'Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Speaker notes included.',
+  live: `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Speaker notes included.`,
   get takeaway() {
-    return `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Screenshots are real captures of the redesigned Mission Control (Catalyst Deck build ${SCREENSHOTS.build()}, local server, synthetic data); the people shown are fictional and their portraits are AI-generated illustrations. Speaker notes included.`;
+    return `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Screenshots are real captures of the redesigned Mission Control (Catalyst Deck build ${SCREENSHOTS.build()}, local server, synthetic data); the people shown are fictional and their portraits are AI-generated illustrations. Speaker notes included.`;
   },
-  panel: 'Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.',
+  panel: `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.`,
 };
 
 // Write the deck, then add Morph transitions and film autoplay (postprocess_pptx.py), then the Markdown copy.

@@ -1,12 +1,61 @@
 # Catalyst: Capstone panel deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.
 
 # Part 1: The problem and the business case (about 20 minutes)
 
-## Slide 1: Every month is worth tens of millions.
+## Slide 1: Imagine Monday, 06:00.
 
-*Capstone · Case Study 7 · ~0:30*
+*Capstone · Case Study 7*
+
+- Imagine Monday, 06:00.
+- Nothing is on fire.
+- Four decisions are waiting, each with an owner, the evidence and a clock.
+- Only the decisions are left.
+- An illustrative scene: the design intent, not a result.
+
+- Picture: `art/photoreal/P1_monday_calm_1080.png` (object `!!scene`). Alt text: A phone lies on a timber bedside table in the first light of Monday morning. Its lock screen shows 06:00 and one notification: four decisions are waiting, with four amber lamps. Illustrative CGI render.
+- Decorative icons: 1 (marked decorative; the text beside them carries the meaning)
+
+**Speaker notes**
+
+[Start here, before any technology. Let the picture sit for three seconds, then speak slowly. If the film is playing, it wakes the phone at 06:00, brings in the notification and lights four amber lamps in turn; let it finish.]
+Before I show you a single slide about technology, I want you to picture a morning.
+It's Monday. Six o'clock. You reach for your phone, the way you have every Monday for years, and you brace, because you know what a weekend does to a clinical site: a document that never arrived, a query that went stale, an enrolment number that slipped.
+And this morning there is nothing on fire.
+Not because nothing happened. Take one site, in Belgium. A document the site was missing was spotted overnight, not discovered on Wednesday. Enrolment was drifting behind plan, and the briefing for the clinician is already drafted. A data query that would have sat open for two weeks has its clarification ready. An amendment has its cover checklist assembled, waiting for the sponsor's signature. And one small, reversible thing, a remote monitoring review, was simply put on the work board.
+What is on your screen is four decisions. Four. Each one names the person who owns it. Each one has the evidence attached. Each one has a clock. Nothing was signed. Nothing was submitted. No participant was contacted. Everything that could be prepared is prepared, and the things that need a human are waiting for a human.
+You make the four decisions before your coffee has cooled. And you realise you can't remember the last time Monday felt like that.
+[Pause.]
+That is the morning this project is designed to give back. Everything I'm about to show you, the problem, the numbers, the engine and the live demo, is in service of that one picture.
+[Say this plainly: it is a story about design intent, not a result. In the demo, on synthetic data, someone presses Start shift for one site, and you see four pending decisions, each with a named owner of record, a clock and its evidence, and none of them decided. The drafts are previews on the gate cards, and running a shift overnight on a schedule is the intended mode, not something the demo does by itself.]
+[Short version, about thirty seconds: "Imagine it's Monday, six o'clock. Instead of bracing for what the weekend did to a site, your phone says four decisions are waiting. Each has an owner, the evidence and a clock. Everything else is already followed up, and nothing was signed or submitted for you. That's the morning we're building."]
+[The picture is an illustrative CGI render on synthetic data, not a photograph.]
+
+## Slide 2: Today, everything is left to you.
+
+*The Monday you have*
+
+- Today, everything is left to you.
+- The missing delegation log. The query open for two weeks. The enrolment gap, spotted late. The checklist nobody has assembled.
+- That was one site. You have nine hundred.
+- An illustrative scene: the same phone and light as the previous slide, not a measurement.
+
+- Picture: `art/photoreal/P2_monday_today_1080.png` (object `!!scene`). Alt text: The same phone in the same light; its lock screen is crowded with notifications from mail, study systems and chat, all outstanding. Illustrative CGI render.
+- Decorative icons: 1 (marked decorative; the text beside them carries the meaning)
+- Transition into this slide: Morph (by object, 1800 ms)
+
+**Speaker notes**
+
+[Transition: PowerPoint Morph. The same phone in the same light: only the screen changes. Morph dissolves the raster; it is not a 3D change.]
+That was the Monday you want. This is the Monday you have today, in the case. Same time, same phone, same person, but now the notifications come from several sites, because that is what a portfolio sends you.
+Every one of those loose ends was in the first picture too: the delegation log, the query, the enrolment gap, the checklist. The difference is not how much work there was. It is who did the follow-through. In the case, the people doing it are highly trained clinical staff, and they are chasing paper: an email here, a chat message there, a status in one system that disagrees with another. Each loose end is small, and each one belongs to someone who is also busy.
+And that was one site. You have nine hundred.
+[Let that line land, then move on.]
+
+## Slide 3: Every month is worth tens of millions.
+
+*The stakes · ~0:30*
 
 - Every month is worth tens of millions.
 - Euros per Phase III month: the case premise, not a result.
@@ -17,11 +66,11 @@ Generated with the PPTX from the same source. All sponsor data is synthetic (fic
 
 **Speaker notes**
 
-Good morning. I'm going to take you through one question: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
+That morning is the reason we are here, and it has a price. The question I'd like us to answer in the next twenty minutes is this: what would it be worth if the people running our clinical trials stopped spending their days chasing paper, and what would we need to trust before we let software help?
 The case is a Brussels-area pharmaceutical sponsor with 120 concurrent trials across 900 European sites. Every month shaved from a Phase III programme is worth tens of millions of euros. That's the sentence I'd like you to keep in your head for the next twenty minutes.
 What I'll show you is called Catalyst. It is an autonomous study supervisor. It owns the follow-through on site operations, right up to the point where a human has to decide. It never makes the decision. That boundary is the whole design.
 
-## Slide 2: Twenty minutes to decide, fifteen to see it, then your questions.
+## Slide 4: Twenty minutes to decide, fifteen to see it, then your questions.
 
 *Today · ~0:30*
 
@@ -37,7 +86,7 @@ Here's how we'll use the time. The first twenty minutes are the business convers
 Then fifteen minutes of live demo. One site, one shift, four human decisions. Every number on screen carries a provenance badge that says whether it is Synthetic, Estimated, Measured, a Target or Sourced. If a number doesn't have a badge, ask me.
 The rest is yours. I expect both kinds of question, business and technical, and the last section of the deck is a cheat sheet for exactly that.
 
-## Slide 3: One sponsor, 120 trials, 900 sites. A coordination problem, not a science problem.
+## Slide 5: One sponsor, 120 trials, 900 sites. A coordination problem, not a science problem.
 
 *The scale of the problem · ~1:00*
 
@@ -47,11 +96,11 @@ The rest is yours. I expect both kinds of question, business and technical, and 
 
 **Speaker notes**
 
-Let me set the scene with four numbers from the case. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
+Back to that Monday: it was one site. Here is how many you have. Let me set the scene with four numbers from the case. A Brussels-area sponsor with 120 trials running at the same time, across 900 sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up takes seven months on average.
 Notice what kind of problem this is. Nothing here is about discovering a molecule. It's about coordination: who has the delegation log, which contract is stuck, which site is behind on enrolment, which query has been open for two weeks. At 900 sites, that is a lot of people holding a lot of small loose ends.
 A note on honesty: these are the case's scenario figures. The seven months is a baseline we use, not an industry statistic we're quoting.
 
-## Slide 4: Your most expensive clinical people are chasing paper.
+## Slide 6: Your most expensive clinical people are chasing paper.
 
 *The problem · ~1:30*
 
@@ -65,10 +114,10 @@ A note on honesty: these are the case's scenario figures. The seven months is a 
 **Speaker notes**
 
 Three symptoms, one root cause. Site start-up takes seven months because activation depends on dozens of documents, delegation logs, contracts and approvals, and someone has to notice which one is missing. Recruitment misses its target in about half of trials, and the shortfall is usually seen late. Monitoring is driven by the calendar rather than by risk, so visits happen when scheduled, not when a site actually needs attention.
-The root cause is the same in all three: clinical research associates, data managers and site leads spend most of their time on follow-through. Chasing a document. Chasing a query. Chasing a visit date.
+The root cause is the same in all three: in the case, clinical research associates spend most of their time on follow-through, and data managers and site leads are drawn into the same loops. Chasing a document. Chasing a query. Chasing a visit date.
 Nobody has capacity to own the follow-through, so it falls between people. That is the gap Catalyst fills. Notice that none of this needs a software system to make a medical decision.
 
-## Slide 5: A month shaved from a Phase III programme is worth tens of millions.
+## Slide 7: A month shaved from a Phase III programme is worth tens of millions.
 
 *Why it matters · ~1:30*
 
@@ -82,7 +131,7 @@ This is the number that makes a CFO lean forward. The case puts the value of eac
 For an independent sense of scale, Tufts CSDD estimates a day of delay costs roughly 500 to 600 thousand dollars in unrealised sales on average, and trade press citing Tufts puts the direct cost of running a Phase III trial at about 56 thousand dollars a day. Those are different measures. I'm not adding them to the case figure. They tell us the order of magnitude is credible: delay is expensive.
 The cost of inaction, in the case's words, is trials extended or abandoned, and rising outsourcing cost as CRA attrition bites.
 
-## Slide 6: The regulator has already moved. Sponsors are now measured on speed and quality.
+## Slide 8: The regulator has already moved. Sponsors are now measured on speed and quality.
 
 *Why now · ~1:30*
 
@@ -101,7 +150,7 @@ Then ICH E6(R3) came into force in the EU on 23 July 2025. It asks for risk-base
 The EU AI Act adds a layer: AI literacy obligations have applied since February 2025, and the high-risk obligations were pushed to December 2027 by the omnibus. So the window to build trust in how AI is used in trials is now, before the deadlines bite.
 [Source for the median: ACT EU, Monitoring the European clinical trials environment, July to September 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/1271bfdd-8830-479c-8e3a-2ada45477c30_en?filename=ACT%20EU%20KPI%20Report_September_2026.pdf). Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
-## Slide 7: Some clocks cannot be compressed. The work around them can.
+## Slide 9: Some clocks cannot be compressed. The work around them can.
 
 *The honest nuance · ~1:30*
 
@@ -114,9 +163,9 @@ The EU AI Act adds a layer: AI literacy obligations have applied since February 
 This is the slide I'd most like a regulatory colleague to challenge, because it's where an over-promise would live.
 On the left are the statutory clocks. Validation within ten days, Part I and Part II assessments within 45 days each, and a request for information gives the sponsor twelve days to answer, otherwise the application lapses in every member state concerned. No software shortens those, and we do not claim it will. In fact, a lapsed application is exactly why a submission agent must stop at a human sign-off. The real median to a decision, 101 days in the ACT EU report for July to September 2026, is a reference point and not something we claim to move.
 On the right is where the seven months really leaks: a missing delegation log, a contract and budget loop that stalls, ethics and site paperwork nobody chased, queries that age, recruitment signals that arrive late, visits scheduled by hand.
-The forty percent target lives entirely on the right-hand side. It's about the time we control, not the time the regulator controls.
+The forty percent target lives entirely on the right-hand side: seven months to 4.2 is 2.8 months off the total, and all of it has to come from the controllable work. It's about the time we control, not the time the regulator controls, and whether it is achievable is what a pilot tests.
 
-## Slide 8: Agents own the follow-through. Humans own the decision.
+## Slide 10: Agents own the follow-through. Humans own the decision.
 
 *The idea · ~1:00*
 
@@ -132,7 +181,7 @@ Here's the idea in one sentence, and I'll ask you to hold me to it: agents own t
 Catalyst notices, assembles the evidence, drafts, schedules reversible internal work, and routes to the named person. It stops at every point where judgement, accountability or the law requires a human.
 We express that as autonomy levels. Level 2 means recommend: the agent proposes and site staff decide. Level 3 means act, but escalate blockers. Level 4 means autonomous, which we only allow for reversible, internal actions such as scheduling a remote review. Notice there is no level where the agent signs, submits, or touches a participant.
 
-## Slide 9: Five operations, each with an explicit autonomy level and a hard stop.
+## Slide 11: Five operations, each with an explicit autonomy level and a hard stop.
 
 *What Catalyst does · ~1:30*
 
@@ -153,7 +202,7 @@ Risk-based monitoring, level 4: turns an operational risk flag into a reversible
 Query resolution, level 3: routes a draft clarification with its source to the data manager. It cannot amend data in the EDC.
 CTIS preparation, level 3: assembles the amendment cover checklist and a challenge for the sponsor to review. Only the sponsor signatory can sign, and nothing is transmitted.
 
-## Slide 10: Specialists exist only for the task: spun up, scoped, then released.
+## Slide 12: Specialists exist only for the task: spun up, scoped, then released.
 
 *The engine: Flux · ~1:30*
 
@@ -171,7 +220,29 @@ Top to bottom in the lifecycle. First, an empty dock, nothing running. Second, a
 Three benefits. No idle agents, so no idle cost. No stale context carried from one task to the next, so no drift. And no standing permissions: an agent can only touch what it was handed for the length of the task.
 Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And Flux makes zero model calls, because it is deterministic; tokens are only spent in the separate chat and voice channels, where reasoning is actually needed.
 
-## Slide 11: Every shift is a traceable chain from signal to human decision.
+## Slide 13: Where the tokens go, and the modelled cost.
+
+*The economics · tokens · ~1:30*
+
+| By construction: the Flux ledger | Assumed: the rate card | Estimated: the model |
+|---|---|---|
+| 0 model calls, 0 tokens, US$0 inference in a shift: Flux has no model client and its ledger records zero (BE-01 pressure shift: 5 work items, 2 temporary specialists, 4 human decisions) | Model turn US$0.025 (a price per model turn, not per token); tool call US$0.003; hosted-agent readiness US$4.75 a day; avatar readiness US$1.20 a day; compute and hosting US$1.75 a day; storage and telemetry US$0.35 a day | About US$244 a month of platform run cost (US$56.35 a week): hosted-agent readiness 59%, compute and hosting 22%, avatar readiness 15%, storage and telemetry 4%, Flux shifts 0%; about US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment); run-cost break-even about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it |
+
+**Where it goes.** 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work, so any saving would come from fewer idle hours. Scale-to-zero workers are the intended production pattern: design intent, not built or measured here.
+
+**What it leaves out.** People time, validation and implementation. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes.
+
+**What it is not.** A bill. Modelled, not billed: Azure billing was not queried.
+
+**Speaker notes**
+
+This is the detail behind the economics slide, with each number's provenance in its own column.
+On the left, the zero. A Flux shift makes zero model calls and uses zero tokens, by construction: the coordination is deterministic code and Flux has no model client, so its ledger records zero on every shift receipt. The Cost screen reads that ledger, which is why it shows the Measured badge; it is not an Azure meter. In the middle, the rate card the model multiplies counts by. These are assumptions, not Azure's prices, and the turn price is per model turn, not per token. On the right, what the model produces: about US$56 a week, about US$244 a month of modelled platform run cost, and where it goes. It leaves out people time, validation and implementation.
+Read the unit economics as a CFO would. About US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment). On modelled run cost alone, Catalyst breaks even at about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes.
+The dark box at the bottom is the honest part. Where it goes: 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work. So the claim is not that waiting is free; it is that the work costs almost nothing and any saving would come from fewer idle hours. The intended production pattern is queue-driven workers that scale to zero (Container Apps jobs with KEDA); that is design intent, not built or measured here. What it leaves out: people time, validation and implementation. What it is not: a bill.
+None of this is a bill. The Cost screen says Azure billing was not queried. If someone asks where these shares sit on the Cost screen, the four baselines map to its categories Model inference (chat and Voice Live), Avatar and Speech, Compute and hosting, and Storage and observability; read the live shares there, because they move with what has been run.
+
+## Slide 14: Every shift is a traceable chain from signal to human decision.
 
 *How a shift runs · ~1:00*
 
@@ -185,7 +256,7 @@ Be precise about the claim: these specialists are logical runtime roles, not sep
 Here's the whole flow on one line. Site signals come in: a document status, an aggregate recruitment figure, a monitoring flag. The study supervisor selects only the allowed subset of work for that site. Flux opens scoped specialists. They return findings, each linked to its source record and to the knowledge rule that produced it, onto a work board. Anything that needs judgement becomes a gate with a named owner. And the human decision is recorded.
 The point for a risk or audit colleague is the last line. Every step is an ordered checkpoint with a workflow ID, a site scope, a source and an elapsed time. It's an audit trail in the spirit of good clinical practice by construction, not by reconstruction, and it makes no compliance claim by itself.
 
-## Slide 12: One pressure shift at BE-01: five tasks, two temporary specialists, four human decisions.
+## Slide 15: One pressure shift at BE-01: five tasks, two temporary specialists, four human decisions.
 
 *One shift · real runtime, synthetic data · ~1:00*
 
@@ -199,7 +270,7 @@ These are the numbers from the demo you're about to see, produced by the actual 
 Two other cases to keep in mind. A routine site gets one item and no specialist at all, so the cost is close to nothing. And a site with a missing recruitment signal gets a hold: Catalyst does not treat silence as good news, it routes it to the study lead.
 The data is synthetic. The behaviour, the counts and the governance are real code. That distinction matters and I'll come back to it on the honesty slide.
 
-## Slide 13: A CMO can say yes because the software can never grant itself authority.
+## Slide 16: A CMO can say yes because the software can never grant itself authority.
 
 *Safe by construction · ~1:30*
 
@@ -219,11 +290,11 @@ Participant harm: recruitment works on aggregate signals only, no health records
 Self-approval is the one I want you to remember. The tools that record or send an approval are hidden from the model and denied by the dispatcher. A decision needs an authenticated human approver, and once made it is final.
 Missing evidence becomes a hold, never an assumption. And every finding carries a source reference and a provenance label, which supports the transparency expectations of good clinical practice and the EU AI Act. We do not claim compliance.
 
-## Slide 14: What it is worth, and what we will not claim until a pilot measures it.
+## Slide 17: What it is worth, and what we will not claim until a pilot measures it.
 
 *The business case · ~1:30*
 
-- Case targets (not achieved): start-up 7 → 4.2 months (-40%); trials meeting recruitment target about 50% → 75%; monitoring cost -30%
+- Case targets (not achieved): start-up 7 to 4.2 months (-40%); trials meeting recruitment target about 50% to 75%; monitoring cost -30%
 - Modelled pilot economics (estimates, not results): about US$765 a month of modelled value against about US$244 a month of modelled running cost, about 3.1x; basis 218 site work items a month × US$5.85 × 60% confidence, preparation time only
 - Not savings; not ROI; Azure billing not queried; no billed spend is claimed
 
@@ -231,10 +302,10 @@ Missing evidence becomes a hold, never an assumption. And every finding carries 
 
 Here is the business case with its boundaries drawn clearly.
 On the left, the three targets from the case. Site start-up from seven months to 4.2, forty percent faster. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. Not one is an achieved result, and the demo labels them that way.
-On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of 218 site work items. Each is worth US$5.85 of preparation time, and we take a 60 percent confidence haircut. That gives about US$765 a month of modelled value. Against it, the modelled cost to run Catalyst is about US$244 a month, from counted usage and a rate card. That is about 3.1 times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
+On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of 218 site work items, a five-site proxy. Each is worth US$5.85 of preparation time, and we count 60 percent of that, a confidence adjustment. That gives about US$765 a month of modelled value. Against it, the modelled platform run cost is about US$244 a month, from counted usage and a rate card; it leaves out people time, validation and implementation. That is about 3.1 times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
 The honest message for a CFO: the value case rests on the case's figures, and the pilot exists to turn them into measurements.
 
-## Slide 15: Earn autonomy in stages: shadow first, then supervised, then scale.
+## Slide 18: Earn autonomy in stages: shadow first, then supervised, then scale.
 
 *Path to value (proposal) · ~1:00*
 
@@ -251,7 +322,7 @@ Phase two, months three to six, is supervised: live gate handoffs at level two a
 Phase three, months six to twelve, is scale: more studies, level four for the reversible monitoring tasks, and the validation and independent assurance work that any production use would need.
 This is a proposal. The exit criteria are what stop us from scaling on enthusiasm instead of evidence.
 
-## Slide 16: Three decisions we need from this panel.
+## Slide 19: Three decisions we need from this panel.
 
 *The ask · ~1:00*
 
@@ -270,7 +341,7 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 
 # Part 2: Live demo (15 minutes)
 
-## Slide 17: One site, one shift, four human decisions.
+## Slide 20: One site, one shift, four human decisions.
 
 *Demo run-of-show · 15 minutes · ~15:00*
 
@@ -296,7 +367,7 @@ Twelve to thirteen and a half: Mind, the flight recorder, for the audit trail, a
 Last ninety seconds: Voice. Ask Catalyst by voice, who owns the next gate?
 [Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge.]
 
-## Slide 18: If something breaks, the story still works.
+## Slide 21: If something breaks, the story still works.
 
 *Demo safety net · ~1:00*
 
@@ -318,7 +389,7 @@ And one rule for the whole demo: never improvise a number. Every figure has a pr
 
 # Part 3: Questions and technical backup
 
-## Slide 19: Two rooms, one set of answers.
+## Slide 22: Two rooms, one set of answers.
 
 *Questions*
 
@@ -334,7 +405,7 @@ Over to you. I expect two kinds of question, from the business side and from the
 The next slides are a cheat sheet. If a question gets close to a claim we can't support, such as savings, validation, regulatory acceptance, say so plainly. It's the most credible thing you can do.
 [The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
 
-## Slide 20: Questions from the executive side.
+## Slide 23: Questions from the executive side.
 
 *Business and risk (1 of 2)*
 
@@ -349,12 +420,12 @@ The next slides are a cheat sheet. If a question gets close to a claim we can't 
 
 Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.
 
-## Slide 21: Regulation, cost and data.
+## Slide 24: Regulation, cost and data.
 
 *Business and risk (2 of 2)*
 
 - **Does it shorten CTIS approval?** No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was 101 days in the July to September 2026 ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.
-- **What does it cost to run?** Modelled at about US$244 a month for the pilot (counted usage × a rate card, labelled Estimated). Flux shifts make zero model calls. Azure billing is not queried: nothing is billed or claimed.
+- **What does it cost to run?** Modelled at about US$244 a month of platform run cost for the pilot (counted usage × a rate card, labelled Estimated; people time, validation and implementation are not in it). Flux shifts make zero model calls. Azure billing is not queried: these are modelled figures, not a bill, and no actual spend is claimed.
 - **Is the EU AI Act a problem?** It needs a formal classification per use case. Design stance: a human decides, transparency where participants are touched, no profiling of participants. AI literacy has applied since Feb 2025; Annex III obligations are now 2 Dec 2027.
 - **Is it GxP-validated?** No. This is a reference implementation on synthetic data. Validation belongs to the pilot-to-production path.
 - **Where does the data live?** The demo uses synthetic data only. In production: the sponsor tenant and an EU region. Catalyst needs no health records (recruitment uses aggregate signals); any study data stays under ethics-committee approvals, with blinded data kept separate.
@@ -365,7 +436,7 @@ Practise these answers out loud. Each one names the limit first, then what the p
 The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 101 days from the ACT EU report for July to September 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried.
 [Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
-## Slide 22: Questions from the technical side.
+## Slide 25: Questions from the technical side.
 
 *Technology and governance*
 
@@ -378,9 +449,9 @@ The CTIS answer is the one to get exactly right: statutory clocks do not move. Q
 
 **Speaker notes**
 
-Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the design is built to scale to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
+Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the intended design scales to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
 
-## Slide 23: Built on the Microsoft stack, with the governance in code.
+## Slide 26: Built on the Microsoft stack, with the governance in code.
 
 *Technical backup*
 
@@ -395,7 +466,7 @@ For the technical panel members. Three layers.
 The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
 Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured; Teams calling is designed but not yet connected; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
 
-## Slide 24: Real, synthetic, and not claimed.
+## Slide 27: Real, synthetic, and not claimed.
 
 *Honesty slide*
 
@@ -410,7 +481,7 @@ Real: the runtime executes, the counts and checkpoints come from code, the gover
 Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
 Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.
 
-## Slide 25: The hard questions, honestly answered.
+## Slide 28: The hard questions, honestly answered.
 
 *Cheat sheet*
 
@@ -429,11 +500,12 @@ Quick-fire answers for the moments when someone leans in. Each is one line you c
 Show me the savings. There are none measured yet, only targets and a modelled estimate of preparation time: about US$765 a month of value, at 60 percent confidence, against about US$244 a month to run. Where does seven months come from? It's the case's baseline, not an industry statistic. Can it cut CTIS time? Not the statutory part. Will regulators accept it? We have not asked, and acceptance would depend on validation and the sponsor's quality system. Is the recruitment target realistic? It's the case target; the pilot should test it against a measured baseline. Could it replace the CRA? No. It takes the chasing, and the CRA keeps the judgement.
 If you only remember one pattern, it's this: agree with the limit, then say what the pilot would do about it.
 
-## Slide 26: The follow-through, without the decision.
+## Slide 29: The follow-through, without the decision.
 
 *Close*
 
 - The follow-through, without the decision.
+- Only the decisions are left.
 - Next step: a 90-day shadow pilot, named gate owners, an agreed baseline.
 - Questions?
 
@@ -441,5 +513,5 @@ If you only remember one pattern, it's this: agree with the limit, then say what
 
 **Speaker notes**
 
-Close on the idea. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human. The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline.
+Close on the idea, and on the morning we started with: Monday, six o'clock, and only the decisions left. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human. The ask is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline.
 Thank you, and let's take your questions.

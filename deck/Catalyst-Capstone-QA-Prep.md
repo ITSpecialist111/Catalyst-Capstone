@@ -1,6 +1,34 @@
 # Catalyst panel: Q&A prep sheet
 
-Companion to `Catalyst-Capstone-Panel-Deck.pptx`. Pattern for every answer: **agree with the limit, then say what the pilot would do about it.** All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results.
+Companion to the three decks: `Catalyst-Capstone-Live-Visual.pptx` (present from this), `Catalyst-Capstone-Takeaway.pptx` (the reading copy) and `Catalyst-Capstone-Panel-Deck.pptx`. Pattern for every answer: **agree with the limit, then say what the pilot would do about it.** All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results.
+
+## The story-led running order
+
+People do not sell a mattress by listing its zones and foam; they sell the 06:00 wake-up where nothing hurts and you cannot remember the last time you slept like that. The talk opens the same way: a morning first, then the problem and its numbers, then the idea and the efficiencies, then the token economics, then the demo. The Live deck has 16 slides; the first 12 are the 20-minute business conversation, ending on the hand-over to the demo. The spoken notes through slide 12 run about 14 minutes at 150 words a minute (the bracketed lines in the notes are cues and alternates, not words to read), which leaves about six minutes inside the 20 for pauses, the opening film and a question or two.
+
+| Minutes | Live deck slide | What to do |
+|---|---|---|
+| 0:00 to 2:15 | 1. Imagine Monday, 06:00. | Nothing technical. Let the picture sit, then tell the morning (full text in the slide notes). Land on "you can't remember the last time Monday felt like that". Say plainly it is design intent, not a result. |
+| 2:15 to 3:15 | 2. Today, everything is left to you. | Same phone, same light, only the screen changes. "That was one site. You have nine hundred." |
+| 3:15 to 4:30 | 3. 120 trials. 900 sites. | The scale. Scenario figures from the case, not industry statistics. |
+| 4:30 to 6:00 | 4. Every month is worth tens of millions. | The stakes, and the first time Catalyst is named: it is what did the follow-through in the morning you pictured. |
+| 6:00 to 7:30 | 5. The most expensive clinical people are chasing paper. | Three symptoms, one root cause. |
+| 7:30 to 9:30 | 6. Some clocks cannot be compressed. | The honest nuance. Name the ACT EU report and its period. |
+| 9:30 to 11:00 | 7. Agents own the follow-through. Humans own the decision. | The idea; levels L2, L3, L4. |
+| 11:00 to 13:00 | 8. Targets, not results. | The efficiencies we are aiming at. None is achieved. |
+| 13:00 to 15:00 | 9. Five operations, each with a hard stop. | "The five things that happened while you slept." |
+| 15:00 to 16:30 | 10. No standing agents. | The engine: specialists exist only for the task. |
+| 16:30 to 19:00 | 11. Pay for the thinking. Shrink the waiting. | The token economics (see below). |
+| 19:00 to 20:00 | 12. Mission Control | Hand over to the live demo. |
+| 20:00 to 35:00 | Live demo | Beats below. |
+| After the demo | 13 to 15 (trace, surfaces, chassis) | Optional; skip to 16 if time is short. |
+| Last two minutes | 16. The follow-through, without the decision. | Return to Monday, 06:00, then the ask: a 90-day shadow pilot, named gate owners, an agreed baseline. |
+
+**The hook in 30 seconds** (if you are short of time): "Imagine it's Monday, six o'clock. Instead of bracing for what the weekend did to a site, your phone says four decisions are waiting. Each has an owner, the evidence and a clock. Everything else is already followed up, and nothing was signed or submitted for you. That's the morning we're building."
+
+**Demo beats, tied to the story.** Overview is the 06:00 phone (the Waiting-on-you hero). Flux is the overnight work (five tasks, two temporary specialists, zero model calls). Gates are the four decisions, each with an owner, the evidence and a clock; do not decide them. Work holds the one small reversible thing it just did. Impact and Cost are what it is worth and what it costs. Mind is the audit trail. Voice answers "who owns the next gate?".
+
+**Token economics in one breath** (slide 11, "Pay for the thinking. Shrink the waiting."): zero model calls and zero tokens in a Flux shift, by construction (Flux has no model client; its ledger records zero); about US$0.025 a model turn on the rate card (an assumption, Estimated); about US$244 a month of modelled platform run cost (Estimated, not a bill, and without people time, validation or implementation). Where the money goes: about 59% is the readiness baseline of the hosted agent behind chat and voice, so the claim is not that waiting is free; it is that the work costs almost nothing and any saving would come from fewer idle hours (queue-driven workers that scale to zero is the intended pattern, not built or measured here).
 
 Facts you can state without hedging:
 
@@ -10,6 +38,7 @@ Facts you can state without hedging:
 - **Check before presenting:** the July to September 2026 report was the latest ACT EU report when these decks were built (source: https://accelerating-clinical-trials.europa.eu/document/download/1271bfdd-8830-479c-8e3a-2ada45477c30_en?filename=ACT%20EU%20KPI%20Report_September_2026.pdf, page 2). ACT EU publishes one each quarter, so look for a newer one first. If there is one, change `deck\facts.js` and rebuild; the product's Regulatory screen reads the same figure from its domain pack. Say "in the July to September 2026 report" and name the period, never just "the latest".
 - Demo runtime: BE-01 pressure shift = 5 work items, 2 temporary specialists, 4 pending human decisions, 42 ordered checkpoints, 0 model calls. Routine site = 1 item, no specialist. DE-01 missing signal = 2 items, 2 gates, 1 hold.
 - Modelled pilot economics (Mission Control Impact and Cost screens; every figure labelled Estimated): 218 site work items a month × US$5.85 × 60% confidence = about US$765 a month of modelled value, against about US$244 a month modelled cost to run (counted usage × a rate card), about 3.1x. Preparation time only. Azure billing is not queried. Not savings, not ROI, nothing billed or achieved.
+- Token economics (from the product's own cost model, default rate card): a Flux shift makes 0 model calls and uses 0 tokens, by construction (Flux has no model client and its ledger records zero; the Cost screen reads that ledger and shows the Measured badge, but it is not an Azure meter). Rate card (assumptions): US$0.025 a model turn (a per-turn price, not per token), US$0.003 a tool call, US$4.75 a day hosted-agent readiness, US$1.20 a day avatar readiness, US$1.75 a day compute, US$0.35 a day storage and telemetry. Modelled platform run rate US$56.35 a week, about US$244 a month, without people time, validation or implementation: hosted-agent readiness 59%, compute and hosting 22%, avatar readiness 15%, storage and telemetry 4%, Flux shifts 0% (the four baselines are the whole of it at default usage; on the Cost screen they appear as the categories Model inference (chat and Voice Live), Compute and hosting, Avatar and Speech, and Storage and observability, so read the live shares there). About US$1.12 to support a site work item against US$5.85 of modelled value before the 60% confidence adjustment (we count 60% of the projected value, a 40% reduction); run-cost break-even about 70 site work items a month (32% of the 218 projected) after it, about 42 (19%) before it. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes. All Estimated; none billed. If the rate card is changed in the app's settings, the figures move: read them off the Cost screen, not this sheet.
 - Mission Control menus. Catalyst lens: Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice, Profile. Operations lens: Portfolio, Studies and sites, Signals, Regulatory, Systems, People, Digest. Every number has a provenance badge: Synthetic, Estimated, Measured, Target or Sourced. Counts such as decisions waiting depend on what has been run: say "in this run".
 
 ## Executive and business questions
@@ -21,7 +50,7 @@ Targets, not results. The case values a Phase III month at EUR 20–40M; our tar
 It is the case's baseline, not an industry statistic. We have not found a primary source for average site activation days. Step one of the pilot is to measure our own.
 
 **3. Can it shorten the regulator's clock?**
-No. Validation, Part I and Part II assessment and the 12-day RFI reply limit are fixed. The real CTIS median is 101 days (ACT EU report for July to September 2026). The 40% target applies to the controllable time around those clocks: documents, delegation logs, contracts, queries, recruitment signals, scheduling.
+No. Validation, Part I and Part II assessment and the 12-day RFI reply limit are fixed. The real CTIS median is 101 days (ACT EU report for July to September 2026). The 40% target is 2.8 months off the seven; all of it has to come from the controllable time around those clocks: documents, delegation logs, contracts, queries, recruitment signals, scheduling. Whether that is achievable is what the pilot tests.
 
 **4. Why not extend our CTMS or RBQM tooling?**
 Those systems record and score. Catalyst is the follow-through layer across them: it notices, assembles evidence and routes to the named human. It sits on top of CTMS, eTMF and EDC and does not replace them.
@@ -36,7 +65,7 @@ The named human gate owner. Catalyst prepares; the sponsor signatory signs; the 
 It removes the chasing, not the judgement. Whether that frees time for risk-based work is a pilot question, not an assertion. Involve them in naming gate owners and in the baseline.
 
 **8. How much does it cost to run?**
-Modelled at about US$244 a month for the pilot, from counted usage and a rate card, labelled Estimated. Deterministic Flux shifts make zero model calls; model spend appears only where reasoning is used (the chat and voice channels). Azure billing is not queried, so nothing is billed and nothing is claimed as spend. *If pushed:* the pilot should measure platform cost and people time together.
+Modelled at about US$244 a month of platform run cost for the pilot, from counted usage and a rate card, labelled Estimated; people time, validation and implementation are not in it. Deterministic Flux shifts make zero model calls; model spend appears only where reasoning is used (the chat and voice channels). Azure billing is not queried, so these are modelled figures, not a bill, and no actual Azure spend is claimed. *If pushed:* the pilot should measure platform cost and people time together.
 
 **9. How fast can we start, and what is the risk?**
 A 90-day shadow pilot: read-only, two studies, five sites, no change to validated systems. Risk is low because Catalyst drafts and people work as they do today; the exit criterion is that its findings match human review.
@@ -102,6 +131,26 @@ The deterministic shift uses none. The voice channel uses a realtime model throu
 **28. How do you evaluate quality?**
 Against human review in the shadow pilot: do Catalyst's findings, owners and handoffs match what an experienced study team would have raised? Model-quality claims would need a blinded, adjudicated comparison.
 
+## Story and token-economics questions
+
+**29. Is the Monday story real?**
+It is design intent told as a story, and the deck says so on the slide. What exists is the Flux runtime and the governance behaviour, on synthetic data: in the demo someone starts a shift for one site, and it produces four pending decisions, each with a named owner of record, an evidence list and a clock, and nothing signed or submitted. The drafts are previews on the gate cards, and running a shift overnight on a schedule is the intended mode, not something the demo does by itself. What is not measured is any time saved. The pilot measures that.
+
+**30. Four decisions for 900 sites?**
+No: four for one site's shift in the demo. At portfolio scale the number depends on how many sites need a human judgement that day. We have not load-tested 900 sites, and the pilot would measure the real number against a baseline.
+
+**31. What do you mean by token economics?**
+Tokens are the meter on any model-based system. The claim is narrow. The coordination Flux does uses none: it has no model client, so a shift makes zero model calls and uses zero tokens, by construction, and its ledger records that. Model turns are bought only where a model talks to a person, in Teams, voice or the avatar, at an assumed US$0.025 a turn on the rate card. The platform is modelled at about US$244 a month of run cost, not a bill, and without people time, validation or implementation. The honest part: about 59% of that is the readiness baseline of the hosted agent behind chat and voice, so the claim is not that waiting is free; it is that the work costs almost nothing and any saving would come from fewer idle hours (queue-driven workers that scale to zero is the intended pattern, not built or measured here).
+
+**32. Why is "zero model calls" a feature? Do you not need an LLM?**
+For coordination, no. Routing is code: which specialist to open, what to check, where to stop at a gate. It costs no tokens and it cannot hallucinate a route. A model earns its place where language or judgement is needed, in conversation and any drafting channel, and it is kept out of the loop that decides what to open and where to stop. Be precise that the zero is by construction, not an independent meter: Flux has no model client.
+
+**33. What does it cost per unit of work?**
+About US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value before the 60% confidence adjustment (we count 60% of the projected value). After the adjustment, and on modelled run cost alone (no people time, validation or implementation), Catalyst breaks even at about 70 work items a month, roughly a third of the 218 projected; before it, about 42. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes, and the pilot would test how much of it is useful, unique work. All Estimated; the Cost screen says Azure billing was not queried.
+
+**34. Is the readiness baseline not a standing agent, which you say you do not have?**
+Fair point, and it is the honest answer to where the money goes. The specialists Flux opens are ephemeral: nothing runs between tasks. The conversational surface (chat, voice, avatar) has a readiness baseline in the model, and it is the largest modelled line. Reducing it is the next design step, not something we claim is done.
+
 ## Hard questions: one-line answers
 
 | If they ask | Say |
@@ -112,6 +161,9 @@ Against human review in the shadow pilot: do Catalyst's findings, owners and han
 | Can it cut CTIS time? | Not the statutory clocks; it targets the avoidable delay around them, and the pilot would measure it. |
 | Is this production-ready? | No. It is a reference implementation on synthetic data. |
 | Who signs? | The sponsor signatory. Catalyst never signs. |
+| Is the Monday story real? | It is design intent, told as a story. The demo shows one site and one shift, on synthetic data, produce that shape of morning: four decisions with named owners. Nothing is measured yet. |
+| Four decisions for 900 sites? | Four for one site's shift in the demo. At scale it depends on how many sites need a human judgement that day; the pilot measures it and we have not load-tested 900 sites. |
+| What does a token cost you? | Nothing in Flux: it has no model client, so a shift makes zero model calls, by construction. About US$0.025 a model turn on the rate card, and about US$244 a month of modelled platform run cost. Estimated, not a bill. |
 
 ## Demo watch-outs
 
@@ -123,3 +175,7 @@ Against human review in the shadow pilot: do Catalyst's findings, owners and han
 - The Blender renders (the monitor, the film that moves through it, the component tiles) show an earlier build of the interface; the live app is the redesigned Mission Control.
 - The evidence chip on the L3 sponsor sign-off card in Gates reads "validation 6 days, Part I assessment 38 days (substantial modification)", the same clocks the Regulatory ribbons draw for that amendment; 10 and 45 days are the clocks for a new initial application. If the chip ever shows 10 and 45 again, the live app is on an older build: say so rather than defending it.
 - The Overview's "Work in flight" counts the active, waiting and review cards; the sub-line also lists the queued and done cards, so it sums to more.
+- The Cost screen's unit sentence gives break-even twice: about 41.7 site work items a month (19% of the 218 projected) before the 60% confidence adjustment, and about 70 (32%) after it. Quote the adjusted figure first; it is the conservative one. Always say it is break-even on modelled run cost alone, not ROI.
+- The Monday story is design intent. In the demo, say "this is the 06:00 phone" at Overview and "these are the four decisions" at Gates. If you decide a gate live, say that a named, authenticated person is deciding; the model never does.
+- The BE-01 gate cards are seeded fixtures that a Flux shift reuses rather than duplicates, and the "Catalyst drafted ..." wording on them describes a preview of what it proposes, not a finished document. Say "preview". Someone has to press Start shift: the demo does not run overnight by itself.
+- BE-01's fixture is an activated site (14 of 24 enrolled) with an activation hold on its delegation log, and its start-up card says "site activation remains blocked". If anyone notices, say so rather than defend it, and call it a hold on the delegation log at a live site. Do not describe BE-01 as a site waiting to open.
