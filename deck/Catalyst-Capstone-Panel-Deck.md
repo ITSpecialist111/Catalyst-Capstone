@@ -345,32 +345,36 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 
 *Demo run-of-show · 15 minutes · ~15:00*
 
-| Time | Panel | What to show and say |
+| Time | Screen | What to show and say |
 |---|---|---|
-| 0:00 | Overview | The Waiting-on-you hero; open a headline; read the provenance badge on each number |
-| 2:00 | Operations lens | Portfolio (targets stay targets), Studies and sites (BE-01, DE-01), Regulatory |
-| 4:00 | Flux | Start the BE-01 pressure shift; specialists open and release; 0 model calls; 4 gates |
-| 8:00 | Gates | A decision card: owner, clock, if nobody acts; the model cannot approve |
-| 10:00 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated; no ROI or billed spend |
-| 12:00 | Mind and Network | Mind: the flight recorder, the audit trail; Network: the Starfield |
-| 13:30 | Voice | Ask: who owns the next human gate? |
+| 0:00 | Roadmap | Four lenses, tagged on each screen where they apply: AI, cost, oversight, what to consider. |
+| 0:20 | Overview | The Waiting-on-you hero. Catalyst prepared each decision and stopped at the gate. |
+| 1:15 | Flux | Start the BE-01 pressure shift. Specialists open and release. 0 model calls. |
+| 3:50 | Gates | A decision card: owner, clock, if nobody acts. The model cannot approve. |
+| 5:50 | Work | The board mirrors Flux. Decisions stay in Gates. |
+| 6:25 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend. |
+| 8:35 | AI and voice | Where AI is used; a real exchange; what is real, simulated or missing. |
+| 11:05 | Mind | The flight recorder, and the capability controls the project scores itself on. |
+| 12:45 | Profile, Network, Operations | Where it stops; who is on the hook; the sponsor’s view. |
+| 14:30 | Close | Prepared by Catalyst. Decided by people. |
+
+The full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pptx): a slide per screen, timed to exactly 15:00, with speaker notes.
 
 **Speaker notes**
 
-Run-of-show for the demo, with timings. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
-Zero to two minutes: Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Open one headline to show that it unfolds into the numbers behind it, and point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
-Two to four: switch to the Operations lens. Portfolio shows the case targets, each with its baseline, a synthetic current value and the target, and never "achieved". Studies and sites shows BE-01 under pressure and DE-01 with the missing recruitment signal. If there is time, Regulatory shows the CTIS clocks and the ACT EU median of 101 days from the July to September 2026 report, marked Sourced.
-Four to eight: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
-Eight to ten: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Say plainly: the model cannot press approve.
-Ten to twelve: Impact, then Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: hatched bars are modelled, not billed.
-Twelve to thirteen and a half: Mind, the flight recorder, for the audit trail, and Network, the Starfield.
-Last ninety seconds: Voice. Ask Catalyst by voice, who owns the next gate?
-[Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge.]
+Run-of-show for the demo, with timings. The full walk-through, a slide for every screen with its own speaker notes, is the Demo back-up deck: present from it, or use it as the script for the live app. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
+Zero to one fifteen: the roadmap of the four lenses, which are AI, cost, oversight and what to consider, then the Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
+One fifteen to three fifty: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
+Three fifty to five fifty: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card. Say plainly: the model cannot press approve.
+Five fifty to eight thirty-five: Work, then Impact and Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: modelled, never billed.
+Eight thirty-five to eleven oh-five: where AI is and is not used, a real exchange with the avatar, and what is real, simulated or missing. Eleven oh-five to twelve forty-five: Mind, the flight recorder, and the capability controls. Twelve forty-five to fourteen thirty: Profile, Network, and the Operations lens, where the ACT EU median of 101 days from the July to September 2026 report is marked Sourced. The last thirty seconds: the close.
+[Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge. If time runs short, cut Operations first, then Network.]
 
 ## Slide 21: If something breaks, the story still works.
 
 *Demo safety net · ~1:00*
 
+- Anything fails: present from the Demo back-up deck (the same screens as real captures, notes timed to 15:00)
 - Sign-in fails: use the public showcase (fixed synthetic example, no login, earlier interface build)
 - Shift is slow: reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run
 - Avatar or voice fails: switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail
@@ -378,12 +382,12 @@ Last ninety seconds: Voice. Ask Catalyst by voice, who owns the next gate?
 - Live: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Public showcase: https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase
 
-- Decorative icons: 4 (marked decorative; the text beside them carries the meaning)
+- Decorative icons: 5 (marked decorative; the text beside them carries the meaning)
 
 **Speaker notes**
 
 Contingencies, so a hiccup never becomes the story.
-If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail.
+If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail.
 And one rule for the whole demo: never improvise a number. Every figure has a provenance badge. Read the badge aloud and you are always on solid ground.
 
 
@@ -455,31 +459,31 @@ Technical panel members will probe determinism and isolation. The honest line on
 
 *Technical backup*
 
-- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (not yet connected), voice and avatar pages
+- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (calling wired on the deployed host), voice and avatar pages
 - Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy
-- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, not yet connected); D-ID option; Cosmos, Storage, App Insights, Log Analytics
+- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, wired on the deployed host); D-ID option; Cosmos, Storage, App Insights, Log Analytics
 - Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.
 
 **Speaker notes**
 
 For the technical panel members. Three layers.
 The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
-Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured; Teams calling is designed but not yet connected; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
+Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured; Teams calling is wired on the deployed host, where a live call connected on 22 November, but what was said is not on record; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
 
 ## Slide 27: Real, synthetic, and not claimed.
 
 *Honesty slide*
 
-- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured (Teams calling not yet connected)
+- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured; Teams calling wired on the deployed host
 - Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals
-- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a live avatar session or Teams call
+- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a signed-in avatar session, Teams or Graph delivery, or what was said on a Teams call
 
 **Speaker notes**
 
 Keep this slide close. It answers the credibility question before it's asked.
-Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured.
+Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. On the deployed host Teams calling is wired: a live call connected on 22 November, though what was said is not on record.
 Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
-Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.
+Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. Nor do we claim what was said on a Teams call, Teams or Graph delivery, or a signed-in avatar session: none of those is verified on the live host. If someone pushes on one of these, agree with them. It is our position, not a weakness.
 
 ## Slide 28: The hard questions, honestly answered.
 

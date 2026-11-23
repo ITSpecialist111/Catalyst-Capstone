@@ -670,7 +670,7 @@ On the right, Mind, the flight recorder, filtered to the BE-01 shift. The same r
 - On this local build all five are missing: Azure Communication Services, a public callback host, a realtime voice model, a Teams resource account and the tenant step.
 - A call starts only when you press the button.
 - By design (not in this view): The call brief, prepared in advance, forbids signing, EDC writes or CTIS submission during the call.
-- By design (not in this view): No live Teams call is claimed.
+- By design (not in this view): No live Teams call is shown in these screenshots.
 - Screenshot: Teams call control: setup is incomplete here, so the button is off.
 
 - Picture: `shots/ui/voice-teams.png`. Alt text: Voice, Call me in Teams: the readiness checks for a Teams call (Azure Communication Services, public callback host, realtime voice model, Teams resource account, tenant step) all marked missing on this local build, and the call button disabled.
@@ -678,7 +678,7 @@ On the right, Mind, the flight recorder, filtered to the BE-01 shift. The same r
 **Speaker notes**
 
 This is the Teams call control on the Voice screen: click-to-call, where Catalyst phones a person you choose, for example a named approver when a human gate is waiting. A call starts only when you press the button. The call brief is prepared in advance: open as Catalyst, say a gate is waiting, ask for the approver's direction, and do not contact a participant, sign for the sponsor, write to EDC or submit to CTIS during the call.
-Be straightforward with the panel about status. In this capture the readiness checks for a Teams call are all missing, so the button is off: Teams calling needs an Azure Communication Services connection, a public callback host, a realtime voice model, a Teams resource account and a Teams administrator's step to authorise the ACS resource. This is a local build, so we show the design and the controls, and we do not claim a live Teams call.
+Be straightforward with the panel about status. In this capture the readiness checks for a Teams call are all missing, so the button is off: Teams calling needs an Azure Communication Services connection, a public callback host, a realtime voice model, a Teams resource account and a Teams administrator's step to authorise the ACS resource. This is a local build, so we show the design and the controls, and we do not claim a live Teams call from these screenshots. On the deployed host the setup is in place: a live call connected on 22 November, though what was said is not on record.
 
 ## Slide 38: The Monday story, line by line.
 
@@ -725,16 +725,16 @@ On the right, a module leaves its seat on the same optical core and returns: the
 
 *Technical backup*
 
-- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (not yet connected), voice and avatar pages
+- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (calling wired on the deployed host), voice and avatar pages
 - Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy
-- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, not yet connected); D-ID option; Cosmos, Storage, App Insights, Log Analytics
+- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, wired on the deployed host); D-ID option; Cosmos, Storage, App Insights, Log Analytics
 - Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.
 
 **Speaker notes**
 
 For the technical panel members. Three layers.
 The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
-Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured, and a local build such as the one in the screenshots has no Azure voice endpoint and no Teams calling set up; Teams calling is designed but not yet connected; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
+Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured, and a local build such as the one in the screenshots has no Azure voice endpoint and no Teams calling set up; Teams calling is wired on the deployed host, where a live call connected on 22 November, but what was said is not on record; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
 
 ## Slide 41: Earn autonomy in stages: shadow first, then supervised, then scale.
 
@@ -822,16 +822,16 @@ Technical panel members will probe determinism and isolation. The honest line on
 
 *Honesty slide*
 
-- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured (not in the local build shown; Teams calling not yet connected)
+- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured (not in the local build shown); Teams calling wired on the deployed host
 - Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals
-- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a live avatar session or Teams call
+- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a signed-in avatar session, Teams or Graph delivery, or what was said on a Teams call
 
 **Speaker notes**
 
 Keep this slide close. It answers the credibility question before it's asked.
-Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. The screenshots come from a local build with no Azure voice endpoint and no Teams calling, which is why the Voice screen says not configured.
+Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. On the deployed host Teams calling is wired: a live call connected on 22 November, though what was said is not on record. The screenshots come from a local build with no Azure voice endpoint and no Teams calling, which is why the Voice screen says not configured.
 Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
-Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.
+Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. Nor do we claim what was said on a Teams call, Teams or Graph delivery, or a signed-in avatar session: none of those is verified on the live host. If someone pushes on one of these, agree with them. It is our position, not a weakness.
 
 ## Slide 47: The follow-through, without the decision.
 

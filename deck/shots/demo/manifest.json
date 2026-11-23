@@ -1,0 +1,681 @@
+{
+  "overview": {
+    "file": "overview.png",
+    "alt": "Catalyst Overview: the headline strip (studies, sites, Flux shifts, gates, evidence), the Waiting on you hero with six decisions and the three most urgent as rows with portraits, and tiles for work in flight, weekly cost, modelled value and the engine (0 model calls), each with a provenance badge.",
+    "caption": "Overview: what is waiting on a person comes first.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/overview",
+    "width": 1208,
+    "height": 650,
+    "marks": {
+      "hero": {
+        "x": 0.0224,
+        "y": 0.3353,
+        "w": 0.4768,
+        "h": 0.5366
+      },
+      "foot": {
+        "x": 0.0232,
+        "y": 0.8719,
+        "w": 0.4752,
+        "h": 0.1138
+      },
+      "cost": {
+        "x": 0.7401,
+        "y": 0.3353,
+        "w": 0.2376,
+        "h": 0.3244
+      },
+      "engine": {
+        "x": 0.7401,
+        "y": 0.6628,
+        "w": 0.2376,
+        "h": 0.3245
+      },
+      "badges": {
+        "x": 0.7077,
+        "y": 0.0741,
+        "w": 0.2501,
+        "h": 0.0523
+      }
+    }
+  },
+  "cost": {
+    "file": "cost.png",
+    "alt": "Cost: a banner saying Azure billing was not queried and nothing on the page is a bill; cost to run per month with what it is made of; modelled value per month; benefit-to-cost; run rate per week; cost per completed task; all marked Estimated.",
+    "caption": "Cost: every figure is modelled from counted usage and a rate card.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/cost",
+    "width": 1208,
+    "height": 600,
+    "marks": {
+      "banner": {
+        "x": 0.0224,
+        "y": 0.1953,
+        "w": 0.9553,
+        "h": 0.0933
+      },
+      "run": {
+        "x": 0.0224,
+        "y": 0.272,
+        "w": 0.3649,
+        "h": 0.325
+      },
+      "mix": {
+        "x": 0.0464,
+        "y": 0.615,
+        "w": 0.3169,
+        "h": 0.1886
+      },
+      "value": {
+        "x": 0.3889,
+        "y": 0.272,
+        "w": 0.2936,
+        "h": 0.2727
+      }
+    }
+  },
+  "impact": {
+    "file": "impact.png",
+    "alt": "Impact with its figure unfolded: gross preparation value, the confidence haircut, the modelled value, the cost to run and the modelled net for the month, each drawn hatched because it is an estimate, with what the monthly cost is made of below.",
+    "caption": "Impact: one click unfolds the figure into how it is built.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/impact",
+    "width": 1208,
+    "height": 700,
+    "marks": {
+      "hero": {
+        "x": 0.0224,
+        "y": 0.1386,
+        "w": 0.9545,
+        "h": 0.25
+      },
+      "gross": {
+        "x": 0.0728,
+        "y": 0.48,
+        "w": 0.8907,
+        "h": 0.0921
+      },
+      "haircut": {
+        "x": 0.0728,
+        "y": 0.5693,
+        "w": 0.8907,
+        "h": 0.0921
+      },
+      "run": {
+        "x": 0.0728,
+        "y": 0.7478,
+        "w": 0.8907,
+        "h": 0.0921
+      },
+      "net": {
+        "x": 0.0728,
+        "y": 0.8371,
+        "w": 0.8907,
+        "h": 0.0921
+      }
+    }
+  },
+  "impact-orbs": {
+    "file": "impact-orbs.png",
+    "alt": "Impact, Where the value comes from: each orb is a use case, sized by its modelled value and grouped by domain; hatched orbs support other use cases and claim no value; a click on an orb opens its formula, evidence and owners.",
+    "caption": "Impact: each orb is a use case, sized by modelled value.",
+    "capturedAt": "2026-11-23T09:09:02Z",
+    "build": "361c239",
+    "route": "#/catalyst/impact",
+    "width": 1208,
+    "height": 760,
+    "marks": {
+      "site": {
+        "x": 0.0406,
+        "y": 0.2673,
+        "w": 0.4755,
+        "h": 0.7327
+      },
+      "reg": {
+        "x": 0.5211,
+        "y": 0.4636,
+        "w": 0.2285,
+        "h": 0.3632
+      },
+      "over": {
+        "x": 0.7545,
+        "y": 0.4823,
+        "w": 0.2049,
+        "h": 0.3257
+      }
+    }
+  },
+  "flux-run": {
+    "file": "flux-run.png",
+    "alt": "Flux after a real Start shift for BE-01 under pressure: the site and scenario choice, the statement that a shift is one deterministic run that makes 0 model calls and decides nothing for a person, the line reporting the finished shift, and tiles for model calls (0), inference cost (US$0.00 with 0 tokens in and out), specialists opened and shifts retained.",
+    "caption": "Flux: Start shift. 0 model calls, US$0.00 of inference.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/flux",
+    "width": 1208,
+    "height": 700,
+    "marks": {
+      "start": {
+        "x": 0.4205,
+        "y": 0.3524,
+        "w": 0.1118,
+        "h": 0.0714
+      },
+      "rule": {
+        "x": 0.043,
+        "y": 0.4324,
+        "w": 0.5648,
+        "h": 0.07
+      },
+      "done": {
+        "x": 0.043,
+        "y": 0.511,
+        "w": 0.9139,
+        "h": 0.0421
+      },
+      "calls": {
+        "x": 0.0224,
+        "y": 0.6088,
+        "w": 0.3811,
+        "h": 0.2766
+      },
+      "cost": {
+        "x": 0.4051,
+        "y": 0.6088,
+        "w": 0.1897,
+        "h": 0.232
+      }
+    }
+  },
+  "flux-lifecycle": {
+    "file": "flux-lifecycle.png",
+    "alt": "Flux, the shift lifecycle: Flux core, deterministic with 0 model calls and deciding nothing for a person, then lanes for each capability: a tool or service lane that ran once, and temporary specialists that opened for this shift, read one source and were released, with who each result is waiting on.",
+    "caption": "Flux: specialists open for one task, then release.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/flux",
+    "width": 1208,
+    "height": 700,
+    "marks": {
+      "core": {
+        "x": 0.043,
+        "y": 0.169,
+        "w": 0.9139,
+        "h": 0.0657
+      },
+      "specialist": {
+        "x": 0.0737,
+        "y": 0.5229,
+        "w": 0.1015,
+        "h": 0.0314
+      },
+      "reads": {
+        "x": 0.2583,
+        "y": 0.6169,
+        "w": 0.5682,
+        "h": 0.0514
+      },
+      "outcome": {
+        "x": 0.779,
+        "y": 0.5028,
+        "w": 0.1713,
+        "h": 0.0886
+      }
+    }
+  },
+  "flux-receipt": {
+    "file": "flux-receipt.png",
+    "alt": "The Flux receipt board for the BE-01 shift: five work items with their level, state, owner, finding and the source records behind each: the missing delegation log, the aggregate recruitment shortfall briefing, the reversible remote-review task, the data query clarification and the CTIS amendment cover checklist.",
+    "caption": "The receipt board: what Flux found, and who decides.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/flux",
+    "width": 1208,
+    "height": 690,
+    "marks": {
+      "state": {
+        "x": 0.1907,
+        "y": 0.1284,
+        "w": 0.1949,
+        "h": 0.8261
+      },
+      "owner": {
+        "x": 0.3773,
+        "y": 0.1284,
+        "w": 0.0943,
+        "h": 0.8261
+      },
+      "finding": {
+        "x": 0.4633,
+        "y": 0.1284,
+        "w": 0.2829,
+        "h": 0.8261
+      },
+      "sources": {
+        "x": 0.7379,
+        "y": 0.1284,
+        "w": 0.2058,
+        "h": 0.8261
+      }
+    }
+  },
+  "_voice": {
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "exchange": [
+      {
+        "ask": null,
+        "reply": "I’m Catalyst, the Study Supervisor for Zennevalle; you can ask about a site, a gate, or the digest, or say help.",
+        "tools": [],
+        "ms": 4548
+      },
+      {
+        "ask": "Who owns the next gate?",
+        "reply": "The next gate is the BE zero one document clarification. It belongs to the Site Lead, Elise Claes, and is due in about twenty four hours. That is from the Gates screen and open site cases, and it is synthetic demo data. Do you want the other owners too?",
+        "tools": [
+          "listHitlApprovalRequests",
+          "listOpenSiteCases"
+        ],
+        "ms": 4336,
+        "words": 49
+      },
+      {
+        "ask": "Run the pressure shift at BE-01 and tell me what happened.",
+        "reply": "The shift placed one remote review and left four actions waiting on people. Nothing was approved or sent. That is from the Flux shift receipt, and it is synthetic demo data. Do you want the owners and deadlines now?",
+        "tools": [
+          "runSiteShift"
+        ],
+        "ms": 2481,
+        "words": 39
+      },
+      {
+        "ask": "What's the status of start-up at BE-01?",
+        "reply": "Start-up is held on the delegation log at B E zero one. The Site Lead needs to clarify it; everything else is on file. That is from the site status screen, and it is synthetic demo data. Want me to tee up the clarification draft?",
+        "tools": [
+          "getSiteStatus"
+        ],
+        "ms": 2741,
+        "words": 45
+      },
+      {
+        "ask": "Say that shorter.",
+        "reply": "B E zero one start-up is on hold for the delegation log. Site Lead Elise Claes must clarify. That is from the site status screen, synthetic demo data. Do you want me to stage the draft?",
+        "tools": [],
+        "ms": 1509,
+        "words": 36
+      }
+    ]
+  },
+  "gates-card": {
+    "file": "gates-card.png",
+    "alt": "Gates: the inbox of requests waiting on a person, most urgent first, and the open decision card for the CTIS sponsor sign-off at BE-01: what Catalyst proposes, the evidence, the clock, the named owner of record and the escalation contact with portraits, and what happens if nobody acts.",
+    "caption": "Gates: proposal, evidence, clock, owner, escalation, and what happens if nobody acts.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/gates",
+    "width": 1208,
+    "height": 720,
+    "marks": {
+      "inbox": {
+        "x": 0.0224,
+        "y": 0.0236,
+        "w": 0.2897,
+        "h": 0.9764
+      },
+      "proposal": {
+        "x": 0.3377,
+        "y": 0.209,
+        "w": 0.3543,
+        "h": 0.791
+      },
+      "clock": {
+        "x": 0.7149,
+        "y": 0.209,
+        "w": 0.242,
+        "h": 0.2264
+      },
+      "who": {
+        "x": 0.7149,
+        "y": 0.4215,
+        "w": 0.242,
+        "h": 0.3383
+      },
+      "nobody": {
+        "x": 0.7149,
+        "y": 0.7459,
+        "w": 0.242,
+        "h": 0.2541
+      }
+    }
+  },
+  "gates-teams": {
+    "file": "gates-teams.png",
+    "alt": "Gates, Preview the Teams card: the card an approver would receive in Teams, labelled Preview, not sent: a Catalyst Level 3 gate with the request, its level and status, the study and site, the evidence, a notes box and the decision actions. Nothing is sent by the preview.",
+    "caption": "The Teams card, as a preview: nothing is sent.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/gates",
+    "width": 1208,
+    "height": 760,
+    "marks": {
+      "chip": {
+        "x": 0.5756,
+        "y": 0.0845,
+        "w": 0.1187,
+        "h": 0.0447
+      },
+      "facts": {
+        "x": 0.3767,
+        "y": 0.3331,
+        "w": 0.5414,
+        "h": 0.2086
+      },
+      "actions": {
+        "x": 0.3767,
+        "y": 0.9053,
+        "w": 0.3171,
+        "h": 0.05
+      }
+    }
+  },
+  "work": {
+    "file": "work.png",
+    "alt": "Work: Catalyst’s next best action chosen from the board, four summary tiles (waiting on a person, nearest gate clock, held, running now) and the board of cards in five lanes mirroring the Flux shift state, with owners and portraits. Decisions are made in Gates, never here.",
+    "caption": "Work: the board mirrors Flux. Decisions are made in Gates.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/work",
+    "width": 1208,
+    "height": 700,
+    "marks": {
+      "lead": {
+        "x": 0.0224,
+        "y": 0,
+        "w": 0.9553,
+        "h": 0.1289
+      },
+      "tiles": {
+        "x": 0.0224,
+        "y": 0.1317,
+        "w": 0.9553,
+        "h": 0.3394
+      },
+      "lanes": {
+        "x": 0.0331,
+        "y": 0.7362,
+        "w": 0.9214,
+        "h": 0.0443
+      }
+    }
+  },
+  "mind": {
+    "file": "mind.png",
+    "alt": "Mind, the flight recorder filtered to BE-01 and read as a narrative: a Voice conversation run in which the avatar called the three tools that match the filter (each with its connector and call id), and the Flux shift at BE-01 with its ordered events and the four human gates it raised, with the named people who own them.",
+    "caption": "Mind: the avatar’s tool calls and the Flux shift, in one flight recorder.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/mind",
+    "width": 1208,
+    "height": 720,
+    "marks": {
+      "voice": {
+        "x": 0.043,
+        "y": 0.2609,
+        "w": 0.9139,
+        "h": 0.1442
+      },
+      "calls": {
+        "x": 0.0762,
+        "y": 0.4134,
+        "w": 0.7921,
+        "h": 0.3112
+      },
+      "flux": {
+        "x": 0.043,
+        "y": 0.7788,
+        "w": 0.9139,
+        "h": 0.1796
+      }
+    }
+  },
+  "controls": {
+    "file": "controls.png",
+    "alt": "Mind, Capability controls: the capability control matrix with each capability, what Catalyst does, the control around it, a status (Implemented, Mapped or Needs production hardening) and where to look, read as the project describing itself, not as an audit result.",
+    "caption": "Capability controls: the project scoring itself, honestly.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/mind/controls",
+    "width": 1208,
+    "height": 770,
+    "marks": {
+      "legend": {
+        "x": 0.0224,
+        "y": 0.0671,
+        "w": 0.693,
+        "h": 0.0857
+      },
+      "hitl": {
+        "x": 0.0232,
+        "y": 0.4889,
+        "w": 0.9412,
+        "h": 0.1179
+      },
+      "prov": {
+        "x": 0.0232,
+        "y": 0.5938,
+        "w": 0.9412,
+        "h": 0.1179
+      },
+      "rai": {
+        "x": 0.0232,
+        "y": 0.7967,
+        "w": 0.9412,
+        "h": 0.111
+      }
+    }
+  },
+  "voice": {
+    "file": "voice.png",
+    "alt": "Voice: counters for tool calls from voice, simulated and failed calls and voice sessions; the avatar tile (Azure speech avatar or D-ID humanoid), which opens only on a click; and the rail listing each tool call from the voice conversation with its connector, whether it was simulated or in-process, its call id and an Audited badge.",
+    "caption": "Voice: the avatar, and every tool call it makes, in the rail.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/voice",
+    "width": 1208,
+    "height": 720,
+    "marks": {
+      "counters": {
+        "x": 0.0224,
+        "y": 0.1336,
+        "w": 0.3811,
+        "h": 0.3067
+      },
+      "avatar": {
+        "x": 0.0224,
+        "y": 0.4597,
+        "w": 0.4752,
+        "h": 0.5403
+      },
+      "rail": {
+        "x": 0.5025,
+        "y": 0.4597,
+        "w": 0.4752,
+        "h": 0.5403
+      }
+    }
+  },
+  "voice-rail": {
+    "file": "voice-rail.png",
+    "alt": "Voice, the tool-call rail: each tool call the avatar made in the conversation, newest first, with its connector (the study domain pack or Flux), whether it was simulated or in-process, how long it took, its call id and an Audited badge, and the key that says dashed means simulated and solid means in-process or live.",
+    "caption": "The rail: each call, its connector, its call id, Audited.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/voice",
+    "width": 608,
+    "height": 700,
+    "marks": {
+      "key": {
+        "x": 0.0526,
+        "y": 0.2136,
+        "w": 0.8618,
+        "h": 0.0777
+      },
+      "rows": {
+        "x": 0.051,
+        "y": 0.2984,
+        "w": 0.8586,
+        "h": 0.6614
+      }
+    }
+  },
+  "voice-iq": {
+    "file": "voice-iq.png",
+    "alt": "Voice, what is real, simulated or missing: each connector with its state and what that means: Work IQ not configured, Foundry IQ and Fabric IQ simulated from the synthetic domain pack, the Microsoft IQ briefing simulated with each statement naming one source, Voice Live and the speech avatar configured.",
+    "caption": "The IQ layers: what is real, simulated or missing.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/voice",
+    "width": 1208,
+    "height": 525,
+    "marks": {
+      "workiq": {
+        "x": 0.0232,
+        "y": 0.192,
+        "w": 0.2661,
+        "h": 0.1495
+      },
+      "iq": {
+        "x": 0.0232,
+        "y": 0.3224,
+        "w": 0.2661,
+        "h": 0.28
+      },
+      "briefing": {
+        "x": 0.0232,
+        "y": 0.5834,
+        "w": 0.2661,
+        "h": 0.1495
+      },
+      "live": {
+        "x": 0.0232,
+        "y": 0.7139,
+        "w": 0.2661,
+        "h": 0.28
+      }
+    }
+  },
+  "network": {
+    "file": "network.png",
+    "alt": "Network, the Starfield: people as illustrative AI-generated portraits around Catalyst, with agents, gates, studies and sites as marks; a pink ring with a lock marks a person who owns a human gate with a request open; the list on the left shows who is waiting on a decision.",
+    "caption": "Network: the Starfield. Portraits are AI-generated illustrations.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/network",
+    "width": 1208,
+    "height": 640,
+    "marks": {
+      "waiting": {
+        "x": 0.0224,
+        "y": 0.1503,
+        "w": 0.2533,
+        "h": 0.8497
+      },
+      "star": {
+        "x": 0.2806,
+        "y": 0.1503,
+        "w": 0.697,
+        "h": 0.8497
+      }
+    }
+  },
+  "profile": {
+    "file": "profile.png",
+    "alt": "Profile: Catalyst’s job description and reporting line, the It stops here list of things it never does without a recorded human decision, and tiles for human gates (7), agents that act alone (1 of 9) and readiness (2 of 11 checks).",
+    "caption": "Profile: what it is, what it may do alone, where it stops.",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/catalyst/profile",
+    "width": 1208,
+    "height": 750,
+    "marks": {
+      "mode": {
+        "x": 0.7606,
+        "y": 0.1616,
+        "w": 0.1964,
+        "h": 0.1432
+      },
+      "stops": {
+        "x": 0.043,
+        "y": 0.4456,
+        "w": 0.9139,
+        "h": 0.1923
+      },
+      "gates": {
+        "x": 0.0224,
+        "y": 0.6899,
+        "w": 0.4203,
+        "h": 0.2958
+      },
+      "alone": {
+        "x": 0.4443,
+        "y": 0.6899,
+        "w": 0.2658,
+        "h": 0.2958
+      },
+      "ready": {
+        "x": 0.7118,
+        "y": 0.6899,
+        "w": 0.2658,
+        "h": 0.2958
+      }
+    }
+  },
+  "ops-portfolio": {
+    "file": "ops-portfolio.png",
+    "alt": "Portfolio: the case KPI furthest from its target drawn from baseline to target, three more case KPIs and studies by health, with every current value synthetic and every target not achieved.",
+    "caption": "Portfolio",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/operations/portfolio",
+    "width": 1208,
+    "height": 466,
+    "marks": {}
+  },
+  "ops-regulatory": {
+    "file": "ops-regulatory.png",
+    "alt": "Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median and the ICH E6(R3) Annex 2 countdown.",
+    "caption": "Regulatory",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/operations/regulatory",
+    "width": 1208,
+    "height": 466,
+    "marks": {}
+  },
+  "ops-systems": {
+    "file": "ops-systems.png",
+    "alt": "Systems: zero of 13 systems live, 13 systems in the landscape, 34 data objects named; every connector is a fixture and nothing reads a live sponsor system.",
+    "caption": "Systems",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/operations/systems",
+    "width": 1208,
+    "height": 466,
+    "marks": {}
+  },
+  "ops-people": {
+    "file": "ops-people.png",
+    "alt": "People: the gates that have a named owner and an escalation contact (7 of 7), the number of people, who can approve, and who is waiting on a decision, above the directory.",
+    "caption": "People",
+    "capturedAt": "2026-11-23T09:02:43Z",
+    "build": "361c239",
+    "route": "#/operations/people",
+    "width": 1208,
+    "height": 466,
+    "marks": {}
+  }
+}

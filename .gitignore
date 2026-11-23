@@ -16,8 +16,11 @@ deck/gdw/source.pptx
 deck/gdw/src-slides/
 deck/node_modules/
 
-# Regenerable screenshots of the local Mission Control (see deck/capture-ui.js)
-deck/shots/
+# Regenerable screenshots of the local Mission Control (see deck/capture-ui.js). The demo back-up deck's captures are tracked: they hold one real,
+# non-repeatable voice exchange and the highlight boxes the deck draws (deck/capture-demo.js); only their debug overlays are ignored.
+deck/shots/*
+!deck/shots/demo/
+deck/shots/demo/debug/
 
 # 4K photoreal originals (about 30 MB each, regenerated from the Blender projects). The 1080 plates, cut-outs and films are tracked.
 deck/art/photoreal/*_2160.png

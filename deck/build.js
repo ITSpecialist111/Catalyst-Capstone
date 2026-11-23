@@ -1,8 +1,8 @@
 'use strict';
 // Single source for the Catalyst Capstone decks: builds the PPTX files and their Markdown copies (speaker notes included).
 //
-//   node deck\build.js                       all three decks: Live-Visual, Takeaway and Panel (written into deck\)
-//   node deck\build.js live                  only the Live-Visual deck; also `takeaway`, `panel` (names can be combined)
+//   node deck\build.js                       all four decks: Live-Visual, Takeaway, Panel and Demo back-up (written into deck\)
+//   node deck\build.js live                  only the Live-Visual deck; also `takeaway`, `panel`, `demo` (names can be combined)
 //   node deck\build.js live --out X.pptx     write one deck elsewhere; its .md copy follows the .pptx name
 //   DECK=live node deck\build.js [out.pptx]  the older single-deck form, still accepted (no DECK = take-away deck)
 //
@@ -11,6 +11,7 @@
 // lengths come from ffmpeg/ffprobe on PATH; a film that is missing keeps its still. Nothing is written into art/photoreal; derived
 // images are cached in node_modules/.cache/deck-build.
 // Mission Control screenshots (take-away deck) are the redesigned interface, captured by `node deck\capture-ui.js` into shots/ui.
+// The demo back-up deck (15 minutes, demo-slides.js) uses its own captures, with numbered highlight boxes and one real voice exchange: `node deck\capture-demo.js` into shots/demo.
 // Figures that change over time (the ACT EU median, the modelled pilot economics) live in facts.js.
 // Slide content lives in this file (detail slides, screenshot slides) and in photoreal-slides.js (the photoreal slides).
 const pptxgen = require('pptxgenjs');
@@ -28,6 +29,7 @@ const DECKS = {
   live: { file: 'Catalyst-Capstone-Live-Visual.pptx', mdTitle: 'Catalyst: Capstone live visual deck' },
   takeaway: { file: 'Catalyst-Capstone-Takeaway.pptx', mdTitle: 'Catalyst: Capstone take-away deck' },
   panel: { file: 'Catalyst-Capstone-Panel-Deck.pptx', mdTitle: 'Catalyst: Capstone panel deck' },
+  demo: { file: 'Catalyst-Capstone-Demo-Backup.pptx', mdTitle: 'Catalyst: Capstone demo back-up deck (15 minutes)' },
 };
 
 // ---------------------------------------------------------------- Mission Control screenshots (redesigned UI)
@@ -541,47 +543,48 @@ That is the end of the business section. ${o.takeaway ? 'The demo screens are ea
 // ---------------------------------------------------------------- Part 3: demo
 async function s17() {
   const def = { kicker: 'Demo run-of-show · 15 minutes', title: 'One site, one shift, four human decisions.', dark: true, minutes: '15:00',
-    notes: `Run-of-show for the demo, with timings. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
-Zero to two minutes: Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Open one headline to show that it unfolds into the numbers behind it, and point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
-Two to four: switch to the Operations lens. Portfolio shows the case targets, each with its baseline, a synthetic current value and the target, and never "achieved". Studies and sites shows BE-01 under pressure and DE-01 with the missing recruitment signal. If there is time, Regulatory shows the CTIS clocks and the ACT EU median of ${A.days} days from the ${A.period} report, marked Sourced.
-Four to eight: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
-Eight to ten: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Say plainly: the model cannot press approve.
-Ten to twelve: Impact, then Cost. About US$${P.valuePerMonth} a month of modelled value, at ${P.confidencePct} percent confidence, against about US$${P.costPerMonth} a month of modelled cost, all labelled Estimated. Open the Cost breakdown: hatched bars are modelled, not billed.
-Twelve to thirteen and a half: Mind, the flight recorder, for the audit trail, and Network, the Starfield.
-Last ninety seconds: Voice. Ask Catalyst by voice, who owns the next gate?
-[Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge.]` };
+    notes: `Run-of-show for the demo, with timings. The full walk-through, a slide for every screen with its own speaker notes, is the Demo back-up deck: present from it, or use it as the script for the live app. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
+Zero to one fifteen: the roadmap of the four lenses, which are AI, cost, oversight and what to consider, then the Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
+One fifteen to three fifty: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
+Three fifty to five fifty: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card. Say plainly: the model cannot press approve.
+Five fifty to eight thirty-five: Work, then Impact and Cost. About US$${P.valuePerMonth} a month of modelled value, at ${P.confidencePct} percent confidence, against about US$${P.costPerMonth} a month of modelled cost, all labelled Estimated. Open the Cost breakdown: modelled, never billed.
+Eight thirty-five to eleven oh-five: where AI is and is not used, a real exchange with the avatar, and what is real, simulated or missing. Eleven oh-five to twelve forty-five: Mind, the flight recorder, and the capability controls. Twelve forty-five to fourteen thirty: Profile, Network, and the Operations lens, where the ACT EU median of ${A.days} days from the ${A.period} report is marked Sourced. The last thirty seconds: the close.
+[Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge. If time runs short, cut Operations first, then Network.]` };
   const s = base(def); head(s, def);
-  const H = (t) => ({ text: t, options: { bold: true, color: K.ink, fill: { color: K.cyan }, fontFace: BODY, fontSize: 10.5, valign: 'middle' } });
-  const C = (t, o = {}) => ({ text: t, options: { fontFace: BODY, fontSize: 10.5, color: K.white, fill: { color: K.panel }, valign: 'middle', ...o } });
-  const rows = [[H('Time'), H('Panel'), H('What to show and say')],
-    [C('0:00', { bold: true }), C('Overview'), C('The Waiting-on-you hero. Open a headline; read the provenance badge on each number.')],
-    [C('2:00', { bold: true }), C('Operations lens'), C('Portfolio (targets stay targets), Studies and sites (BE-01, DE-01), Regulatory.')],
-    [C('4:00', { bold: true }), C('Flux'), C('Start the BE-01 pressure shift. Specialists open and release. 0 model calls. 4 gates.')],
-    [C('8:00', { bold: true }), C('Gates'), C('A decision card: owner, clock, if nobody acts. The model cannot approve.')],
-    [C('10:00', { bold: true }), C('Impact and Cost'), C('Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend.')],
-    [C('12:00', { bold: true }), C('Mind and Network'), C('Mind: the flight recorder, the audit trail. Network: the Starfield.')],
-    [C('13:30', { bold: true }), C('Voice'), C('Ask: who owns the next human gate?')]];
-  s.addTable(rows, { x: 0.5, y: 1.4, w: 9, colW: [0.8, 2.3, 5.9], rowH: 0.43, border: { type: 'solid', pt: 0.5, color: K.faint }, margin: [0.03, 0.1, 0.03, 0.1] });
-  finish(s, def, '| Time | Panel | What to show and say |\n|---|---|---|\n| 0:00 | Overview | The Waiting-on-you hero; open a headline; read the provenance badge on each number |\n| 2:00 | Operations lens | Portfolio (targets stay targets), Studies and sites (BE-01, DE-01), Regulatory |\n| 4:00 | Flux | Start the BE-01 pressure shift; specialists open and release; 0 model calls; 4 gates |\n| 8:00 | Gates | A decision card: owner, clock, if nobody acts; the model cannot approve |\n| 10:00 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated; no ROI or billed spend |\n| 12:00 | Mind and Network | Mind: the flight recorder, the audit trail; Network: the Starfield |\n| 13:30 | Voice | Ask: who owns the next human gate? |');
+  const H = (t) => ({ text: t, options: { bold: true, color: K.ink, fill: { color: K.cyan }, fontFace: BODY, fontSize: 10, valign: 'middle' } });
+  const C = (t, o = {}) => ({ text: t, options: { fontFace: BODY, fontSize: 10, color: K.white, fill: { color: K.panel }, valign: 'middle', ...o } });
+  const run = [['0:00', 'Roadmap', 'Four lenses, tagged on each screen where they apply: AI, cost, oversight, what to consider.'],
+    ['0:20', 'Overview', 'The Waiting-on-you hero. Catalyst prepared each decision and stopped at the gate.'],
+    ['1:15', 'Flux', 'Start the BE-01 pressure shift. Specialists open and release. 0 model calls.'],
+    ['3:50', 'Gates', 'A decision card: owner, clock, if nobody acts. The model cannot approve.'],
+    ['5:50', 'Work', 'The board mirrors Flux. Decisions stay in Gates.'],
+    ['6:25', 'Impact and Cost', 'Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend.'],
+    ['8:35', 'AI and voice', 'Where AI is used; a real exchange; what is real, simulated or missing.'],
+    ['11:05', 'Mind', 'The flight recorder, and the capability controls the project scores itself on.'],
+    ['12:45', 'Profile, Network, Operations', 'Where it stops; who is on the hook; the sponsor\u2019s view.'],
+    ['14:30', 'Close', 'Prepared by Catalyst. Decided by people.']];
+  const rows = [[H('Time'), H('Screen'), H('What to show and say')], ...run.map(([t, p, d]) => [C(t, { bold: true }), C(p), C(d)])];
+  s.addTable(rows, { x: 0.5, y: 1.4, w: 9, colW: [0.8, 2.3, 5.9], rowH: 0.31, border: { type: 'solid', pt: 0.5, color: K.faint }, margin: [0.02, 0.1, 0.02, 0.1] });
+  finish(s, def, '| Time | Screen | What to show and say |\n|---|---|---|\n' + run.map(([t, p, d]) => `| ${t} | ${p} | ${d} |`).join('\n') + '\n\nThe full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pptx): a slide per screen, timed to exactly 15:00, with speaker notes.');
 }
 
 async function s18() {
   const def = { kicker: 'Demo safety net', title: 'If something breaks, the story still works.', minutes: '1:00',
     notes: `Contingencies, so a hiccup never becomes the story.
-If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail.
+If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail.
 And one rule for the whole demo: never improvise a number. Every figure has a provenance badge. Read the badge aloud and you are always on solid ground.` };
   const s = base(def); head(s, def);
-  const rows = [['FaLock', 'Sign-in fails', 'Use the public showcase: a fixed synthetic example, no login, earlier interface build.'], ['FaHistory', 'Shift is slow', 'Reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run.'], ['FaMicrophone', 'Avatar or voice fails', 'Switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail.'], ['FaTag', 'Unsure about a number', 'Read the badge aloud: Synthetic, Estimated, Measured, Target or Sourced.']];
-  for (let i = 0; i < rows.length; i++) { const y = 1.3 + i * 0.82; card(s, 0.5, y, 9, 0.7, { bar: K.faint }); await bubble(s, rows[i][0], 0.7, y + 0.09, 0.52, K.ink, K.cyan);
-    s.addText(rows[i][1], { x: 1.4, y, w: 2.6, h: 0.72, fontFace: HEAD, fontSize: 13, bold: true, color: K.ink, margin: 0, valign: 'middle' });
-    s.addText(rows[i][2], { x: 4.1, y, w: 5.3, h: 0.72, fontFace: BODY, fontSize: 11.5, color: K.text, margin: 0, valign: 'middle' }); }
+  const rows = [['FaPlayCircle', 'Anything fails', 'Present from the Demo back-up deck: the same screens as real captures, notes timed to 15:00.'], ['FaLock', 'Sign-in fails', 'Use the public showcase: a fixed synthetic example, no login, earlier interface build.'], ['FaHistory', 'Shift is slow', 'Reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run.'], ['FaMicrophone', 'Avatar or voice fails', 'Switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail.'], ['FaTag', 'Unsure about a number', 'Read the badge aloud: Synthetic, Estimated, Measured, Target or Sourced.']];
+  for (let i = 0; i < rows.length; i++) { const y = 1.2 + i * 0.67; card(s, 0.5, y, 9, 0.58, { bar: K.faint }); await bubble(s, rows[i][0], 0.7, y + 0.07, 0.44, K.ink, K.cyan);
+    s.addText(rows[i][1], { x: 1.4, y, w: 2.6, h: 0.58, fontFace: HEAD, fontSize: 13, bold: true, color: K.ink, margin: 0, valign: 'middle' });
+    s.addText(rows[i][2], { x: 4.1, y, w: 5.3, h: 0.58, fontFace: BODY, fontSize: 11.5, color: K.text, margin: 0, valign: 'middle' }); }
   s.addText([
     { text: 'Live: ', options: { bold: true, breakLine: false } },
     { text: DEMO_HOST, options: { hyperlink: { url: DEMO_URL, tooltip: 'Open Mission Control' }, breakLine: true } },
     { text: 'Public showcase: ', options: { bold: true, breakLine: false } },
     { text: 'ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase', options: { hyperlink: { url: SHOWCASE_URL, tooltip: 'Open the public showcase (no login)' } } },
-  ], { x: 0.5, y: 4.6, w: 9, h: 0.5, fontFace: BODY, fontSize: 10, color: K.muted, margin: 0, valign: 'top', paraSpaceAfter: 2 });
-  finish(s, def, '- Sign-in fails: use the public showcase (fixed synthetic example, no login, earlier interface build)\n- Shift is slow: reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run\n- Avatar or voice fails: switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail\n- Unsure about a number: read the badge aloud (Synthetic, Estimated, Measured, Target or Sourced)\n- Live: ' + DEMO_URL + '\n- Public showcase: ' + SHOWCASE_URL);
+  ], { x: 0.5, y: 4.62, w: 9, h: 0.5, fontFace: BODY, fontSize: 10, color: K.muted, margin: 0, valign: 'top', paraSpaceAfter: 2 });
+  finish(s, def, '- Anything fails: present from the Demo back-up deck (the same screens as real captures, notes timed to 15:00)\n- Sign-in fails: use the public showcase (fixed synthetic example, no login, earlier interface build)\n- Shift is slow: reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run\n- Avatar or voice fails: switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail\n- Unsure about a number: read the badge aloud (Synthetic, Estimated, Measured, Target or Sourced)\n- Live: ' + DEMO_URL + '\n- Public showcase: ' + SHOWCASE_URL);
 }
 
 // ---------------------------------------------------------------- Part 4: Q&A
@@ -638,33 +641,33 @@ async function s23(o = {}) {
   const def = { kicker: 'Technical backup', title: 'Built on the Microsoft stack, with the governance in code.', minutes: '',
     notes: `For the technical panel members. Three layers.
 The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
-Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured${o.takeaway ? ', and a local build such as the one in the screenshots has no Azure voice endpoint and no Teams calling set up' : ''}; Teams calling is designed but not yet connected; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.` };
+Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured${o.takeaway ? ', and a local build such as the one in the screenshots has no Azure voice endpoint and no Teams calling set up' : ''}; Teams calling is wired on the deployed host, where a live call connected on 22 November, but what was said is not on record; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.` };
   const s = base(def); head(s, def);
   const layer = (y, label, color, items) => { s.addText(label, { x: 0.5, y, w: 1.6, h: 0.9, fontFace: HEAD, fontSize: 12.5, bold: true, color: K.ink, margin: 0, valign: 'middle' });
     items.forEach((t, i) => { const w = 7.3 / items.length - 0.1; s.addShape(pres.shapes.RECTANGLE, { x: 2.2 + i * (w + 0.1), y, w, h: 0.9, fill: { color }, line: { color: K.faint, width: 0.75 } });
       s.addText(t, { x: 2.2 + i * (w + 0.1) + 0.05, y, w: w - 0.1, h: 0.9, fontFace: BODY, fontSize: 10.5, color: color === K.ink ? K.white : K.ink, align: 'center', valign: 'middle', margin: 0 }); }); };
-  layer(1.65, 'Experience', K.card, ['Mission Control (App Service, Entra sign-in)', 'Teams and calling (not yet connected)', 'Voice and avatar pages']);
+  layer(1.65, 'Experience', K.card, ['Mission Control (App Service, Entra sign-in)', 'Teams and calling (calling wired on the deployed host)', 'Voice and avatar pages']);
   layer(2.65, 'Agents', K.ink, ['Catalyst supervisor', 'Flux runtime: scoped, temporary specialists', 'HITL approvals and tool policy']);
-  layer(3.65, 'Services', K.card, ['Azure OpenAI, Voice Live, Speech avatar', 'ACS (Teams calling, not yet connected), D-ID option', 'Cosmos, Storage, App Insights, Log Analytics']);
+  layer(3.65, 'Services', K.card, ['Azure OpenAI, Voice Live, Speech avatar', 'ACS (Teams calling, wired on the deployed host), D-ID option', 'Cosmos, Storage, App Insights, Log Analytics']);
   s.addText('Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.', { x: 0.5, y: 4.7, w: 9, h: 0.45, fontFace: BODY, fontSize: 10.5, italic: true, color: K.muted, margin: 0, valign: 'top' });
-  finish(s, def, '- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (not yet connected), voice and avatar pages\n- Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy\n- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, not yet connected); D-ID option; Cosmos, Storage, App Insights, Log Analytics\n- Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.');
+  finish(s, def, '- Experience: Mission Control (App Service, Entra sign-in), Teams and calling (calling wired on the deployed host), voice and avatar pages\n- Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy\n- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, wired on the deployed host); D-ID option; Cosmos, Storage, App Insights, Log Analytics\n- Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.');
 }
 
 async function s24(o = {}) {
   const def = { kicker: 'Honesty slide', title: 'Real, synthetic, and not claimed.', minutes: '',
     notes: `Keep this slide close. It answers the credibility question before it's asked.
-Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured.${o.takeaway ? ' The screenshots come from a local build with no Azure voice endpoint and no Teams calling, which is why the Voice screen says not configured.' : ''}
+Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. On the deployed host Teams calling is wired: a live call connected on 22 November, though what was said is not on record.${o.takeaway ? ' The screenshots come from a local build with no Azure voice endpoint and no Teams calling, which is why the Voice screen says not configured.' : ''}
 Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
-Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. If someone pushes on one of these, agree with them. It is our position, not a weakness.` };
+Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. Nor do we claim what was said on a Teams call, Teams or Graph delivery, or a signed-in avatar session: none of those is verified on the live host. If someone pushes on one of these, agree with them. It is our position, not a weakness.` };
   const s = base(def); head(s, def);
-  const azure = o.takeaway ? 'Azure voice, avatar and state services where configured (not in the local build shown; Teams calling not yet connected)' : 'Azure voice, avatar and state services where configured (Teams calling not yet connected)';
+  const azure = o.takeaway ? 'Azure voice, avatar and state services where configured (not in the local build shown); Teams calling wired on the deployed host' : 'Azure voice, avatar and state services where configured; Teams calling wired on the deployed host';
   const cols = [['Real', K.green, ['Flux runtime executes and produces ordered checkpoints', 'Governance behaviour: hidden approval tools, final decisions, holds', 'Regulatory timelines and sources', azure]],
     ['Synthetic', K.amber, ['Zennevalle Pharma NV, sites, people (and their portraits), studies', 'Scoreboard \u201Ccurrent\u201D values; modelled value and cost (Estimated)', 'Clinical-system and vendor names', 'Site signals and documents']],
-    ['Not claimed', K.red, ['Patient data, CTIS submission, EDC writes', 'Realised savings, ROI or billed spend', 'Targets as achieved results', 'GxP validation', 'EU AI Act classification', 'A live avatar session or Teams call']]];
+    ['Not claimed', K.red, ['Patient data, CTIS submission, EDC writes', 'Realised savings, ROI or billed spend', 'Targets as achieved results', 'GxP validation', 'EU AI Act classification', 'A signed-in avatar session, Teams or Graph delivery, call content']]];
   cols.forEach(([t, c, items], i) => { const x = 0.5 + i * 3.05; card(s, x, 1.55, 2.85, 3.4, { bar: c });
     s.addText(t, { x: x + 0.25, y: 1.7, w: 2.5, h: 0.45, fontFace: HEAD, fontSize: 18, bold: true, color: K.ink, margin: 0 });
     s.addText(items.map((q, j) => ({ text: q, options: { bullet: true, breakLine: j < items.length - 1 } })), { x: x + 0.25, y: 2.25, w: 2.45, h: 2.6, fontFace: BODY, fontSize: 11.5, color: K.text, valign: 'top', paraSpaceAfter: 6, margin: 0 }); });
-  finish(s, def, `- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; ${azure}\n- Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals\n- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a live avatar session or Teams call`);
+  finish(s, def, `- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; ${azure}\n- Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals\n- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a signed-in avatar session, Teams or Graph delivery, or what was said on a Teams call`);
 }
 
 async function s25() {
@@ -809,11 +812,11 @@ On the right, Mind, the flight recorder, filtered to the BE-01 shift. The same r
   teams: async () => {
     const def = { kicker: 'Mission Control · Voice, Call me in Teams', title: 'Teams call control: built, but setup is incomplete in this build, so no live call is claimed.', titleSize: 22, titleH: 0.9, minutes: '', footText: FOOT_UI,
       notes: `This is the Teams call control on the Voice screen: click-to-call, where Catalyst phones a person you choose, for example a named approver when a human gate is waiting. A call starts only when you press the button. The call brief is prepared in advance: open as Catalyst, say a gate is waiting, ask for the approver's direction, and do not contact a participant, sign for the sponsor, write to EDC or submit to CTIS during the call.
-Be straightforward with the panel about status. In this capture the readiness checks for a Teams call are all missing, so the button is off: Teams calling needs an Azure Communication Services connection, a public callback host, a realtime voice model, a Teams resource account and a Teams administrator's step to authorise the ACS resource. This is a local build, so we show the design and the controls, and we do not claim a live Teams call.` };
+Be straightforward with the panel about status. In this capture the readiness checks for a Teams call are all missing, so the button is off: Teams calling needs an Azure Communication Services connection, a public callback host, a realtime voice model, a Teams resource account and a Teams administrator's step to authorise the ACS resource. This is a local build, so we show the design and the controls, and we do not claim a live Teams call from these screenshots. On the deployed host the setup is in place: a live call connected on 22 November, though what was said is not on record.` };
     const s = base(def); head(s, def);
     shotImg(s, 'voice-teams', 0.5, 1.55, 5.3, undefined, { maxH: 3.4 });
     const shows = ['The Call me in Teams button stays off until the readiness checks pass.', 'On this local build all five are missing: Azure Communication Services, a public callback host, a realtime voice model, a Teams resource account and the tenant step.', 'A call starts only when you press the button.'];
-    const design = ['The call brief, prepared in advance, forbids signing, EDC writes or CTIS submission during the call.', 'No live Teams call is claimed.'];
+    const design = ['The call brief, prepared in advance, forbids signing, EDC writes or CTIS submission during the call.', 'No live Teams call is shown in these screenshots.'];
     const head13 = (text, before) => ({ text, options: { fontFace: HEAD, fontSize: 13, bold: true, color: K.ink, breakLine: true, paraSpaceBefore: before, paraSpaceAfter: 6 } });
     const bul = (t, last, bold) => ({ text: t, options: { bullet: true, bold: !!bold, fontFace: BODY, fontSize: 11, color: K.text, breakLine: !last, paraSpaceAfter: 6 } });
     s.addText([head13('What the screen shows', 0), ...shows.map((t) => bul(t, false)), head13('By design, not in this view', 8), bul(design[0], false), bul(design[1], true, true)],
@@ -829,6 +832,11 @@ const V = require('./photoreal-slides')({
   base, finish, transition, film, shadow, slideInfo,
   get kind() { return kind; },
   get n() { return n; },
+});
+// The demo back-up deck (15 minutes, real captures from shots/demo) lives in demo-slides.js.
+const D = require('./demo-slides')({
+  get pres() { return pres; },
+  base, finish, transition, V,
 });
 
 // ---------------------------------------------------------------- deck assembly
@@ -874,7 +882,13 @@ async function buildPanel() {
   await s23(); await s24(); await s25(); await s26();
 }
 
-const BUILDERS = { live: buildLive, takeaway: buildTakeaway, panel: buildPanel };
+async function buildDemo() {
+  startDeck('demo');
+  sec('Demo back-up deck: the Mission Control walk-through (15 minutes)');
+  await D.build();
+}
+
+const BUILDERS = { live: buildLive, takeaway: buildTakeaway, panel: buildPanel, demo: buildDemo };
 const STORY_NOTE = 'The opening Monday-morning story is an illustrative scene of design intent, not a result.';
 const MD_INTRO = {
   live: `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Speaker notes included.`,
@@ -882,6 +896,9 @@ const MD_INTRO = {
     return `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Screenshots are real captures of the redesigned Mission Control (Catalyst Deck build ${SCREENSHOTS.build()}, local server, synthetic data); the people shown are fictional and their portraits are AI-generated illustrations. Speaker notes included.`;
   },
   panel: `Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. ${STORY_NOTE} Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.`,
+  get demo() {
+    return `Generated with the PPTX from the same source: the speaker notes are the talk-track, timed to exactly 15:00 (words in [brackets] are stage directions, not speech). All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings, ROI or bills. Every picture is a real capture of the Catalyst Mission Control (build ${D.captureBuild()}) running as a local development server on 23 November 2026; the people shown are fictional and their portraits are AI-generated illustrations. The numbered boxes are native shapes placed from rectangles read out of the page. The voice exchange is real but typed: it went through the voice proxy to the real Voice Live service, the path the D-ID avatar page uses, and was not spoken. Teams delivery and calling are not shown (the local build has no route for them). Every callout is tagged with one of four lenses: AI, COST, OVERSIGHT or CONSIDER.`;
+  },
 };
 
 // Write the deck, then add Morph transitions and film autoplay (postprocess_pptx.py), then the Markdown copy.
@@ -906,7 +923,7 @@ async function finalize(k, out) {
   const outArg = oi >= 0 ? args.splice(oi, 2)[1] : null;
   let want = args.filter((a) => BUILDERS[a]);
   const legacy = args.find((a) => /\.pptx$/i.test(a)); // older form: [out.pptx], DECK=live selects the live deck
-  if (!want.length) want = legacy || process.env.DECK ? [process.env.DECK === 'live' ? 'live' : process.env.DECK === 'panel' ? 'panel' : 'takeaway'] : ['live', 'takeaway', 'panel'];
+  if (!want.length) want = legacy || process.env.DECK ? [process.env.DECK === 'live' ? 'live' : process.env.DECK === 'panel' ? 'panel' : 'takeaway'] : ['live', 'takeaway', 'panel', 'demo'];
   if (outArg && want.length > 1) throw new Error('--out needs a single deck name');
   for (const k of want) {
     console.log(`building ${k} ...`);
