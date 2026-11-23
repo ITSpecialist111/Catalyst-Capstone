@@ -200,7 +200,7 @@ Even when you ask it to, on a call, the model cannot approve. It collects a dire
 [6:25–7:00 · 35 s]
 [Live path: Work.]
 The Work board mirrors Flux. Catalyst's next best action is picked by a rule, not a model: prepare the RFI response for ZV-ONC121-201, because the twelve-day clock runs to the twenty-eighth, and the Sponsor Signatory must sign off before anything is submitted. Seven items wait on a person. Active work is capped at three, and nothing on this board can be dragged: decisions are made in Gates, never here. It is a mirror of the shift state, not a second source of truth.
-[The AI board agent and the FlightDeck link are not configured in this build; the link falls back to the in-app board. Work counts seven because it counts the whole Review lane; Gates counts six requests, since one review card, a digest, has no gate yet.]
+[The AI board agent and the FlightDeck link are not configured in this build; the link falls back to the in-app board. Work counts seven because it counts the whole Review lane; Gates counts six requests, since one review card, a digest, has no gate yet. On a fresh deployed host the Overview read 11 queued, 0 active, 1 waiting, 1 in review, 2 done (23 November), so the seven here will differ live: read the number on screen.]
 
 ## Slide 9: What it is worth: an estimate, never a result.
 
@@ -372,7 +372,7 @@ What is real, what is simulated and what is missing? We will not blur it. Work I
 [11:40–12:40 · 60 s]
 [Live path: Mind, search BE-01.]
 This is Mind, the flight recorder, and it answers: what exactly happened, and in what order? The same events three ways: narrative, waterfall and raw. Here it is filtered to BE-01. The first run is the voice conversation. The avatar called listOpenSiteCases, runSiteShift and getSiteStatus, each through its connector, each with a call id and the time it took. The filter also tells you what it hides: nine steps of this run are hidden by the filters. Below it, the site shift at BE-01: five tool calls, four human gates raised, waiting for Elise Claes, Hannelore Maes, Lena Vermeulen and Robbe Janssens. So when someone asks where a number came from, the answer is a call id and a connector, not a recollection. The voice path and Flux write to one event stream, which in this build is a flight recorder, not an audit store.
-[In this local build the events are held in server memory, the last thousand, and in the log. Application Insights is not configured and Purview audit is on standby. Say so if asked about retention.]
+[In this local build the events are held in server memory, the last thousand, and in the log. Application Insights is not configured and Purview audit is on standby. Say so if asked about retention. A fresh deployed host's Overview read "No tool calls yet" (23 November), so Mind fills as you run the demo (the shift on slide 3 and the avatar on slide 13 come first), and the counts will differ from this capture's five tool calls and four gates.]
 
 ## Slide 16: The project scores itself, honestly.
 
