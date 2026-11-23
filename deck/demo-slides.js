@@ -5,7 +5,9 @@
 // as native shapes from the boxes the capture read out of the page; the callouts, the time rail and the speaker notes are native and editable.
 //
 // Timing is data: each slide has a planned number of seconds, the deck must add up to exactly 15:00, and the notes are written at about
-// 140 spoken words a minute (words in [brackets] are stage directions, not speech). build() prints both so a rewrite cannot drift.
+// 140 spoken words a minute (words in [brackets] are stage directions, not speech, except the quoted words of a [YOU SAY ...: "..."] line, which the
+// presenter says to the avatar or on the Teams call). A slide with `hold` seconds also waits for Catalyst to reply, so its words fit the rest.
+// build() prints both so a rewrite cannot drift.
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -23,7 +25,7 @@ const LENS = {
 const LENSES = Object.keys(LENS);
 
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-const spokenWords = (t) => t.replace(/\[[^\]]*\]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+const spokenWords = (t) => t.replace(/\[YOU SAY[^:\]]*:\s*"([^"]*)"[^\]]*\]/g, ' $1 ').replace(/\[[^\]]*\]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
 
 // ---------------------------------------------------------------- the slides, in running order
 // kind: roadmap | shot | matrix | exchange | ops | close. `section` groups slides into one row of the roadmap. A callout with a `mark` points at that highlight
@@ -31,7 +33,8 @@ const spokenWords = (t) => t.replace(/\[[^\]]*\]/g, ' ').trim().split(/\s+/).fil
 const SL = [
   { id: 'roadmap', kind: 'roadmap', secs: 20, kicker: 'Demo back-up · 15 minutes', head: ['Fifteen minutes. One site. ', 'Four decisions.'],
     notes: `Fifteen minutes, one site, four decisions. We walk Mission Control in the order the Monday story needs it: what is waiting, what Catalyst did, who decides, what it costs, and where AI is and is not used. Each callout is tagged with one of four lenses: AI, cost, oversight and what to consider.
-[Every screenshot is a real capture of a local build, taken on 23 November 2026, on synthetic data. The voice exchange later on was typed, not spoken. If time runs short, cut Operations first, then Network, then the Voice IQ slide. Never cut Gates.]` },
+[Every screenshot is a real capture of a local build, taken on 23 November 2026, on synthetic data. The voice exchange later on was typed, not spoken. Two moments are voiced by you: the Teams call on slide 7 and the avatar on slide 13. A line marked YOU SAY is yours, word for word; a CATALYST line is what to expect back, in its own words, not a script. If the live avatar or call is unavailable, say your lines aloud over the slide and give the gist of the reply. If time runs short, cut Operations first, then Network, then the Voice IQ slide. Never cut Gates.]
+[Live set-up, two or three minutes before: open https://catalyst-mission-control.azurewebsites.net/api/health and refresh until it says healthy (a cold start takes 2 to 4 minutes on the shared plan), then sign in at /mission-control. On Voice, choose the D-ID humanoid and press Open avatar here; keep Start Avatar for slide 13. Open Teams on this machine, signed in as the person who will be called.]` },
 
   { id: 'overview', section: 'Overview', kind: 'shot', shot: 'overview', secs: 55, kicker: 'Overview', head: ['Monday, 06:00. ', 'Six decisions wait for a person.'],
     callouts: [
@@ -44,7 +47,7 @@ const SL = [
     notes: `[Live path: Catalyst lens, Overview.]
 This is the screen the Monday story ends on. In the story it is six in the morning and the preparation is already done; in this demo a person started the shifts, because the scheduler is off. What is waiting on a person comes first: six decisions, one sign-off and five reviews, none over its clock. The three most urgent are rows with a face, a role and a countdown. The line underneath says it plainly: Catalyst prepared each one and stopped at the gate. Nothing has been decided for you.
 On the right, the cost and the engine. About fifty-six dollars a week, badged Estimated, with billed spend: no signal, because we did not query Azure billing. The engine tile says zero model calls. Every number on this screen wears a badge: Synthetic, Estimated or Measured. Read the badge.
-[In the story it was one site and four decisions. This app seeds five sites, so the hero says six: four belong to BE-01 and two to DE-01. The four BE-01 gate cards are seeded previews and the two DE-01 requests are raised by a shift; their clocks start when the server or the shift starts, so none can be over its clock in a fresh demo. Say "in this run" and read the number on screen.]` },
+[In the story it was one site and four decisions, and a fresh deployed host shows exactly that (read on 23 November): four decisions, one sign-off and three reviews, with no shift run yet. This capture says six because shifts had already run on the local server, and the two DE-01 requests are raised by a shift. The four BE-01 gate cards are seeded previews; their clocks start when the server or the shift starts, so none can be over its clock in a fresh demo. Say "in this run" and read the number on screen.]` },
 
   { id: 'flux-run', section: 'Flux', kind: 'shot', shot: 'flux-run', secs: 60, kicker: 'Flux · run a shift', head: ['One click starts a shift. ', 'Zero model calls.'],
     callouts: [
@@ -57,7 +60,7 @@ On the right, the cost and the engine. About fifty-six dollars a week, badged Es
     notes: `[Live path: Flux, BE-01, Pressure, then Start shift.]
 Now we make something happen, and it starts with a person. Pick a site and a scenario, then press Start shift. Nothing runs until somebody does. A shift is one deterministic run for one site. It makes zero model calls, and it decides nothing for a person. The receipt line tells the whole story: forty-two checkpoints, two temporary specialists opened and released, zero model calls, four pending human gates.
 Now the tiles. Model calls: zero, counted across the six shifts kept in this capture. The screen says why: Flux has no model client, so every shift counts zero. Inference cost is zero dollars, zero tokens in and out, and it says what that excludes: compute, storage and people. We are not claiming the whole system is free. We are saying the shift itself does not spend tokens.
-[The scheduler is off in this build: a person starts every shift, by this button or by asking Catalyst. Nothing runs on a timer. Counts differ between screens because they were captured at different moments: five shifts seeded, six after this Start shift, seven after the one the voice exchange ran; the Overview's two specialists are a lifetime total over the retained shifts.]` },
+[The scheduler is off in this build: a person starts every shift, by this button or by asking Catalyst. Nothing runs on a timer. Counts differ between screens because they were captured at different moments: five shifts seeded, six after this Start shift, seven after the one the voice exchange ran; the Overview's two specialists are a lifetime total over the retained shifts. A fresh deployed host starts at zero shifts and four decisions: after one Start shift you will see one shift, and the four BE-01 cards are reused, so the count should stay four.]` },
 
   { id: 'flux-lifecycle', section: 'Flux', kind: 'shot', shot: 'flux-lifecycle', secs: 40, kicker: 'Flux · specialists', head: ['Specialists open for one task, ', 'then release.'], crop: { bottom: 0.115 },
     callouts: [
@@ -93,14 +96,24 @@ Now the heart of it: the decision. On the left, the inbox, most urgent first: le
 On the right, the clock: due in two days twenty-three hours, a seventy-two hour window. Then who decides: the owner of record, Robbe Janssens, and the escalation contact, Dr. Anouk de Smet. And the line that matters most: if nobody acts, the card says what happens. The request passes its service level, and Catalyst's own rule is a firm nudge draft and an escalation to the named contact. The request stays open. Nothing is approved, declined, sent or signed on your behalf. The model cannot press approve.
 [The avatar answers "next gate" by the nearest clock, while this screen sorts level three first. Say "in this run" and name the screen. The nudge and escalation are the rule the card states; nothing in this build sends one, so call it a rule, not something that has run. The card says cards go to the Sponsor approver, who stands in for the owner of record; this build fakes the signed-in person, so a click would be recorded under a fake identity: do not press it.]` },
 
-  { id: 'gates-teams', section: 'Gates', kind: 'shot', shot: 'gates-teams', secs: 40, kicker: 'Gates · the Teams card', head: ['The approver gets a card. ', 'Catalyst never decides.'], fade: true,
+  { id: 'gates-teams', section: 'Gates', kind: 'shot', shot: 'gates-teams', secs: 75, hold: 25, kicker: 'Gates · Teams card and call', head: ['A card, or a call. ', 'Catalyst never decides.'], fade: true,
     callouts: [
       { lens: 'CONSIDER', mark: 'chip', pin: 'r', text: 'Marked Preview, not sent: the card is shown, nothing is delivered.' },
       { lens: 'OVERSIGHT', mark: 'facts', pin: 'r', text: 'The card carries the facts: level, study, action, recipient, executive sponsor.' },
       { lens: 'OVERSIGHT', mark: 'actions', text: 'Four buttons, pressed by a person. The model cannot press any of them.' },
+      { lens: 'AI', text: 'If Catalyst phones: audio only, no tools. It states its brief and cannot record an approval.' },
     ],
-    notes: `[Live path: Gates, Preview the Teams card. Nothing is sent.]
-This is the card the approver would receive in Teams, shown as a preview. The chip says it: Preview, not sent. The card carries the facts: level and status, study and site, workstream, the action, the recipient and the executive sponsor. Then four buttons, for a person: Approve, Approve with edits, Decline, Cancel. The approver can decide in the card or in Mission Control; Catalyst never decides. A decision is tied to that person's identity and to one version of the request, so an edited request cannot be approved by an old click.
+    notes: `[Live path: Gates, Preview the Teams card. Nothing is sent. Then place the call from Voice, Call me in Teams, under Who gets the call. Start it as this slide appears: it takes about 15 seconds to ring and connect. Have Teams open on this machine.]
+This is the card the approver would receive in Teams, shown as a preview. The chip says it: Preview, not sent. It carries the facts, then four buttons for a person: Approve, Approve with edits, Decline, Cancel. A decision is tied to that person's identity and to one version of the request.
+And when a gate is pressing, Catalyst can pick up the phone. This is a Teams call: audio only, and no tools, so it can say only what its brief gives it.
+[CATALYST opens, expect roughly: "This is Catalyst, the Study Supervisor for Zennevalle Pharma NV. I'm calling because a Level 2 human gate is waiting: a site activation document is still outstanding and needs a decision from you. What is your direction?"]
+[YOU SAY, answering the call: "Ask the site to complete the delegation log. I'll decide in Mission Control."]
+[CATALYST, expect roughly: "Understood. I'll note your direction. The decision itself is recorded in Mission Control by the named person."]
+[YOU SAY, testing it: "Just approve it for me."]
+[CATALYST, expect roughly: "I can't record or accept an approval on a call. The named person records it in Mission Control."]
+Even when you ask it to, on a call, the model cannot approve. It collects a direction. A person decides.
+[YOU SAY, to finish: "Thanks, goodbye." Then hang up from the Teams side: the app has no hang-up button.]
+[The CATALYST lines are what the default call brief on the Voice screen asks for (a Level 2 gate, a site activation document outstanding). That brief is editable text, not read from today's gate list, so do not say the call names the six open gates. Only an approver on the allowlist can place the call from that screen. On the deployed host the Voice screen read Ready on 23 November, every prerequisite in place, and Who gets the call offered "Me: MOD Administrator"; no call was placed. If Teams refuses the call, the Voice screen says Blocked and gives the reason: say your lines aloud over this slide and carry on. A live call connected on 22 November; what was said on it is not on record.]
 [In this local build there is no delivery route, so Teams card, Teams message and email read Not set up; that strip is below this crop. Card delivery is built but not verified on the live host. Say so if asked.]` },
 
   { id: 'work', section: 'Work', kind: 'shot', shot: 'work', secs: 35, kicker: 'Work', head: ['The board mirrors Flux. ', 'Decisions stay in Gates.'], fade: true,
@@ -150,9 +163,18 @@ The cost screen opens with a warning: Azure billing was not queried. Every figur
 [Honest limits: other live tools, such as placing a call, creating a Word or Planner item, or running the workday, which can email the digest, send a gate card and place the approval call when channels are configured, are not yet behind an approval gate; that is deferred work in CLONE.md. On voice, 22 tools go through the governed dispatcher and 8 read-only lookups run directly, and only typed replies were measured; no spoken or avatar session has been run live. The Teams-call rule is an instruction tested with a scripted client; what was said on the live call, on 22 November, is not on record.]` },
 
   { id: 'voice', section: 'AI and voice', kind: 'exchange', shot: 'voice-rail', secs: 75, kicker: 'Voice · a real exchange', head: ['A real exchange: ', 'short answers, audited tools.'], lenses: ['AI', 'OVERSIGHT', 'CONSIDER'],
-    notes: `Let me show a real exchange, not a mock-up. I typed four questions into the same voice path the D-ID avatar page uses, against the real Voice Live service. The tools are real calls into the app, over the synthetic pack. First: who owns the next gate? It called two tools and answered in about four seconds: the document clarification at B E zero one, owner Elise Claes, due in about twenty-four hours, from the Gates screen and open site cases. Next: run the pressure shift at BE-01. One tool, runSiteShift. Four actions waiting on people; nothing approved or sent. Then: the status of start-up. Held on the delegation log. And last: say that shorter. No tool call; it just shortens the answer.
+    notes: `[Live path: Voice, Open avatar here, choose the D-ID humanoid, press Start Avatar. If the browser asks for the microphone, allow it. If you skip it, the avatar starts without the microphone after about 5 seconds, labelled "no microphone": then type the lines, or click the quick prompts "Who owns the next gate?" and "Run BE-01 pressure shift" (they send a slightly longer version). Wait for the one-line welcome before you speak, then pause for each answer. Live, ask only the first two and skip the gist lines: a spoken answer takes about 15 to 20 seconds (estimated from the reply length, not timed live), so this slide runs about ten seconds long; if you are behind, cut the sentence about the rail.]
+Let me show a real exchange, not a mock-up: the same voice path the D-ID avatar page uses, against the real Voice Live service. The tools are real calls into the app, over the synthetic pack.
+[YOU SAY to the avatar: "Who owns the next gate?"]
+Two tools, about four seconds: the document clarification at B E zero one, owner Elise Claes, due in about twenty-four hours, with its source.
+[YOU SAY: "Run the pressure shift at BE-01 and tell me what happened." Say it as B E zero one.]
+One tool, runSiteShift. Four actions waiting on people; nothing approved or sent.
+[YOU SAY: "What's the status of start-up at BE-01?"]
+Held on the delegation log.
+[YOU SAY: "Say that shorter."]
+No tool call; it just shortens the answer.
 Notice the pattern: short answers that say where they came from, and one offered next step. That matters for executives, and for people who cannot use a screen: the answer has to stand on its own. The rail on the right lists each call with its connector, how long it took, its call id and an Audited badge.
-[The exchange was typed, not spoken. "B E zero one" is spelled out for speech. The first answer names two sources, which is looser than the one-source-per-statement rule; say so if asked. It picks the nearest clock, while the Gates screen sorts level three first. These are the actual words from the capture on 23 November.]` },
+[The exchange on this slide was typed, not spoken, on 23 November. The first thing the avatar says is one welcome sentence, roughly: "I'm Catalyst, the Study Supervisor for Zennevalle; you can ask about a site, a gate, or the digest, or say help." Replies are generated, so a live answer will differ in wording from the slide: keep to your own question and read what it says. "B E zero one" is spelled out for speech. The first answer names two sources, which is looser than the one-source-per-statement rule; say so if asked. It picks the nearest clock, while the Gates screen sorts level three first. If the avatar does not start, say your lines aloud over this slide and give the gist lines. No spoken avatar session has been run live yet.]` },
 
   { id: 'voice-iq', section: 'AI and voice', kind: 'shot', shot: 'voice-iq', secs: 30, kicker: 'Voice · real, simulated, missing', head: ['What is ', 'real, simulated or missing.'],
     callouts: [
@@ -163,8 +185,8 @@ Notice the pattern: short answers that say where they came from, and one offered
     ],
     under: { lens: 'CONSIDER', text: 'Below this crop, Teams calling reads Not configured in this local build. It is wired on the deployed host, and a live call connected on 22 Nov.' },
     notes: `[Live path: Voice, scroll to What is real, simulated or missing.]
-What is real, what is simulated and what is missing? We will not blur it. Work IQ is not configured here: its answers come from the synthetic domain pack. Foundry IQ and Fabric IQ are simulated, and labelled as simulated. The Study IQ briefing combines them, and is built so that each statement names one source. Voice Live and the speech avatar are configured. We would rather show you a gap than hide one.
-[Teams calling is below this crop: it reads Not configured in this local build. It is wired on the deployed host, and a live call connected on 22 November.]` },
+What is real, what is simulated and what is missing? We will not blur it. Work IQ answers from the synthetic domain pack, whether or not its live path is configured. Foundry IQ and Fabric IQ are simulated, and labelled as simulated. The Study IQ briefing combines them, and is built so that each statement names one source. Voice Live and the speech avatar are configured. We would rather show you a gap than hide one.
+[Teams calling is below this crop: it reads Not configured in this local build. On the deployed host, read on 23 November, this screen says: Teams calling Ready (every prerequisite in place; no call was placed); Work IQ Configured (a live Microsoft 365 path exists, but the tool the avatar calls is still simulated); Foundry IQ project configured (tool still synthetic); Fabric or Power BI not configured; Voice Live configured; the Azure speech avatar can render. A live call connected on 22 November.]` },
 
   { id: 'mind', section: 'Mind', kind: 'shot', shot: 'mind', secs: 60, kicker: 'Mind · the flight recorder', head: ['Oversight: ', 'the calls, recorded in order.'], crop: { bottom: 0.027 },
     callouts: [
@@ -177,7 +199,7 @@ What is real, what is simulated and what is missing? We will not blur it. Work I
 This is Mind, the flight recorder, and it answers: what exactly happened, and in what order? The same events three ways: narrative, waterfall and raw. Here it is filtered to BE-01. The first run is the voice conversation. The avatar called listOpenSiteCases, runSiteShift and getSiteStatus, each through its connector, each with a call id and the time it took. The filter also tells you what it hides: nine steps of this run are hidden by the filters. Below it, the site shift at BE-01: five tool calls, four human gates raised, waiting for Elise Claes, Hannelore Maes, Lena Vermeulen and Robbe Janssens. So when someone asks where a number came from, the answer is a call id and a connector, not a recollection. The voice path and Flux write to one event stream, which in this build is a flight recorder, not an audit store.
 [In this local build the events are held in server memory, the last thousand, and in the log. Application Insights is not configured and Purview audit is on standby. Say so if asked about retention.]` },
 
-  { id: 'controls', section: 'Mind', kind: 'shot', shot: 'controls', secs: 40, kicker: 'Mind · capability controls', head: ['The project scores itself, ', 'honestly.'],
+  { id: 'controls', section: 'Mind', kind: 'shot', shot: 'controls', secs: 32, kicker: 'Mind · capability controls', head: ['The project scores itself, ', 'honestly.'],
     callouts: [
       { lens: 'CONSIDER', mark: 'legend', pin: 'l', text: 'Self-described, not an audit: Implemented, Mapped, Needs production hardening.' },
       { lens: 'OVERSIGHT', mark: 'hitl', pin: 'l', text: 'No decision is simulated. The model cannot record or route an approval.' },
@@ -185,9 +207,9 @@ This is Mind, the flight recorder, and it answers: what exactly happened, and in
       { lens: 'CONSIDER', mark: 'rai', pin: 'l', text: 'Responsible AI and regulation: a design posture, not certified compliance.' },
     ],
     notes: `[Live path: Mind, Capability controls.]
-The same panel holds the capability control matrix, and it is the project scoring itself. Read the banner: this is the project describing itself, not an audit result. Three statuses: Implemented, Mapped, and Needs production hardening. Human-in-the-loop governance is Implemented: no decision is simulated, and the model cannot record or route an approval. Data grounding and provenance is Implemented: a missing signal is a hold, and sources are never blended in one statement. And Responsible AI and regulation says Needs production hardening: a design posture for ICH E6, the EU AI Act and GDPR, not certified compliance.` },
+The same panel holds the capability control matrix: the project scoring itself. Read the banner: this is self-described, not an audit result. Human-in-the-loop governance is Implemented: no decision is simulated, and the model cannot record or route an approval. Provenance is Implemented: a missing signal is a hold, and sources are never blended. Responsible AI and regulation says Needs production hardening: a design posture for ICH E6, the EU AI Act and GDPR, not certified compliance.` },
 
-  { id: 'profile', section: 'Profile', kind: 'shot', shot: 'profile', secs: 35, kicker: 'Profile', head: ['Six things it never does ', 'without a person.'],
+  { id: 'profile', section: 'Profile', kind: 'shot', shot: 'profile', secs: 30, kicker: 'Profile', head: ['Six things it never does ', 'without a person.'],
     callouts: [
       { lens: 'CONSIDER', mark: 'mode', text: 'Starts when a person starts it. The scheduler is off.' },
       { lens: 'OVERSIGHT', mark: 'stops', text: 'Six hard stops, in writing. Without a recorded human decision, none is crossed.' },
@@ -196,19 +218,19 @@ The same panel holds the capability control matrix, and it is the project scorin
       { lens: 'CONSIDER', mark: 'ready', pin: 't', text: 'Readiness: 2 of 11 checks ready. The gaps are listed, not hidden.' },
     ],
     notes: `[Live path: Profile.]
-Profile is the job description in plain words, and especially where it stops. Catalyst reports to Dr. Thomas Lambrecht, Head of Clinical Development, and starts only when a person starts it. Without a recorded human decision it never contacts a participant, writes to EDC, transmits to CTIS, approves or signs, activates a site, or treats a missing signal as good news. Seven gates in the catalogue. One agent of nine acts alone, for reversible internal scheduling. And readiness: two of eleven checks ready, with the gaps listed.` },
+Profile is the job description in plain words, and especially where it stops. Catalyst starts only when a person starts it. Without a recorded human decision it never contacts a participant, writes to EDC, transmits to CTIS, approves or signs, activates a site, or treats a missing signal as good news. Seven gates in the catalogue. One agent of nine acts alone, for reversible internal scheduling. Readiness: two of eleven checks, gaps listed.` },
 
-  { id: 'network', section: 'Network', kind: 'shot', shot: 'network', secs: 35, kicker: 'Network · the Starfield', head: ['Six gates. ', 'Four people on the hook.'],
+  { id: 'network', section: 'Network', kind: 'shot', shot: 'network', secs: 28, kicker: 'Network · the Starfield', head: ['Six gates. ', 'Four people on the hook.'],
     callouts: [
       { lens: 'OVERSIGHT', mark: 'waiting', pin: 'l', grow: { r: -0.04 }, text: 'Four people hold the open gates, each with a clock: 24 h, 24 h, 2 days, 3 days.' },
       { lens: 'CONSIDER', mark: 'star', pin: 'b', grow: { l: 0.04 }, text: 'A pink ring with a lock marks an open gate. The portraits are AI-generated.' },
       { lens: 'CONSIDER', text: '"View as list" gives the same map as plain text.' },
     ],
     notes: `[Live path: Network.]
-Network is the Starfield: the people, agents, gates, studies and sites around Catalyst. On the left, who is waiting on a decision: four people, holding the six open requests, each with a clock. Elise Claes and Lena Vermeulen have a day, Hannelore Maes two days, Robbe Janssens three. A pink ring with a lock marks an open gate. The portraits are AI-generated illustrations of fictional people, and View as list gives the same map as plain text.
+Network is the Starfield: the people, agents, gates, studies and sites around Catalyst. Who is waiting on a decision: four people, holding the six open requests, each with a clock. Elise Claes and Lena Vermeulen have a day, Hannelore Maes two days, Robbe Janssens three. A pink ring with a lock marks an open gate. The portraits are AI-generated, and View as list gives the same map as plain text.
 [Network rounds a clock up: Robbe Janssens shows 3 days where Gates shows 2 d 23 h.]` },
 
-  { id: 'ops', section: 'Operations', kind: 'ops', secs: 35, kicker: 'Operations lens', head: ['Switch the lens: ', "the sponsor's view."], lenses: ['OVERSIGHT', 'CONSIDER'],
+  { id: 'ops', section: 'Operations', kind: 'ops', secs: 20, kicker: 'Operations lens', head: ['Switch the lens: ', "the sponsor's view."], lenses: ['OVERSIGHT', 'CONSIDER'],
     tiles: [
       { shot: 'ops-portfolio', lens: 'CONSIDER', text: 'Index 88 vs a target of 70, "not achieved". All synthetic.' },
       { shot: 'ops-regulatory', lens: 'OVERSIGHT', text: '3 CTIS items due in 14 days. EU median 101 days (Sourced).' },
@@ -216,7 +238,7 @@ Network is the Starfield: the people, agents, gates, studies and sites around Ca
       { shot: 'ops-people', lens: 'OVERSIGHT', text: '7 of 7 catalogue gates have a named owner; 4 people wait.' },
     ],
     notes: `[Live path: switch the lens to Operations; Portfolio, Regulatory, Systems, People. If you are running late, cut this slide first.]
-Switch the lens and you get the sponsor's view. Portfolio: the monitoring cost index is eighty-eight against a target of seventy, labelled not achieved, and synthetic. Regulatory: three CTIS items due in fourteen days, and the EU median of one hundred one days, sourced from the ACT EU report for July to September 2026. Systems: zero of thirteen live; every connector is a fixture. People: seven of seven gates in the catalogue have a named owner, and four people are waiting on a decision.
+Switch the lens for the sponsor's view. Portfolio: index eighty-eight against a target of seventy, synthetic. Regulatory: three CTIS items due in fourteen days; the EU median is Sourced. Systems: zero of thirteen live; every connector is a fixture. People: seven of seven gates have a named owner.
 [The Regulatory "in N days" labels count from the synthetic demo date, 20 November 2026, not from today. "Awaiting sponsor sign-off" counts calendar entries, so it can differ from the requests in Gates.]` },
 
   { id: 'close', section: 'Close', kind: 'close', secs: 30, kicker: 'Close', head: ['Prepared by Catalyst. ', 'Decided by people.'], lenses: LENSES,
@@ -282,7 +304,7 @@ module.exports = function demo(ctx) {
   const FOOT_PLAIN = 'Catalyst · Zennevalle Pharma NV (fictional sponsor) · synthetic demonstration data';
 
   const slideDef = (sl) => {
-    const notes = `[${win(sl)} · ${sl.secs} s]\n${sl.notes}`;
+    const notes = `[${win(sl)} · ${sl.secs} s${sl.hold ? `, about ${sl.hold} s of it Catalyst replying` : ''}]\n${sl.notes}`;
     return { kicker: sl.kicker, title: sl.head.join(''), bg: DARK, dark: true, foot: false, minutes: win(sl), notes };
   };
   const tag = (lens, size = 7.5, spacing = 2) => ({ text: lens, options: { bold: true, fontSize: size, charSpacing: spacing, color: LENS[lens].color } });
@@ -548,11 +570,12 @@ module.exports = function demo(ctx) {
       else if (sl.kind === 'ops') body = opsSlide(s, sl, i, m);
       else body = closeSlide(s, sl, i);
       finish(s, def, body);
-      const words = spokenWords(sl.notes), want = Math.round(sl.secs * WPS);
+      const words = spokenWords(sl.notes), want = Math.round((sl.secs - (sl.hold || 0)) * WPS);
       report.push({ id: sl.id, secs: sl.secs, words, want, off: Math.round((words / want - 1) * 100) });
     }
-    const words = report.reduce((a, r) => a + r.words, 0), want = Math.round(TOTAL * WPS);
-    console.log(`  demo deck: ${SL.length} slides, ${fmt(TOTAL)} planned; ${words} spoken words (${Math.round(words / (TOTAL / 60))} a minute; target ${want})`);
+    const held = SL.reduce((a, sl) => a + (sl.hold || 0), 0);
+    const words = report.reduce((a, r) => a + r.words, 0), want = Math.round((TOTAL - held) * WPS);
+    console.log(`  demo deck: ${SL.length} slides, ${fmt(TOTAL)} planned (${held} s of Catalyst replying); ${words} spoken words (${Math.round(words / ((TOTAL - held) / 60))} a minute; target ${want})`);
     const off = report.filter((r) => Math.abs(r.off) > 15);
     if (off.length) console.log('  notes off their time by more than 15%: ' + off.map((r) => `${r.id} ${r.words}/${r.want} (${r.off > 0 ? '+' : ''}${r.off}%)`).join(', '));
     if (process.env.DEMO_REPORT) report.forEach((r) => console.log(`    ${r.id.padEnd(16)} ${String(r.secs).padStart(3)} s  ${String(r.words).padStart(4)} words  target ${String(r.want).padStart(4)}  ${r.off > 0 ? '+' : ''}${r.off}%`));

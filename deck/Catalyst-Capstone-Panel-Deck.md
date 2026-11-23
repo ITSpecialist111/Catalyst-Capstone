@@ -350,12 +350,12 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 | 0:00 | Roadmap | Four lenses, tagged on each screen where they apply: AI, cost, oversight, what to consider. |
 | 0:20 | Overview | The Waiting-on-you hero. Catalyst prepared each decision and stopped at the gate. |
 | 1:15 | Flux | Start the BE-01 pressure shift. Specialists open and release. 0 model calls. |
-| 3:50 | Gates | A decision card: owner, clock, if nobody acts. The model cannot approve. |
-| 5:50 | Work | The board mirrors Flux. Decisions stay in Gates. |
-| 6:25 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend. |
-| 8:35 | AI and voice | Where AI is used; a real exchange; what is real, simulated or missing. |
-| 11:05 | Mind | The flight recorder, and the capability controls the project scores itself on. |
-| 12:45 | Profile, Network, Operations | Where it stops; who is on the hook; the sponsor’s view. |
+| 3:50 | Gates | A decision card: owner, clock, if nobody acts. Then the Teams card and a scripted Teams call. The model cannot approve. |
+| 6:25 | Work | The board mirrors Flux. Decisions stay in Gates. |
+| 7:00 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend. |
+| 9:10 | AI and voice | Where AI is used; a real exchange with the avatar; what is real, simulated or missing. |
+| 11:40 | Mind | The flight recorder, and the capability controls the project scores itself on. |
+| 13:12 | Profile, Network, Operations | Where it stops; who is on the hook; the sponsor’s view. |
 | 14:30 | Close | Prepared by Catalyst. Decided by people. |
 
 The full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pptx): a slide per screen, timed to exactly 15:00, with speaker notes.
@@ -365,9 +365,9 @@ The full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pp
 Run-of-show for the demo, with timings. The full walk-through, a slide for every screen with its own speaker notes, is the Demo back-up deck: present from it, or use it as the script for the live app. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
 Zero to one fifteen: the roadmap of the four lenses, which are AI, cost, oversight and what to consider, then the Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
 One fifteen to three fifty: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
-Three fifty to five fifty: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card. Say plainly: the model cannot press approve.
-Five fifty to eight thirty-five: Work, then Impact and Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: modelled, never billed.
-Eight thirty-five to eleven oh-five: where AI is and is not used, a real exchange with the avatar, and what is real, simulated or missing. Eleven oh-five to twelve forty-five: Mind, the flight recorder, and the capability controls. Twelve forty-five to fourteen thirty: Profile, Network, and the Operations lens, where the ACT EU median of 101 days from the July to September 2026 report is marked Sourced. The last thirty seconds: the close.
+Three fifty to six twenty-five: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card, then take the Teams call: your lines for it are in the Demo back-up deck's notes. Say plainly: the model cannot press approve.
+Six twenty-five to nine ten: Work, then Impact and Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: modelled, never billed.
+Nine ten to eleven forty: where AI is and is not used, a real exchange with the avatar (your lines are in the Demo back-up deck's notes), and what is real, simulated or missing. Eleven forty to thirteen twelve: Mind, the flight recorder, and the capability controls. Thirteen twelve to fourteen thirty: Profile, Network, and the Operations lens, where the ACT EU median of 101 days from the July to September 2026 report is marked Sourced. The last thirty seconds: the close.
 [Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge. If time runs short, cut Operations first, then Network.]
 
 ## Slide 21: If something breaks, the story still works.
@@ -377,7 +377,7 @@ Eight thirty-five to eleven oh-five: where AI is and is not used, a real exchang
 - Anything fails: present from the Demo back-up deck (the same screens as real captures, notes timed to 15:00)
 - Sign-in fails: use the public showcase (fixed synthetic example, no login, earlier interface build)
 - Shift is slow: reopen a recent shift receipt (Flux, Recent shifts; kept about 15 minutes): same counts, no new run
-- Avatar or voice fails: switch avatar provider (Azure or D-ID) on Voice, or go to Mind, the audit trail
+- Avatar or voice fails: switch avatar provider (Azure or D-ID) on Voice, or say your lines aloud over the back-up deck (its notes carry them word for word)
 - Unsure about a number: read the badge aloud (Synthetic, Estimated, Measured, Target or Sourced)
 - Live: https://catalyst-mission-control.azurewebsites.net/mission-control
 - Public showcase: https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase
@@ -387,7 +387,7 @@ Eight thirty-five to eleven oh-five: where AI is and is not used, a real exchang
 **Speaker notes**
 
 Contingencies, so a hiccup never becomes the story.
-If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail.
+If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail. If the avatar or the Teams call will not start at all, say your lines aloud over the Demo back-up deck: its notes carry them word for word, and its slides carry the real exchange.
 And one rule for the whole demo: never improvise a number. Every figure has a provenance badge. Read the badge aloud and you are always on solid ground.
 
 
