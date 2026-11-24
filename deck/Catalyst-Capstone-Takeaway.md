@@ -255,7 +255,7 @@ The honest message for a CFO: the value case rests on the case's figures, and th
 
 **Speaker notes**
 
-Those are the five things that happened while you slept. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
+Those are the five things done by Monday morning, in the design. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.
 
 ## Slide 15: Five operations, each with an explicit autonomy level and a hard stop.

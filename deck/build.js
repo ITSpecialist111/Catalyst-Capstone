@@ -191,7 +191,7 @@ function reg(def, bodyMd) {
   if (si.transition) lines.push(`- Transition into this slide: ${si.transition}`);
   const pic = lines.length ? `\n\n${lines.join('\n')}` : '';
   const tag = timingOf(def);
-  if (tag && tag.secs) timed.push({ n, secs: tag.secs });
+  if (tag && tag.secs) timed.push({ n, secs: tag.secs, handoff: !!def.handoff });
   md.push(`## Slide ${n}: ${def.title.replace(/\n/g, ' ')}\n\n*${def.kicker}${tag ? ` · ~${tag.text}` : ''}*\n\n${bodyMd.trim()}${pic}\n\n**Speaker notes**\n\n${def.notes.trim()}\n`);
 }
 function finish(s, def, bodyMd) {
@@ -938,8 +938,11 @@ async function buildLive() {
   sec('Live visual deck');
   for (const f of V.liveOrder) await f();
   const total = timed.reduce((a, t) => a + t.secs, 0);
-  md[hdr] = `\n# Live visual deck (${clock(total)} spoken at ${PACE_WPM} words a minute, for the 20-minute business slot)\n`;
-  console.log(`  live deck: ${timed.length} slides, ${clock(total)} spoken at ${PACE_WPM} words a minute (slot 20:00)${total > 20 * 60 ? '  ** OVER THE 20-MINUTE SLOT **' : ''}`);
+  // The 20-minute business slot ends at the hand-over to the live demo; the slides after the demo are the close.
+  const handoff = timed.find((t) => t.handoff);
+  const before = handoff ? timed.filter((t) => t.n <= handoff.n).reduce((a, t) => a + t.secs, 0) : total;
+  md[hdr] = `\n# Live visual deck (the business talk up to the hand-over to the demo is ${clock(before)} spoken at ${PACE_WPM} words a minute, for the 20-minute slot; the slides after the demo add ${clock(total - before)})\n`;
+  console.log(`  live deck: ${timed.length} slides; business talk ${clock(before)} of the 20:00 slot, ${clock(total - before)} more after the demo${before > 20 * 60 ? '  ** OVER THE 20-MINUTE SLOT **' : ''}`);
 }
 
 async function buildTakeaway() {

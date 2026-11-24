@@ -2,7 +2,7 @@
 
 Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. The live-proof slide draws one recorded run of the specialist worker plane (23 Nov 2026, synthetic data in real Azure services) natively from deck/evidence/specialist-plane-smoke-2026-11-23-v3.json: tokens, model calls and seconds are measured, and dollars are priced from them at list rates, not billed. The Flux engine itself makes zero model calls. Speaker notes included.
 
-# Live visual deck (18:15 spoken at 144 words a minute, for the 20-minute business slot)
+# Live visual deck (the business talk up to the hand-over to the demo is 15:15 spoken at 144 words a minute, for the 20-minute slot; the slides after the demo add 3:00)
 
 ## Slide 1: Imagine Monday, 06:00.
 
@@ -184,7 +184,7 @@ How we would start, and what we would ask of you, comes at the end.
 
 **Speaker notes**
 
-Those are the five things that happened while you slept. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
+Those are the five things done by Monday morning, in the design. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.
 
 ## Slide 10: No standing specialists. Each exists only for the task.

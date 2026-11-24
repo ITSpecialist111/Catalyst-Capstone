@@ -130,7 +130,7 @@ Below them is where the seven months really leaks: documents, contracts, queries
 [The film starts by itself: the camera advances along a row of closed glass gates, each with an amber lamp. No gate opens. It is an illustrative CGI render.]
 Everything Catalyst does on its own, monitoring, drafting, preparing, checking and routing, happens up to a gate like these. Signature, submission and participant contact stop there and a human decides.
 We express it as autonomy levels. Level two recommends and site staff decide. Level three acts and escalates blockers. Level four is autonomous, and only for reversible, internal actions such as scheduling a remote review. No level signs, submits or touches a participant. Be precise about this out loud: Catalyst prepares work up to the gate.`,
-    ops: `Those are the five things that happened while you slept. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
+    ops: `Those are the five things done by Monday morning, in the design. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.`,
     flux: `This is the engine behind that Monday morning. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
 A module sits in its keyed seat only for the task: a role opens, scoped to one site, its tools attach for this task only, the evidence comes back and the role is released.
@@ -451,7 +451,7 @@ The next step is small and safe: a ninety-day shadow pilot, named gate owners, a
   // o.noA4: the controls-to-components beat is shown as the two slides before (take-away deck), so only the A3 film plays here.
   async function cockpit(o) {
     const noA4 = !!(o && o.noA4);
-    const def = defOf('cockpit', 'Live demo · 15 minutes', 'Mission Control: the cockpit for a digital worker.', true);
+    const def = defOf('cockpit', 'Live demo · 15 minutes', 'Mission Control: the cockpit for a digital worker.', true, { handoff: true });
     if (noA4) def.notes = def.notes.replace(/The film starts by itself: four machined controls[^.]*\. /, 'The film starts by itself: the camera moves through the monitor into a Mission Control screen. ');
     const s = base(def); go(s, o);
     kicker(s, def.kicker, true);

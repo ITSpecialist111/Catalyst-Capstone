@@ -336,10 +336,10 @@ The cost screen opens with a warning: Azure billing was not queried. Every figur
 - On screen: Cost: what the specialists use, measured, then priced; the always-on comparison is modelled.
 - Time window: 8:30–9:15 (45 s)
 - Callouts, each tagged with its lens:
-1. **AI** (box 1): Counted on the worker plane from each worker’s own record: tokens, calls, seconds.
-2. **COST** (box 2): A shift that needed specialists: US$0.0153, 22,288 tokens, 51 s of work (7-day average). Priced, not billed.
-3. **CONSIDER** (box 3): The price of scale to zero: a median wait of 27.7 s for a worker to start.
-4. **COST** (box 4): Modelled, not measured: always-on agents would be US$23.75 a day, against US$0.5349 a day priced from measured use.
+1. **AI**: Counted on the worker plane from each worker’s own record: tokens, calls, seconds.
+2. **COST** (box 1): Three views, all priced, not billed. Per shift that needed specialists: US$0.0153, 22,288 tokens, 51 s of work (7-day average).
+3. **CONSIDER** (box 2): The price of scale to zero: a median wait of 27.7 s for a worker to start.
+4. **COST** (box 3): Modelled, not measured: always-on agents would be US$23.75 a day, against US$0.5349 a day priced from measured use.
 
 - Picture: `shots/demo/cost-workers.png` (object `screenshot-cost-workers`). Alt text: Cost, Specialist workers: tokens and seconds measured on the worker plane and priced at list rates, not billed, for the last 24 hours, the last 7 days and per shift that needed specialists (tokens, model calls, worker time, the queue time to start from zero), and below them the always-on comparison, marked modelled, not measured.
 - Transition into this slide: Fade
@@ -400,16 +400,16 @@ A real exchange: typed through the voice proxy to the real Voice Live service (t
 
 **Speaker notes**
 
-[9:55–11:50 · 115 s, about 55 s of it Catalyst replying]
-[Live path: Voice, Open avatar here, choose the D-ID humanoid, press Start Avatar. If the browser asks for the microphone, allow it. If you skip it, the avatar starts without the microphone after about 5 seconds, labelled "no microphone": then type the lines, or click the quick prompts. Wait for the one-line welcome before you speak, then pause for each answer. A spoken answer takes about 15 to 20 seconds, and the shift takes one to two minutes, so ask for the shift first and fill the wait with the next two questions.]
-Let me show a real exchange, not a mock-up: the same voice path the D-ID avatar page uses, against the real Voice Live service. The tools are real calls into the app.
+[9:55–11:50 · 115 s, about 70 s of it Catalyst replying]
+[Live path: Voice, Open avatar here, choose the D-ID humanoid, press Start Avatar. If the browser asks for the microphone, allow it. If you skip it, the avatar starts without the microphone after about 5 seconds, labelled "no microphone": then type the lines, or click the quick prompts. Wait for the one-line welcome before you speak, then pause for each answer. A spoken answer takes about 15 to 20 seconds (an estimate from the reply length, not timed live), so the four replies take about 70 seconds of this slide. The shift takes one to two minutes, so ask for the shift first and fill the wait with the next two questions.]
+Let me show a real exchange, through the voice path the D-ID avatar page uses. The tools are real calls into the app.
 [YOU SAY to the avatar: "Run the pressure shift at B E zero one with the live specialists."]
-It answers at once: started, about a minute or two. The tool returned immediately; the workers carry on in the background.
+It answers at once: started, about a minute or two, while the workers carry on in the background.
 [YOU SAY: "Who owns the next gate?"]
 [YOU SAY: "What's the status of start-up at B E zero one?"]
-Short answers, each saying where it came from, with one offered next step. That matters for executives and for people who cannot use a screen: the answer has to stand on its own.
+Short answers, each saying where it came from. That matters for executives and for people who cannot use a screen.
 [YOU SAY, once about a minute has passed: "How did that shift go, and what did it cost?"]
-It reads the receipt: what is waiting on people, and what it cost, priced from measured tokens, under two cents.
+It reads the receipt: what waits on people, and the cost, priced from measured tokens: under two cents.
 [The exchange on this slide was typed, not spoken, and the recording asked the gate question first; live, ask for the shift first, as above, so more of its minute has passed before your last question. Replies are generated, so a live answer will differ in wording: keep to your own question and read what it says. "B E zero one" is spelled out for speech. If it says the shift is still running, say so and carry on: it is being honest, and the Flux screen has the result. The recorded first answer named one source and listed all four owners; in some earlier runs it named two sources, which is looser than the one-source-per-statement rule, or picked the nearest clock while Gates sorts level three first. Say so if it happens or if asked. If the avatar does not start, say your lines aloud over this slide and give the gist. No spoken avatar session has been run live yet. If it is asked to approve something, it refuses: the model cannot record a decision.]
 
 ## Slide 17: What is real, simulated or missing.
