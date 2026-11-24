@@ -1,0 +1,438 @@
+{
+  "schema": "catalyst-specialist-plane-smoke/1",
+  "runAt": "2026-11-23T21:20:36.2655900Z",
+  "gatewayHost": "catalyst-flux-gateway.nicepond-d41ca9e5.eastus2.azurecontainerapps.io",
+  "build": "20261123211043",
+  "site": "BE-01",
+  "workflowId": "smoke-8be096437f6d",
+  "result": "pass",
+  "measured": {
+    "wallClockSeconds": 88.4,
+    "tasks": 5,
+    "modelCalls": 11.0,
+    "totalTokens": 25778.0,
+    "workerSeconds": 55.9,
+    "pricedUsd": 0.017308,
+    "queueToStartMs": [
+      29836,
+      42698,
+      26504,
+      28570,
+      78333
+    ],
+    "distinctExecutions": 5
+  },
+  "timeline": [
+    {
+      "atSeconds": 2.9,
+      "specialist": "startup.check",
+      "status": "queued",
+      "execution": null
+    },
+    {
+      "atSeconds": 3.0,
+      "specialist": "recruitment.review",
+      "status": "queued",
+      "execution": null
+    },
+    {
+      "atSeconds": 3.0,
+      "specialist": "monitoring.schedule",
+      "status": "queued",
+      "execution": null
+    },
+    {
+      "atSeconds": 3.0,
+      "specialist": "query.route",
+      "status": "queued",
+      "execution": null
+    },
+    {
+      "atSeconds": 3.0,
+      "specialist": "ctis.prepare",
+      "status": "queued",
+      "execution": null
+    },
+    {
+      "atSeconds": 28.7,
+      "specialist": "monitoring.schedule",
+      "status": "running",
+      "execution": "catalyst-specialist-job-fhqcw"
+    },
+    {
+      "atSeconds": 31.1,
+      "specialist": "startup.check",
+      "status": "running",
+      "execution": "catalyst-specialist-job-r4zxm"
+    },
+    {
+      "atSeconds": 31.1,
+      "specialist": "query.route",
+      "status": "running",
+      "execution": "catalyst-specialist-job-pc8qc"
+    },
+    {
+      "atSeconds": 38.1,
+      "specialist": "monitoring.schedule",
+      "status": "completed",
+      "execution": "catalyst-specialist-job-fhqcw"
+    },
+    {
+      "atSeconds": 40.6,
+      "specialist": "startup.check",
+      "status": "completed",
+      "execution": "catalyst-specialist-job-r4zxm"
+    },
+    {
+      "atSeconds": 45.4,
+      "specialist": "recruitment.review",
+      "status": "running",
+      "execution": "catalyst-specialist-job-x22fm"
+    },
+    {
+      "atSeconds": 45.4,
+      "specialist": "query.route",
+      "status": "completed",
+      "execution": "catalyst-specialist-job-pc8qc"
+    },
+    {
+      "atSeconds": 57.3,
+      "specialist": "recruitment.review",
+      "status": "completed",
+      "execution": "catalyst-specialist-job-x22fm"
+    },
+    {
+      "atSeconds": 78.8,
+      "specialist": "ctis.prepare",
+      "status": "running",
+      "execution": "catalyst-specialist-job-4drhf"
+    },
+    {
+      "atSeconds": 88.4,
+      "specialist": "ctis.prepare",
+      "status": "completed",
+      "execution": "catalyst-specialist-job-4drhf"
+    }
+  ],
+  "tasks": [
+    {
+      "specialistId": "startup.check",
+      "status": "completed",
+      "executionName": "catalyst-specialist-job-r4zxm",
+      "queueToStartMs": 29836,
+      "durationMs": 9489,
+      "totalTokens": 5074,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "costUsd": 0.00323959,
+      "liveCheck": "blocked",
+      "fluxNoteVerdict": "confirmed",
+      "headline": "Activation is blocked by a missing current signed delegation log; draft replacement exists but is unsigned.",
+      "evidenceRefsRead": [
+        "ctms:site/BE-01",
+        "etmf:BE-01/cta-budget",
+        "etmf:BE-01/delegation-log-missing",
+        "etmf:BE-01/delegation-log-v1",
+        "etmf:BE-01/delegation-log-v2",
+        "etmf:BE-01/gcp-certificates",
+        "etmf:BE-01/icf-local-language",
+        "etmf:BE-01/insurance-certificate",
+        "etmf:BE-01/protocol-amendment-cover-checklist"
+      ]
+    },
+    {
+      "specialistId": "recruitment.review",
+      "status": "completed",
+      "executionName": "catalyst-specialist-job-x22fm",
+      "queueToStartMs": 42698,
+      "durationMs": 13722,
+      "totalTokens": 4032,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "costUsd": 0.00273983,
+      "liveCheck": "attention",
+      "fluxNoteVerdict": "confirmed",
+      "headline": "Site BE-01 is behind enrolment: 14/24 recruited (58% of plan), 10 participants short.",
+      "evidenceRefsRead": [
+        "ctms:enrolment/BE-01",
+        "ctms:site/BE-01"
+      ]
+    },
+    {
+      "specialistId": "monitoring.schedule",
+      "status": "completed",
+      "executionName": "catalyst-specialist-job-fhqcw",
+      "queueToStartMs": 26504,
+      "durationMs": 9722,
+      "totalTokens": 4355,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "costUsd": 0.00330658,
+      "liveCheck": "attention",
+      "fluxNoteVerdict": "confirmed",
+      "headline": "Monitoring flag at BE-01 is open with overdue action items and enrolment behind plan",
+      "evidenceRefsRead": [
+        "ctms:site/BE-01",
+        "ctms:visit/BE-01/IMV-BE-01-2026-10-21",
+        "ctms:visit/BE-01/IMV-BE-01-2026-12-16"
+      ]
+    },
+    {
+      "specialistId": "query.route",
+      "status": "completed",
+      "executionName": "catalyst-specialist-job-pc8qc",
+      "queueToStartMs": 28570,
+      "durationMs": 14228,
+      "totalTokens": 7662,
+      "modelCalls": 3,
+      "toolCalls": 2,
+      "costUsd": 0.00494642,
+      "liveCheck": "attention",
+      "fluxNoteVerdict": "confirmed",
+      "headline": "Nine open data queries at BE-01; several administrative queries >14 days old needing site clarification",
+      "evidenceRefsRead": [
+        "ctms:site/BE-01",
+        "edc:query/BE-01/Q-BE-01-0600",
+        "edc:query/BE-01/Q-BE-01-0604",
+        "edc:query/BE-01/Q-BE-01-0606",
+        "edc:query/BE-01/Q-BE-01-0607",
+        "edc:query/BE-01/Q-BE-01-0610",
+        "edc:query/BE-01/Q-BE-01-0611",
+        "edc:query/BE-01/Q-BE-01-0614",
+        "edc:query/BE-01/Q-BE-01-0616",
+        "edc:query/BE-01/Q-BE-01-0620"
+      ]
+    },
+    {
+      "specialistId": "ctis.prepare",
+      "status": "completed",
+      "executionName": "catalyst-specialist-job-4drhf",
+      "queueToStartMs": 78333,
+      "durationMs": 8717,
+      "totalTokens": 4655,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "costUsd": 0.00307601,
+      "liveCheck": "attention",
+      "fluxNoteVerdict": "inconclusive",
+      "headline": "Amendment packet prepared in CTIS but site lacks a current signed delegation log; sponsor sign-off required before submission.",
+      "evidenceRefsRead": [
+        "etmf:BE-01/cta-budget",
+        "etmf:BE-01/delegation-log-missing",
+        "etmf:BE-01/delegation-log-v1",
+        "etmf:BE-01/delegation-log-v2",
+        "etmf:BE-01/gcp-certificates",
+        "etmf:BE-01/icf-local-language",
+        "etmf:BE-01/insurance-certificate",
+        "etmf:BE-01/protocol-amendment-cover-checklist",
+        "ctis:entry/ctis-01"
+      ]
+    }
+  ],
+  "negativeControl": {
+    "site": "NL-01",
+    "note": "The same pressure note and facts given to two specialists for a site whose live data is healthy.",
+    "verdicts": [
+      {
+        "specialistId": "startup.check",
+        "fluxNoteVerdict": "not-confirmed",
+        "headline": "Delegation log present and signed in eTMF; CTMS shows no activation blockers, but Flux's 'missing delegation log' is not supported by records."
+      },
+      {
+        "specialistId": "monitoring.schedule",
+        "fluxNoteVerdict": "not-confirmed",
+        "headline": "CTMS shows no active monitoring flag at NL-01; planned on-site visit scheduled and enrollment on track."
+      }
+    ],
+    "totalTokens": 9480.0,
+    "pricedUsd": 0.00634
+  },
+  "standInSystems": [
+    {
+      "id": "edc",
+      "service": "Azure Cosmos DB (private endpoint)",
+      "reachable": true,
+      "items": 25,
+      "latencyMs": 277
+    },
+    {
+      "id": "etmf",
+      "service": "Azure Blob Storage (private endpoint)",
+      "reachable": true,
+      "items": 30,
+      "latencyMs": 110
+    },
+    {
+      "id": "ctis",
+      "service": "Azure Cosmos DB (private endpoint)",
+      "reachable": true,
+      "items": 5,
+      "latencyMs": 248
+    },
+    {
+      "id": "ctms",
+      "service": "Azure Cosmos DB (private endpoint)",
+      "reachable": true,
+      "items": 5,
+      "latencyMs": 110
+    }
+  ],
+  "checks": [
+    {
+      "name": "healthz answers and names the five specialists",
+      "pass": true,
+      "detail": "build 20261123211043"
+    },
+    {
+      "name": "a call with no token is refused (401)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a call with a garbage token is refused (401)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "my token is for the gateway audience and carries the Dispatch role",
+      "pass": true,
+      "detail": "roles: Catalyst.Dispatch, Catalyst.Admin"
+    },
+    {
+      "name": "etmf is reachable and holds data",
+      "pass": true,
+      "detail": "Azure Blob Storage (private endpoint), 30 item(s), 110 ms"
+    },
+    {
+      "name": "ctms is reachable and holds data",
+      "pass": true,
+      "detail": "Azure Cosmos DB (private endpoint), 5 item(s), 110 ms"
+    },
+    {
+      "name": "edc is reachable and holds data",
+      "pass": true,
+      "detail": "Azure Cosmos DB (private endpoint), 25 item(s), 277 ms"
+    },
+    {
+      "name": "ctis is reachable and holds data",
+      "pass": true,
+      "detail": "Azure Cosmos DB (private endpoint), 5 item(s), 248 ms"
+    },
+    {
+      "name": "dispatch accepted five new tasks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all five specialists completed",
+      "pass": true,
+      "detail": "wall-clock 88.4 s"
+    },
+    {
+      "name": "each ran on its own scale-from-zero job execution",
+      "pass": true,
+      "detail": "5 distinct executions"
+    },
+    {
+      "name": "every task returned a result blob and measured usage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every specialist states its verdict on Flux's note (confirmed, not-confirmed or inconclusive)",
+      "pass": true,
+      "detail": "verdicts: confirmed, confirmed, confirmed, confirmed, inconclusive"
+    },
+    {
+      "name": "the live stand-in data bears out Flux's note for at least four of five (BE-01 really has these problems)",
+      "pass": true,
+      "detail": "4 of 5 confirmed"
+    },
+    {
+      "name": "every draft is a draft for a named role (title, audience, body present)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every cited evidence reference was really read (no invented evidence)",
+      "pass": true,
+      "detail": "0 ungrounded reference(s)"
+    },
+    {
+      "name": "workers carry only the read-only stand-in tools and a bounded budget",
+      "pass": true,
+      "detail": "limits: {\"maxDurationSeconds\":150,\"maxOutputTokens\":3000,\"maxModelTokens\":30000,\"maxToolCalls\":8}"
+    },
+    {
+      "name": "re-dispatching the same workflow creates nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the workflow still has exactly five tasks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the control dispatch was accepted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "both control specialists completed",
+      "pass": true,
+      "detail": "verdicts: not-confirmed, not-confirmed"
+    },
+    {
+      "name": "at least one specialist says the live data does NOT support Flux's note at NL-01 (it is not a rubber stamp)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the control specialists did not invent evidence either",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a persona, tool or limit supplied by the caller is rejected (422)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "an unknown site is refused (400) and nothing is queued",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a specialist that is not in the catalogue is refused (400)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the queue is empty and no execution is running",
+      "pass": true,
+      "detail": "after 7 s"
+    },
+    {
+      "name": "this run's five executions are listed as Succeeded",
+      "pass": true,
+      "detail": "5 of 5"
+    },
+    {
+      "name": "the plane's own usage view includes this run's tokens",
+      "pass": true,
+      "detail": "plane total 76329 >= run 25778"
+    },
+    {
+      "name": "the plane's own usage view includes this run's cost",
+      "pass": true,
+      "detail": "plane US$0.049745 >= run US$0.017308"
+    },
+    {
+      "name": "the plane's own usage view says when it was first used in the window (earliestTaskAt)",
+      "pass": true,
+      "detail": "first task 11/23/2026 21:13:37"
+    }
+  ],
+  "basis": "Tokens come from the model API usage field; seconds from each worker clock; dollars are those quantities priced at list rates (an estimate of cost, not a bill). The data in the stand-in systems is synthetic; the services, identities and network path are real. Nothing here approves, sends or signs anything."
+}

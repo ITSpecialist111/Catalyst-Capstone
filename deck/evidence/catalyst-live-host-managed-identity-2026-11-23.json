@@ -1,0 +1,35 @@
+{
+  "schema": "catalyst-live-host-proof/1",
+  "what": "The deployed Mission Control host (Azure App Service, Diamond tenant) dispatched real specialist workers on the plane with its own managed identity.",
+  "runAt": "2026-11-23T22:36:34Z",
+  "finishedAt": "2026-11-23T22:37:27Z",
+  "wallClockSeconds": 53,
+  "host": "catalyst-mission-control",
+  "auth": "The host's system-assigned managed identity obtained the gateway token (Catalyst.Dispatch role). The route was called with the scheduled secret, which is not recorded here.",
+  "request": { "route": "POST /api/mission-control/run-workday", "body": { "trigger": "managed-identity-check", "deliverDigest": false, "workers": "on" } },
+  "result": "pass",
+  "headline": "Catalyst ran 5 site shift(s): 10 work item(s), 6 human gate(s) pending, 1 hold(s); 7 of 7 specialist workers delivered (14 model calls, 33507 tokens, US$0.0228 priced from measured usage).",
+  "shifts": [
+    { "siteId": "BE-01", "scenario": "pressure", "workflowId": "shift-2b30e23e-3d1a-4fc6-8c51-111a67c69e35", "workers": { "mode": "live", "requested": 5, "completed": 5, "failed": 0, "modelCalls": 10, "totalTokens": 23968, "totalCostUsd": 0.016593, "workerSeconds": 48.3 } },
+    { "siteId": "DE-01", "scenario": "missing", "workflowId": "shift-22ad5026-409d-42d8-8715-d8044430839f", "workers": { "mode": "live", "requested": 2, "completed": 2, "failed": 0, "modelCalls": 4, "totalTokens": 9539, "totalCostUsd": 0.006202, "workerSeconds": 18.9 } },
+    { "siteId": "NL-01", "scenario": "routine", "workflowId": "shift-3beb2ef7-8358-4eaf-9805-72475fa459ff", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "modelCalls": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "No trigger on a routine site: nothing needed checking, so no worker started." },
+    { "siteId": "ES-01", "scenario": "routine", "workflowId": "shift-9959dc30-23c9-49aa-88d4-e5f044eed8da", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "modelCalls": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "As NL-01." },
+    { "siteId": "PL-01", "scenario": "routine", "workflowId": "shift-5cc0b834-efe8-4075-8926-44de8d85fed8", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "modelCalls": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "As NL-01." }
+  ],
+  "totals": { "workersDelivered": 7, "modelCalls": 14, "totalTokens": 33507, "pricedUsd": 0.0228, "engineModelCalls": 0 },
+  "draftsAttachedToPendingGates": [
+    { "capabilityId": "startup.check", "requestId": "be01-delegation-log-l2", "corroboration": "confirms", "tokens": 5025, "usd": 0.00310038 },
+    { "capabilityId": "recruitment.review", "requestId": "be01-recruitment-briefing-l2", "corroboration": "confirms", "tokens": 4182, "usd": 0.0029258 },
+    { "capabilityId": "query.route", "requestId": "be01-query-clarification-l2", "corroboration": "confirms", "tokens": 5366, "usd": 0.00400215 },
+    { "capabilityId": "ctis.prepare", "requestId": "be01-ctis-amendment-l3", "corroboration": "inconclusive", "tokens": 4764, "usd": 0.00327123 },
+    { "capabilityId": "startup.check", "requestId": "flux-d8ab0706d098738e", "corroboration": "confirms", "tokens": 4839, "usd": 0.00292254 },
+    { "capabilityId": "query.route", "requestId": "flux-52e7641e8b229471", "corroboration": "confirms", "tokens": 4700, "usd": 0.00327901 }
+  ],
+  "nothingSent": { "email": "skipped", "teamsChat": "skipped", "gateReachOut": "skipped", "gateCall": "skipped", "why": "deliverDigest:false: the digest was archived and nothing was delivered" },
+  "auditEventsOnTheHost": { "mission.workday.triggered": 1, "flux.shift.started": 5, "flux.shift.finished": 5, "hitl.worker_draft.attached": 6, "mission.workday.completed": 1 },
+  "caveats": [
+    "All data the workers read is synthetic, held in real Azure services.",
+    "Dollars are tokens and seconds priced at list rates. Azure billing was not queried and nothing here is a bill.",
+    "An earlier attempt at 22:33 ended with no result: the host was being restarted by the deploy hand-over (the platform stopped the old container at 22:34:28). It was repeated on the settled host and is not counted."
+  ]
+}

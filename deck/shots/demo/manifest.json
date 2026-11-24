@@ -1,52 +1,59 @@
 {
   "overview": {
     "file": "overview.png",
-    "alt": "Catalyst Overview: the headline strip (studies, sites, Flux shifts, gates, evidence), the Waiting on you hero with six decisions and the three most urgent as rows with portraits, and tiles for work in flight, weekly cost, modelled value and the engine (0 model calls), each with a provenance badge.",
+    "alt": "Catalyst Overview: the headline strip (studies, sites, Flux shifts, gates, evidence), the Waiting on you hero with the decisions waiting and the three most urgent as rows with portraits, tiles for work in flight, weekly cost and modelled value, the engine tile (0 model calls, with the specialist workers’ measured calls, tokens and priced dollars counted apart) and the Live systems row: how many of the 13 systems are live stand-ins.",
     "caption": "Overview: what is waiting on a person comes first.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/overview",
     "width": 1208,
-    "height": 650,
+    "height": 800,
     "marks": {
       "hero": {
         "x": 0.0224,
-        "y": 0.3353,
+        "y": 0.2926,
         "w": 0.4768,
-        "h": 0.5366
+        "h": 0.4517
       },
       "foot": {
         "x": 0.0232,
-        "y": 0.8719,
+        "y": 0.7444,
         "w": 0.4752,
-        "h": 0.1138
+        "h": 0.0925
       },
       "cost": {
         "x": 0.7401,
-        "y": 0.3353,
+        "y": 0.2926,
         "w": 0.2376,
-        "h": 0.3244
+        "h": 0.2295
       },
       "engine": {
         "x": 0.7401,
-        "y": 0.6628,
+        "y": 0.5246,
         "w": 0.2376,
-        "h": 0.3245
+        "h": 0.3135
+      },
+      "live": {
+        "x": 0.0662,
+        "y": 0.8819,
+        "w": 0.6996,
+        "h": 0.0938
       },
       "badges": {
         "x": 0.7077,
-        "y": 0.0741,
+        "y": 0.0602,
         "w": 0.2501,
-        "h": 0.0523
+        "h": 0.0425
       }
-    }
+    },
+    "text": "Overview The headline: what Catalyst is doing, what it costs and what is waiting on you. Synthetic Estimated Measured 12 Studies named studies on file 5 Sites focus sites supervised 2 Flux shifts shifts run, the engine makes no model calls 4 Gates waiting on a person 2 Evidence receipts kept Waiting on you Synthetic 4 decisions 1 sign-off (L3) · 3 reviews (L2) · none over SLA CTIS sponsor sign-off (BE-01) Robbe Janssens, Sponsor Signatory L3 2 d 23 h left Site document clarification request (BE-01) Elise Claes, Site Lead L2 23 h 58 min left Data query clarification (BE-01) Lena Vermeulen, Data Manager L2 23 h 58 min left Catalyst prepared each one and stopped at the gate. Nothing has been decided for you. +1 more Review in Gates Work in flight Synthetic 7 items 6 queued, 1 active, 1 waiting, 5 in review, 0 done What it costs per week Estimated US$57.16 An estimate. Billed spend: no signal. Modelled value per month Estimated US$765.12 3.09× its US$247.69 monthly cost. A model, not a result. The engine Measured 0 model calls 2 shifts, 4 temporary specialists opened and released. 5 of 5 specialist workers delivered. 11 model calls, 25,932 tokens and 1 min 1 s of worker time, measured; about US$0.0172 priced, not billed. Live systems Live stand-ins 4 of 13 systems are live stand-ins (probed 9 s ago). Synthetic data held in real Azure services (Azure Cosmos DB (private endpoint), Azure Blob Storage (private endpoint)), read by the specialist workers. The other 9 are fixtures. Nothing here reads a sponsor system. Measured Open Systems"
   },
   "cost": {
     "file": "cost.png",
     "alt": "Cost: a banner saying Azure billing was not queried and nothing on the page is a bill; cost to run per month with what it is made of; modelled value per month; benefit-to-cost; run rate per week; cost per completed task; all marked Estimated.",
     "caption": "Cost: every figure is modelled from counted usage and a rate card.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/cost",
     "width": 1208,
     "height": 600,
@@ -61,7 +68,7 @@
         "x": 0.0224,
         "y": 0.272,
         "w": 0.3649,
-        "h": 0.325
+        "h": 0.3416
       },
       "mix": {
         "x": 0.0464,
@@ -75,14 +82,15 @@
         "w": 0.2936,
         "h": 0.2727
       }
-    }
+    },
+    "text": "Cost What Catalyst costs to run and what that buys. Every dollar is modelled from counted usage and a rate card; none is billed unless a figure says so. Estimated Measured Refresh figures Azure billing not queried. Every figure here is modelled from counted usage and a rate card. Nothing on this page is a bill. Why, and what to do Cost to run, per month Estimated US$247.69 About US$2,972.32 a year and US$57.16 a week. Modelled from counted usage and a rate card, not billed. What it is made of Model inference 58% Compute 21% Avatar 15% Modelled value per month Estimated US$765.12 218 site work items × US$5.85 × 60% confidence. Preparation time only. Benefit-to-cost Estimated 3.09 × At 60% confidence. A projection from assumptions, not a result. Run rate per week Estimated US$57.16 US$8.86 a day. Seven days of counted usage times the rate card. Cost per completed task Estimated — No signal. No completed tasks counted this week. Flux has prepared 10 work items across 2 shifts; none is counted as completed. Estimated dollars: counted usage × a rate card Measured the counts: events, tasks, Flux ledger, worker tokens and seconds Target none in these numbers Same figures as Impact"
   },
   "impact": {
     "file": "impact.png",
     "alt": "Impact with its figure unfolded: gross preparation value, the confidence haircut, the modelled value, the cost to run and the modelled net for the month, each drawn hatched because it is an estimate, with what the monthly cost is made of below.",
     "caption": "Impact: one click unfolds the figure into how it is built.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/impact",
     "width": 1208,
     "height": 700,
@@ -117,14 +125,15 @@
         "w": 0.8907,
         "h": 0.0921
       }
-    }
+    },
+    "text": "Impact Where the value is modelled to come from, by use case. Estimates, never results. Estimated Synthetic Target Sourced Modelled value per month Estimated US$765.12 At 60% confidence: an estimate, never a result. 1 Key numbers From gross value to modelled net Estimated Collapse Gross preparation value Work items, times minutes per item, times a hypothetical hourly rate US$1,275.20 Confidence haircut 40% held back, because these are assumptions −US$510.08 Modelled value Gross value at 60% confidence US$765.12 Cost to run The Catalyst run-rate for the month −US$247.69 Modelled net for the month Value less cost, both estimates US$517.43 View as table What the US$247.69 a month is made of"
   },
   "impact-orbs": {
     "file": "impact-orbs.png",
     "alt": "Impact, Where the value comes from: each orb is a use case, sized by its modelled value and grouped by domain; hatched orbs support other use cases and claim no value; a click on an orb opens its formula, evidence and owners.",
     "caption": "Impact: each orb is a use case, sized by modelled value.",
-    "capturedAt": "2026-11-23T09:09:02Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/impact",
     "width": 1208,
     "height": 760,
@@ -147,175 +156,180 @@
         "w": 0.2049,
         "h": 0.3257
       }
-    }
+    },
+    "text": "Where the value comes from Each orb is a use case. Open one for its formula, evidence and owners. View Orbs Cascade Table Measure Value Cost Sessions Hours People Layout Packed Orbit All use cases Zoom into domains Site operations Regulatory submissions Governance and oversight The largest of the 12 use cases that claim value carries 22% of modelled value. Site operations Regulatory submissions Governance and oversight Activation file completeness check US$168.96 Delegation log follow-up US$103.68 CV and GCP certificate expiry watch US$84.48 Activation hold explanation US$61.44 Aggregate enrolment versus plan US$57.60 Recruitment shortfall staff briefing US$48.00 Query ageing watch US$46.08 Amendment cover checklist US$62.40 TMF evidence quality check Not claimed"
   },
   "flux-run": {
     "file": "flux-run.png",
-    "alt": "Flux after a real Start shift for BE-01 under pressure: the site and scenario choice, the statement that a shift is one deterministic run that makes 0 model calls and decides nothing for a person, the line reporting the finished shift, and tiles for model calls (0), inference cost (US$0.00 with 0 tokens in and out), specialists opened and shifts retained.",
-    "caption": "Flux: Start shift. 0 model calls, US$0.00 of inference.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "alt": "Flux after a real Start shift for BE-01 under pressure, run with live specialist workers: the site and scenario choice, the statement that the Flux engine makes 0 model calls and that each specialist with something to check also runs as a real short-lived worker, the line reporting the finished shift with how many workers delivered and their measured model calls, tokens and priced dollars, and the Worker plane card (gateway, queue, job, model).",
+    "caption": "Flux: Start shift. The engine makes 0 model calls; the specialists run as real workers.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/flux",
     "width": 1208,
-    "height": 700,
+    "height": 800,
     "marks": {
       "start": {
         "x": 0.4205,
-        "y": 0.3524,
+        "y": 0.3084,
         "w": 0.1118,
-        "h": 0.0714
+        "h": 0.0625
       },
       "rule": {
         "x": 0.043,
-        "y": 0.4324,
+        "y": 0.3784,
         "w": 0.5648,
-        "h": 0.07
+        "h": 0.1344
       },
       "done": {
         "x": 0.043,
-        "y": 0.511,
+        "y": 0.5202,
         "w": 0.9139,
-        "h": 0.0421
+        "h": 0.0612
       },
-      "calls": {
-        "x": 0.0224,
-        "y": 0.6088,
-        "w": 0.3811,
-        "h": 0.2766
-      },
-      "cost": {
-        "x": 0.4051,
-        "y": 0.6088,
-        "w": 0.1897,
-        "h": 0.232
+      "plane": {
+        "x": 0.043,
+        "y": 0.6952,
+        "w": 0.6359,
+        "h": 0.0369
       }
-    }
+    },
+    "text": "Run a shift Pick a site and a scenario, then start. The scenario decides which signals the synthetic site shows. Site BE-01 Belgium Pressure NL-01 Netherlands Routine DE-01 Germany Missing signal ES-01 Spain Routine PL-01 Poland Routine Scenario Start shift A shift is one run for one site. The Flux engine is deterministic: it makes 0 model calls and decides nothing for a person. A worker plane is configured (catalyst-flux-gateway.nicepond-d41ca9e5.eastus2.azurecontainerapps.io), so each specialist with something to check also runs as a real, short-lived worker that scales up from zero: a shift usually takes one to two minutes. Their tokens and seconds are measured; dollars are priced from them at list rates, not billed. Nothing runs until you press Start shift. Shift e6553781 finished: 57 checkpoints, 2 temporary specialists opened and released, the Flux engine made 0 model calls, 5 of 5 specialist workers delivered (11 model calls, 25,932 tokens, US$0.0172 priced from measured usage), 4 pending human gates. Worker plane Reachable: the gateway answered a probe just now. The systems it reads hold synthetic data in real Azure services. Measured Reachable Check now Gateway catalyst-flux-gateway.nicepond-d41ca9e5.eastus2.azurecontainerapps.io Probed 24 Nov 2026, 16:00 Queue catalyst-specialist-tasks · depth 0 Job catalyst-specialist-job · 5 running Model catalyst-specialist-gpt-5-mini Specialists 5 on the plane In the last 72 hours: 157 tasks · 780,066 tokens · US$0.5349 priced from measured usage."
   },
   "flux-lifecycle": {
     "file": "flux-lifecycle.png",
-    "alt": "Flux, the shift lifecycle: Flux core, deterministic with 0 model calls and deciding nothing for a person, then lanes for each capability: a tool or service lane that ran once, and temporary specialists that opened for this shift, read one source and were released, with who each result is waiting on.",
-    "caption": "Flux: specialists open for one task, then release.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "alt": "Flux, the shift lifecycle: the Flux engine strip (deterministic, 0 model calls, deciding nothing for a person) beside the specialists strip (their measured calls, tokens and priced dollars), then one lane per piece of work: a tool, service or temporary specialist that opened, read one source, was released, and carries its live worker line (tokens, seconds, priced dollars and the live check) and who the result is waiting on.",
+    "caption": "Flux: each lane opens for one task, a live worker checks it, then it is released.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/flux",
     "width": 1208,
     "height": 700,
     "marks": {
       "core": {
         "x": 0.043,
-        "y": 0.169,
+        "y": 0.1976,
         "w": 0.9139,
         "h": 0.0657
       },
       "specialist": {
         "x": 0.0737,
-        "y": 0.5229,
+        "y": 0.647,
         "w": 0.1015,
         "h": 0.0314
       },
-      "reads": {
+      "live": {
         "x": 0.2583,
-        "y": 0.6169,
-        "w": 0.5682,
-        "h": 0.0514
+        "y": 0.5284,
+        "w": 0.4175,
+        "h": 0.0486
       },
       "outcome": {
         "x": 0.779,
-        "y": 0.5028,
+        "y": 0.6517,
         "w": 0.1713,
         "h": 0.0886
       }
-    }
+    },
+    "text": "Shift lifecycle Temporary specialists open for a piece of work, use one tool, one body of knowledge and one connector, then are released. Synthetic Show checkpoints instantly Replay Replayed for readability. The shift itself took 45.7 s. Specialist workers took 45.7 s from dispatch to the last one finishing. Flux engine Deterministic · 0 model calls · decides nothing for a person Specialists · 11 calls · 25,932 tokens · US$0.0172 priced from measured usage Checkpoints in order, not to scale Start-up check L3 Tool Ran once, read 1 source and released its resources. A live worker checked the stand-in systems and they bear out Flux's note. Released Waiting for Elise Claes Read document status Simulated synthetic-site Knowledge: Site activation checklist 1.8 ms for the read Live worker: finished 7,581 tokens · 13.7 s · US$0.0042 priced · live check confirms Recruitment review L2 Temporary specialist Opened for this shift, read 1 source and was released. A live worker checked the stand-in systems and they bear out Flux's note. Released Waiting for Hannelore Maes Read aggregate recruitment signal Simulated synthetic-site Knowledge: Recruitment handoff rule 0.14 ms for the read Live worker: finished 4,065 tokens · 11.3 s · US$0.0027 priced · live check confirms Monitoring schedule L4 Service Ran once, read 1 source and released its resources. A live worker checked the stand-in systems and they bear out Flux's note. Released"
   },
   "flux-receipt": {
     "file": "flux-receipt.png",
-    "alt": "The Flux receipt board for the BE-01 shift: five work items with their level, state, owner, finding and the source records behind each: the missing delegation log, the aggregate recruitment shortfall briefing, the reversible remote-review task, the data query clarification and the CTIS amendment cover checklist.",
-    "caption": "The receipt board: what Flux found, and who decides.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "alt": "The Flux receipt board for the BE-01 shift: five work items with their level, state, owner, Flux’s finding, the live check beside it and the source records behind each: the missing delegation log, the aggregate recruitment shortfall briefing, the reversible remote-review task, the data query clarification and the CTIS amendment cover checklist.",
+    "caption": "The receipt board: what Flux found, what the live check says, and who decides.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/flux",
     "width": 1208,
-    "height": 690,
+    "height": 648,
     "marks": {
       "state": {
-        "x": 0.1907,
-        "y": 0.1284,
+        "x": 0.1797,
+        "y": 0.0787,
         "w": 0.1949,
-        "h": 0.8261
+        "h": 0.9097
       },
       "owner": {
-        "x": 0.3773,
-        "y": 0.1284,
-        "w": 0.0943,
-        "h": 0.8261
+        "x": 0.3663,
+        "y": 0.0787,
+        "w": 0.0866,
+        "h": 0.9097
       },
       "finding": {
-        "x": 0.4633,
-        "y": 0.1284,
-        "w": 0.2829,
-        "h": 0.8261
+        "x": 0.4446,
+        "y": 0.0787,
+        "w": 0.1971,
+        "h": 0.9097
+      },
+      "live": {
+        "x": 0.6334,
+        "y": 0.0787,
+        "w": 0.1553,
+        "h": 0.9097
       },
       "sources": {
-        "x": 0.7379,
-        "y": 0.1284,
-        "w": 0.2058,
-        "h": 0.8261
+        "x": 0.7804,
+        "y": 0.0787,
+        "w": 0.1633,
+        "h": 0.9097
       }
-    }
+    },
+    "text": "Board What Flux found, who decides, and what the live check beside each finding says. Select a row for the evidence behind it. Work item Level State Owner Flux’s finding Live check Sources Start-up check L3 Waiting for a person Elise Claes Clarify the missing delegation log; site activation remains blocked. Live check confirms operator/ records.json# / pressure/ document operator/ workcards.json# / startup.check Recruitment review L2 Waiting for a person Hannelore Maes Review aggregate shortfall and draft a staff briefing; no patient has been identified or contacted. Live check confirms operator/ records.json# / pressure/ cohortBehind operator/ workcards.json# / recruitment.review Monitoring schedule L4 Scheduled locally, reversible — Place one reversible remote-review task on the local work board. Live check confirms operator/ records.json# / pressure/ monitoringFlag operator/ workcards.json# / monitoring.schedule Query routing L3 Waiting for a person Lena Vermeulen Draft a clarification for the site data manager. The source record remains unchanged. Live check confirms operator/ records.json# / pressure/ queryOutstanding operator/ workcards.json# / query.route CTIS preparation L3 Waiting for a person Robbe Janssens Assemble an amendment cover checklist. Sponsor sign-off is required; nothing was transmitted. Live check confirms operator/ records.json# / pressure/ amendmentReady operator/ workcards.json# / ctis.prepare"
   },
   "_voice": {
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "exchange": [
       {
         "ask": null,
         "reply": "I’m Catalyst, the Study Supervisor for Zennevalle; you can ask about a site, a gate, or the digest, or say help.",
         "tools": [],
-        "ms": 4548
+        "ms": 5513
       },
       {
         "ask": "Who owns the next gate?",
-        "reply": "The next gate is the BE zero one document clarification. It belongs to the Site Lead, Elise Claes, and is due in about twenty four hours. That is from the Gates screen and open site cases, and it is synthetic demo data. Do you want the other owners too?",
+        "reply": "The next gates are owned by four people. Site Lead Elise Claes for a document clarification, Data Manager Lena Vermeulen for a query clarification, Site Clinician Hannelore Maes for a recruitment briefing, and Sponsor Signatory Robbe Janssens for CTIS sign‑off. That’s from the Gates screen; it’s all synthetic demo data. Do you want due times or the approval link?",
         "tools": [
-          "listHitlApprovalRequests",
-          "listOpenSiteCases"
+          "listHitlApprovalRequests"
         ],
-        "ms": 4336,
-        "words": 49
+        "ms": 3161,
+        "words": 60
       },
       {
-        "ask": "Run the pressure shift at BE-01 and tell me what happened.",
-        "reply": "The shift placed one remote review and left four actions waiting on people. Nothing was approved or sent. That is from the Flux shift receipt, and it is synthetic demo data. Do you want the owners and deadlines now?",
+        "ask": "Run the pressure shift at BE-01 with the live specialists.",
+        "reply": "The live pressure shift for B E zero one has started and takes about a minute or two. Ask me how it went, and I’ll read back the shift receipt with the workers’ findings and the pending approvals.",
         "tools": [
           "runSiteShift"
         ],
-        "ms": 2481,
-        "words": 39
+        "ms": 2587,
+        "words": 38
       },
       {
         "ask": "What's the status of start-up at BE-01?",
-        "reply": "Start-up is held on the delegation log at B E zero one. The Site Lead needs to clarify it; everything else is on file. That is from the site status screen, and it is synthetic demo data. Want me to tee up the clarification draft?",
+        "reply": "Start-up at B E zero one is blocked by a missing current signed delegation log, so activation is on hold. The next gate is a document clarification owned by Site Lead Elise Claes. That’s from the Site Status screen; it’s all synthetic demo data. Want me to pull the due time?",
         "tools": [
           "getSiteStatus"
         ],
-        "ms": 2741,
-        "words": 45
+        "ms": 3553,
+        "words": 51
       },
       {
-        "ask": "Say that shorter.",
-        "reply": "B E zero one start-up is on hold for the delegation log. Site Lead Elise Claes must clarify. That is from the site status screen, synthetic demo data. Do you want me to stage the draft?",
-        "tools": [],
-        "ms": 1509,
-        "words": 36
+        "ask": "How did that shift go, and what did it cost?",
+        "reply": "The shift finished with four approvals waiting on people and one local remote‑review task placed; nothing was approved or sent. Live specialists ran and all five delivered. From the Flux shift receipt, priced at list rates, tokens about twenty‑four thousand, seconds about fifty‑seven, cost about one point eight cents; it’s all synthetic demo data. Want the owners and due times?",
+        "tools": [
+          "getSiteShiftReceipt"
+        ],
+        "ms": 3764,
+        "words": 63
       }
     ]
   },
   "gates-card": {
     "file": "gates-card.png",
-    "alt": "Gates: the inbox of requests waiting on a person, most urgent first, and the open decision card for the CTIS sponsor sign-off at BE-01: what Catalyst proposes, the evidence, the clock, the named owner of record and the escalation contact with portraits, and what happens if nobody acts.",
-    "caption": "Gates: proposal, evidence, clock, owner, escalation, and what happens if nobody acts.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "alt": "Gates: the inbox of requests waiting on a person, most urgent first, each saying a specialist draft is attached with its live-check verdict; and the open decision card for the CTIS sponsor sign-off at BE-01: what Catalyst proposes, the specialist’s draft beside it (marked not sent, with the live-check verdict), the clock, the named owner of record and the escalation contact with portraits, and what happens if nobody acts.",
+    "caption": "Gates: proposal, the specialist’s draft, clock, owner, escalation, and what happens if nobody acts.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/gates",
     "width": 1208,
     "height": 720,
@@ -324,13 +338,19 @@
         "x": 0.0224,
         "y": 0.0236,
         "w": 0.2897,
-        "h": 0.9764
+        "h": 0.829
       },
       "proposal": {
         "x": 0.3377,
         "y": 0.209,
-        "w": 0.3543,
-        "h": 0.791
+        "w": 0.3589,
+        "h": 0.3701
+      },
+      "draft": {
+        "x": 0.3377,
+        "y": 0.5874,
+        "w": 0.3589,
+        "h": 0.4126
       },
       "clock": {
         "x": 0.7149,
@@ -350,44 +370,46 @@
         "w": 0.242,
         "h": 0.2541
       }
-    }
+    },
+    "text": "Waiting, most urgent first 4 L3 CTIS sponsor sign-off (BE-01) BE-01 · CTIS preparation · Robbe Janssens Specialist draft attached, live check confirms On track 2 d 23 h left L2 Site document clarification request (BE-01) BE-01 · Site start-up · Elise Claes Specialist draft attached, live check confirms On track 23 h 57 min left L2 Data query clarification (BE-01) BE-01 · Query resolution · Lena Vermeulen Specialist draft attached, live check confirms On track 23 h 57 min left L2 Recruitment staff briefing (BE-01) BE-01 · Recruitment · Hannelore Maes Specialist draft attached, live check inconclusive On track 1 d 23 h left L3 BE-01 ZV-NEU305-301 CTIS preparation Synthetic CTIS sponsor sign-off (BE-01) ZV-NEU305-301 / BE-01 - Sint-Pieters-Zenne Universitair Ziekenhuis What Catalyst proposes Sponsor sign-off of CTIS amendment checklist ZV-NEU305-301 protocol amendment cover checklist Catalyst assembled the amendment cover checklist for the BE-01 delegation and staffing changes. Sponsor sign-off is pending; nothing has been transmitted to CTIS and no signature has been applied. Prepared by CTIS Submission Agent, using: Assemble amendment cover checklist. Recipient on record: Robbe Janssens (Sponsor Signatory). Specialist draft (not sent) Live check confirms To: Sponsor Signatory Sponsor sign-off: amendment cover checklist (ZV-NEU305-301, BE-01) Dear Sponsor Signatory, Attached: draft Protocol Amendment Cover Checklist for study ZV-NEU305-301 (site BE-01), prepared for CTIS entry ctis-01. CTIS shows this packet as prepared and awaiting sponsor sign-off (submission date 2026-11-25). Key outstanding item: the site’s current signed Delegation of Authority log is missing from the eTMF; a draft v2 exists but is unsigned. Please review and sign the attached cover checklist so the package can be finalised. If you approve, indicate whether the signed delegation log will be provided prior to submission or submitted as a follow-up. Sponsor sign-off is required; nothing has been transmitted to CTIS. Requested action: Please sign the cover checklist and confirm the plan for the delegation log within 3 business days. Prepared by: CTIS Preparation Specialist (for sponsor review only; do not transmit). The clock On track 2 d 23 h left Due 27 Nov 2026, 15:59 . Window 3 d. How the clock is decided Who decides Owner of record Robbe Janssens Sponsor Signatory (CTIS) Escalation contact Dr. Anouk de Smet Head, Regulatory Affairs Cards go to Sponsor approver, who stands in for the owner. If nobody acts At 15:59 on 27 Nov (2 d 23 h left) this request passes its SLA. Catalyst's own rule: Gate waiting past its SLA (24h to 72h by gate): firm nudge draft and escalation to the named escalation contact. Escalation contact on record: Dr. Anouk de Smet (Head, Regulatory Affairs) ."
   },
   "gates-teams": {
     "file": "gates-teams.png",
-    "alt": "Gates, Preview the Teams card: the card an approver would receive in Teams, labelled Preview, not sent: a Catalyst Level 3 gate with the request, its level and status, the study and site, the evidence, a notes box and the decision actions. Nothing is sent by the preview.",
+    "alt": "Gates, Preview the Teams card: the card an approver would receive in Teams, labelled Preview, not sent: a Catalyst Level 3 gate with the request, its level and status, the study and site, the recipient and executive sponsor, the specialist’s draft (not sent) with the live-check line and what the worker measurably used, then, below this picture, a notes box and the decision actions. Nothing is sent by the preview.",
     "caption": "The Teams card, as a preview: nothing is sent.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/gates",
     "width": 1208,
     "height": 760,
     "marks": {
       "chip": {
         "x": 0.5756,
-        "y": 0.0845,
+        "y": 0.0847,
         "w": 0.1187,
         "h": 0.0447
       },
       "facts": {
         "x": 0.3767,
-        "y": 0.3331,
+        "y": 0.3332,
         "w": 0.5414,
         "h": 0.2086
       },
-      "actions": {
+      "draft": {
         "x": 0.3767,
-        "y": 0.9053,
-        "w": 0.3171,
-        "h": 0.05
+        "y": 0.6189,
+        "w": 0.5414,
+        "h": 0.3811
       }
-    }
+    },
+    "text": "Waiting, most urgent first 4 L3 CTIS sponsor sign-off (BE-01) BE-01 · CTIS preparation · Robbe Janssens Specialist draft attached, live check confirms On track 2 d 23 h left L2 Site document clarification request (BE-01) BE-01 · Site start-up · Elise Claes Specialist draft attached, live check confirms On track 23 h 57 min left L2 Data query clarification (BE-01) BE-01 · Query resolution · Lena Vermeulen Specialist draft attached, live check confirms On track 23 h 57 min left L2 Recruitment staff briefing (BE-01) BE-01 · Recruitment · Hannelore Maes Specialist draft attached, live check inconclusive On track 1 d 23 h left Preview of the card Teams receives. The approver decides in the card or here; Catalyst never decides. Catalyst App to Sponsor approver Preview, not sent Catalyst Level 3 gate 1 L3 decision pending for Sponsor approver. Catalyst has not sent the gated action; this card records the human decision first. CTIS sponsor sign-off (BE-01) Level/status L3 pending Study / site ZV-NEU305-301 / BE-01 - Sint-Pieters-Zenne Universitair Ziekenhuis Workstream CTIS preparation Action Sponsor sign-off of CTIS amendment checklist Recipient Robbe Janssens (Sponsor Signatory) Executive sponsor Dr. Thomas Lambrecht Tool path Assemble amendment cover checklist Catalyst assembled the amendment cover checklist for the BE-01 delegation and staffing changes. Sponsor sign-off is pending; nothing has been transmitted to CTIS and no signature has been applied. Specialist draft (not sent): Sponsor sign-off: amendment cover checklist (ZV-NEU305-301, BE-01) To: Sponsor Signatory Dear Sponsor Signatory, Attached: draft Protocol Amendment Cover Checklist for study ZV-NEU305-301 (site BE-01), prepared for CTIS entry ctis-01. CTIS shows this packet as prepared and awaiting sponsor sign-off (submission date 2026-11-25). Key outstanding item: the site’s current signed Delegation of Authority log is missing from the eTMF; a draft v2 exists but is unsigned. Please review and sign the attached cover checklist so the package can be finalised. If you approve, indicate whether the signed delegation log will be provided prior to submission or submitted as a follow-up. Sponsor sign-off is required; nothing has been transmitted to CTIS. Requested action: Please sign the cover c… The live stand-in system bears out Flux's note. Read live: etmf:BE-01/protocol-amendment-cover-checklist, ctis:entry/ctis-01, etmf:BE-01/delegation-log-missing, etmf:BE-01/delegation-log-v1. Drafted by CTIS Preparation Specialist: 4,738 tokens measured, US$0.0032 priced from them, not billed. Synthetic data on real Azure services."
   },
   "work": {
     "file": "work.png",
     "alt": "Work: Catalyst’s next best action chosen from the board, four summary tiles (waiting on a person, nearest gate clock, held, running now) and the board of cards in five lanes mirroring the Flux shift state, with owners and portraits. Decisions are made in Gates, never here.",
     "caption": "Work: the board mirrors Flux. Decisions are made in Gates.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/work",
     "width": 1208,
     "height": 700,
@@ -410,80 +432,83 @@
         "w": 0.9214,
         "h": 0.0443
       }
-    }
+    },
+    "text": "Catalyst’s next best action Prepare the ZV-ONC121-201 RFI response: the 12-day clock runs to 2026-11-28, and the Sponsor Signatory must sign off before anything is submitted. AI board agent not configured What this means Waiting on a person Synthetic 5 4 people, and 1 with no named person yet. Catalyst prepared these; nothing happens until a person decides. Show who it is waiting on Nearest gate clock Synthetic 23 h 57 min BE-01 Site start-up. On track. Waiting (held) Synthetic 1 Held on a missing signal or a statutory clock; nothing is inferred. Running now Synthetic 1 Reversible local work Catalyst is running now. Limit 3. Board This board mirrors Flux shift state. Decisions are made in Gates. Synthetic Open Gates Group by Sort by Filters Board Table 13 cards Arrow keys move between cards; Enter opens one. Nothing here can be dragged: the board mirrors Flux shift state. Queued 6 Site work Catalyst can prepare on the next shift. Active 1 1 of 3 allowed Reversible local work Catalyst is running now. Waiting 1 Held on a missing signal or a statutory clock; nothing is inferred. Review 5 Drafts waiting for a named human gate (L2 or L3). Done 0 Completed local or read-only work with evidence. DE-01 Query resolution L3 Queued P1 · Daily Catalyst BE-01 Risk-based monitoring L4 Running P2 · Daily Catalyst ZV-ONC121-201 RFI response L3 Held P1 · Daily Dr. Anouk de Smet BE-01 CTIS preparation L3 Needs a person P1 · Daily Nothing has been completed yet."
   },
   "mind": {
     "file": "mind.png",
-    "alt": "Mind, the flight recorder filtered to BE-01 and read as a narrative: a Voice conversation run in which the avatar called the three tools that match the filter (each with its connector and call id), and the Flux shift at BE-01 with its ordered events and the four human gates it raised, with the named people who own them.",
+    "alt": "Mind, the flight recorder filtered to BE-01 and read as a narrative: a Voice conversation run in which the avatar called its tools (each with its connector and call id, the one that started the shift returning in milliseconds), and the Flux shift at BE-01 with its ordered events, its specialist workers and the four human gates it raised, with the named people who own them.",
     "caption": "Mind: the avatar’s tool calls and the Flux shift, in one flight recorder.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/mind",
     "width": 1208,
-    "height": 720,
+    "height": 770,
     "marks": {
       "voice": {
         "x": 0.043,
-        "y": 0.2609,
+        "y": 0.2432,
         "w": 0.9139,
-        "h": 0.1442
+        "h": 0.1348
       },
       "calls": {
         "x": 0.0762,
-        "y": 0.4134,
+        "y": 0.3858,
         "w": 0.7921,
-        "h": 0.3112
+        "h": 0.291
       },
       "flux": {
         "x": 0.043,
-        "y": 0.7788,
+        "y": 0.7275,
         "w": 0.9139,
-        "h": 0.1796
+        "h": 0.1601
       }
-    }
+    },
+    "text": "Flight recorder The same events three ways. Switching the view keeps your filters and your selection. Measured Narrative Waterfall Raw Filters 1 Search: BE-01 Clear all filters Showing 223 of 234 events (132 steps in 4 runs). Voice Voice conversation 24 Nov, 16:00:56.585 58.9 s 3 tool calls 9 steps of this run are hidden by the filters. voice-1795532446858 The avatar called runSiteShift through Flux: site shift (in-process) , which completed in 6 ms . runSiteShift In-process Call id call_PaGG0zZPPJ4NP3JgKlLYrenX Details (5) 16:00:56.585 The avatar called getSiteStatus through Study domain pack (in-process) , which completed in 5 ms . getSiteStatus In-process Call id call_BPGjOA8kZSo54Wy7NQi6ElCN Details (5) 16:00:59.390 The avatar called getSiteShiftReceipt through Flux: shift receipt (in-process) , which completed in 4 ms . getSiteShiftReceipt In-process Call id call_0ZRb0EKxIxcAYabZRLaOnpdH Details (5) 16:01:55.437 Flux Site shift at BE-01, pressure scenario 24 Nov, 16:00:56.588 53.6 s 42 tool calls 5 specialist workers 4 human gates Raised 4 human gates, waiting for Elise Claes site-lead , Hannelore Maes site-clinician , Lena Vermeulen data-manager , Robbe Janssens sponsor-signatory shift-f2017fcb-9e70-4c21-818b-661f03b52abf Flux started a shift for BE-01 (pressure scenario) , asking the worker plane for specialist workers. Synthetic 16:00:56.588"
   },
   "controls": {
     "file": "controls.png",
     "alt": "Mind, Capability controls: the capability control matrix with each capability, what Catalyst does, the control around it, a status (Implemented, Mapped or Needs production hardening) and where to look, read as the project describing itself, not as an audit result.",
     "caption": "Capability controls: the project scoring itself, honestly.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/mind/controls",
     "width": 1208,
     "height": 770,
     "marks": {
       "legend": {
         "x": 0.0224,
-        "y": 0.0671,
-        "w": 0.693,
+        "y": 0.0663,
+        "w": 0.3881,
         "h": 0.0857
       },
       "hitl": {
         "x": 0.0232,
-        "y": 0.4889,
+        "y": 0.4881,
         "w": 0.9412,
         "h": 0.1179
       },
       "prov": {
         "x": 0.0232,
-        "y": 0.5938,
+        "y": 0.593,
         "w": 0.9412,
         "h": 0.1179
       },
       "rai": {
         "x": 0.0232,
-        "y": 0.7967,
+        "y": 0.7959,
         "w": 0.9412,
         "h": 0.111
       }
-    }
+    },
+    "text": "Capability control matrix How each capability is controlled. Read the status as the project describing itself, not as an audit result. Synthetic Implemented Built into this demonstration and visible in it. Mapped Described and mapped to evidence; not a separate built control. Needs production hardening A design posture. It is not certified or validated and needs work before a real deployment. Capability What Catalyst does The control around it Status Where to look Problem framing and value case Five operations map to the case targets: 40% faster start-up, 75% recruitment attainment, 30% lower monitoring cost, faster CTIS preparation. Targets are labelled targets; the EUR 20-40M per month of delay is the case assertion and never an achieved result. Implemented / api/ mission-control/ domain/ portfolio Clinical value roadmap Agent architecture and autonomy levels Catalyst plans, Flux opens ephemeral specialists, five operational agents plus helpers run at L2 to L4. Autonomy level is per agent; the Head of Clinical Development owns the setting. Implemented getFluxStatus domain agents shift receipt Human-in-the-loop governance Seven gates in the catalogue with named owners, SLAs and escalation contacts; seeded requests mirror real gates. No decision is simulated; the model cannot record or route an approval. Implemented / api/ mission-control/ domain/ gates HITL approval surface Data, grounding and provenance All site, study and KPI data is a synthetic fixture stamped as such; research references carry source URLs. A missing signal is a hold; sources are never blended in one statement. Implemented / api/ mission-control/ domain/ regulatory receipt provenance Evaluation and evidence Deterministic Flux shifts are repeatable; digest and readiness checks cite evidence per field. Repeatable scenarios (pressure, routine, missing) back the tests. Mapped test/ mission. test. cjs test/ flux. test. cjs Responsible AI and regulation Design posture for ICH E6(R3), EU AI Act transparency and GDPR special-category health data. Described as design posture, not certified compliance or a validated system. Needs production hardening Enterprise readiness checks Cost and operational readiness The Cost of Catalyst view separates observed Flux ledger counts from estimates and unavailable billing. No billed spend or return on investment is claimed without a source. Mapped / mission-control/ costs"
   },
   "voice": {
     "file": "voice.png",
     "alt": "Voice: counters for tool calls from voice, simulated and failed calls and voice sessions; the avatar tile (Azure speech avatar or D-ID humanoid), which opens only on a click; and the rail listing each tool call from the voice conversation with its connector, whether it was simulated or in-process, its call id and an Audited badge.",
     "caption": "Voice: the avatar, and every tool call it makes, in the rail.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/voice",
     "width": 1208,
     "height": 720,
@@ -506,14 +531,15 @@
         "w": 0.4752,
         "h": 0.5403
       }
-    }
+    },
+    "text": "Voice Talk to Catalyst and see the tools it calls. Work IQ and Microsoft IQ proofs. Measured Synthetic Tool calls from voice Measured 4 0 simulated · 4 in-process · 0 live Show every call Simulated calls Measured 0 Work IQ, Foundry IQ, Fabric IQ and Microsoft IQ answer from the synthetic domain pack Failed calls Measured 0 None failed in the recorded window Voice sessions Measured 1 Last tool call 34 seconds ago Avatar Talk to Catalyst. It answers aloud, and every tool it calls appears in the rail beside it. Azure speech avatar D-ID humanoid Open in a new tab Open the Azure speech avatar here The avatar page opens inside this panel. It starts a session only when you press its own Start button, and your browser then asks for the microphone. This panel never listens. Open avatar here Open in a new tab Tool calls Every tool Catalyst calls while you talk appears here, newest first. Spoken calls come through the same event stream and audit ledger the Mind panel reads. From voice All sources Dashed = simulated from the synthetic domain pack. Solid = in-process or live. Where each connector's data comes from getSiteShiftReceipt In-process Flux: shift receipt · 4.0 ms 37 seconds ago call_0ZRb0EKxIxcAYabZRLaOnpdH Audited getSiteStatus In-process Study domain pack · 5.0 ms"
   },
   "voice-rail": {
     "file": "voice-rail.png",
     "alt": "Voice, the tool-call rail: each tool call the avatar made in the conversation, newest first, with its connector (the study domain pack or Flux), whether it was simulated or in-process, how long it took, its call id and an Audited badge, and the key that says dashed means simulated and solid means in-process or live.",
     "caption": "The rail: each call, its connector, its call id, Audited.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/voice",
     "width": 608,
     "height": 700,
@@ -526,18 +552,19 @@
       },
       "rows": {
         "x": 0.051,
-        "y": 0.2984,
+        "y": 0.4598,
         "w": 0.8586,
-        "h": 0.6614
+        "h": 0.5
       }
-    }
+    },
+    "text": "Tool calls Every tool Catalyst calls while you talk appears here, newest first. Spoken calls come through the same event stream and audit ledger the Mind panel reads. From voice All sources Dashed = simulated from the synthetic domain pack. Solid = in-process or live. Where each connector's data comes from getSiteShiftReceipt In-process Flux: shift receipt · 4.0 ms 42 seconds ago call_0ZRb0EKxIxcAYabZRLaOnpdH Audited getSiteStatus In-process Study domain pack · 5.0 ms 2 minutes ago call_BPGjOA8kZSo54Wy7NQi6ElCN Audited runSiteShift In-process Flux: site shift · 6.0 ms 2 minutes ago call_PaGG0zZPPJ4NP3JgKlLYrenX Audited listHitlApprovalRequests In-process HITL approvals · 3.0 ms 2 minutes ago call_UZJqDqoONXKKeyQeLvVJMjdq Audited"
   },
   "voice-iq": {
     "file": "voice-iq.png",
     "alt": "Voice, what is real, simulated or missing: each connector with its state and what that means: Work IQ not configured, Foundry IQ and Fabric IQ simulated from the synthetic domain pack, the Microsoft IQ briefing simulated with each statement naming one source, Voice Live and the speech avatar configured.",
     "caption": "The IQ layers: what is real, simulated or missing.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/voice",
     "width": 1208,
     "height": 525,
@@ -566,14 +593,15 @@
         "w": 0.2661,
         "h": 0.28
       }
-    }
+    },
+    "text": "What is real, simulated or missing The Work IQ and Microsoft IQ proofs. Nothing here implies a live Fabric, Foundry or Work IQ workspace is being read: those tools answer from the synthetic domain pack. Connector and state What it means Work IQ: Agent 365 MCP and Microsoft Graph Not configured Not configured. People lookup answers from the synthetic contact list, and the Work IQ tool is simulated from the domain pack. Foundry IQ: knowledge and evaluation Simulated Foundry project: not configured. The tool answers from the synthetic domain pack either way. Fabric IQ: study data signals Simulated Fabric or Power BI: not configured. The tool answers from the synthetic domain pack either way. It is not a live semantic model. Microsoft IQ: Study IQ briefing Simulated Combines the Work IQ, Foundry IQ and study data blocks above; each statement names one source. Voice Live: the spoken conversation Configured A spoken session can start from the avatar page. Speech avatar: the talking face Configured The Azure speech avatar can render."
   },
   "network": {
     "file": "network.png",
     "alt": "Network, the Starfield: people as illustrative AI-generated portraits around Catalyst, with agents, gates, studies and sites as marks; a pink ring with a lock marks a person who owns a human gate with a request open; the list on the left shows who is waiting on a decision.",
     "caption": "Network: the Starfield. Portraits are AI-generated illustrations.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/network",
     "width": 1208,
     "height": 640,
@@ -590,14 +618,15 @@
         "w": 0.697,
         "h": 0.8497
       }
-    }
+    },
+    "text": "Network The Starfield: the people, systems and agents around Catalyst. Waiting on a decision Synthetic 4 people Each owns a human gate with a request open. Catalyst prepared the work and stopped. Elise Claes Site document clarification request On track 24 h left Lena Vermeulen Data query clarification On track 24 h left Hannelore Maes Recruitment staff briefing On track 48 h left Robbe Janssens CTIS sponsor sign-off On track 3 days left The Starfield Everyone around Catalyst: people as faces, agents, gates, studies and sites as marks. People filters View as list Everyone Governance Agents Studies and sites Flux Find Dust Stars Faces Profile"
   },
   "profile": {
     "file": "profile.png",
     "alt": "Profile: Catalyst’s job description and reporting line, the It stops here list of things it never does without a recorded human decision, and tiles for human gates (7), agents that act alone (1 of 9) and readiness (2 of 11 checks).",
     "caption": "Profile: what it is, what it may do alone, where it stops.",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/catalyst/profile",
     "width": 1208,
     "height": 750,
@@ -632,50 +661,141 @@
         "w": 0.2658,
         "h": 0.2958
       }
-    }
+    },
+    "text": "Profile Job description, instructions, capabilities, readiness, memory and cadence. Synthetic Measured Catalyst Study Supervisor for Zennevalle Pharma NV Operate as the autonomous Study Supervisor for Zennevalle Pharma NV (a fictional Belgian sponsor): run site shifts across start-up, recruitment, risk-based monitoring, query resolution and CTIS preparation, and carry every case up to the human gate while preserving audit, provenance and GCP controls. Reports to Dr. Thomas Lambrecht Head of Clinical Development Mode Starts when a person starts it The scheduler is off. Nothing runs on a timer: a person starts the workday from Digest. Works 08:00 to 17:00, Europe/Brussels Microsoft 365 Fixture connector mode Connectors are fixtures. No live Microsoft 365 data is read. It stops here Without a recorded human decision, Catalyst never: Contact a participant Write to EDC or change a source record Transmit to CTIS Approve, sign or record a human decision Activate a site Treat a missing signal as good news Human gates Synthetic 7 gates 3 need a recorded sign-off (level 3). 4 are recommend-and-decide (level 2). Show the gates Agents that act alone Synthetic 1 of 9 agents Risk-Based Monitoring Agent. Reversible internal scheduling only. Show what it may do alone Readiness Measured 2 of 11 checks ready Not yet: 4 not in place, 3 partial, 2 before production. Show readiness by status"
   },
   "ops-portfolio": {
     "file": "ops-portfolio.png",
     "alt": "Portfolio: the case KPI furthest from its target drawn from baseline to target, three more case KPIs and studies by health, with every current value synthetic and every target not achieved.",
     "caption": "Portfolio",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/operations/portfolio",
     "width": 1208,
     "height": 466,
-    "marks": {}
+    "marks": {},
+    "text": "Portfolio How the sponsor's portfolio stands against the case targets. Every number is synthetic, and every target is a target. Synthetic Estimated Target Zennevalle Pharma NV · Belgium. Fictional sponsor. All names, codes, sites, people, vendors and numbers are synthetic demonstration data. Monitoring cost index Synthetic 88 index The least progress of the four case targets Baseline 100 index Target, not achieved 70 index 40% of the way from the baseline (100 index) to the target (70 index). Synthetic current value, not a measured result. Average site start-up Synthetic 5.5 months 54% of the way to the target Trials meeting recruitment target Synthetic 62% 48% of the way to the target CTIS preparation time (internal) Synthetic 4.5 days 50% of the way to the target Studies by health Synthetic 12 named studies"
   },
   "ops-regulatory": {
     "file": "ops-regulatory.png",
     "alt": "Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median and the ICH E6(R3) Annex 2 countdown.",
     "caption": "Regulatory",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/operations/regulatory",
     "width": 1208,
     "height": 466,
-    "marks": {}
+    "marks": {},
+    "text": "Regulatory CTIS clocks, RFIs and ICH E6(R3) / EU AI Act readiness. Synthetic Due in the next 14 days Synthetic 3 CTIS items 25 Nov Submit the substantial modification ZV-NEU305-301, sign-off pending (L3) in 5 days 28 Nov RFI reply due ZV-ONC121-201 in 8 days 3 Submit the add a member state in 13 days Clocks paused by an RFI Synthetic 1 A reply is owed. If it is late the application lapses. Awaiting sponsor sign-off Synthetic 2 L3: Catalyst prepares, a named person signs. EU median, submission to decision Sourced 101 days New initial applications. ACT EU KPI report, July-September 2026 (Q3 2026) Previous report: 109 days ( ACT EU KPI report, April-June 2026 ICH E6(R3) Annex 2 takes effect Sourced 56 days away"
   },
   "ops-systems": {
     "file": "ops-systems.png",
-    "alt": "Systems: zero of 13 systems live, 13 systems in the landscape, 34 data objects named; every connector is a fixture and nothing reads a live sponsor system.",
+    "alt": "Systems: the systems landscape with 4 of 13 systems marked as live stand-ins (synthetic data held in real Azure services, probed just now) and the other 9 as fixtures, grouped by layer, with the data objects named; nothing reads a live sponsor system.",
     "caption": "Systems",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/operations/systems",
     "width": 1208,
     "height": 466,
-    "marks": {}
+    "marks": {},
+    "text": "Systems The systems landscape. Live stand-ins hold synthetic data in real Azure services; every other connector is a fixture. Synthetic Live stand-ins Measured 4 of 13 systems 4 of 13 systems are live stand-ins: synthetic data held in real Azure services, probed just now. The other 9 are fixtures. Nothing here reads a live sponsor system. Study operations: 2 of 4 live stand-ins Data and supply: 1 of 4 live stand-ins Safety and regulatory: 1 of 2 live stand-ins Vendors and CROs: 0 of 3 live stand-ins Systems in the landscape Synthetic 13 13 categories in 4 layers. Data objects named Synthetic 34 Distinct objects across all systems. Workstreams with a home system Estimated 5 of 5 Connectors seen in Flux receipts Synthetic 1"
   },
   "ops-people": {
     "file": "ops-people.png",
     "alt": "People: the gates that have a named owner and an escalation contact (7 of 7), the number of people, who can approve, and who is waiting on a decision, above the directory.",
     "caption": "People",
-    "capturedAt": "2026-11-23T09:02:43Z",
-    "build": "361c239",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
     "route": "#/operations/people",
     "width": 1208,
     "height": 466,
-    "marks": {}
+    "marks": {},
+    "text": "People Who decides, who owns, and who Catalyst works with. Synthetic Gates with a named owner and an escalation contact Synthetic 7 of 7 Each stops Catalyst at a human until the owner decides. Show who is waiting People Synthetic 35 30 illustrated, 5 initials only Can approve Synthetic 30 8 at L3, a recorded human sign-off Waiting on a decision Synthetic 4 Owners of a gate with a request open Directory Everyone Catalyst works with. Select a row for the full card: how Catalyst works with them, what is waiting, and the honest actions. Synthetic"
+  },
+  "flux-workers": {
+    "file": "flux-workers.png",
+    "alt": "Flux, one specialist worker’s card, the recruitment review: Flux’s note (deterministic, from the synthetic fixture) beside the live check the worker made against the stand-in systems, with its verdict on Flux’s note, the evidence references it really read, the draft it wrote for a named person (not sent) and the execution that ran it, with its queue time, tokens, model calls, seconds and priced dollars.",
+    "caption": "Flux: one worker’s work: a verdict, the evidence it read, a draft that is not sent.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
+    "route": "#/catalyst/flux",
+    "width": 1208,
+    "height": 646,
+    "marks": {
+      "pills": {
+        "x": 0.7239,
+        "y": 0.0417,
+        "w": 0.2182,
+        "h": 0.0495
+      },
+      "note": {
+        "x": 0.072,
+        "y": 0.1912,
+        "w": 0.4123,
+        "h": 0.1176
+      },
+      "live": {
+        "x": 0.5157,
+        "y": 0.1912,
+        "w": 0.4123,
+        "h": 0.12
+      },
+      "evidence": {
+        "x": 0.5157,
+        "y": 0.6517,
+        "w": 0.4123,
+        "h": 0.1625
+      },
+      "draft": {
+        "x": 0.0579,
+        "y": 0.8406,
+        "w": 0.8841,
+        "h": 0.0619
+      },
+      "run": {
+        "x": 0.0579,
+        "y": 0.9087,
+        "w": 0.8841,
+        "h": 0.0495
+      }
+    },
+    "text": "Recruitment review Recruitment Specialist Delivered Live check confirms Flux’s note Review aggregate shortfall and draft a staff briefing; no patient has been identified or contacted. Deterministic, from the synthetic fixture. Unchanged by the worker. Live check Site BE-01 is behind enrolment target by 10 participants (14/24); recent 8-week enrolment = 7, velocity marker 58% (red). Live system bears out Flux's note. The worker’s own overall assessment of the site: needs attention. That is not its verdict on Flux’s note. Overall enrolment: planned 24, actual 14 — shortfall of 10 participants. Enrolment velocity and metrics show underperformance: 'Enrolment velocity vs plan (rolling 8 wks)' = 58 (red) and data-entry lag and open queries also flagged. Recent 8-week screening/enrolment: screened 11, enrolled 7; last week (2026-11-16) had 1 screened and 0 enrolled. Site signals include delegation-log activation hold, monitoringFlag and outstanding queries; amendment is marked ready. CTMS stand-in · Azure Cosmos DB, synthetic data ctms:site/BE-01 CTMS stand-in · Azure Cosmos DB, synthetic data ctms:enrolment/BE-01 Draft (not sent) Staff briefing: aggregate recruitment shortfall execution catalyst-specialist-job-c5l7f · queued 20.8 s before it started · 4,065 tokens · 2 model calls · 11.3 s · US$0.0027 priced from measured usage"
+  },
+  "cost-workers": {
+    "file": "cost-workers.png",
+    "alt": "Cost, Specialist workers: tokens and seconds measured on the worker plane and priced at list rates, not billed, for the last 24 hours, the last 7 days and per shift that needed specialists (tokens, model calls, worker time, the queue time to start from zero), and below them the always-on comparison, marked modelled, not measured.",
+    "caption": "Cost: what the specialists use, measured, then priced; the always-on comparison is modelled.",
+    "capturedAt": "2026-11-24T14:59:22Z",
+    "build": "8f252e8",
+    "route": "#/catalyst/cost",
+    "width": 1208,
+    "height": 790,
+    "marks": {
+      "period": {
+        "x": 0.043,
+        "y": 0.1743,
+        "w": 0.9139,
+        "h": 0.4654
+      },
+      "shift": {
+        "x": 0.043,
+        "y": 0.1743,
+        "w": 0.9139,
+        "h": 0.4654
+      },
+      "queue": {
+        "x": 0.0571,
+        "y": 0.503,
+        "w": 0.2754,
+        "h": 0.0747
+      },
+      "compare": {
+        "x": 0.043,
+        "y": 0.6473,
+        "w": 0.9139,
+        "h": 0.2798
+      }
+    },
+    "text": "Specialist workers Flux itself makes no model calls. When a worker plane is configured its specialists run as short-lived workers that add a draft and a live check, and Flux keeps every finding, owner and human gate. Measured Estimated Measured on the worker plane Open the detail Tokens and seconds are measured on the worker plane; dollars are priced from them at list rates, not billed. Last 24 hours The plane has been in use for 19.1 hours of the last 24 hours. US$0.5349 priced, not billed Tokens 780,066 Model calls 326 Worker time 29 min Queue to start (p50) the scale-from-zero cost 27.7 s Tasks 157 Last 7 days The plane has been in use for 19.1 hours of the last 7 days. US$0.5349 priced, not billed Tokens 780,066 Model calls 326 Worker time 29 min Queue to start (p50) the scale-from-zero cost 27.7 s Tasks 157 Per shift that needed specialists US$0.0153 priced, not billed Tokens 22,288 Worker time 51 s The average over the last 7 days, across 35 shifts. The always-on comparison Estimated Modelled, not measured: 5 always-on hosted agents at US$4.75/day each = US$23.75/day, against US$0.5349/day for the ephemeral workers, priced from measured usage (last 7 days, averaged over the first day the plane has been in use); ratio about 44×. Assumption: one always-on hosted agent per specialist, each at the cost model’s hosted-agent baseline of US$4.75 a day. The priced side rises with use, so the gap narrows as shifts get more frequent. The per-day figure divides the priced spend by the days the plane has actually been in use (at least one), not by the whole window, so idle days before first use do not flatter the ratio. Read from the worker plane as of 24 Nov 2026, 16:00."
   }
 }

@@ -1,0 +1,358 @@
+{
+  "schema": "catalyst-live-flux-proof/1",
+  "runAt": "2026-11-23T22:11:01.489Z",
+  "gatewayHost": "catalyst-flux-gateway.nicepond-d41ca9e5.eastus2.azurecontainerapps.io",
+  "site": "BE-01",
+  "workflowId": "shift-6a6d726d-67d8-4769-92a8-907d20dd1762",
+  "result": "pass",
+  "shift": {
+    "wallClockSeconds": 55.4,
+    "workers": {
+      "mode": "live",
+      "requested": 5,
+      "completed": 5,
+      "failed": 0,
+      "modelCalls": 10,
+      "toolCalls": 11,
+      "totalTokens": 24853,
+      "totalCostUsd": 0.017904,
+      "workerSeconds": 56.6,
+      "provenance": "live-azure-stand-in-systems",
+      "deployment": "catalyst-specialist-gpt-5-mini"
+    },
+    "engineModelCalls": 0,
+    "items": [
+      {
+        "capabilityId": "startup.check",
+        "owner": "site-lead",
+        "autonomy": "L3",
+        "state": "awaiting-human",
+        "worker": {
+          "status": "completed",
+          "specialist": "Start-up Specialist",
+          "executionName": "catalyst-specialist-job-4x87j",
+          "queueToStartMs": 30678,
+          "corroboration": "confirms",
+          "headline": "Site activation blocked by missing current signed delegation log; CTMS shows activation hold for delegation-log.",
+          "totalTokens": 5104,
+          "costUsd": 0.00332839,
+          "evidenceRefsRead": [
+            "etmf:BE-01/cta-budget",
+            "etmf:BE-01/delegation-log-missing",
+            "etmf:BE-01/delegation-log-v1",
+            "etmf:BE-01/delegation-log-v2",
+            "etmf:BE-01/gcp-certificates",
+            "etmf:BE-01/icf-local-language",
+            "etmf:BE-01/insurance-certificate",
+            "etmf:BE-01/protocol-amendment-cover-checklist",
+            "ctms:site/BE-01"
+          ]
+        }
+      },
+      {
+        "capabilityId": "recruitment.review",
+        "owner": "site-clinician",
+        "autonomy": "L2",
+        "state": "awaiting-human",
+        "worker": {
+          "status": "completed",
+          "specialist": "Recruitment Specialist",
+          "executionName": "catalyst-specialist-job-zrzt2",
+          "queueToStartMs": 42120,
+          "corroboration": "confirms",
+          "headline": "Site BE-01 is behind target (14/24 planned); recent 8-week enrolment slowed with one week of zero enrolments.",
+          "totalTokens": 4772,
+          "costUsd": 0.00349148,
+          "evidenceRefsRead": [
+            "ctms:visit/BE-01/IMV-BE-01-2026-10-21",
+            "ctms:visit/BE-01/IMV-BE-01-2026-12-16",
+            "ctms:site/BE-01",
+            "ctms:enrolment/BE-01"
+          ]
+        }
+      },
+      {
+        "capabilityId": "monitoring.schedule",
+        "owner": null,
+        "autonomy": "L4",
+        "state": "scheduled-locally",
+        "worker": {
+          "status": "completed",
+          "specialist": "Monitoring Specialist",
+          "executionName": "catalyst-specialist-job-j4tlm",
+          "queueToStartMs": 35416,
+          "corroboration": "confirms",
+          "headline": "Monitoring flag justified: open action items, enrolment behind and multiple KRIs red/amber — a single remote document review is reasonable",
+          "totalTokens": 4645,
+          "costUsd": 0.00334282,
+          "evidenceRefsRead": [
+            "ctms:site/BE-01",
+            "ctms:enrolment/BE-01",
+            "ctms:visit/BE-01/IMV-BE-01-2026-10-21",
+            "ctms:visit/BE-01/IMV-BE-01-2026-12-16"
+          ]
+        }
+      },
+      {
+        "capabilityId": "query.route",
+        "owner": "data-manager",
+        "autonomy": "L3",
+        "state": "awaiting-human",
+        "worker": {
+          "status": "completed",
+          "specialist": "Data Query Specialist",
+          "executionName": "catalyst-specialist-job-8vkbx",
+          "queueToStartMs": 34842,
+          "corroboration": "confirms",
+          "headline": "Multiple outstanding administrative queries at BE-01 require a site data manager clarification (several >7 days open).",
+          "totalTokens": 5419,
+          "costUsd": 0.00414142,
+          "evidenceRefsRead": [
+            "edc:query/BE-01/Q-BE-01-0600",
+            "edc:query/BE-01/Q-BE-01-0604",
+            "edc:query/BE-01/Q-BE-01-0606",
+            "edc:query/BE-01/Q-BE-01-0607",
+            "edc:query/BE-01/Q-BE-01-0610",
+            "edc:query/BE-01/Q-BE-01-0611",
+            "edc:query/BE-01/Q-BE-01-0614",
+            "edc:query/BE-01/Q-BE-01-0616",
+            "edc:query/BE-01/Q-BE-01-0620"
+          ]
+        }
+      },
+      {
+        "capabilityId": "ctis.prepare",
+        "owner": "sponsor-signatory",
+        "autonomy": "L3",
+        "state": "awaiting-human",
+        "worker": {
+          "status": "completed",
+          "specialist": "CTIS Preparation Specialist",
+          "executionName": "catalyst-specialist-job-xjtwc",
+          "queueToStartMs": 42590,
+          "corroboration": "confirms",
+          "headline": "Amendment checklist prepared (draft) but site delegation log unsigned/missing; sponsor sign-off pending and CTIS clocks set.",
+          "totalTokens": 4913,
+          "costUsd": 0.00359947,
+          "evidenceRefsRead": [
+            "ctis:entry/ctis-01",
+            "etmf:BE-01/cta-budget",
+            "etmf:BE-01/delegation-log-missing",
+            "etmf:BE-01/delegation-log-v1",
+            "etmf:BE-01/delegation-log-v2",
+            "etmf:BE-01/gcp-certificates",
+            "etmf:BE-01/icf-local-language",
+            "etmf:BE-01/insurance-certificate",
+            "etmf:BE-01/protocol-amendment-cover-checklist"
+          ]
+        }
+      }
+    ]
+  },
+  "gates": [
+    {
+      "id": "be01-delegation-log-l2",
+      "level": "L2",
+      "status": "pending",
+      "hasWorkerDraft": true,
+      "corroboration": "confirms"
+    },
+    {
+      "id": "be01-query-clarification-l2",
+      "level": "L2",
+      "status": "pending",
+      "hasWorkerDraft": true,
+      "corroboration": "confirms"
+    },
+    {
+      "id": "be01-recruitment-briefing-l2",
+      "level": "L2",
+      "status": "pending",
+      "hasWorkerDraft": true,
+      "corroboration": "confirms"
+    },
+    {
+      "id": "be01-ctis-amendment-l3",
+      "level": "L3",
+      "status": "pending",
+      "hasWorkerDraft": true,
+      "corroboration": "confirms"
+    }
+  ],
+  "systems": {
+    "liveStandIns": 4,
+    "total": 13
+  },
+  "cost": {
+    "week": {
+      "hours": 168,
+      "coveredHours": 2.23,
+      "truncated": false,
+      "tasks": 56,
+      "completed": 56,
+      "failed": 0,
+      "workflows": 13,
+      "totalTokens": 277151,
+      "modelCalls": 117,
+      "toolCalls": 117,
+      "modelUsd": 0.181333,
+      "computeUsd": 0.009458,
+      "totalUsd": 0.190791,
+      "workerSeconds": 630.5,
+      "queueToStartMsP50": 32061
+    },
+    "perWorkflow": {
+      "usd": 0.014676,
+      "tokens": 21319,
+      "seconds": 48.5
+    },
+    "comparison": {
+      "kind": "modelled",
+      "specialists": 5,
+      "alwaysOnUsdPerDay": 23.75,
+      "measuredUsdPerDay": 0.190791,
+      "measuredUsdPerWeek": 0.190791,
+      "coveredDays": 1,
+      "ratio": 124,
+      "note": "Modelled, not measured: it assumes 5 always-on hosted agents, one per specialist, at this model's hosted-agent baseline (USD 4.75 a day each). The measured side is what the ephemeral workers really used over the first day the plane has been in use (the window is up to 7 days), so it rises with use and the gap narrows as shifts get more frequent."
+    }
+  },
+  "checks": [
+    {
+      "name": "Catalyst reaches the gateway with its own Entra token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "four stand-in systems answer and hold data",
+      "pass": true,
+      "detail": "etmf:30 ctms:5 edc:25 ctis:5"
+    },
+    {
+      "name": "the systems list marks exactly the four proven systems as live stand-ins (of 13)",
+      "pass": true,
+      "detail": "4 of 13 systems are live stand-ins: synthetic data held in real Azure services, probed just now. The other 9 are fixtures. Nothing here reads a live sponsor system."
+    },
+    {
+      "name": "workers ran live and all five delivered",
+      "pass": true,
+      "detail": "5 of 5, 55.4 s wall-clock"
+    },
+    {
+      "name": "Flux engine itself made zero model calls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "model calls, tokens and cost are measured from the workers",
+      "pass": true,
+      "detail": "10 calls, 24853 tokens, US$0.017904, 56.6 worker-seconds"
+    },
+    {
+      "name": "every worker ran on its own job execution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance names live stand-in systems only because workers delivered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Flux's own findings, owners and levels are identical with and without workers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the deterministic shift made no model call and no worker",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every evidence reference a worker cited was really read",
+      "pass": true,
+      "detail": "0 ungrounded"
+    },
+    {
+      "name": "each worker states whether the live systems bear out Flux's note",
+      "pass": true,
+      "detail": "confirms, confirms, confirms, confirms, confirms"
+    },
+    {
+      "name": "every gate is still pending a human decision (no approval was recorded or simulated)",
+      "pass": true,
+      "detail": "4 requests"
+    },
+    {
+      "name": "gates now carry the specialist draft the approver will see",
+      "pass": true,
+      "detail": "4 with a draft"
+    },
+    {
+      "name": "each draft is bound into the digest and labelled as not sent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the receipt carries no approval decision",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a shift the model starts without asking for workers starts none",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "asked for live workers, the model's tool returns at once with an id (a voice turn is not left in silence)",
+      "pass": true,
+      "detail": "4 ms"
+    },
+    {
+      "name": "while they work the receipt reads running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the assistant later reads the finished shift: five delivered, measured, compact",
+      "pass": true,
+      "detail": "23808 tokens, US$0.016369"
+    },
+    {
+      "name": "its gates carry the drafts and every one is still pending",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the cost dashboard reads the measured spend from the plane",
+      "pass": true,
+      "detail": "week: 56 tasks, US$0.190791"
+    },
+    {
+      "name": "the always-on comparison is labelled modelled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the per-day figure says how many days it covers (or is absent)",
+      "pass": true,
+      "detail": "covered days: 1"
+    },
+    {
+      "name": "telemetry shows each worker finishing with its measured tokens",
+      "pass": true,
+      "detail": "5 finished events"
+    },
+    {
+      "name": "a dispatch is an action, not a read, so it claims no live data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the stand-in reads are on the record, each naming its system",
+      "pass": true,
+      "detail": "35 reads"
+    }
+  ],
+  "basis": "Tokens and seconds are measured by the worker plane; dollars are those quantities priced at list rates (an estimate of cost, not a bill). The data in the stand-in systems is synthetic; the Azure services, identities and network path are real. Every gate stayed pending: nothing here approves, sends or signs."
+}

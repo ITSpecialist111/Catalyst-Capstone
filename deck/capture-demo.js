@@ -15,15 +15,21 @@
 //   $env:NODE_ENV='development'; $env:PORT='4470'; $env:MORGAN_COST_AZURE_QUERY='off'; $env:AUTONOMOUS_WORKDAY_ENABLED='false'
 //   cd <an empty folder>; node <worktree>\scripts\start-production.cjs
 //
-// What it does, in order: seeds one Flux shift per focus site (nothing is decided); asks Catalyst four questions through the voice proxy
-// (a text session against the real Voice Live service, the same path the avatar pages use; one answer runs a BE-01 shift, as the avatar can);
-// then drives Chrome through the hash routes at 1440x900 and writes each picture, cropped to the content area (right of the navigation, below
-// the top bar), into shots/demo with a Markdown text equivalent. Each shot lists its highlight boxes: the rectangles are read from the page
-// (not drawn by eye) and stored as fractions of the cropped picture, so the deck draws them as native shapes.
+// If that server is also given the worker plane (FLUX_WORKER_GATEWAY_URL and FLUX_WORKER_GATEWAY_AUDIENCE, with az login holding Catalyst.Dispatch),
+// the Flux "Start shift" and the avatar's shift run REAL short-lived specialist workers on the Diamond plane (synthetic data in real Azure services):
+// each live shift takes one to two minutes and costs about 1.7 cents, priced from measured tokens. The script waits for them.
+//
+// What it does, in order: seeds one deterministic Flux shift for BE-01 (nothing is decided); presses Flux "Start shift" for BE-01 (a live shift:
+// every screen after it shows measured worker usage); asks Catalyst four questions through the voice proxy (a text session against the real Voice
+// Live service, the same path the avatar pages use; the second starts a live BE-01 shift, as the avatar can, and the last asks how it went once
+// the shift has finished); then drives Chrome through the hash routes at 1440x900 and writes each picture, cropped to the content area (right of
+// the navigation, below the top bar), into shots/demo with a Markdown text equivalent. Each shot lists its highlight boxes: the rectangles are read
+// from the page (not drawn by eye) and stored as fractions of the cropped picture, so the deck draws them as native shapes. Each shot also keeps the
+// text that is visible in the picture, so the deck can check that every number it quotes is on the screen.
 //
 // Rules the script enforces: it only reads and navigates. A click on anything that could record a decision, send a card or place a call is
-// refused. Three clicks are deliberate: Flux "Start shift" (a real shift; it runs last because every shift adds counted usage), the Gates
-// "Preview the Teams card" button (a read-only preview: it sends nothing) and the Impact "Show how the figure is built" unfold.
+// refused. Three clicks are deliberate: Flux "Start shift" (a real shift; it comes first because every screen after it should show what it counted),
+// the Gates "Preview the Teams card" button (a read-only preview: it sends nothing) and the Impact "Show how the figure is built" unfold.
 const { chromium } = require('playwright-core');
 const sharp = require('sharp');
 const { execFileSync } = require('child_process');
@@ -45,24 +51,64 @@ const FORBIDDEN = /approve|decline|cancel request|send|call|submit|sign|confirm/
 const CONTENT = { left: 232, width: 1208 }; // right of the navigation
 const crop = (top, height) => ({ left: CONTENT.left, top, width: CONTENT.width, height });
 const BODY = crop(56, 700); // below the top bar
+const RC = 'article.flux-wk[data-capability="recruitment.review"]'; // the recruitment specialist's worker card on the Flux screen
 
 // ---------------------------------------------------------------- the shots
 // id, route, alt (what the picture shows), caption, crop, marks (name -> where on the page; see locateInPage()), and how to get the page into state.
 // `scrollTo` puts the first element starting with that text 62px below the top of the window; `scrollY` is an absolute scroll.
-// The order is the capture order. Overview, Cost and Impact come first, before the voice exchange (which adds counted usage), so the money on
-// them is the pilot's; `afterVoice` marks the first shot taken after it, so Mind can show the avatar's tool calls beside the Flux shift.
+// The order is the capture order. Flux comes first: its Start shift is a live shift, and every screen after it (Overview, Cost, the voice exchange,
+// Gates, Mind) should show what that shift counted. `afterVoice` marks the first shot taken after the voice exchange, so Mind can show the avatar's
+// tool calls beside the Flux shifts. `continue` shots reuse the page of the shot before them.
 const SHOTS = [
-  { id: 'overview', route: 'catalyst/overview', crop: crop(56, 650),
-    alt: 'Catalyst Overview: the headline strip (studies, sites, Flux shifts, gates, evidence), the Waiting on you hero with six decisions and the three most urgent as rows with portraits, and tiles for work in flight, weekly cost, modelled value and the engine (0 model calls), each with a provenance badge.',
+  { id: 'flux-run', route: 'catalyst/flux', viewport: { width: 1440, height: 1000 }, crop: crop(140, 800),
+    prepare: async (page, h) => { await h.click(page, 'Start shift'); await page.waitForFunction(() => /finished: \d+ checkpoints/.test(document.body.innerText), null, { timeout: 300000 }); await page.waitForTimeout(2500); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(600); },
+    alt: 'Flux after a real Start shift for BE-01 under pressure, run with live specialist workers: the site and scenario choice, the statement that the Flux engine makes 0 model calls and that each specialist with something to check also runs as a real short-lived worker, the line reporting the finished shift with how many workers delivered and their measured model calls, tokens and priced dollars, and the Worker plane card (gateway, queue, job, model).',
+    caption: 'Flux: Start shift. The engine makes 0 model calls; the specialists run as real workers.',
+    marks: { start: { find: 'Start shift', tag: 'button' }, rule: { find: 'A shift is one run for one site' }, done: { re: '^Shift \\w+ finished' }, plane: { find: 'Reachable: the gateway answered', up: 0 } } },
+  { id: 'flux-lifecycle', continue: true, viewport: { width: 1440, height: 1000 }, crop: crop(56, 700),
+    prepare: async (page, h) => { await h.scrollTo(page, 'Shift lifecycle', 62); },
+    alt: 'Flux, the shift lifecycle: the Flux engine strip (deterministic, 0 model calls, deciding nothing for a person) beside the specialists strip (their measured calls, tokens and priced dollars), then one lane per piece of work: a tool, service or temporary specialist that opened, read one source, was released, and carries its live worker line (tokens, seconds, priced dollars and the live check) and who the result is waiting on.',
+    caption: 'Flux: each lane opens for one task, a live worker checks it, then it is released.',
+    marks: { core: { find: 'Flux engine', up: 1 }, specialist: { find: 'Temporary specialist', exact: true, up: 0 }, live: { find: 'Live worker: finished', nth: 0, up: 2 },
+      outcome: { union: [{ find: 'Released', nth: 1, up: 1 }, { find: 'Waiting for Hannelore Maes', up: 1 }] } } },
+  { id: 'flux-receipt', continue: true, viewport: { width: 1440, height: 1000 }, crop: crop(56, 700),
+    prepare: async (page, h) => {
+      await h.scrollTo(page, 'Work item', 112, 'th');
+      // Every row of the board, whole: the crop is cut to the table, so the fifth row is never half drawn.
+      const bottom = await page.evaluate(() => { const th = [...document.querySelectorAll('th')].find((el) => el.textContent.trim().startsWith('Work item')); const table = th && th.closest('table'); if (!table) throw new Error('no receipt board table'); return table.getBoundingClientRect().bottom; });
+      SHOTS.find((s) => s.id === 'flux-receipt').crop = crop(56, Math.min(Math.max(Math.round(bottom) - 56 + 12, 600), 944));
+    },
+    alt: 'The Flux receipt board for the BE-01 shift: five work items with their level, state, owner, Flux\u2019s finding, the live check beside it and the source records behind each: the missing delegation log, the aggregate recruitment shortfall briefing, the reversible remote-review task, the data query clarification and the CTIS amendment cover checklist.',
+    caption: 'The receipt board: what Flux found, what the live check says, and who decides.',
+    marks: { state: { column: 'State' }, owner: { column: 'Owner' }, finding: { column: 'Flux' }, live: { column: 'Live check' }, sources: { column: 'Sources' } } },
+  { id: 'flux-workers', continue: true, viewport: { width: 1440, height: 1000 }, crop: crop(56, 680),
+    prepare: async (page) => {
+      // The recruitment specialist's card, whole: its height follows what the worker wrote (findings, evidence), so the crop is cut to fit it.
+      const height = await page.evaluate(() => { const el = document.querySelector('article.flux-wk[data-capability="recruitment.review"]'); if (!el) throw new Error('no worker card for recruitment.review'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70); return el.getBoundingClientRect().height; });
+      await page.waitForTimeout(600);
+      SHOTS.find((s) => s.id === 'flux-workers').crop = crop(56, Math.min(Math.round(height) + 28, 900));
+    },
+    alt: 'Flux, one specialist worker\u2019s card, the recruitment review: Flux\u2019s note (deterministic, from the synthetic fixture) beside the live check the worker made against the stand-in systems, with its verdict on Flux\u2019s note, the evidence references it really read, the draft it wrote for a named person (not sent) and the execution that ran it, with its queue time, tokens, model calls, seconds and priced dollars.',
+    caption: 'Flux: one worker\u2019s work: a verdict, the evidence it read, a draft that is not sent.',
+    marks: { pills: { css: `${RC} .flux-wk-pills`, pad: 4 }, note: { union: [{ css: `${RC} .flux-wk-side[data-side="flux"] .flux-wk-statement` }, { css: `${RC} .flux-wk-side[data-side="flux"] .flux-wk-fine` }], pad: 4 },
+      live: { union: [{ css: `${RC} .flux-wk-side[data-side="live"] .flux-wk-statement` }, { css: `${RC} .flux-wk-side[data-side="live"] .flux-wk-verdict` }], pad: 4 },
+      evidence: { css: `${RC} .flux-refs`, pad: 4 }, draft: { css: `${RC} .flux-draft`, pad: 4 }, run: { css: `${RC} .flux-wk-metrics`, pad: 4 } } },
+  { id: 'overview', route: 'catalyst/overview', crop: crop(56, 800),
+    alt: 'Catalyst Overview: the headline strip (studies, sites, Flux shifts, gates, evidence), the Waiting on you hero with the decisions waiting and the three most urgent as rows with portraits, tiles for work in flight, weekly cost and modelled value, the engine tile (0 model calls, with the specialist workers\u2019 measured calls, tokens and priced dollars counted apart) and the Live systems row: how many of the 13 systems are live stand-ins.',
     caption: 'Overview: what is waiting on a person comes first.',
     marks: { hero: { find: 'Waiting on you', closest: '.ov-cell', trim: { bottom: 75 } }, foot: { find: 'Catalyst prepared each one', closest: '.ov-hero-foot' },
-      cost: { find: 'What it costs per week', closest: '.ov-cell' }, engine: { find: 'The engine', closest: '.ov-cell' },
+      cost: { find: 'What it costs per week', closest: '.ov-cell' }, engine: { find: 'The engine', closest: '.ov-cell' }, live: { find: 'Live systems', up: 2 },
       badges: { union: [{ find: 'Synthetic', minTop: 100, maxTop: 150, up: 1 }, { find: 'Estimated', minTop: 100, maxTop: 150, up: 1 }, { find: 'Measured', minTop: 100, maxTop: 150, up: 1 }] } } },
   { id: 'cost', route: 'catalyst/cost', crop: crop(56, 600),
     alt: 'Cost: a banner saying Azure billing was not queried and nothing on the page is a bill; cost to run per month with what it is made of; modelled value per month; benefit-to-cost; run rate per week; cost per completed task; all marked Estimated.',
     caption: 'Cost: every figure is modelled from counted usage and a rate card.',
     marks: { banner: { find: 'Azure billing not queried', closest: '.state-banner' }, run: { find: 'Cost to run, per month', closest: 'cat-kpi', trim: { bottom: 139 } }, mix: { find: 'What it is made of', closest: '.cost-hero-mix' },
       value: { find: 'Modelled value per month', closest: 'cat-kpi' } } },
+  { id: 'cost-workers', continue: true, crop: crop(56, 790),
+    prepare: async (page, h) => { await h.scrollTo(page, 'Specialist workers', 62, 'h2'); },
+    alt: 'Cost, Specialist workers: tokens and seconds measured on the worker plane and priced at list rates, not billed, for the last 24 hours, the last 7 days and per shift that needed specialists (tokens, model calls, worker time, the queue time to start from zero), and below them the always-on comparison, marked modelled, not measured.',
+    caption: 'Cost: what the specialists use, measured, then priced; the always-on comparison is modelled.',
+    marks: { period: { find: 'Last 24 hours', up: 2 }, shift: { find: 'Per shift that needed specialists', up: 2 }, queue: { find: 'Queue to start', nth: 0, up: 2 }, compare: { find: 'The always-on comparison', up: 2 } } },
   { id: 'impact', route: 'catalyst/impact', prepare: async (page, h) => { await h.click(page, 'Show how the figure is built'); await page.waitForTimeout(1500); }, crop: crop(56, 700),
     alt: 'Impact with its figure unfolded: gross preparation value, the confidence haircut, the modelled value, the cost to run and the modelled net for the month, each drawn hatched because it is an estimate, with what the monthly cost is made of below.',
     caption: 'Impact: one click unfolds the figure into how it is built.',
@@ -71,42 +117,26 @@ const SHOTS = [
     alt: 'Impact, Where the value comes from: each orb is a use case, sized by its modelled value and grouped by domain; hatched orbs support other use cases and claim no value; a click on an orb opens its formula, evidence and owners.',
     caption: 'Impact: each orb is a use case, sized by modelled value.',
     marks: { site: { css: '[data-id="site-ops"]', pad: 2 }, reg: { css: '[data-id="regulatory"]', pad: 2 }, over: { css: '[data-id="oversight"]', pad: 2 } } },
-  { id: 'flux-run', route: 'catalyst/flux', viewport: { width: 1440, height: 1000 }, crop: crop(140, 700),
-    prepare: async (page, h) => { await h.click(page, 'Start shift'); await page.waitForFunction(() => /finished: \d+ checkpoints/.test(document.body.innerText), null, { timeout: 60000 }); await page.waitForTimeout(2500); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(600); },
-    alt: 'Flux after a real Start shift for BE-01 under pressure: the site and scenario choice, the statement that a shift is one deterministic run that makes 0 model calls and decides nothing for a person, the line reporting the finished shift, and tiles for model calls (0), inference cost (US$0.00 with 0 tokens in and out), specialists opened and shifts retained.',
-    caption: 'Flux: Start shift. 0 model calls, US$0.00 of inference.',
-    marks: { start: { find: 'Start shift', tag: 'button' }, rule: { find: 'A shift is one deterministic run' }, done: { re: '^Shift \\w+ finished' }, calls: { find: 'Model calls', closest: 'cat-kpi' }, cost: { find: 'Inference', closest: 'cat-kpi' } } },
-  { id: 'flux-lifecycle', continue: true, viewport: { width: 1440, height: 1000 }, crop: crop(56, 700),
-    prepare: async (page, h) => { await h.scrollTo(page, 'Shift lifecycle', 62); },
-    alt: 'Flux, the shift lifecycle: Flux core, deterministic with 0 model calls and deciding nothing for a person, then lanes for each capability: a tool or service lane that ran once, and temporary specialists that opened for this shift, read one source and were released, with who each result is waiting on.',
-    caption: 'Flux: specialists open for one task, then release.',
-    marks: { core: { find: 'Flux core', up: 1 }, specialist: { find: 'Temporary specialist', exact: true, up: 0 }, reads: { union: [{ find: 'Read aggregate recruitment signal', up: 1 }, { find: 'Knowledge: Recruitment handoff rule', up: 1 }] },
-      outcome: { union: [{ find: 'Released', nth: 1, up: 1 }, { find: 'Waiting for Hannelore Maes', up: 1 }] } } },
-  { id: 'flux-receipt', continue: true, viewport: { width: 1440, height: 1000 }, crop: crop(56, 690),
-    prepare: async (page, h) => { await h.scrollTo(page, 'Work item', 150, 'th'); },
-    alt: 'The Flux receipt board for the BE-01 shift: five work items with their level, state, owner, finding and the source records behind each: the missing delegation log, the aggregate recruitment shortfall briefing, the reversible remote-review task, the data query clarification and the CTIS amendment cover checklist.',
-    caption: 'The receipt board: what Flux found, and who decides.',
-    marks: { state: { column: 'State' }, owner: { column: 'Owner' }, finding: { column: 'Finding' }, sources: { column: 'Sources' } } },
   { id: 'gates-card', route: 'catalyst/gates', afterVoice: true, scrollTo: ['Waiting, most urgent first', 62], crop: crop(56, 720),
-    alt: 'Gates: the inbox of requests waiting on a person, most urgent first, and the open decision card for the CTIS sponsor sign-off at BE-01: what Catalyst proposes, the evidence, the clock, the named owner of record and the escalation contact with portraits, and what happens if nobody acts.',
-    caption: 'Gates: proposal, evidence, clock, owner, escalation, and what happens if nobody acts.',
-    marks: { inbox: { find: 'Waiting, most urgent first', up: 2 }, proposal: { find: 'What Catalyst proposes', closest: '.gx-card-body', trim: { right: 320 } }, clock: { find: 'The clock', closest: 'section.gx-sec' },
+    alt: 'Gates: the inbox of requests waiting on a person, most urgent first, each saying a specialist draft is attached with its live-check verdict; and the open decision card for the CTIS sponsor sign-off at BE-01: what Catalyst proposes, the specialist\u2019s draft beside it (marked not sent, with the live-check verdict), the clock, the named owner of record and the escalation contact with portraits, and what happens if nobody acts.',
+    caption: 'Gates: proposal, the specialist\u2019s draft, clock, owner, escalation, and what happens if nobody acts.',
+    marks: { inbox: { find: 'Waiting, most urgent first', up: 2 }, proposal: { union: [{ find: 'What Catalyst proposes' }, { find: 'Prepared by' }] }, draft: { css: '.gx-draft', clip: true }, clock: { find: 'The clock', closest: 'section.gx-sec' },
       who: { find: 'Who decides', closest: 'section' }, nobody: { find: 'If nobody acts', closest: 'section' } } },
   { id: 'gates-teams', route: 'catalyst/gates', crop: crop(56, 760),
     prepare: async (page, h) => { await page.evaluate(() => window.scrollTo(0, 440)); await page.waitForTimeout(500); await h.click(page, 'Preview the Teams card'); await page.waitForTimeout(2000);
       await h.scrollTo(page, 'Preview of the card Teams receives', 62); },
-    alt: 'Gates, Preview the Teams card: the card an approver would receive in Teams, labelled Preview, not sent: a Catalyst Level 3 gate with the request, its level and status, the study and site, the evidence, a notes box and the decision actions. Nothing is sent by the preview.',
+    alt: 'Gates, Preview the Teams card: the card an approver would receive in Teams, labelled Preview, not sent: a Catalyst Level 3 gate with the request, its level and status, the study and site, the recipient and executive sponsor, the specialist\u2019s draft (not sent) with the live-check line and what the worker measurably used, then, below this picture, a notes box and the decision actions. Nothing is sent by the preview.',
     caption: 'The Teams card, as a preview: nothing is sent.',
-    marks: { chip: { find: 'Preview, not sent', up: 1 }, facts: { union: [{ find: 'Level/status', up: 1 }, { find: 'Tool path', up: 1 }] }, actions: { union: [{ find: 'Approve', exact: true, tag: 'span.tc-btn' }, { find: 'Cancel', exact: true, tag: 'span.tc-btn' }] } } },
+    marks: { chip: { find: 'Preview, not sent', up: 1 }, facts: { union: [{ find: 'Level/status', up: 1 }, { find: 'Tool path', up: 1 }] }, draft: { union: [{ find: 'Specialist draft (not sent):' }, { re: 'Drafted by .*measured' }] } } },
   { id: 'work', route: 'catalyst/work', scrollY: 195, crop: crop(56, 700),
     alt: 'Work: Catalyst\u2019s next best action chosen from the board, four summary tiles (waiting on a person, nearest gate clock, held, running now) and the board of cards in five lanes mirroring the Flux shift state, with owners and portraits. Decisions are made in Gates, never here.',
     caption: 'Work: the board mirrors Flux. Decisions are made in Gates.',
     marks: { lead: { find: 'Prepare the ZV-ONC121-201', closest: 'section.wk-lead' }, tiles: { find: 'Waiting on a person', closest: '.wk-ribbon' }, lanes: { union: [{ find: 'Queued', up: 1 }, { find: 'Done', up: 1 }] } } },
   { id: 'mind', route: 'catalyst/mind', prepare: async (page, h) => { await page.getByLabel('Search recorded events').first().fill('BE-01'); await page.waitForTimeout(1500); await h.scrollTo(page, 'Flight recorder', 62, 'h2'); },
-    crop: crop(56, 720),
-    alt: 'Mind, the flight recorder filtered to BE-01 and read as a narrative: a Voice conversation run in which the avatar called the three tools that match the filter (each with its connector and call id), and the Flux shift at BE-01 with its ordered events and the four human gates it raised, with the named people who own them.',
+    crop: crop(56, 770),
+    alt: 'Mind, the flight recorder filtered to BE-01 and read as a narrative: a Voice conversation run in which the avatar called its tools (each with its connector and call id, the one that started the shift returning in milliseconds), and the Flux shift at BE-01 with its ordered events, its specialist workers and the four human gates it raised, with the named people who own them.',
     caption: 'Mind: the avatar\u2019s tool calls and the Flux shift, in one flight recorder.',
-    marks: { voice: { find: 'Voice conversation', closest: 'header.mind-run-head' }, calls: { union: [{ find: 'The avatar called', nth: 0, up: 1 }, { find: 'The avatar called', nth: 2, up: 1 }] }, flux: { find: 'Site shift at BE-01', closest: 'header.mind-run-head' } } },
+    marks: { voice: { find: 'Voice conversation', closest: 'header.mind-run-head' }, calls: { union: [{ find: 'The avatar called', nth: 0, up: 1 }, { find: 'The avatar called', nth: -1, up: 1 }] }, flux: { find: 'Site shift at BE-01', closest: 'header.mind-run-head' } } },
   { id: 'controls', route: 'catalyst/mind/controls', prepare: async (page, h) => { await h.scrollTo(page, 'Capability control matrix', 62); }, crop: crop(56, 770),
     alt: 'Mind, Capability controls: the capability control matrix with each capability, what Catalyst does, the control around it, a status (Implemented, Mapped or Needs production hardening) and where to look, read as the project describing itself, not as an audit result.',
     caption: 'Capability controls: the project scoring itself, honestly.',
@@ -140,7 +170,7 @@ const SHOTS = [
   { id: 'ops-regulatory', route: 'operations/regulatory', crop: crop(56, 466),
     alt: 'Regulatory: CTIS items due in 14 days, clocks paused by an RFI, items awaiting sponsor sign-off, the sourced EU median and the ICH E6(R3) Annex 2 countdown.', caption: 'Regulatory', marks: {} },
   { id: 'ops-systems', route: 'operations/systems', crop: crop(56, 466),
-    alt: 'Systems: zero of 13 systems live, 13 systems in the landscape, 34 data objects named; every connector is a fixture and nothing reads a live sponsor system.', caption: 'Systems', marks: {} },
+    alt: 'Systems: the systems landscape with 4 of 13 systems marked as live stand-ins (synthetic data held in real Azure services, probed just now) and the other 9 as fixtures, grouped by layer, with the data objects named; nothing reads a live sponsor system.', caption: 'Systems', marks: {} },
   { id: 'ops-people', route: 'operations/people', crop: crop(56, 466),
     alt: 'People: the gates that have a named owner and an escalation contact (7 of 7), the number of people, who can approve, and who is waiting on a decision, above the directory.', caption: 'People', marks: {} },
 ];
@@ -200,7 +230,7 @@ function locateInPage(spec) {
     if (sp.maxTop !== undefined) cands = cands.filter((e) => e.getBoundingClientRect().top < sp.maxTop);
     if (sp.minTop !== undefined) cands = cands.filter((e) => e.getBoundingClientRect().top >= sp.minTop);
     cands = cands.filter((e) => !cands.some((o) => o !== e && e.contains(o)));
-    let el = cands[sp.nth || 0];
+    let el = cands[sp.nth < 0 ? cands.length + sp.nth : (sp.nth || 0)]; // a negative nth counts from the last match
     if (!el) return null;
     for (let i = 0; i < (sp.up || 0) && el.parentElement; i++) el = el.parentElement;
     if (sp.closest) { const c = el.closest(sp.closest); if (c) el = c; }
@@ -216,8 +246,40 @@ function locateInPage(spec) {
   return { x: u.left - pad, y: u.top - pad, w: u.right - u.left + 2 * pad, h: u.bottom - u.top + 2 * pad };
 }
 
+// Runs in the page. The text that is visible inside a clip rectangle (window pixels), in reading order, so the deck can check that every number a
+// callout quotes really is in the picture.
+function visibleTextIn(clip) {
+  const out = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  // Text that is on the page but not in the picture: display none, hidden, transparent, the body of a closed <details> (its boxes keep stale positions that
+  // overlap whatever is visible there), or a visually-hidden helper (a clipped or 1px box).
+  const unseen = (el) => {
+    const details = el.closest('details');
+    if (details && !details.open && !el.closest('summary')) return true;
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return true;
+      if (cs.position === 'absolute' && cs.clip && cs.clip !== 'auto') return true;
+      if (cs.clipPath && /inset\((50|100)%/.test(cs.clipPath)) return true;
+      if (cs.overflow !== 'visible') { const r = e.getBoundingClientRect(); if (r.width <= 2 || r.height <= 2) return true; }
+    }
+    return false;
+  };
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent.replace(/\s+/g, ' ').trim();
+    const el = node.parentElement;
+    if (!text || !el || el.closest('script, style, noscript') || unseen(el)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const hit = [...range.getClientRects()].some((r) => r.width > 0 && r.height > 0 && r.right > clip.left && r.left < clip.left + clip.width && r.bottom > clip.top && r.top < clip.top + clip.height);
+    if (hit) out.push(text);
+  }
+  return out.join(' ');
+}
+
 function seed() {
-  const out = execFileSync(process.execPath, ['scripts/dev-seed.cjs', '--base', BASE], { cwd: WORKTREE, timeout: 120000 }).toString();
+  // BE-01 only: the Monday story is one site and four decisions, and a freshly deployed host starts with exactly that.
+  const out = execFileSync(process.execPath, ['scripts/dev-seed.cjs', '--base', BASE, '--sites', 'BE-01'], { cwd: WORKTREE, timeout: 120000 }).toString();
   console.log(out.trim().split('\n').slice(-2).join('\n'));
 }
 
@@ -226,7 +288,19 @@ function buildId() {
 }
 
 // Four questions through the voice proxy, the way the avatar pages ask them: a text session against the real Voice Live service (the D-ID path).
-// Returns the exact exchange: the question, the reply, the tools the avatar called and the time to the reply.
+// The second asks for a live BE-01 shift (the tool answers at once: "started"); the last is asked once that shift has finished and reads its outcome
+// and cost. Returns the exact exchange: the question, the reply, the tools the avatar called and the time to the reply.
+async function shiftIds() {
+  const res = await fetch(`${BASE}/api/mission-control/flux/shifts`);
+  if (!res.ok) throw new Error(`voice: the shift list answered HTTP ${res.status}`);
+  return ((await res.json()).shifts || []).map((s) => s.workflowId);
+}
+const VOICE_ASKS = [
+  'Who owns the next gate?',
+  'Run the pressure shift at BE-01 with the live specialists.',
+  "What's the status of start-up at BE-01?",
+  'How did that shift go, and what did it cost?',
+];
 async function voiceExchange() {
   const WebSocket = require(path.join(WORKTREE, 'node_modules', 'ws'));
   const url = `${BASE.replace(/^http/, 'ws')}/api/voice?source=did&voiceStyle=neutral`;
@@ -258,13 +332,24 @@ async function voiceExchange() {
   await waitFor(isFinal, 60000, 'greeting');
   await new Promise((r) => setTimeout(r, 200));
   out.push({ ask: null, reply: replyOf(mark), tools: [], ms: Date.now() - t0 });
-  for (const ask of ['Who owns the next gate?', 'Run the pressure shift at BE-01 and tell me what happened.', "What's the status of start-up at BE-01?", 'Say that shorter.']) {
+  const before = new Set(await shiftIds());
+  let startedAt = 0;
+  for (const [k, ask] of VOICE_ASKS.entries()) {
+    if (k === VOICE_ASKS.length - 1) {
+      // Let the shift the avatar started finish before asking how it went, so the answer is the outcome, not "still running".
+      const deadline = Date.now() + 300000;
+      let fresh = [];
+      while (Date.now() < deadline) { fresh = (await shiftIds()).filter((id) => !before.has(id)); if (fresh.length) break; await new Promise((r) => setTimeout(r, 4000)); }
+      if (!fresh.length) throw new Error('voice: the shift the avatar started did not finish within 5 minutes');
+      console.log(`voice: the avatar's shift finished ${Math.round((Date.now() - startedAt) / 1000)} s after it was asked for`);
+    }
     mark = log.length; tools = [];
     const start = Date.now();
     send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: ask }] } });
     send({ type: 'response.create' });
-    await waitFor(isFinal, 60000, `reply to "${ask}"`);
+    await waitFor(isFinal, 90000, `reply to "${ask}"`);
     await new Promise((r) => setTimeout(r, 200));
+    if (k === 1) startedAt = start;
     const reply = replyOf(mark);
     out.push({ ask, reply, tools: [...new Set(tools)], ms: Date.now() - start, words: (reply.match(/\b[\w'\u2019-]+\b/g) || []).length });
     console.log(`voice ok: ${ask.slice(0, 40)} (${Date.now() - start} ms, ${tools.length} tool call(s))`);
@@ -289,7 +374,7 @@ async function debugOverlay(file, shot, marks, size) {
   if (flag('list')) { console.log(SHOTS.map((s) => s.id).join('\n')); return; }
   const only = opt('only', '') ? opt('only').split(',') : null;
   const needed = new Set(SHOTS.filter((s) => !only || only.includes(s.id)).map((s) => s.id));
-  SHOTS.forEach((s, i) => { if (needed.has(s.id) && s.continue) needed.add(SHOTS[i - 1].id); });
+  for (let i = SHOTS.length - 1; i > 0; i--) if (needed.has(SHOTS[i].id) && SHOTS[i].continue) needed.add(SHOTS[i - 1].id); // a chain of continued shots needs every link
   const todo = SHOTS.filter((s) => needed.has(s.id));
   const health = await fetch(`${BASE}/api/health`).then((r) => r.status).catch(() => 0);
   if (health !== 200) throw new Error(`no Catalyst server answered at ${BASE} (start a fresh development server, see the header of this file)`);
@@ -351,13 +436,14 @@ async function debugOverlay(file, shot, marks, size) {
           marks[name] = { x: +((x0 - c.left) / c.width).toFixed(4), y: +((y0 - c.top) / c.height).toFixed(4), w: +((x1 - x0) / c.width).toFixed(4), h: +((y1 - y0) / c.height).toFixed(4) };
         }
         const route = shot.route ? `#/${shot.route}` : manifest[SHOTS[SHOTS.indexOf(shot) - 1].id].route;
-        manifest[shot.id] = { file: `${shot.id}.png`, alt: shot.alt, caption: shot.caption, capturedAt: stamp, build, route, width: c.width, height: c.height, marks };
+        const text = await page.evaluate(visibleTextIn, c);
+        manifest[shot.id] = { file: `${shot.id}.png`, alt: shot.alt, caption: shot.caption, capturedAt: stamp, build, route, width: c.width, height: c.height, marks, text };
         fs.writeFileSync(path.join(OUT, `${shot.id}.png.md`), [
           `# ${shot.id}.png`, '', `![${shot.alt}](${shot.id}.png)`, '',
           `- **Shows:** ${shot.caption}`, `- **Route:** \`${route}\``,
           ...(Object.keys(marks).length ? [`- **Highlight boxes (fractions of the picture):** ${Object.entries(marks).map(([k, m]) => `${k} (${m.x}, ${m.y}, ${m.w} x ${m.h})`).join('; ')}`] : []),
-          `- **Capture:** ${c.width}x${c.height}, headless Chrome, development server of the Catalyst build ${build}, ${stamp}. Seeded with one Flux shift per focus site; nothing was decided.`,
-          `- **Alt text:** ${shot.alt}`, '', NOTE, ''].join('\n'));
+          `- **Capture:** ${c.width}x${c.height}, headless Chrome, development server of the Catalyst build ${build}, ${stamp}. Seeded with one deterministic Flux shift for BE-01, then live shifts with real specialist workers (synthetic data in real Azure services); nothing was decided.`,
+          `- **Alt text:** ${shot.alt}`, `- **Text visible in the picture:** ${text}`, '', NOTE, ''].join('\n'));
         if (flag('debug')) await debugOverlay(file, shot, marks, { w: c.width, h: c.height });
         console.log(`ok ${shot.id}${Object.keys(marks).length ? ` (${Object.keys(marks).length} marks)` : ''}`);
       } catch (e) {

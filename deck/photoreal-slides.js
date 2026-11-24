@@ -6,7 +6,12 @@
 // Morph: objects that continue across adjacent slides carry the same `!!name` (Selection Pane) on both slides. Morph moves,
 // scales and dissolves the raster; only the films contain a true 3D geometry change.
 const PR = require('./photoreal');
-const { actEu: A, pilot: P, economics: E, text: T } = require('./facts');
+const { actEu: A, pilot: P, economics: E, text: T, plane: L } = require('./facts');
+const PF = require('./proof-chart');
+// One shift of five specialists, rounded the way the slides say it: the middle of the measured ranges in facts.js.
+const SHIFT = { usd: `US$${((L.usd.low + L.usd.high) / 2).toFixed(3)}`, tokens: (Math.round((L.tokens.low + L.tokens.high) / 2000) * 1000).toLocaleString('en-GB'), runs: ({ 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' })[L.runs] || String(L.runs) };
+// "about 9 to 14 s per specialist": the per-specialist half of the facts.js wording, so it follows facts.js.
+const PER_SPEC = L.workerSeconds.text.split(', ').pop();
 
 const C = {
   dark: '0F1213', light: 'E7E9EB', white: 'F4F6F7', ink: '14181B',
@@ -39,8 +44,8 @@ module.exports = function visuals(ctx) {
     return s.addText(text, Object.assign({ margin: 0, fontFace: F.body, valign: 'top', fit: 'none' }, o));
   };
 
-  function kicker(s, text, dark) {
-    txt(s, text.toUpperCase(), { x: 0.5, y: 0.5, w: 7, h: 0.22, fontSize: 9.5, bold: true, charSpacing: 4, color: teal(dark), objectName: '!!kicker' });
+  function kicker(s, text, dark, y = 0.5) {
+    txt(s, text.toUpperCase(), { x: 0.5, y, w: 7, h: 0.22, fontSize: 9.5, bold: true, charSpacing: 4, color: teal(dark), objectName: '!!kicker' });
   }
   function headline(s, content, dark, o = {}) {
     txt(s, content, Object.assign({ x: 0.5, y: 0.76, w: 9, h: 0.9, fontFace: F.light, fontSize: H1, color: ink(dark), objectName: '!!headline', lineSpacingMultiple: 0.95 }, o));
@@ -75,7 +80,7 @@ module.exports = function visuals(ctx) {
       if (m) s._def.notes = `${m}\n${s._def.notes}`;
     } else if (o && o.fade) transition(s, 'fade');
   };
-  const defOf = (id, kickerText, title, dark, extra = {}) => Object.assign({ id, kicker: kickerText, title, dark, bg: dark ? C.dark : C.light, foot: false, minutes: '', notes: NOTES[id] }, extra);
+  const defOf = (id, kickerText, title, dark, extra = {}) => Object.assign({ id, kicker: kickerText, title, dark, bg: dark ? C.dark : C.light, foot: false, minutes: true, notes: NOTES[id] }, extra);
   const plain = (t) => t.replace(/\n/g, ' ');
 
   // Stage directions for slides entered by Morph (added to the notes only when the Morph is on). Honest wording: Morph moves,
@@ -127,14 +132,20 @@ Everything Catalyst does on its own, monitoring, drafting, preparing, checking a
 We express it as autonomy levels. Level two recommends and site staff decide. Level three acts and escalates blockers. Level four is autonomous, and only for reversible, internal actions such as scheduling a remote review. No level signs, submits or touches a participant. Be precise about this out loud: Catalyst prepares work up to the gate.`,
     ops: `Those are the five things that happened while you slept. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.`,
-    flux: `This is the engine that did the overnight work, and the reason it is cheap to run. It is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-A module sits in its keyed seat only for the task: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released. What remains is a receipt.
-No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and Flux itself makes zero model calls: it is deterministic and has no model client. The module is a metaphor for a scoped role.`,
+    flux: `This is the engine behind that Monday morning. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
+A module sits in its keyed seat only for the task: a role opens, scoped to one site, its tools attach for this task only, the evidence comes back and the role is released.
+No idle specialists, no stale context, no standing permissions: no specialist runs between tasks. And be precise about the zero: the Flux engine is deterministic code with no model client, so it makes zero model calls and cannot hallucinate a route. The specialists it opens are another matter: the live-proof slide shows them, real workers, measured.
+[The module is a metaphor for a scoped role. If asked about idle cost: the gateway, which is not a specialist, keeps one small replica warm so the first call is not a cold start; no specialist runs between tasks.]`,
+    proof: `[Say plainly that this is a recording of one earlier run of the same shift, drawn from the saved evidence file. Every bar is a native shape. If you have just started a live shift, yours is finishing behind this slide.]
+Those specialists are not a metaphor any more. Here are five of them, one row each; along the top, the seconds from the click. Grey is Azure placing a container, scaling up from zero. Teal is the worker at work, ${PER_SPEC}: each exists for one task. Then the bar ends, because the container is gone: zero, five, zero. From click to last result it takes about a minute, and most of that is the grey.
+The tokens and calls are measured: about twenty-four thousand tokens in ten model calls. Priced at list rates, that is under two cents for the whole shift, and it is not billed. And it is not a rubber stamp: given the same pressure note for a healthy site, NL-01, the workers said not confirmed, twice. Everything a worker writes is a draft. A named person decides.
+[While a live shift is running, say: "That clock is a minute or two: forty-eight to a hundred and seven seconds across six runs. Most of it is Azure placing each worker, twenty-three to ninety-three seconds to start; the work itself is ${PER_SPEC}. No specialist is left running between tasks, and that wait is the price of it." If a worker is slow or fails, Flux keeps its own finding, says how many workers delivered, and the gate stays pending.]
+[Behind this slide: ${L.checks.smoke} checks on the plane, ${L.checks.proof} from Catalyst's own code, and on 23 November the deployed host dispatched seven workers with its own managed identity. In this recorded run the CTIS specialist judged Flux's note not borne out, because the delegation log still blocks sign-off; its verdict varied between runs, and a disagreement is information, not a failure. ${T.liveStandIns} ${T.alwaysOn} Nothing here is portfolio-scale operation.]`,
     cockpit: `[Switch to the live Mission Control here.]
 Now let me show you that Monday: one site, one shift, on synthetic data. The four decisions you pictured are the four gates you are about to see waiting, and the software will decide none of them.
 If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: four machined controls take the shape of Mission Control components, a KPI, a pending approval, the operating graph and a work card, and then the camera moves through the monitor into a Mission Control screen. It is a render for orientation, and it shows an earlier build of the interface. What you will see next is the real application, the redesigned Mission Control, running on synthetic Zennevalle data.
 [The rest of these notes are for the first two minutes of the demo: say it at the Overview, not on this slide.]
-In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, which has made zero model calls; and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
+In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, whose own count of model calls is zero (its specialists are counted apart); and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
 The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.`,
     controls: `A digital worker needs a cockpit, so here is what that means in two steps. First, four physical controls on a light grey surface: a status light, a latched gate, an optic and a blank ticket. They stand for four things a supervisor needs at a glance. They have no display faces yet.
 [This is an illustrative CGI render, not a product photograph. The next slide is a PowerPoint Morph into the same scene.]`,
@@ -144,20 +155,23 @@ The line to land: this is the cockpit for a digital worker. A person can supervi
 The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about good clinical practice, an audit or EU AI Act transparency, this is the slide to show: the worker doesn't just do the job, it leaves a record an auditor can follow. That is evidence of traceability, not a compliance claim.`,
     surfaces: `[Show the Teams, voice and avatar path only if it is configured; otherwise describe it and do not claim a live call or session.]
 There is one governed core, and three human surfaces: Teams, voice, and an avatar. The monitor on the desk stands for any of them. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.
-[The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]`,
+[The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
+[Status, if asked: a live Teams call connected on 22 November (what was said on it is not on record); Teams chat and card delivery are built but not verified live; no spoken avatar session has been run live yet.]`,
     chassis: `Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Finance is a digital CFO worker, which we built the same way. Clinical site operations is Catalyst. And the top layer is a next domain, an empty slot waiting for the next job.
 On the right, a module leaves its seat on the same optical core and returns: the domain is swappable, the chassis never moves. Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.`,
     targets: `What would that Monday be worth? Here are the business case boundaries, drawn clearly. Three targets from the case. Site start-up from seven months to 4.2, forty percent faster: 2.8 months off the total, all of it from the controllable work, and the statutory clocks do not move. Trials reaching their recruitment target from about half to seventy-five percent. Monitoring cost down thirty percent. These are targets. None is an achieved result, and the demo labels them that way. The controls in the picture have no display faces yet, on purpose: nothing has been measured.
 The only value figure the product computes is modest on purpose: a modelled estimate of about US$${P.valuePerMonth} a month of preparation-time value, at ${P.confidencePct} percent confidence, labelled Estimated. It is modelled, not billed, and it is not savings or ROI. Next, what it costs to produce that.
 How we would start, and what we would ask of you, comes at the end.`,
     tokens: `Now the cost of that Monday, in the currency every AI conversation is really about: tokens. Think of tokens as the meter on the wall.
-Here is the honest shape of it. Flux does the coordination, who to open, what to check and where to stop at a gate, as deterministic code. It has no model client, so a Flux shift makes zero model calls and uses zero tokens. That is zero by construction, and the ledger on every shift receipt records it. It is also why the routing cannot hallucinate.
-Where a model does think, a conversation in Teams or a voice call, we buy that thinking one turn at a time. On our rate card a turn is US$${E.rates.turn}. That is an assumed rate, labelled Estimated, and it is cents.
-Put the platform around it and the model comes to about US$${P.costPerMonth} a month. That is modelled platform run cost, counted usage times a rate card. It leaves out people time, validation and implementation, and it is not a bill, because Azure billing is not queried. Against it, about US$${P.valuePerMonth} of modelled preparation-time value, about ${P.ratio} times.
-And be straight about where the money goes. ${T.readiness[0].toUpperCase() + T.readiness.slice(1)}. That is the price of being ready, not of working. So the claim is not that waiting is free. It is that the work itself costs almost nothing, and that any saving would come from fewer idle hours. ${T.scaleToZero}
+Here is the honest shape of it. The Flux engine does the coordination, who to open, what to check and where to stop at a gate, as deterministic code with no model client. So the engine makes zero model calls. That is zero by construction, it is why the routing cannot hallucinate, and it is the reading on the dial.
+The specialists are where a model does think, and we measured them. Five of them for one site took ${L.tokens.text} tokens in ${L.modelCalls.text} model calls over ${SHIFT.runs} live runs on synthetic data: about ${SHIFT.usd} a shift at list rates, ${L.usdCents}. Tokens, calls and seconds are measured; the dollars are those quantities priced, an estimate and not a bill.
+Where a model also talks to a person, in Teams or on a voice call, we buy that thinking a turn at a time: on our rate card, US$${E.rates.turn}, an assumed rate, labelled Estimated.
+Put the platform around it and the model comes to about US$${P.costPerMonth} a month: modelled platform run cost, counted usage times a rate card, without people time, validation or implementation, and not a bill, because Azure billing is not queried. Against it, about US$${P.valuePerMonth} of modelled preparation-time value, about ${P.ratio} times.
+And be straight about where the money goes. ${T.readiness[0].toUpperCase() + T.readiness.slice(1)}. So the claim is not that waiting is free. It is that the work costs cents a shift, and any saving would come from fewer idle hours. ${T.scaleToZero}
 [If a CFO asks for the unit view: ${T.unit}. On modelled run cost alone, Catalyst breaks even at ${T.breakEven}. ${T.proxy}]
-[If you are short of time: "Zero model calls in a Flux shift, by construction. Cents a turn where a model talks. About US$${P.costPerMonth} a month modelled, not billed, and most of it is readiness. That is where a saving could come from."]
-[The picture is an illustrative CGI render of a dial gauge whose needle rests at zero. It is a metaphor, not a measurement display.]`,
+[If a CFO asks about always-on agents: ${T.alwaysOn}]
+[If you are short of time: "The Flux engine makes zero model calls, by construction. Its specialists use about twenty-four thousand tokens a shift, measured, which is under two cents at list rates. About US$${P.costPerMonth} a month modelled, not billed, and most of it is readiness. That is where a saving could come from."]
+[The picture is an illustrative CGI render of a dial gauge whose needle rests at zero; its label reads model calls per shift and tokens 0. It stands for the engine's own count, which is zero. It is a metaphor, not a measurement display, and it is not the specialists' count: that one is measured, and it is on the live-proof slide.]`,
     close: `[Return to the first picture.]
 Remember Monday, six o'clock? Four decisions, everything else already followed up, nothing signed or submitted for you. That is what you just watched run, for one site, on synthetic data. Catalyst takes the follow-through, the chasing and the assembling, and leaves every decision with a named human: the follow-through, without the decision.
 The next step is small and safe: a ninety-day shadow pilot, named gate owners, and an agreed baseline, so that in ninety days we argue about evidence rather than impressions. Thank you, and let's take your questions.
@@ -361,26 +375,44 @@ The next step is small and safe: a ninety-day shadow pilot, named gate owners, a
     return s;
   }
 
-  const BENEFITS = [['No idle agents', 'Nothing runs between tasks.'], ['No stale context', 'Each role starts clean.'], ['No standing permissions', 'Access ends with the task.'], ['0 model calls', 'Flux makes none.']];
+  const BENEFITS = [['No idle specialists', 'No specialist runs between tasks.'], ['No stale context', 'Each role starts clean.'], ['No standing permissions', 'Access ends with the task.'], ['Engine: 0 model calls', 'Routing is code, not a model.']];
 
   async function flux(o) {
-    const def = defOf('flux', 'The engine: Flux', 'No standing agents.\nFlux specialists exist only for the task.', true);
+    const def = defOf('flux', 'The engine: Flux', 'No standing specialists.\nEach exists only for the task.', true);
     const s = base(def); go(s, o);
     kicker(s, def.kicker, true);
-    headline(s, [{ text: 'No standing agents.', options: { breakLine: true } }, Object.assign({ text: 'Flux specialists exist only for the task.' }, hero(true))], true, { h: 0.95, fontSize: H2 });
+    headline(s, [{ text: 'No standing specialists.', options: { breakLine: true } }, Object.assign({ text: 'Each exists only for the task.' }, hero(true))], true, { h: 0.95, fontSize: H2 });
     BENEFITS.forEach(([t, d], i) => {
       txt(s, [{ text: t, options: { bold: true, fontSize: 12, color: C.white, breakLine: true } }, { text: d, options: { fontSize: 10.5, color: C.mistD } }], { x: 0.5, y: 2.0 + i * 0.59, w: 2.6, h: 0.5 });
     });
-    txt(s, [{ text: 'Logical runtime roles,' }, { text: 'not separate containers.', options: { softBreakBefore: true } }], { x: 0.5, y: 4.4, w: 2.6, h: 0.4, fontSize: 10, italic: true, color: C.mistD });
+    txt(s, [{ text: 'The specialists are real,' }, { text: 'short-lived workers: see Live proof.', options: { softBreakBefore: true } }], { x: 0.5, y: 4.4, w: 2.6, h: 0.4, fontSize: 10, italic: true, color: C.mistD });
     plateAt(s, await PR.plate((o && o.plate) || 'S2'), WIN2, '!!scene');
     note(s, true);
-    finish(s, def, '- No standing agents. Flux specialists exist only for the task.\n' + BENEFITS.map(([t, d]) => `- ${t}: ${d}`).join('\n') + '\n- Logical runtime roles, not separate containers.');
+    finish(s, def, '- No standing specialists. Each exists only for the task.\n' + BENEFITS.map(([t, d]) => `- ${t}: ${d}`).join('\n') + '\n- The specialists are real, short-lived workers: see Live proof.');
     return s;
   }
 
-  // Token economics: the meter that reads zero between tasks, and the numbers behind it (all from facts.js, which reads the product's cost model).
-  // Zero is by construction (Flux has no model client; its ledger records zero), the rate is an assumption, the monthly figure is modelled platform run cost.
-  // The zero is the hero; the rate and the monthly cost sit side by side under it.
+  // The live proof: one recorded shift drawn as a Gantt of its five specialist workers, zero to five to zero (proof-chart.js reads the saved
+  // evidence file and facts.js, and the take-away and panel decks draw the same chart in their own look). Placed right after the Flux slide.
+  async function proof(o) {
+    const f = PF.figures();
+    const def = defOf('proof', 'Live proof · the specialist workers', 'Live proof: agents that exist for one task', true);
+    const s = base(def); go(s, o);
+    kicker(s, def.kicker, true, 0.36);
+    headline(s, [{ text: 'Agents that exist ' }, Object.assign({ text: 'for one task.' }, hero(true))], true, { y: 0.6, h: 0.55, fontSize: 28 });
+    const th = { txt, panel: '161B1E', frame: C.hairD, grid: C.hairD, grey: '5C6872', accent: C.tealD, ink: C.white, mist: C.mistD, small: 8, label: 10,
+      bigStyle: { fontFace: F.light, fontSize: 26, color: C.white }, labelStyle: { fontSize: 9, color: C.mistD }, lineStyle: { fontSize: 9.5, color: C.white } };
+    PF.drawChart(s, ctx.pres, th, { x: 0.5, y: 1.3, w: 6.0, h: 3.1 });
+    PF.drawStats(s, th, 6.8, 1.3, 2.7);
+    PF.drawLines(s, ctx.pres, th, 4.55);
+    note(s, true, { x: 0.5, y: 5.08, w: 9, h: 0.4, lines: [f.source, f.foot] });
+    finish(s, def, PF.markdown());
+    return s;
+  }
+
+  // Token economics: the meter that reads zero for the engine, and the numbers behind it (all from facts.js, which reads the product's cost model).
+  // The engine's zero is by construction (Flux has no model client; its ledger records zero), the specialists are measured then priced, the rate is an
+  // assumption, the monthly figure is modelled platform run cost. The zero and the shift cost (measured tokens, priced) are the two heroes; the rate and the monthly cost sit under them.
   async function tokens(o) {
     const def = defOf('tokens', 'The economics · tokens', 'Pay for the thinking.\nShrink the waiting.', true);
     const s = base(def); go(s, o);
@@ -391,9 +423,15 @@ The next step is small and safe: a ninety-day shadow pilot, named gate owners, a
     const tag = (t) => ({ text: t.toUpperCase(), options: { fontSize: 8.5, bold: true, charSpacing: 0.5, color: C.tealD } });
     txt(s, [
       { text: '0', options: { fontFace: F.semi, fontSize: 48, color: C.tealD, breakLine: true } },
-      { text: 'model calls or tokens in a Flux shift', options: { fontFace: F.semi, fontSize: 11, color: C.white, breakLine: true } },
-      tag('By construction · shift ledger'),
-    ], { x: 0.5, y: 1.85, w: 3.4, h: 1.25 });
+      { text: 'engine model calls', options: { fontFace: F.semi, fontSize: 11, color: C.white, breakLine: true } },
+      tag('By construction'),
+    ], { x: 0.5, y: 1.85, w: 1.7, h: 1.25 });
+    txt(s, [
+      { text: `\u2248${SHIFT.usd}`, options: { fontFace: F.light, fontSize: 26, color: C.white, breakLine: true } },
+      { text: 'a shift, five live', options: { fontFace: F.semi, fontSize: 10, color: C.white, breakLine: true } },
+      { text: 'specialist workers', options: { fontFace: F.semi, fontSize: 10, color: C.white, breakLine: true } },
+      tag('Measured, then priced'),
+    ], { x: 2.3, y: 1.95, w: 1.95, h: 1.15 });
     txt(s, [
       { text: `US$${E.rates.turn}`, options: { fontFace: F.light, fontSize: 22, color: C.white, breakLine: true } },
       { text: 'per model turn', options: { fontFace: F.semi, fontSize: 10, color: C.white, breakLine: true } },
@@ -405,8 +443,8 @@ The next step is small and safe: a ninety-day shadow pilot, named gate owners, a
       tag('Estimated · not a bill'),
     ], { x: 2.3, y: 3.3, w: 1.85, h: 0.9 });
     txt(s, [{ text: `${E.mix.inference}% of the ≈US$${P.costPerMonth} is readiness, not work.`, options: { breakLine: true } }, { text: 'That is where a saving could come from.' }], { x: 0.5, y: 4.4, w: 3.5, h: 0.42, fontSize: 10.5, italic: true, color: C.mistD });
-    note(s, true);
-    finish(s, def, `- Pay for the thinking. Shrink the waiting.\n- 0 model calls or tokens in a Flux shift (By construction · shift ledger)\n- US$${E.rates.turn} per model turn (Assumed · rate card)\n- ≈US$${P.costPerMonth} a month, modelled run cost (Estimated · not a bill)\n- ${E.mix.inference}% of the ≈US$${P.costPerMonth} is readiness, not work. That is where a saving could come from.\n- Modelled, not billed. Azure billing was not queried.`);
+    note(s, true, { w: 4.2, lines: ['The dial is the Flux engine\u2019s own count: 0 model calls.', 'Illustrative CGI render. Synthetic data.'] });
+    finish(s, def, `- Pay for the thinking. Shrink the waiting.\n- 0 engine model calls (By construction): the Flux engine is code with no model client\n- ≈${SHIFT.usd} a shift: five live specialist workers, ${L.tokens.text} tokens in ${L.modelCalls.text} model calls over ${SHIFT.runs} runs (Measured, then priced at list rates; not a bill)\n- US$${E.rates.turn} per model turn (Assumed · rate card)\n- ≈US$${P.costPerMonth} a month, modelled run cost (Estimated · not a bill)\n- ${E.mix.inference}% of the ≈US$${P.costPerMonth} is readiness, not work. That is where a saving could come from.\n- Modelled or priced, not billed. Azure billing was not queried.\n- The dial in the render is the Flux engine's own count, 0 model calls; the specialists' count is measured (see the live-proof slide).`);
     return s;
   }
 
@@ -573,8 +611,8 @@ The next step is small and safe: a ninety-day shadow pilot, named gate owners, a
 
   const liveOrder = [() => hook(), () => today({ morph: true }), () => portfolio({ fade: true }), () => work({ morph: true }), () => paper({ fade: true }),
     () => clocks({ morph: true }), () => idea({ morph: true }), () => targets({ fade: true }), () => ops({ fade: true }), () => flux({ morph: true }),
-    () => tokens({ fade: true }), () => cockpit({ fade: true }), () => trace({ fade: true }), () => surfaces({ fade: true }),
+    () => proof({ fade: true }), () => tokens({ fade: true }), () => cockpit({ fade: true }), () => trace({ fade: true }), () => surfaces({ fade: true }),
     () => chassis({ fade: true }), () => close({ fade: true })];
 
-  return { hook, today, work, portfolio, paper, clocks, idea, ops, flux, tokens, cockpit, controls, components, trace, surfaces, chassis, targets, close, liveOrder, C, F, FILM, WIN2, txt, plateAt, plateCover, cut, note, plain };
+  return { hook, today, work, portfolio, paper, clocks, idea, ops, flux, proof, tokens, cockpit, controls, components, trace, surfaces, chassis, targets, close, liveOrder, C, F, FILM, WIN2, txt, plateAt, plateCover, cut, note, plain };
 };

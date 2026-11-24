@@ -1,12 +1,12 @@
 # Catalyst: Capstone live visual deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the renders of the Mission Control screen show an earlier build of the interface. The live-proof slide draws one recorded run of the specialist worker plane (23 Nov 2026, synthetic data in real Azure services) natively from deck/evidence/specialist-plane-smoke-2026-11-23-v3.json: tokens, model calls and seconds are measured, and dollars are priced from them at list rates, not billed. The Flux engine itself makes zero model calls. Speaker notes included.
 
-# Live visual deck
+# Live visual deck (18:15 spoken at 144 words a minute, for the 20-minute business slot)
 
 ## Slide 1: Imagine Monday, 06:00.
 
-*Capstone · Case Study 7*
+*Capstone · Case Study 7 · ~1:45*
 
 - Imagine Monday, 06:00.
 - Nothing is on fire.
@@ -35,7 +35,7 @@ That is the morning this project is designed to give back. Everything I'm about 
 
 ## Slide 2: Today, everything is left to you.
 
-*The Monday you have*
+*The Monday you have · ~1:00*
 
 - Today, everything is left to you.
 - The missing delegation log. The query open for two weeks. The enrolment gap, spotted late. The checklist nobody has assembled.
@@ -56,7 +56,7 @@ And that was one site. You have nine hundred.
 
 ## Slide 3: 120 trials. 900 sites.
 
-*The scale of the problem*
+*The scale of the problem · ~1:00*
 
 - 120 trials. 900 sites.
 - Five countries: BE, NL, DE, ES, PL. Seven months average site start-up (case baseline).
@@ -73,7 +73,7 @@ A note on honesty: these are the case's scenario figures. The seven months is a 
 
 ## Slide 4: Every month is worth tens of millions.
 
-*The stakes*
+*The stakes · ~0:30*
 
 - Every month is worth tens of millions.
 - Euros per Phase III month: the case premise, not a result.
@@ -93,7 +93,7 @@ What I'll show you is called Catalyst. It is what did the follow-through in the 
 
 ## Slide 5: The most expensive clinical people are chasing paper.
 
-*The problem*
+*The problem · ~1:00*
 
 - The most expensive clinical people are chasing paper.
 - Nobody owns the follow-through.
@@ -110,7 +110,7 @@ The root cause is the same: in the case, clinical research associates spend most
 
 ## Slide 6: Some clocks cannot be compressed. The work around them can.
 
-*The honest nuance*
+*The honest nuance · ~1:30*
 
 - Fixed by regulation: validation up to 10 days; Part I 45 days; Part II 45 days; reply to a request for information within 12 days; real median, submission to decision, for scale: 101 days (Q3 2026, ACT EU).
 - The controllable work: documents, contracts, queries, scheduling, recruitment signals. The 40% start-up target lives here.
@@ -130,7 +130,7 @@ Below them is where the seven months really leaks: documents, contracts, queries
 
 ## Slide 7: Agents own the follow-through. Humans own the decision.
 
-*The idea*
+*The idea · ~0:45*
 
 - Agents own the follow-through. Humans own the decision.
 - L2 recommend; L3 act and escalate blockers; L4 autonomous for reversible, internal actions only.
@@ -150,7 +150,7 @@ We express it as autonomy levels. Level two recommends and site staff decide. Le
 
 ## Slide 8: Targets, not results.
 
-*The business case*
+*The business case · ~1:00*
 
 - Targets, not results.
 - Site start-up: 7 to 4.2 months (case target). 40% faster activation. Statutory clocks do not move.
@@ -170,7 +170,7 @@ How we would start, and what we would ask of you, comes at the end.
 
 ## Slide 9: Five operations. Each with an autonomy level and a hard stop.
 
-*What Catalyst does*
+*What Catalyst does · ~1:00*
 
 - Site start-up (L3): Cannot activate a site.
 - Recruitment (L2): No health records, no participant contact.
@@ -187,16 +187,16 @@ How we would start, and what we would ask of you, comes at the end.
 Those are the five things that happened while you slept. Five operations, taken straight from the case. For each one, think about where it stops. Picture each as a keyed module at the dock: it has its own level and its own hard stop.
 Site start-up, level three: tracks regulatory and contract documents and raises a specific blocker; it cannot activate a site. Recruitment, level two: flags an aggregate shortfall and drafts a briefing for site staff; no health-record access, no prescreening, no participant contact. Risk-based monitoring, level four: turns an operational flag into a reversible remote-review task. Query resolution, level three: routes a draft clarification to the data manager; it cannot amend EDC data. CTIS preparation, level three: assembles the amendment cover checklist for the sponsor; only the sponsor signatory signs, and nothing is transmitted.
 
-## Slide 10: No standing agents. Flux specialists exist only for the task.
+## Slide 10: No standing specialists. Each exists only for the task.
 
-*The engine: Flux*
+*The engine: Flux · ~0:45*
 
-- No standing agents. Flux specialists exist only for the task.
-- No idle agents: Nothing runs between tasks.
+- No standing specialists. Each exists only for the task.
+- No idle specialists: No specialist runs between tasks.
 - No stale context: Each role starts clean.
 - No standing permissions: Access ends with the task.
-- 0 model calls: Flux makes none.
-- Logical runtime roles, not separate containers.
+- Engine: 0 model calls: Routing is code, not a model.
+- The specialists are real, short-lived workers: see Live proof.
 
 - Picture: `art/photoreal/S2_release_1080.png` (object `!!scene`). Alt text: The specialist module has moved away from its contacts, exposing its docking rail.
 - Transition into this slide: Morph (by object, 1800 ms)
@@ -204,20 +204,55 @@ Site start-up, level three: tracks regulatory and contract documents and raises 
 **Speaker notes**
 
 [Transition: PowerPoint Morph between two renders of the same dock from the same camera: the module that was seated has moved out. Morph dissolves the raster; it is not a 3D change.]
-This is the engine that did the overnight work, and the reason it is cheap to run. It is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-A module sits in its keyed seat only for the task: a role opens, scoped to one site, a tool, a knowledge source and a connector attach for this task only, evidence comes back, and the role is released. What remains is a receipt.
-No idle agents, no stale context, no standing permissions. Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers, and Flux itself makes zero model calls: it is deterministic and has no model client. The module is a metaphor for a scoped role.
+This is the engine behind that Monday morning. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
+A module sits in its keyed seat only for the task: a role opens, scoped to one site, its tools attach for this task only, the evidence comes back and the role is released.
+No idle specialists, no stale context, no standing permissions: no specialist runs between tasks. And be precise about the zero: the Flux engine is deterministic code with no model client, so it makes zero model calls and cannot hallucinate a route. The specialists it opens are another matter: the live-proof slide shows them, real workers, measured.
+[The module is a metaphor for a scoped role. If asked about idle cost: the gateway, which is not a specialist, keeps one small replica warm so the first call is not a cold start; no specialist runs between tasks.]
 
-## Slide 11: Pay for the thinking. Shrink the waiting.
+## Slide 11: Live proof: agents that exist for one task
 
-*The economics · tokens*
+*Live proof · the specialist workers · ~1:00*
+
+A recorded run of one shift (23 Nov 2026, BE-01, build 20261123220053), drawn natively from deck/evidence/specialist-plane-smoke-2026-11-23-v3.json. Grey is Azure starting a worker from zero, the accent bar is the worker at work, and the bar ends when the container is gone. Seconds from the click:
+
+| Worker | Queued | Running | Completed (container gone) |
+|---|---|---|---|
+| Start-up check | 3 s | 29.3 s | 38.7 s |
+| Recruitment review | 3.1 s | 29.3 s | 38.7 s |
+| Monitoring schedule | 3.1 s | 29.3 s | 41.1 s |
+| Query routing | 3.1 s | 34 s | 43.5 s |
+| CTIS preparation | 3.1 s | 36.4 s | 48.3 s |
+
+- 5 → 0 containers: one per specialist, each gone when its task is done.
+- ≈24,000 tokens in 10 model calls, measured (this run 23,754; six runs: about 22,000 to 27,000).
+- ≈US$0.017 a shift, priced at list rates, not billed (six runs: US$0.016 to US$0.018).
+- 48–107 s click to last result in six runs; 23 to 93 s of it is Azure starting a worker from zero.
+- Not a rubber stamp: the same pressure note for healthy site NL-01 came back “not confirmed”, 2 of 2.
+- Draft only. It sits on a pending gate and a named person decides; a model approves, sends and signs nothing.
+- Source: deck/evidence/specialist-plane-smoke-2026-11-23-v3.json · recorded 23 Nov 2026, site BE-01, build 20261123220053. Seconds from the click. Synthetic data in real Azure services; dollars priced from measured usage, not billed.
+
+- Transition into this slide: Fade
+
+**Speaker notes**
+
+[Say plainly that this is a recording of one earlier run of the same shift, drawn from the saved evidence file. Every bar is a native shape. If you have just started a live shift, yours is finishing behind this slide.]
+Those specialists are not a metaphor any more. Here are five of them, one row each; along the top, the seconds from the click. Grey is Azure placing a container, scaling up from zero. Teal is the worker at work, about 9 to 14 s per specialist: each exists for one task. Then the bar ends, because the container is gone: zero, five, zero. From click to last result it takes about a minute, and most of that is the grey.
+The tokens and calls are measured: about twenty-four thousand tokens in ten model calls. Priced at list rates, that is under two cents for the whole shift, and it is not billed. And it is not a rubber stamp: given the same pressure note for a healthy site, NL-01, the workers said not confirmed, twice. Everything a worker writes is a draft. A named person decides.
+[While a live shift is running, say: "That clock is a minute or two: forty-eight to a hundred and seven seconds across six runs. Most of it is Azure placing each worker, twenty-three to ninety-three seconds to start; the work itself is about 9 to 14 s per specialist. No specialist is left running between tasks, and that wait is the price of it." If a worker is slow or fails, Flux keeps its own finding, says how many workers delivered, and the gate stays pending.]
+[Behind this slide: 31 of 31 checks on the plane, 27 of 27 from Catalyst's own code, and on 23 November the deployed host dispatched seven workers with its own managed identity. In this recorded run the CTIS specialist judged Flux's note not borne out, because the delegation log still blocks sign-off; its verdict varied between runs, and a disagreement is information, not a failure. 4 of 13 systems are live stand-ins: eTMF (Azure Blob Storage), CTMS, EDC and the CTIS preparation calendar (Azure Cosmos DB), over private endpoints with a managed identity. They hold synthetic data. The other 9 are fixtures, and no sponsor system is read. Modelled, not measured: five always-on hosted agents at the cost model's baseline of US$4.75 a day each would be US$23.75 a day, so on that assumption ephemeral workers are cheaper until about 1,300 shifts a day. Nothing here is portfolio-scale operation.]
+
+## Slide 12: Pay for the thinking. Shrink the waiting.
+
+*The economics · tokens · ~2:15*
 
 - Pay for the thinking. Shrink the waiting.
-- 0 model calls or tokens in a Flux shift (By construction · shift ledger)
+- 0 engine model calls (By construction): the Flux engine is code with no model client
+- ≈US$0.017 a shift: five live specialist workers, about 22,000 to 27,000 tokens in 10 to 11 model calls over six runs (Measured, then priced at list rates; not a bill)
 - US$0.025 per model turn (Assumed · rate card)
 - ≈US$244 a month, modelled run cost (Estimated · not a bill)
 - 59% of the ≈US$244 is readiness, not work. That is where a saving could come from.
-- Modelled, not billed. Azure billing was not queried.
+- Modelled or priced, not billed. Azure billing was not queried.
+- The dial in the render is the Flux engine's own count, 0 model calls; the specialists' count is measured (see the live-proof slide).
 
 - Picture: `art/photoreal/M1_meter_zero_1080.png` (object `!!scene`). Alt text: A precision dial gauge on a graphite surface labelled model calls per shift, its needle resting at zero. Illustrative CGI render.
 - Decorative icons: 1 (marked decorative; the text beside them carries the meaning)
@@ -226,17 +261,19 @@ No idle agents, no stale context, no standing permissions. Be precise about the 
 **Speaker notes**
 
 Now the cost of that Monday, in the currency every AI conversation is really about: tokens. Think of tokens as the meter on the wall.
-Here is the honest shape of it. Flux does the coordination, who to open, what to check and where to stop at a gate, as deterministic code. It has no model client, so a Flux shift makes zero model calls and uses zero tokens. That is zero by construction, and the ledger on every shift receipt records it. It is also why the routing cannot hallucinate.
-Where a model does think, a conversation in Teams or a voice call, we buy that thinking one turn at a time. On our rate card a turn is US$0.025. That is an assumed rate, labelled Estimated, and it is cents.
-Put the platform around it and the model comes to about US$244 a month. That is modelled platform run cost, counted usage times a rate card. It leaves out people time, validation and implementation, and it is not a bill, because Azure billing is not queried. Against it, about US$765 of modelled preparation-time value, about 3.1 times.
-And be straight about where the money goes. 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work. That is the price of being ready, not of working. So the claim is not that waiting is free. It is that the work itself costs almost nothing, and that any saving would come from fewer idle hours. The intended production pattern is queue-driven workers that scale to zero (Container Apps jobs with KEDA); that is design intent, not built or measured here.
+Here is the honest shape of it. The Flux engine does the coordination, who to open, what to check and where to stop at a gate, as deterministic code with no model client. So the engine makes zero model calls. That is zero by construction, it is why the routing cannot hallucinate, and it is the reading on the dial.
+The specialists are where a model does think, and we measured them. Five of them for one site took about 22,000 to 27,000 tokens in 10 to 11 model calls over six live runs on synthetic data: about US$0.017 a shift at list rates, about 1.7 cents. Tokens, calls and seconds are measured; the dollars are those quantities priced, an estimate and not a bill.
+Where a model also talks to a person, in Teams or on a voice call, we buy that thinking a turn at a time: on our rate card, US$0.025, an assumed rate, labelled Estimated.
+Put the platform around it and the model comes to about US$244 a month: modelled platform run cost, counted usage times a rate card, without people time, validation or implementation, and not a bill, because Azure billing is not queried. Against it, about US$765 of modelled preparation-time value, about 3.1 times.
+And be straight about where the money goes. 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work. So the claim is not that waiting is free. It is that the work costs cents a shift, and any saving would come from fewer idle hours. Queue-driven workers that scale to zero (Azure Container Apps Jobs with KEDA) are built and measured: see the live proof of 23 November 2026. What is still design intent is running them at portfolio scale.
 [If a CFO asks for the unit view: about US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment). On modelled run cost alone, Catalyst breaks even at about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes.]
-[If you are short of time: "Zero model calls in a Flux shift, by construction. Cents a turn where a model talks. About US$244 a month modelled, not billed, and most of it is readiness. That is where a saving could come from."]
-[The picture is an illustrative CGI render of a dial gauge whose needle rests at zero. It is a metaphor, not a measurement display.]
+[If a CFO asks about always-on agents: Modelled, not measured: five always-on hosted agents at the cost model's baseline of US$4.75 a day each would be US$23.75 a day, so on that assumption ephemeral workers are cheaper until about 1,300 shifts a day.]
+[If you are short of time: "The Flux engine makes zero model calls, by construction. Its specialists use about twenty-four thousand tokens a shift, measured, which is under two cents at list rates. About US$244 a month modelled, not billed, and most of it is readiness. That is where a saving could come from."]
+[The picture is an illustrative CGI render of a dial gauge whose needle rests at zero; its label reads model calls per shift and tokens 0. It stands for the engine's own count, which is zero. It is a metaphor, not a measurement display, and it is not the specialists' count: that one is measured, and it is on the live-proof slide.]
 
-## Slide 12: Mission Control: the cockpit for a digital worker.
+## Slide 13: Mission Control: the cockpit for a digital worker.
 
-*Live demo · 15 minutes*
+*Live demo · 15 minutes · ~1:45*
 
 - Mission Control: the cockpit for a digital worker.
 - Four machined controls take the shape of Mission Control components; then the camera enters a Mission Control screen, on synthetic data.
@@ -255,12 +292,12 @@ And be straight about where the money goes. 59% of the modelled run cost is the 
 Now let me show you that Monday: one site, one shift, on synthetic data. The four decisions you pictured are the four gates you are about to see waiting, and the software will decide none of them.
 If a digital worker is going to own real jobs, somebody has to be able to see what she is doing. Mission Control is that view. The film starts by itself: four machined controls take the shape of Mission Control components, a KPI, a pending approval, the operating graph and a work card, and then the camera moves through the monitor into a Mission Control screen. It is a render for orientation, and it shows an earlier build of the interface. What you will see next is the real application, the redesigned Mission Control, running on synthetic Zennevalle data.
 [The rest of these notes are for the first two minutes of the demo: say it at the Overview, not on this slide.]
-In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, which has made zero model calls; and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
+In the live app, open the Catalyst lens on Overview. It is simple first: the Waiting-on-you hero, the decisions waiting on a person, none of them decided for you; four supporting numbers, work in flight, what it costs per week, the modelled value per month and the engine, whose own count of model calls is zero (its specialists are counted apart); and a provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced. Every headline unfolds into the detail behind it. The menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens holds the portfolio, studies and sites, signals, regulatory, systems, people and digest.
 The line to land: this is the cockpit for a digital worker. A person can supervise a worker they can see.
 
-## Slide 13: Every shift leaves an ordered trace.
+## Slide 14: Every shift leaves an ordered trace.
 
-*The audit trail*
+*The audit trail · ~1:00*
 
 - Every shift leaves an ordered trace.
 - Signal → Scope → Source → Finding → Gate → Decision → Receipt → Audit ready
@@ -274,9 +311,9 @@ The line to land: this is the cockpit for a digital worker. A person can supervi
 Trust in a digital worker rests on evidence, so this shows what every shift leaves behind. Follow the chain on the left: a signal, its scope, its source, a finding, a gate, a decision, a receipt, and at the end, audit ready. The strip of paper is that receipt.
 The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site scope, a source reference and an elapsed time. If a number or an approval cannot be traced, it does not count. For anyone worried about good clinical practice, an audit or EU AI Act transparency, this is the slide to show: the worker doesn't just do the job, it leaves a record an auditor can follow. That is evidence of traceability, not a compliance claim.
 
-## Slide 14: Same Catalyst, same gates, different human surfaces.
+## Slide 15: Same Catalyst, same gates, different human surfaces.
 
-*One governed core*
+*One governed core · ~0:45*
 
 - Teams. Voice. Avatar.
 - Same Catalyst, same gates, different human surfaces.
@@ -291,10 +328,11 @@ The key phrase is ordered trace. Every checkpoint carries a workflow ID, a site 
 [Show the Teams, voice and avatar path only if it is configured; otherwise describe it and do not claim a live call or session.]
 There is one governed core, and three human surfaces: Teams, voice, and an avatar. The monitor on the desk stands for any of them. The design choice that matters is what is shared. It is the same Catalyst underneath, with the same tools and the same gates on every surface. The avatar is not a separate, looser bot. A request that needs an approval needs the same approval whether it arrives in chat, on a call or through the avatar. People choose how they want to engage; the controls don't change.
 [The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
+[Status, if asked: a live Teams call connected on 22 November (what was said on it is not on record); Teams chat and card delivery are built but not verified live; no spoken avatar session has been run live yet.]
 
-## Slide 15: The chassis is fixed. The domain is swappable.
+## Slide 16: The chassis is fixed. The domain is swappable.
 
-*The platform*
+*The platform · ~0:45*
 
 - The chassis is fixed. The domain is swappable.
 - Next domain: An empty slot
@@ -311,9 +349,9 @@ There is one governed core, and three human surfaces: Teams, voice, and an avata
 Now the part that makes this a platform and not a one-off. Underneath Catalyst is a chassis. Read the stack on the left from the bottom: the governance foundation is fixed. On top sit swappable domain layers. Finance is a digital CFO worker, which we built the same way. Clinical site operations is Catalyst. And the top layer is a next domain, an empty slot waiting for the next job.
 On the right, a module leaves its seat on the same optical core and returns: the domain is swappable, the chassis never moves. Flux runs the work, governance stays fixed, the domain changes. When someone asks what about another process, the answer is that we change the domain layer and keep the controls.
 
-## Slide 16: The follow-through, without the decision.
+## Slide 17: The follow-through, without the decision.
 
-*Close*
+*Close · ~0:30*
 
 - The follow-through, without the decision.
 - Monday, 06:00. Only the decisions are left.

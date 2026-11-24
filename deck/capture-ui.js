@@ -105,8 +105,8 @@ const SHOTS = [
     alt: 'Flux after a real Start shift for BE-01 under pressure: five capability lanes, two of them temporary specialists that opened, read one source each and were released, with who each result is waiting on.',
     caption: 'Flux after Start shift: specialists open for a task, then release.' },
   { id: 'flux-receipt', continue: true, viewport: { width: 1440, height: 1000 }, prepare: async (page, h) => { await h.scrollTo(page, 'Receipt: BE-01', 62); },
-    alt: 'The Flux receipt for the BE-01 shift: zero model calls, five work items, two temporary specialists, four requests waiting for a named person and no holds, with the board of findings and who decides each.',
-    caption: 'The receipt: 0 model calls; 4 requests waiting for a person.' },
+    alt: 'The Flux receipt for the BE-01 shift, from an earlier build before the live specialist workers: the Flux engine made 0 model calls; five work items, two temporary specialists, four requests waiting for a named person and no holds, with the board of findings and who decides each.',
+    caption: 'Earlier build, no workers: the engine made 0 model calls; 4 requests waiting for a person.' },
   // Tiles for the four-up mosaic: cut from the shots above (no new capture).
   { id: 'tile-overview', derive: { from: 'overview', crop: SHELL }, alt: 'Detail of Catalyst Overview: the waiting-on-you hero with the most urgent decisions and the story strip of studies, sites, Flux shifts, gates and evidence.', caption: 'Overview' },
   { id: 'tile-flux', derive: { from: 'flux', crop: SHELL }, alt: 'Detail of Flux after a shift: the shift lifecycle with temporary specialists opening and releasing.', caption: 'Flux' },

@@ -1,12 +1,12 @@
 # Catalyst: Capstone panel deck (Markdown copy)
 
-Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. Speaker notes included.
+Generated with the PPTX from the same source. All sponsor data is synthetic (fictional Zennevalle Pharma NV). Targets are targets, not results. Modelled values are estimates, not savings or ROI. The opening Monday-morning story is an illustrative scene of design intent, not a result. Pictures are illustrative CGI renders (Blender, synthetic data), never photographs of a real facility; the monitor render shows an earlier build of the interface. The live-proof slide draws one recorded run of the specialist worker plane (23 Nov 2026, synthetic data in real Azure services) natively from deck/evidence/specialist-plane-smoke-2026-11-23-v3.json: tokens, model calls and seconds are measured, and dollars are priced from them at list rates, not billed. The Flux engine itself makes zero model calls. Speaker notes included.
 
-# Part 1: The problem and the business case (about 20 minutes)
+# Part 1: The problem and the business case (about 20 minutes on stage; 23:00 if every note is read in full at 144 words a minute: the Live-Visual deck is the timed on-stage version)
 
 ## Slide 1: Imagine Monday, 06:00.
 
-*Capstone · Case Study 7*
+*Capstone · Case Study 7 · ~1:45*
 
 - Imagine Monday, 06:00.
 - Nothing is on fire.
@@ -34,7 +34,7 @@ That is the morning this project is designed to give back. Everything I'm about 
 
 ## Slide 2: Today, everything is left to you.
 
-*The Monday you have*
+*The Monday you have · ~1:00*
 
 - Today, everything is left to you.
 - The missing delegation log. The query open for two weeks. The enrolment gap, spotted late. The checklist nobody has assembled.
@@ -55,7 +55,7 @@ And that was one site. You have nine hundred.
 
 ## Slide 3: Every month is worth tens of millions.
 
-*The stakes · ~0:30*
+*The stakes · ~1:00*
 
 - Every month is worth tens of millions.
 - Euros per Phase III month: the case premise, not a result.
@@ -72,7 +72,7 @@ What I'll show you is called Catalyst. It is an autonomous study supervisor. It 
 
 ## Slide 4: Twenty minutes to decide, fifteen to see it, then your questions.
 
-*Today · ~0:30*
+*Today · ~0:45*
 
 - 20 minutes: the problem and the business case
 - 15 minutes: live demo (one site, one shift, four human decisions)
@@ -102,7 +102,7 @@ A note on honesty: these are the case's scenario figures. The seven months is a 
 
 ## Slide 6: Your most expensive clinical people are chasing paper.
 
-*The problem · ~1:30*
+*The problem · ~1:00*
 
 - Start-up takes 7 months (documents, delegation logs, contracts, approvals)
 - Recruitment misses in half of trials (case baseline)
@@ -119,7 +119,7 @@ Nobody has capacity to own the follow-through, so it falls between people. That 
 
 ## Slide 7: A month shaved from a Phase III programme is worth tens of millions.
 
-*Why it matters · ~1:30*
+*Why it matters · ~1:00*
 
 - EUR 20–40M per month removed from a Phase III programme (case assertion)
 - Tufts CSDD: about $500–600K unrealised sales per day of delay; about $56K direct cost per Phase III day
@@ -133,7 +133,7 @@ The cost of inaction, in the case's words, is trials extended or abandoned, and 
 
 ## Slide 8: The regulator has already moved. Sponsors are now measured on speed and quality.
 
-*Why now · ~1:30*
+*Why now · ~1:15*
 
 - 31 Jan 2023: CTIS mandatory for new applications
 - 30 Jan 2025: all trials under CTR/CTIS
@@ -146,7 +146,7 @@ The cost of inaction, in the case's words, is trials extended or abandoned, and 
 
 Why this conversation, and why now? Because the regulatory ground has shifted under us in three steps.
 CTIS has been mandatory for new applications since January 2023, and by January 2025 every trial had to be under the Clinical Trials Regulation. Performance is now published: in the ACT EU report for July to September 2026, the real median from submission to decision for new initial applications was 101 days. That is down from 109 days in the previous quarter's report (April to June 2026) and 118 days in the January to March 2025 report. They are different reports, so I'm not averaging them.
-Then ICH E6(R3) came into force in the EU on 23 July 2025. It asks for risk-based, proportionate quality management. A calendar-driven monitoring model is hard to defend against that. Annex 2 follows on 15 January 2027, about eight weeks from now.
+Then ICH E6(R3) came into force in the EU on 23 July 2025. It asks for risk-based, proportionate quality management. A calendar-driven monitoring model is hard to defend against that. Annex 2 follows on 15 January 2027: weeks away, not years.
 The EU AI Act adds a layer: AI literacy obligations have applied since February 2025, and the high-risk obligations were pushed to December 2027 by the omnibus. So the window to build trust in how AI is used in trials is now, before the deadlines bite.
 [Source for the median: ACT EU, Monitoring the European clinical trials environment, July to September 2026, page 2 (https://accelerating-clinical-trials.europa.eu/document/download/1271bfdd-8830-479c-8e3a-2ada45477c30_en?filename=ACT%20EU%20KPI%20Report_September_2026.pdf). Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
@@ -167,7 +167,7 @@ The forty percent target lives entirely on the right-hand side: seven months to 
 
 ## Slide 10: Agents own the follow-through. Humans own the decision.
 
-*The idea · ~1:00*
+*The idea · ~0:45*
 
 - Agents own the follow-through. Humans own the decision.
 - L2 recommend; L3 act and escalate blockers; L4 autonomous for reversible, internal actions only
@@ -183,7 +183,7 @@ We express that as autonomy levels. Level 2 means recommend: the agent proposes 
 
 ## Slide 11: Five operations, each with an explicit autonomy level and a hard stop.
 
-*What Catalyst does · ~1:30*
+*What Catalyst does · ~1:00*
 
 | Operation | Level | Catalyst does | Autonomy stops at |
 |---|---|---|---|
@@ -204,45 +204,77 @@ CTIS preparation, level 3: assembles the amendment cover checklist and a challen
 
 ## Slide 12: Specialists exist only for the task: spun up, scoped, then released.
 
-*The engine: Flux · ~1:30*
+*The engine: Flux · ~0:45*
 
 - Dock waiting → role opens, scoped to one site → tool, knowledge and connector attach → evidence returns, role released
-- No idle agents; no stale context; no standing permissions
-- Logical runtime roles, not separate containers
-- 0 model calls: Flux makes none
+- No idle specialists: No specialist runs between tasks.
+- No stale context: Each role starts clean.
+- No standing permissions: Access ends with the task.
+- Engine: 0 model calls: Routing is code, not a model.
+- The specialists are real, short-lived workers: next slide.
 
 - Picture: `art/photoreal/S2_release_1080.png` (object `!!scene`). Alt text: The specialist module has moved away from its contacts, exposing its docking rail.
 
 **Speaker notes**
 
-This is the architectural idea behind the efficiency story. Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
-Top to bottom in the lifecycle. First, an empty dock, nothing running. Second, a role opens, scoped to one site. Third, a tool, a knowledge source and a connector are attached to it for this task only. Fourth, the evidence comes back, the bindings retract and the role is released. What remains is a receipt. The picture shows the dock after the release: the module has moved out of its seat.
-Three benefits. No idle agents, so no idle cost. No stale context carried from one task to the next, so no drift. And no standing permissions: an agent can only touch what it was handed for the length of the task.
-Be precise about the claim: these specialists are logical runtime roles, not separately deployed containers. And Flux makes zero model calls, because it is deterministic; tokens are only spent in the separate chat and voice channels, where reasoning is actually needed.
+Rather than keep a standing team of specialist agents running all day, Flux creates a specialist only when a task needs one.
+Four steps. An empty dock. A role opens, scoped to one site. A tool, a knowledge source and a connector attach for this task only. Then the evidence comes back, the bindings retract and the role is released. What remains is a receipt.
+Three benefits: no idle specialists, no stale context, no standing permissions. And be precise about the zero: the Flux engine is deterministic code with no model client, so it makes zero model calls and cannot hallucinate a route. The specialists it opens are another matter, and the next slide shows them: real workers, measured.
+[The picture shows the dock after the release: the module has moved out of its seat. It is a metaphor for a scoped role. If asked about idle cost: the gateway, which is not a specialist, keeps one small replica warm so the first call is not a cold start; no specialist runs between tasks.]
 
-## Slide 13: Where the tokens go, and the modelled cost.
+## Slide 13: Live proof: agents that exist for one task
 
-*The economics · tokens · ~1:30*
+*Live proof · the specialist workers · ~1:00*
 
-| By construction: the Flux ledger | Assumed: the rate card | Estimated: the model |
-|---|---|---|
-| 0 model calls, 0 tokens, US$0 inference in a shift: Flux has no model client and its ledger records zero (BE-01 pressure shift: 5 work items, 2 temporary specialists, 4 human decisions) | Model turn US$0.025 (a price per model turn, not per token); tool call US$0.003; hosted-agent readiness US$4.75 a day; avatar readiness US$1.20 a day; compute and hosting US$1.75 a day; storage and telemetry US$0.35 a day | About US$244 a month of platform run cost (US$56.35 a week): hosted-agent readiness 59%, compute and hosting 22%, avatar readiness 15%, storage and telemetry 4%, Flux shifts 0%; about US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment); run-cost break-even about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it |
+A recorded run of one shift (23 Nov 2026, BE-01, build 20261123220053), drawn natively from deck/evidence/specialist-plane-smoke-2026-11-23-v3.json. Grey is Azure starting a worker from zero, the accent bar is the worker at work, and the bar ends when the container is gone. Seconds from the click:
 
-**Where it goes.** 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work, so any saving would come from fewer idle hours. Scale-to-zero workers are the intended production pattern: design intent, not built or measured here.
+| Worker | Queued | Running | Completed (container gone) |
+|---|---|---|---|
+| Start-up check | 3 s | 29.3 s | 38.7 s |
+| Recruitment review | 3.1 s | 29.3 s | 38.7 s |
+| Monitoring schedule | 3.1 s | 29.3 s | 41.1 s |
+| Query routing | 3.1 s | 34 s | 43.5 s |
+| CTIS preparation | 3.1 s | 36.4 s | 48.3 s |
 
-**What it leaves out.** People time, validation and implementation. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes.
-
-**What it is not.** A bill. Modelled, not billed: Azure billing was not queried.
+- 5 → 0 containers: one per specialist, each gone when its task is done.
+- ≈24,000 tokens in 10 model calls, measured (this run 23,754; six runs: about 22,000 to 27,000).
+- ≈US$0.017 a shift, priced at list rates, not billed (six runs: US$0.016 to US$0.018).
+- 48–107 s click to last result in six runs; 23 to 93 s of it is Azure starting a worker from zero.
+- Not a rubber stamp: the same pressure note for healthy site NL-01 came back “not confirmed”, 2 of 2.
+- Draft only. It sits on a pending gate and a named person decides; a model approves, sends and signs nothing.
+- Source: deck/evidence/specialist-plane-smoke-2026-11-23-v3.json · recorded 23 Nov 2026, site BE-01, build 20261123220053. Seconds from the click. Synthetic data in real Azure services; dollars priced from measured usage, not billed.
 
 **Speaker notes**
 
-This is the detail behind the economics slide, with each number's provenance in its own column.
-On the left, the zero. A Flux shift makes zero model calls and uses zero tokens, by construction: the coordination is deterministic code and Flux has no model client, so its ledger records zero on every shift receipt. The Cost screen reads that ledger, which is why it shows the Measured badge; it is not an Azure meter. In the middle, the rate card the model multiplies counts by. These are assumptions, not Azure's prices, and the turn price is per model turn, not per token. On the right, what the model produces: about US$56 a week, about US$244 a month of modelled platform run cost, and where it goes. It leaves out people time, validation and implementation.
-Read the unit economics as a CFO would. About US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment). On modelled run cost alone, Catalyst breaks even at about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes.
-The dark box at the bottom is the honest part. Where it goes: 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work. So the claim is not that waiting is free; it is that the work costs almost nothing and any saving would come from fewer idle hours. The intended production pattern is queue-driven workers that scale to zero (Container Apps jobs with KEDA); that is design intent, not built or measured here. What it leaves out: people time, validation and implementation. What it is not: a bill.
-None of this is a bill. The Cost screen says Azure billing was not queried. If someone asks where these shares sit on the Cost screen, the four baselines map to its categories Model inference (chat and Voice Live), Avatar and Speech, Compute and hosting, and Storage and observability; read the live shares there, because they move with what has been run.
+[This slide is a recording of one earlier run of the same shift, drawn from the saved evidence file. If you have just started a live shift, say so: yours is finishing behind this slide.]
+Here is what those specialists really are. Five workers, one row each; along the top, the seconds from the click. Grey is Azure placing a container, scaling up from zero. Light blue is the worker at work, about 9 to 14 s per specialist: each exists for one task. Then the bar ends, because the container is gone: zero, five, zero. From click to last result it takes about a minute, and most of that is the grey.
+The tokens and calls are measured: about twenty-four thousand tokens in ten model calls. Priced at list rates, that is under two cents for the whole shift, and it is not billed. And it is not a rubber stamp: given the same pressure note for a healthy site, NL-01, the workers said not confirmed, twice. Everything a worker writes is a draft, and a named person decides.
+[While a live shift is running, say: "That clock is a minute or two: forty-eight to a hundred and seven seconds across six runs. Most of it is Azure placing each worker, twenty-three to ninety-three seconds to start; the work itself is about 9 to 14 s per specialist. No specialist is left running between tasks, and that wait is the price of it." If a worker is slow or fails, Flux keeps its own finding, says how many workers delivered, and the gate stays pending.]
+[Behind this slide: 31 of 31 checks on the plane, 27 of 27 from Catalyst's own code, and on 23 November the deployed host dispatched seven workers with its own managed identity. In this recorded run the CTIS specialist judged Flux's note not borne out, because the delegation log still blocks sign-off; its verdict varied between runs, and a disagreement is information, not a failure. 4 of 13 systems are live stand-ins: eTMF (Azure Blob Storage), CTMS, EDC and the CTIS preparation calendar (Azure Cosmos DB), over private endpoints with a managed identity. They hold synthetic data. The other 9 are fixtures, and no sponsor system is read. Modelled, not measured: five always-on hosted agents at the cost model's baseline of US$4.75 a day each would be US$23.75 a day, so on that assumption ephemeral workers are cheaper until about 1,300 shifts a day. Nothing here is portfolio-scale operation.]
 
-## Slide 14: Every shift is a traceable chain from signal to human decision.
+## Slide 14: Where the tokens go, and the modelled cost.
+
+*The economics · tokens · ~2:30*
+
+| Measured, then priced | Assumed · rate card | Estimated · modelled run cost |
+|---|---|---|
+| ≈US$0.017 a shift, five specialist workers. About 22,000 to 27,000 tokens in 10 to 11 model calls and about 50 to 58 s of work (six live runs, synthetic data). Tokens and seconds are measured; dollars are priced at list rates, not billed. The Flux engine itself: 0 model calls (no model client). | Model turn: US$0.025. Tool call: US$0.003. Hosted-agent readiness: US$4.75/day. Avatar readiness: US$1.20/day. Compute and hosting: US$1.75/day. Storage and telemetry: US$0.35/day. A price per model turn, not per token. Rates are assumptions in the model, not Azure prices. | ≈US$244 a month. Platform run cost, US$56.35 a week: hosted-agent readiness 59%, compute and hosting 22%, avatar readiness 15%, storage and telemetry 4%. Worker usage adds to it once shifts run. About US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment). Run-cost break-even: about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it. |
+
+**Where it goes.** 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work, so any saving would come from fewer idle hours. Queue-driven workers that scale to zero (Azure Container Apps Jobs with KEDA) are built and measured: see the live proof of 23 November 2026. What is still design intent is running them at portfolio scale.
+
+**Always-on comparison.** Modelled, not measured: five always-on hosted agents at the cost model's baseline of US$4.75 a day each would be US$23.75 a day, so on that assumption ephemeral workers are cheaper until about 1,300 shifts a day.
+
+**What it leaves out, and what it is not.** People time, validation and implementation. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes. Modelled or priced, not billed: Azure billing was not queried.
+
+**Speaker notes**
+
+This slide follows the live proof and lays out where the tokens go and what they cost, with each number's provenance in its own column; the business-case slide later in this deck carries the value side.
+On the left, what the agents use, and what that is worth in dollars. Tokens, calls and seconds are measured; the dollars are priced from them. The Flux engine itself is deterministic code with no model client, so it makes zero model calls: that zero is by construction. But its specialists can run as live workers, and those we count: five specialists for one site took about 22,000 to 27,000 tokens in 10 to 11 model calls and about 50 to 58 s of work in all, about 9 to 14 s per specialist, over six live runs on synthetic data. The dollars, about US$0.016 to US$0.018 a shift, are those quantities priced at list rates: an estimate of cost, not a bill. In the middle, the rate card the model multiplies counts by: assumptions, not Azure's prices, and the turn price is per model turn, not per token. On the right, what the model produces: about US$56 a week, about US$244 a month of modelled platform run cost before any shift is run; shifts add their priced worker usage on top.
+Read the unit economics as a CFO would. About US$1.12 to support a site work item, against US$5.85 of modelled preparation-time value (before the 60% confidence adjustment). On modelled run cost alone, Catalyst breaks even at about 70 site work items a month (32% of the 218 projected) after the 60% confidence adjustment, and about 42 (19%) before it.
+The dark box at the bottom is the honest part. Where it goes: 59% of the modelled run cost is the readiness baseline of the hosted agent behind chat and voice, not work. So the claim is not that waiting is free; it is that the work costs about 1.7 cents a shift at list rates, and any saving would come from fewer idle hours. What it leaves out: people time, validation and implementation. What it is not: a bill.
+[If asked: Queue-driven workers that scale to zero (Azure Container Apps Jobs with KEDA) are built and measured: see the live proof of 23 November 2026. What is still design intent is running them at portfolio scale. Modelled, not measured: five always-on hosted agents at the cost model's baseline of US$4.75 a day each would be US$23.75 a day, so on that assumption ephemeral workers are cheaper until about 1,300 shifts a day. The 218 is a five-site proxy: the shift's fixture signals repeated each workday, an assumption about volume, not a count of unique outcomes. The Cost screen says Azure billing was not queried. The four baselines map to its categories Model inference (chat and Voice Live), Avatar and Speech, Compute and hosting, and Storage and observability; read the live shares there, because they move with what has been run. Once shifts have run, the workers' priced usage also feeds the Flux runtime line, so that screen reads a little higher than these baseline figures.]
+
+## Slide 15: Every shift is a traceable chain from signal to human decision.
 
 *How a shift runs · ~1:00*
 
@@ -256,23 +288,25 @@ None of this is a bill. The Cost screen says Azure billing was not queried. If s
 Here's the whole flow on one line. Site signals come in: a document status, an aggregate recruitment figure, a monitoring flag. The study supervisor selects only the allowed subset of work for that site. Flux opens scoped specialists. They return findings, each linked to its source record and to the knowledge rule that produced it, onto a work board. Anything that needs judgement becomes a gate with a named owner. And the human decision is recorded.
 The point for a risk or audit colleague is the last line. Every step is an ordered checkpoint with a workflow ID, a site scope, a source and an elapsed time. It's an audit trail in the spirit of good clinical practice by construction, not by reconstruction, and it makes no compliance claim by itself.
 
-## Slide 15: One pressure shift at BE-01: five tasks, two temporary specialists, four human decisions.
+## Slide 16: One pressure shift at BE-01: five tasks, two temporary specialists, four human decisions.
 
-*One shift · real runtime, synthetic data · ~1:00*
+*One shift · real runtime, synthetic data · ~1:15*
 
-- BE-01 pressure shift: 5 work items; 2 temporary specialists; 4 human decisions pending; 42 ordered checkpoints; 0 model calls
-- Routine site: 1 item, no specialist. Missing signal (DE-01): a hold.
+- BE-01 pressure shift: 5 work items; 2 temporary specialists; 4 human decisions pending; 42 ordered checkpoints; 0 engine model calls
+- Routine site: 1 item, no specialist. Missing signal (DE-01): a hold, never good news.
+- The engine’s own receipt for a deterministic shift on synthetic site data: BE-01 pressure shift, no workers. With the worker plane on, the live specialist workers are counted apart (see the live-proof slide).
 - Synthetic data; real runtime behaviour.
 
 **Speaker notes**
 
-These are the numbers from the demo you're about to see, produced by the actual runtime. A pressure shift at our Belgian site: five work items selected, two temporary specialists created and released, 42 ordered checkpoints, and four decisions waiting for named humans. Zero model calls.
-Two other cases to keep in mind. A routine site gets one item and no specialist at all, so the cost is close to nothing. And a site with a missing recruitment signal gets a hold: Catalyst does not treat silence as good news, it routes it to the study lead.
+These are the numbers from the demo you're about to see, produced by the actual runtime. A pressure shift at our Belgian site: five work items selected, two temporary specialists created and released by the engine, 42 ordered checkpoints, and four decisions waiting for named humans. The engine's own count of model calls is zero.
+When the worker plane is on, the five specialists also run as live workers, and those are counted apart: that was the recorded run on the live-proof slide, about 24,000 tokens (measured) and about US$0.017 (priced from them). [If asked why two specialists but five workers: the engine's receipt counts the two roles it opens as specialists, and the other three work items use a tool or a service; with the plane on, each of the five work items also runs on its own worker.]
+Two other cases to keep in mind. A routine site gets one item and no specialist at all, so no worker is started and nothing is spent on one. And a site with a missing recruitment signal gets a hold: Catalyst does not treat silence as good news, it routes it to the study lead.
 The data is synthetic. The behaviour, the counts and the governance are real code. That distinction matters and I'll come back to it on the honesty slide.
 
-## Slide 16: A CMO can say yes because the software can never grant itself authority.
+## Slide 17: A CMO can say yes because the software can never grant itself authority.
 
-*Safe by construction · ~1:30*
+*Safe by construction · ~1:00*
 
 | Risk | Control in the design |
 |---|---|
@@ -290,7 +324,7 @@ Participant harm: recruitment works on aggregate signals only, no health records
 Self-approval is the one I want you to remember. The tools that record or send an approval are hidden from the model and denied by the dispatcher. A decision needs an authenticated human approver, and once made it is final.
 Missing evidence becomes a hold, never an assumption. And every finding carries a source reference and a provenance label, which supports the transparency expectations of good clinical practice and the EU AI Act. We do not claim compliance.
 
-## Slide 17: What it is worth, and what we will not claim until a pilot measures it.
+## Slide 18: What it is worth, and what we will not claim until a pilot measures it.
 
 *The business case · ~1:30*
 
@@ -305,7 +339,7 @@ On the left, the three targets from the case. Site start-up from seven months to
 On the right, the only economic figure the product computes, and it is modest on purpose. Mission Control models a pilot month of 218 site work items, a five-site proxy. Each is worth US$5.85 of preparation time, and we count 60 percent of that, a confidence adjustment. That gives about US$765 a month of modelled value. Against it, the modelled platform run cost is about US$244 a month, from counted usage and a rate card; it leaves out people time, validation and implementation. That is about 3.1 times, and every one of those figures is labelled Estimated on screen. It is an illustration of method. It is not savings, it is not ROI and it is not a bill: the Cost screen says Azure billing was not queried.
 The honest message for a CFO: the value case rests on the case's figures, and the pilot exists to turn them into measurements.
 
-## Slide 18: Earn autonomy in stages: shadow first, then supervised, then scale.
+## Slide 19: Earn autonomy in stages: shadow first, then supervised, then scale.
 
 *Path to value (proposal) · ~1:00*
 
@@ -322,7 +356,7 @@ Phase two, months three to six, is supervised: live gate handoffs at level two a
 Phase three, months six to twelve, is scale: more studies, level four for the reversible monitoring tasks, and the validation and independent assurance work that any production use would need.
 This is a proposal. The exit criteria are what stop us from scaling on enthusiasm instead of evidence.
 
-## Slide 19: Three decisions we need from this panel.
+## Slide 20: Three decisions we need from this panel.
 
 *The ask · ~1:00*
 
@@ -341,38 +375,49 @@ That is the end of the business section. I'm going to hand over to the demo. If 
 
 # Part 2: Live demo (15 minutes)
 
-## Slide 20: One site, one shift, four human decisions.
+## Slide 21: One site, one shift, four human decisions.
 
 *Demo run-of-show · 15 minutes · ~15:00*
 
 | Time | Screen | What to show and say |
 |---|---|---|
-| 0:00 | Roadmap | Four lenses, tagged on each screen where they apply: AI, cost, oversight, what to consider. |
-| 0:20 | Overview | The Waiting-on-you hero. Catalyst prepared each decision and stopped at the gate. |
-| 1:15 | Flux | Start the BE-01 pressure shift. Specialists open and release. 0 model calls. |
-| 3:50 | Gates | A decision card: owner, clock, if nobody acts. Then the Teams card and a scripted Teams call. The model cannot approve. |
-| 6:25 | Work | The board mirrors Flux. Decisions stay in Gates. |
-| 7:00 | Impact and Cost | Modelled value (at 60% confidence) and cost, all Estimated. No ROI or billed spend. |
-| 9:10 | AI and voice | Where AI is used; a real exchange with the avatar; what is real, simulated or missing. |
-| 11:40 | Mind | The flight recorder, and the capability controls the project scores itself on. |
-| 13:12 | Profile, Network, Operations | Where it stops; who is on the hook; the sponsor’s view. |
-| 14:30 | Close | Prepared by Catalyst. Decided by people. |
+| 0:00 | Roadmap | Four lenses on every screen: AI, cost, oversight, what to consider. |
+| 0:25 | Overview | The Waiting-on-you hero. Catalyst prepared each decision and stopped at the gate. |
+| 1:05 | Flux | Start the BE-01 shift. Live workers run 1 to 2 min. The engine: 0 model calls. |
+| 4:25 | Gates | Decision card, Teams card and scripted call. Never press Approve, Decline or Send. |
+| 6:35 | Work | The board mirrors Flux. Decisions stay in Gates. |
+| 6:55 | Impact | What it is worth, and how the number is built. An estimate, never a result. |
+| 7:45 | Cost | Modelled run cost, never billed; the specialists priced from measured tokens. |
+| 9:15 | AI and voice | Where AI is used; the avatar starts a shift and reports its cost; real, simulated, missing. |
+| 12:15 | Mind | The flight recorder, and the controls the project scores itself on. |
+| 13:20 | Profile | Where it stops: what it never does without a person. |
+| 13:45 | Network | Who is on the hook for each open gate. |
+| 14:05 | Operations | The sponsor’s view: portfolio, regulatory, systems, people. |
+| 14:25 | Close | Prepared by Catalyst. Decided by people. |
 
-The full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pptx): a slide per screen, timed to exactly 15:00, with speaker notes.
+The full walk-through is the Demo back-up deck (Catalyst-Capstone-Demo-Backup.pptx): a slide per screen, timed to exactly 15:00, with speaker notes. These rows and times are generated from its plan.
 
 **Speaker notes**
 
-Run-of-show for the demo, with timings. The full walk-through, a slide for every screen with its own speaker notes, is the Demo back-up deck: present from it, or use it as the script for the live app. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
-Zero to one fifteen: the roadmap of the four lenses, which are AI, cost, oversight and what to consider, then the Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
-One fifteen to three fifty: Flux. Choose BE-01, pressure, press Start shift. Narrate as specialists open and release, and point at zero model calls and the four requests waiting for a person.
-Three fifty to six twenty-five: Gates. Open a decision card: what Catalyst proposes, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card, then take the Teams call: your lines for it are in the Demo back-up deck's notes. Say plainly: the model cannot press approve.
-Six twenty-five to nine ten: Work, then Impact and Cost. About US$765 a month of modelled value, at 60 percent confidence, against about US$244 a month of modelled cost, all labelled Estimated. Open the Cost breakdown: modelled, never billed.
-Nine ten to eleven forty: where AI is and is not used, a real exchange with the avatar (your lines are in the Demo back-up deck's notes), and what is real, simulated or missing. Eleven forty to thirteen twelve: Mind, the flight recorder, and the capability controls. Thirteen twelve to fourteen thirty: Profile, Network, and the Operations lens, where the ACT EU median of 101 days from the July to September 2026 report is marked Sourced. The last thirty seconds: the close.
-[Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge. If time runs short, cut Operations first, then Network.]
+Run-of-show for the demo, with timings read from the Demo back-up deck's own plan. The full walk-through, a slide for every screen with its own speaker notes, is the Demo back-up deck: present from it, or use it as the script for the live app. Keep to one story: a Belgian site is under pressure, Catalyst runs a shift, and the decisions land on named humans. Open the live app on the Catalyst lens: the menu reads Overview, Flux, Gates, Work, Impact, Cost, Mind, Network, Voice and Profile, and the Operations lens sits behind the lens switch.
+0:00 to 0:25: the roadmap of the four lenses, which are AI, cost, oversight and what to consider.
+0:25 to 1:05: Overview. Start with the Waiting-on-you hero: the decisions waiting on a person, none of them decided for you. Point at the provenance badge on every number: Synthetic, Estimated, Measured, Target or Sourced.
+1:05 to 4:25: Flux. Choose BE-01, pressure, press Start shift. A live shift takes one to two minutes, so talk through the live-proof slide while it runs. Then point at the engine's zero model calls beside the specialists' own count of tokens and model calls, and at the four requests waiting for a person.
+4:25 to 6:35: Gates. Open a decision card: what Catalyst proposes, the specialist's draft, the clock, the named owner and the escalation contact, and what happens if nobody acts. Preview the Teams card, then take the Teams call: your lines for it are in the Demo back-up deck's notes. Say plainly that the model cannot press approve, and never press Approve, Decline or Send in front of the panel.
+6:35 to 6:55: Work: the board mirrors Flux, and decisions stay in Gates.
+6:55 to 7:45: Impact: about US$765 a month of modelled value, at 60 percent confidence, and how the number is built. An estimate, never a result.
+7:45 to 9:15: Cost: the modelled run cost, about US$244 a month before any shift is run (a screen that has run shifts reads a little higher), never billed. The specialist workers have their own line there: tokens and seconds counted, priced at about US$0.017 a shift, not billed.
+9:15 to 12:15: where AI is and is not used, an exchange with the avatar through the real Voice Live service, which starts a shift and reports its cost (your lines are in the Demo back-up deck's notes), and what is real, simulated or missing.
+12:15 to 13:20: Mind, the flight recorder, and the capability controls.
+13:20 to 13:45: Profile: where it stops.
+13:45 to 14:05: Network: who is on the hook.
+14:05 to 14:25: the Operations lens, where the ACT EU median of 101 days from the July to September 2026 report is marked Sourced.
+14:25 to 15:00: the close: prepared by Catalyst, decided by people.
+[The times are generated from the Demo back-up deck's plan (23 slides, 15:00), so they follow it if it is re-budgeted. Counts such as how many decisions are waiting depend on what has been run in the live app. Say "in this run" and read the badge. If time runs short, cut Operations first, then Network, then the Voice IQ slide. Never cut Gates.]
 
-## Slide 21: If something breaks, the story still works.
+## Slide 22: If something breaks, the story still works.
 
-*Demo safety net · ~1:00*
+*Demo safety net · ~1:45*
 
 - Anything fails: present from the Demo back-up deck (the same screens as real captures, notes timed to 15:00)
 - Sign-in fails: use the public showcase (fixed synthetic example, no login, earlier interface build)
@@ -387,13 +432,13 @@ Nine ten to eleven forty: where AI is and is not used, a real exchange with the 
 **Speaker notes**
 
 Contingencies, so a hiccup never becomes the story.
-If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail. If the avatar or the Teams call will not start at all, say your lines aloud over the Demo back-up deck: its notes carry them word for word, and its slides carry the real exchange.
+If anything fails, present from the Demo back-up deck: the same screens as real captures, with the speaker notes timed to fifteen minutes. If sign-in fails, use the public Catalyst showcase, which is a fixed synthetic example that needs no login. It runs an earlier build of the interface, so menu names and layout differ: say so. If the Flux shift is slow, open a recent shift receipt from Flux, under Recent shifts, rather than starting a new one: it shows the same counts. A shift with live specialist workers takes one to two minutes (48 to 107 seconds across six runs), most of it Azure starting each worker, so press Start shift early and talk through the live-proof slide while it runs. If a worker is slow or fails, Flux keeps its own finding and says how many workers delivered. Receipts are held for only about fifteen minutes, so start a shift shortly before you present, to have a fresh one to reopen. If the avatar misbehaves, switch between the Azure speech avatar and the D-ID humanoid on the Voice screen, or simply skip to Mind and the audit trail. If the avatar or the Teams call will not start at all, say your lines aloud over the Demo back-up deck: its notes carry them word for word, and its slides carry the recorded exchange.
 And one rule for the whole demo: never improvise a number. Every figure has a provenance badge. Read the badge aloud and you are always on solid ground.
 
 
 # Part 3: Questions and technical backup
 
-## Slide 22: Two rooms, one set of answers.
+## Slide 23: Two rooms, one set of answers.
 
 *Questions*
 
@@ -409,7 +454,7 @@ Over to you. I expect two kinds of question, from the business side and from the
 The next slides are a cheat sheet. If a question gets close to a claim we can't support, such as savings, validation, regulatory acceptance, say so plainly. It's the most credible thing you can do.
 [The monitor in the render shows an earlier build of the interface; the live app is the redesigned Mission Control.]
 
-## Slide 23: Questions from the executive side.
+## Slide 24: Questions from the executive side.
 
 *Business and risk (1 of 2)*
 
@@ -424,12 +469,12 @@ The next slides are a cheat sheet. If a question gets close to a claim we can't 
 
 Practise these answers out loud. Each one names the limit first, then what the pilot would do about it. If a question drifts toward a claim we cannot support (savings, validation, regulatory acceptance), agree with the limit.
 
-## Slide 24: Regulation, cost and data.
+## Slide 25: Regulation, cost and data.
 
 *Business and risk (2 of 2)*
 
 - **Does it shorten CTIS approval?** No. Statutory clocks (10-day validation; 45-day Part I and Part II in parallel) do not move; the real median was 101 days in the July to September 2026 ACT EU report. Catalyst targets the avoidable delay around them; the pilot would measure it.
-- **What does it cost to run?** Modelled at about US$244 a month of platform run cost for the pilot (counted usage × a rate card, labelled Estimated; people time, validation and implementation are not in it). Flux shifts make zero model calls. Azure billing is not queried: these are modelled figures, not a bill, and no actual spend is claimed.
+- **What does it cost to run?** Modelled at about US$244 a month to run (Estimated; no people time or validation). The Flux engine makes zero model calls; a shift's live workers use about 24,000 tokens (measured), about US$0.017 priced. Azure billing is not queried: modelled or priced, not billed.
 - **Is the EU AI Act a problem?** It needs a formal classification per use case. Design stance: a human decides, transparency where participants are touched, no profiling of participants. AI literacy has applied since Feb 2025; Annex III obligations are now 2 Dec 2027.
 - **Is it GxP-validated?** No. This is a reference implementation on synthetic data. Validation belongs to the pilot-to-production path.
 - **Where does the data live?** The demo uses synthetic data only. In production: the sponsor tenant and an EU region. Catalyst needs no health records (recruitment uses aggregate signals); any study data stays under ethics-committee approvals, with blinded data kept separate.
@@ -437,55 +482,57 @@ Practise these answers out loud. Each one names the limit first, then what the p
 
 **Speaker notes**
 
-The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 101 days from the ACT EU report for July to September 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried.
+The CTIS answer is the one to get exactly right: statutory clocks do not move. Quote the real median of 101 days from the ACT EU report for July to September 2026, and name the report. On the AI Act, say a formal classification is needed per use case, and describe the design stance. Do not claim compliance. On cost, give the modelled figure, about US$244 a month, and say it is an estimate: Azure billing is not queried. If asked what an agent run costs, the specialists' tokens are measured: about 24,000 tokens a shift, which is about US$0.017 priced at list rates, not billed.
 [Currency check: the July to September 2026 report (data to 30 September 2026) was the latest ACT EU report when this deck was built. Say "in the July to September 2026 report" and name it. The earlier reports (109 days for April to June 2026, 118 days for January to March 2025) are separate and are never averaged or blended. ACT EU publishes one each quarter, so look for a newer one before you present.]
 
-## Slide 25: Questions from the technical side.
+## Slide 26: Questions from the technical side.
 
 *Technology and governance*
 
-- **Is this an LLM agent?** The shift is a deterministic runtime: typed signals select a mission subset and Flux opens scoped specialists with typed tools; its drafts are assembled by rules from source records. LLMs are used only in separate chat and voice channels.
+- **Is this an LLM agent?** The Flux engine is not: it is deterministic code, typed signals and a fixed manifest. Its specialists can run as live workers, each a Microsoft Agent Framework agent on gpt-5-mini through Foundry, and they only draft. Chat and voice are separate model channels.
 - **How do you stop hallucinated routing?** Routing is code, not prompt. The supervisor selects from a fixed manifest; unknown tools are denied; a missing signal produces a hold.
-- **How are specialists isolated?** Each opens with a scope (tenant, site), one tool, one knowledge source and one connector, checked at open and released at close. They are logical runtime roles, not containers.
+- **How are specialists isolated?** Each live specialist is its own Container Apps Job execution. Its tools are read-only and site-scoped; the gateway mints its powers, so a caller cannot widen them (422), and an invented evidence reference is dropped. With the plane off, it is a scoped in-process role.
 - **What stops the model approving?** Approval-recording and card-sending tools are hidden from the model and denied by the dispatcher. A decision needs an authenticated approver identity, and it is final.
-- **Does it scale to 900 sites?** Not proven: five scoped sites is not a load test. The target design is per-site scopes with queue-driven workers that scale to zero. The pilot would test the design; a load test comes before 900 sites.
-- **How do you observe it?** Mind, the flight recorder, shows every tool call and its connector. Ordered checkpoints carry correlation IDs; audit events and Application Insights back them; every figure has a provenance badge.
+- **Does it scale to 900 sites?** Not proven: five specialists for one site is not a load test. The queue-driven workers that scale to zero (Container Apps Jobs with KEDA) are built and measured; running them at portfolio scale is design intent, and a load test comes before 900 sites.
+- **How do you observe it?** Mind, the flight recorder, shows every tool call and its connector. Ordered checkpoints carry correlation IDs; audit events back them, and on the deployed host Application Insights receives them too (the local demo build does not send to it); every figure has a provenance badge.
 
 **Speaker notes**
 
-Technical panel members will probe determinism and isolation. The honest line on scale is that five scoped sites is not a load test; the intended design scales to zero, and the pilot tests the design before any load test. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
+Technical panel members will probe determinism and isolation. The engine is deterministic code; its specialists are real, short-lived workers on Azure Container Apps Jobs, built and measured, reading four live stand-in systems that hold synthetic data (the other nine of thirteen are fixtures). The honest line on scale is that five specialists for one site is not a load test: the scale-to-zero design is built and measured, running it at portfolio scale is design intent, and a load test comes before 900 sites. For approvals, the key fact is that the approval tools are hidden from the model and denied by the dispatcher, and decisions need an authenticated approver.
 
-## Slide 26: Built on the Microsoft stack, with the governance in code.
+## Slide 27: Built on the Microsoft stack, with the governance in code.
 
 *Technical backup*
 
 - Experience: Mission Control (App Service, Entra sign-in), Teams and calling (calling wired on the deployed host), voice and avatar pages
-- Agents: Catalyst supervisor; Flux runtime; HITL approvals and tool policy
-- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, wired on the deployed host); D-ID option; Cosmos, Storage, App Insights, Log Analytics
-- Live: Flux runtime and governance; Azure services as configured in the deployed app. Synthetic: sponsor data and clinical connectors. Graph and WorkIQ: live only where configured.
+- Agents: Catalyst supervisor; Flux engine (deterministic code, no model client); HITL approvals and tool policy
+- Worker plane: gateway (Entra token only; it mints each worker's powers); Container Apps Job triggered by KEDA, one execution per specialist; Microsoft Agent Framework agent on gpt-5-mini through Foundry with read-only, site-scoped tools
+- Services: Azure OpenAI, Voice Live, Speech avatar; ACS (Teams calling, wired on the deployed host); D-ID option; Cosmos, Storage; App Insights and Log Analytics (deployed host)
+- Live: the Flux engine and governance; the worker plane on Azure, reading 4 of 13 systems as live stand-ins (eTMF on Blob Storage; CTMS, EDC and the CTIS calendar on Cosmos DB) that hold synthetic data. The other 9 are fixtures; no sponsor system is read. Graph and WorkIQ: live only where configured.
 
 **Speaker notes**
 
-For the technical panel members. Three layers.
-The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux runtime, running deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and Application Insights with Log Analytics.
-Be ready to say what is live and what is not: the Flux runtime and the governance behaviour are real; the Azure services are real where they are configured; Teams calling is wired on the deployed host, where a live call connected on 22 November, but what was said is not on record; the sponsor data and connectors to clinical systems are synthetic fixtures; Microsoft Graph and WorkIQ are live only where configured.
+For the technical panel members. Three layers, and a worker plane beside them.
+The experience layer is Mission Control, a web app on Azure App Service, with Entra sign-in, plus Teams. The agent layer is the Catalyst supervisor and the Flux engine, which runs deterministic shifts against a domain pack and connectors; the HITL approval module sits here. The services layer is Azure OpenAI and Voice Live for voice, Azure Speech for the avatar, D-ID as an alternative avatar, Azure Communication Services for Teams calling, Cosmos DB for state, Storage, and, on the deployed host, Application Insights with Log Analytics (the local demo build does not send to them).
+Beside them runs the specialist worker plane. A gateway accepts only an Entra token for its own app registration and mints each worker's powers from a catalogue. An Azure Container Apps Job, triggered from a queue by KEDA, runs one execution per specialist: a Microsoft Agent Framework agent on gpt-5-mini through Foundry, with read-only, site-scoped tools. It reads four live stand-in systems with a managed identity over private endpoints: the eTMF on Blob Storage, and the CTMS, EDC and CTIS preparation calendar on Cosmos DB. They hold synthetic data. The other nine of thirteen systems are fixtures, and no sponsor system is read.
+Be ready to say what is live and what is not: the Flux engine and the governance behaviour are real; the worker plane is real on Azure, proven on 23 November (31 of 31 checks on the plane, 27 of 27 from Catalyst's own code, and the deployed host dispatching seven workers with its own managed identity); the Azure services are real where they are configured; Teams calling is wired on the deployed host, where a live call connected on 22 November, but what was said is not on record; the data in the stand-ins and the sponsor connectors are synthetic; Microsoft Graph and WorkIQ are live only where configured. Not claimed: portfolio-scale operation, or a validated GxP system.
 
-## Slide 27: Real, synthetic, and not claimed.
+## Slide 28: Real, synthetic, and not claimed.
 
 *Honesty slide*
 
-- Real: Flux runtime and checkpoints; governance behaviour; regulatory timelines and sources; Azure voice, avatar and state services where configured; Teams calling wired on the deployed host
-- Synthetic: the sponsor, sites, people (and their portraits), studies; scoreboard current values; modelled value and cost (Estimated); system names; site signals
-- Not claimed: patient data, CTIS submission, EDC writes; realised savings, ROI or billed spend; targets as achieved results; GxP validation; AI Act classification; a signed-in avatar session, Teams or Graph delivery, or what was said on a Teams call
+- Real: the Flux engine and its ordered checkpoints; the specialist workers (real, short-lived Azure workers; tokens and seconds measured); governance behaviour; regulatory timelines and sources; Azure services where configured; Teams calling wired on the deployed host
+- Synthetic: the sponsor, sites, people (and their portraits), studies; the data in the 4 live stand-in systems (real Azure services); 9 of 13 systems are fixtures; scoreboard current values; modelled value and cost (Estimated); system names; site signals
+- Not claimed: patient data, CTIS submission, EDC writes; a sponsor system read; portfolio-scale operation; realised savings, ROI or billed spend (worker dollars are priced from measured usage); targets as achieved results; GxP validation; AI Act classification; a signed-in avatar session, Teams or Graph delivery, or what was said on a Teams call
 
 **Speaker notes**
 
 Keep this slide close. It answers the credibility question before it's asked.
-Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. On the deployed host Teams calling is wired: a live call connected on 22 November, though what was said is not on record.
-Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. They are there to make the story concrete, and the modelled figures are labelled Estimated.
-Not claimed: any patient data, any CTIS submission, any EDC write, any realised savings or ROI, any billed spend, GxP validation, or an AI Act classification. Nor do we claim what was said on a Teams call, Teams or Graph delivery, or a signed-in avatar session: none of those is verified on the live host. If someone pushes on one of these, agree with them. It is our position, not a weakness.
+Real: the runtime executes, the counts and checkpoints come from code, the governance behaviours are enforced, the regulatory timelines are sourced, and the Azure services run where they are configured. The specialist workers are real too: each is its own short-lived Azure Container Apps Job execution calling gpt-5-mini through Foundry, with tokens, model calls and seconds measured. On 23 November the plane passed 31 of 31 checks, Catalyst's own code 27 of 27, and the deployed host dispatched seven workers with its own managed identity. On the deployed host Teams calling is wired: a live call connected on 22 November, though what was said is not on record.
+Synthetic: Zennevalle Pharma, its sites, people and their portraits, studies, the current values on the scoreboard, the modelled value and cost, and the names of the systems. The data in the 4 live stand-in systems is synthetic too, even though the Azure services that hold it are real; the other 9 of 13 systems are fixtures. They are there to make the story concrete, and the modelled figures are labelled Estimated.
+Not claimed: any patient data, any CTIS submission, any EDC write, any sponsor system read, any realised savings or ROI, any billed spend (the dollars on the workers are priced from measured usage, not billed), GxP validation, an AI Act classification, or operation at portfolio scale. Nor do we claim what was said on a Teams call, Teams or Graph delivery, or a signed-in avatar session: none of those is verified on the live host. If someone pushes on one of these, agree with them. It is our position, not a weakness.
 
-## Slide 28: The hard questions, honestly answered.
+## Slide 29: The hard questions, honestly answered.
 
 *Cheat sheet*
 
@@ -504,7 +551,7 @@ Quick-fire answers for the moments when someone leans in. Each is one line you c
 Show me the savings. There are none measured yet, only targets and a modelled estimate of preparation time: about US$765 a month of value, at 60 percent confidence, against about US$244 a month to run. Where does seven months come from? It's the case's baseline, not an industry statistic. Can it cut CTIS time? Not the statutory part. Will regulators accept it? We have not asked, and acceptance would depend on validation and the sponsor's quality system. Is the recruitment target realistic? It's the case target; the pilot should test it against a measured baseline. Could it replace the CRA? No. It takes the chasing, and the CRA keeps the judgement.
 If you only remember one pattern, it's this: agree with the limit, then say what the pilot would do about it.
 
-## Slide 29: The follow-through, without the decision.
+## Slide 30: The follow-through, without the decision.
 
 *Close*
 
