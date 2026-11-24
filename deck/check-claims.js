@@ -1,5 +1,5 @@
 'use strict';
-// Guard against the claims the live worker plane made untrue. It scans the generated Markdown copies of the decks, the Q&A prep sheet, the README and docs
+// Guard against the claims the live worker plane made untrue. It scans the generated Markdown copies of the decks, the Q&A prep sheet, the READMEs and docs
 // for phrases that say the Flux specialists cost nothing, are only roles, or that no system is live, and exits 1 with file:line for each hit.
 //
 //   node deck\check-claims.js
@@ -15,6 +15,8 @@ const FILES = [
   // The text read out of each Demo capture is the product's own wording: a wrong claim on the screen is caught here too.
   ...(fs.existsSync(path.join(__dirname, 'shots', 'demo')) ? fs.readdirSync(path.join(__dirname, 'shots', 'demo')).filter((f) => f.endsWith('.png.md')).map((f) => path.join(__dirname, 'shots', 'demo', f)) : []),
   path.join(ROOT, 'README.md'),
+  path.join(__dirname, 'README.md'),
+  ...['README.md', 'SCREENS.md'].map((f) => path.join(ROOT, 'mockup', f)).filter((f) => fs.existsSync(f)),
   ...(fs.existsSync(path.join(ROOT, 'docs')) ? fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => path.join(ROOT, 'docs', f)) : []),
 ];
 

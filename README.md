@@ -1,88 +1,308 @@
-# CapStone v3 | Catalyst
+# Catalyst: an autonomous study supervisor whose specialists exist only while they work
 
-**A study supervisor can own the follow-through without owning the patient's decision or the sponsor's signature.** This is a local reference implementation for Case Study 7: a Belgian pharmaceutical sponsor managing European **clinical trial sites**, not a manufacturing plant. Its first decision is an operational one: which site needs attention today, who must act next, and what evidence supports that handoff?
+**Azure Master Architect capstone · Case Study 7: Autonomous Clinical Trial Site Operations for a Belgian pharmaceutical sponsor.** The sponsor, Zennevalle Pharma NV, is fictional and every number on screen is synthetic, estimated or measured, and labelled as such.
 
-## Open and run
+Catalyst is a supervisor for clinical-trial site work. A deterministic engine decides what needs doing. Short-lived, model-backed specialists are started for one task each, do it, and disappear. Every decision that matters waits for a named person. This repository is the capstone workspace: the reference implementation, the decks and their evidence, the architecture and security write-ups, and an offline copy of the Mission Control interface. The deployed product lives in a second repository, [Catalyst-Capstone-Mission-Control](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/tree/integrate) (branch `integrate`).
 
-**ECIF comparison:** [Mission Control feature-by-feature](docs/ecif-catalyst-parity.md) and [the backing services actually present in Diamond](docs/diamond-service-parity.md). The latter separates the working batch briefing from realtime Speech, D-ID, Teams messaging and Teams calling, each of which has different prerequisites.
+| If you have | Start with |
+|---|---|
+| **Two minutes** | [The idea in one picture](#1-the-idea-in-one-picture), then the [gallery](#gallery) |
+| **Ten minutes** | [Architecture](#5-architecture-on-the-microsoft-stack) and [Rubric alignment](#6-rubric-alignment) |
+| **A browser and no sign-in** | The [offline Mission Control mock-up](mockup/README.md): download [`mockup/catalyst-mission-control-mockup.html`](mockup/catalyst-mission-control-mockup.html) and open it |
+| **A terminal** | [Setup](#9-setup): the reference implementation needs only Node 20 |
+| **A sceptical mind** | [Limitations](#8-limitations-and-what-is-not-proved) |
 
-**Start the panel walkthrough:** [Open the Capstone showcase](https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase#starfield). This is a fixed, public clinical example, not today's activity. Open **Study intake** to compare five EU sites, filter for missing evidence and inspect a source-linked handoff. Signed-in operators can stage the corresponding site/scenario without executing it. Start one shift to see the actual plan, Flux roles, governance gates and report. Open **Operator event feed** for a separate, owner-scoped recent trace; it polls only while expanded and visible. Recent work can be reopened on the current replica without running it again; short-lived receipts are not the private durable archive.
+## Contents
 
-**Operator channels:** open [Azure voice & avatar](https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/voice) for the live presenter, voice-only mode, or the existing recorded briefing. In **Study Digest → Save a copy to Microsoft 365**, an operator can opt into a separate Microsoft sign-in to save their completed synthetic report to their own OneDrive app folder. Only delegated `User.Read` and `Files.ReadWrite.AppFolder` are requested. The tab verifies the signed-in Graph account matches the Mission operator and validates the new file's returned name and byte count. The Graph token stays in the popup flow's calling browser tab, is not persisted, and is never sent to the Catalyst server. No organization-wide consent, messaging, meeting or directory grant is required by this export flow.
+1. [The idea in one picture](#1-the-idea-in-one-picture)
+2. [Purpose and the case](#2-purpose-and-the-case)
+3. [Background and how we thought about it](#3-background-and-how-we-thought-about-it)
+4. [The demo](#4-the-demo)
+5. [Architecture on the Microsoft stack](#5-architecture-on-the-microsoft-stack)
+6. [Rubric alignment](#6-rubric-alignment)
+7. [Beyond the rubric](#7-beyond-the-rubric)
+8. [Limitations and what is not proved](#8-limitations-and-what-is-not-proved)
+9. [Setup](#9-setup)
+10. [Repository map](#10-repository-map)
+11. [Credits and notices](#11-credits-and-notices)
 
-**Presentation route:** run a pressure shift, then open the Site Outcomes Work Graph, filter Agent Unit Economics, inspect a checkpoint under Governance and compare it with the Evidence Quality Gate. The review desk and standalone site board reuse the current receipt without dispatching a second shift. Markdown and Word-compatible RTF downloads describe that same run. The [updated crosswalk](docs/ecif-catalyst-parity.md#implementation-pass-read-this-before-the-original-audit) lists each ECIF surface, what is functional and what requires a separate provider proof.
+---
 
-[Diamond Mission Control](https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control) uses the Morgan dashboard shell. **Preview a sample shift** explores the clinical panels and Starfield without a tenant login; it reads a fixed synthetic example, not the live APIs. Sign in as a Diamond operator to run shifts and access the protected Speech briefing. The standalone HTML files produced by `npm run demo` remain offline evidence receipts, not the hosted console. `node scripts/sync-mission-shell.cjs` refreshes the stylesheet from the sibling Morgan checkout; `node scripts/make-panel-sample.cjs` regenerates only the public sample from synthetic fixtures.
+## 1. The idea in one picture
 
-Open [CapStone v3](./CapStone%20v3.code-workspace) in VS Code. It opens three roots: the new showcase, the **full existing Morgan source**, and the **actual Agent Factory worktree**. It does not deploy or start either upstream project. Edits to those two roots are edits to the originals; work in the v3 root. For a portable copy on another machine, open just the v3 folder: the generated core has no runtime dependency on either checkout. Requires Node.js 20+; no install, model account, Azure subscription or patient data is required.
+> Imagine it's Monday, six o'clock. Instead of bracing for what the weekend did to a site, your phone says four decisions are waiting. Each has an owner, the evidence and a clock. Everything else is already followed up, and nothing was signed or submitted for you. That's the morning we're building.
+
+That is the opening of the talk, and it is a scene of **design intent, not a result**. What the product does today, on synthetic data, is this: someone presses *Start shift* for one site, and within a minute or two (48 to 107 s across six measured runs) the screen shows four pending decisions, each with a named owner, a clock and its evidence, and none of them decided. Preparation is not permission.
+
+The idea underneath is about *how* the work gets done. Most agent systems keep a fixed cast of specialists running. Catalyst treats a specialist as an **ephemeral microservice**: a persona, a tool set, limits and a scope, minted for one task from a server-owned catalogue, run on a container that scales from zero, and gone when the task ends. The deterministic engine decides which specialists are needed, so a model is never paid to check whether a flag is present.
+
+![Topology of Catalyst on Azure: people and channels reach two App Service hosts, which use Microsoft and partner services and dispatch ephemeral specialist tasks through a gateway to Container Apps Jobs that read four live stand-in systems and call gpt-5-mini.](docs/images/architecture-topology.svg)
+
+## 2. Purpose and the case
+
+**The case (Case Study 7).** A Brussels-area pharma sponsor runs 120 concurrent trials across 900 European sites in Belgium, the Netherlands, Germany, Spain and Poland. Site start-up averages 7 months, recruitment misses its targets in half of trials, and monitoring is calendar-driven rather than risk-based. Clinical research associates spend most of their time chasing documents, queries and visit scheduling. The case values each month removed from a Phase III programme at EUR 20 to 40 million in earlier revenue and recovered exclusivity.
+
+**What the case asks for** is five agents: Site Start-Up (L3), Recruitment (L2), Risk-Based Monitoring (L4), Query Resolution (L3) and CTIS Submission (L3), with a study-level supervisor and human approval gates. Its targets are a 40% cut in site start-up time, recruitment targets hit in 75% of trials, and monitoring cost down 30%.
+
+**What Catalyst is for.** It supervises the follow-through on site work (the missing delegation log, the stale query, the enrolment gap, the amendment checklist) and stops at the decision. For one site under pressure it prepares:
+
+| Work stream | What Catalyst prepares | Where it stops |
+|---|---|---|
+| Site start-up (L3) | Reads document status and raises the specific blocker | The Site Lead owns the missing evidence; Catalyst cannot activate a site |
+| Recruitment (L2) | An aggregate shortfall briefing for staff | No EHR access, no prescreening, no outreach |
+| Risk-based monitoring (L4) | A reversible remote-review task on the internal board | No clinical risk prediction and no external booking |
+| Query resolution (L3) | A draft clarification with its source, routed to the data manager | It cannot amend EDC data or adjudicate a medical query |
+| CTIS preparation (L3) | An amendment cover checklist and a challenge for sponsor review | A human accepts or returns a draft; nothing is transmitted |
+
+These are the case's autonomy levels used as limits, not proof of regulatory validation.
+
+**The recommendation** is to pilot supervised site coordination in Belgium, not automated clinical decisions. The ask in the talk is a 90-day shadow pilot, read-only on two studies and five sites, with the human gates kept. Its first deliverable is a baseline agreed with Clinical Operations and Finance, and the later stages (supervised gates, then scale) are a proposal with exit criteria. The case's 40% would imply a 4.2-month start-up, but that is a **target, not an achieved result**: a pilot needs denominators and a comparator agreed with Clinical Development first.
+
+## 3. Background and how we thought about it
+
+**Where it started.** The project began from Morgan, a digital CFO built from a fixed set of agents defined in advance. The brief for this capstone was to stop having static agents: an orchestrator that manages personas, descriptions, tools and permissions, and spins agents up and down per task (the way skills are loaded when an agent needs them), so that tokens are spent only on work that needs a model. The CorpGen Agent Factory supplied the blueprint: it generated the portable runtime that this repository bundles as [`core/`](core/README.md).
+
+**Three lineages, kept apart.**
+
+- **v2** ([Capstone-v2-Catalyst](https://github.com/ITSpecialist111/Capstone-v2-Catalyst), a private repository) was a Python build on the Microsoft Agent Framework, in mock mode on synthetic data, with a written model assessment and the preparation pack for the panel. It is background only; nothing here claims its results.
+- **This repository** is the v3 workspace: a deterministic Node reference implementation (the portable core, the supervisor, signed human-gate review, an economics ledger and a hosted showcase), plus the decks, evidence copies and the offline mock-up.
+- **The product** ([Catalyst-Capstone-Mission-Control](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/tree/integrate)) is the deployed Mission Control on App Service with the live worker plane. It kept Morgan's platform (the shell, human approvals, cost, voice and avatar, Teams plumbing) and replaced the content: the domain, the personas, the data and the engine.
+
+**Four principles shaped every decision** (they are expanded in [the architecture document](docs/architecture.md)):
+
+1. **Specialists are ephemeral, and they are data.** Nothing about one outlives its task except its result and its measured usage.
+2. **The engine is code; a model is used where judgment adds something.** The Flux engine makes no model calls.
+3. **Preparation is not permission.** The model can never record, route or imply an approval.
+4. **Provenance is part of the data.** Every figure says whether it is synthetic, estimated, measured, a target or sourced, and dollars are always priced from measured usage, never called a bill.
+
+**What the evidence changed.** The project kept finding where its own claims were ahead of its proof, and fixing the claim or the code. These are recorded in the product's [decision log](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/blob/integrate/CLONE.md):
+
+- The specialists began as logical roles in one process. The capstone needed dynamic agents with measured usage, so a real worker plane was built and proved (see [section 4](#4-the-demo)).
+- Dollars were being called "measured" in eight places. They are priced from measured tokens, calls and seconds; tests in the product now fail on the old wording, and a hand-run guard checks this repository's decks and documents for it.
+- The avatar read 160 to 240 word reports aloud. A turn gate and a spoken-style prompt brought replies to 32 to 76 words in 1.2 to 2.5 s.
+- A forged identity header could have passed as a signed-in user on one host. It was found by reading the guard, confirmed with a read-only probe, and closed, and a test now sweeps every route.
+- The avatar's Large text and High contrast settings looked right in the stylesheet but, measured on the page, scaled none of the text people read. They were fixed, deployed and put under a 64-check browser test (see [section 7](#7-beyond-the-rubric)).
+
+## 4. The demo
+
+**Two minutes.** The under-two-minute route opens on the headline, not the architecture:
+
+| Time | Show | Say |
+|---|---|---|
+| 0:00 to 0:20 | The pressure shift's Mission Control, on its headline | "Four decisions are still with people. Catalyst could schedule an internal review, but it could not contact a participant or file an amendment." |
+| 0:20 to 0:50 | The CTIS card, with its source and sponsor role | "Preparation is not permission. Replacing the document invalidates a decision tied to its digest." |
+| 0:50 to 1:20 | Pressure against routine | "Same supervisor. Two temporary specialists here, none there. The engine is code, so we don't pay a model to check whether a flag is present." |
+| 1:20 to 1:50 | One country-level handoff and a measured run receipt | "Five synthetic sites prove the handoff contract, not the benefits at 900 sites. Fund a Belgian shadow pilot; retain the human gates." |
+
+These are allotted times, not a measured result. If the browser fails, the paired Markdown brief is the fallback, and a saved receipt is labelled *recorded*, not live. The [offline mock-up](mockup/README.md) works with no network at all.
+
+**Fifteen minutes.** [`deck/Catalyst-Capstone-Demo-Backup.pptx`](deck/Catalyst-Capstone-Demo-Backup.pptx) walks every key area of Mission Control (the story, the considerations, the costs, the AI interactions, the oversight) with speaker notes timed to exactly 15:00, including what the presenter says to the avatar and in Teams. Every picture in it is a real capture of the product running on 24 November 2026 against the live worker plane. A Markdown copy sits beside it.
+
+**Where to see it running.**
+
+| What | Where | Access |
+|---|---|---|
+| The deployed Mission Control | `https://catalyst-mission-control.azurewebsites.net` | Entra sign-in with a Diamond-tenant account |
+| The reference implementation's showcase | [the public showcase](https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=showcase) | None. A fixed, public clinical example, not today's activity |
+| Every screen, offline | [`mockup/`](mockup/README.md) | None |
+
+**The live worker plane was proved, not just built.** On 23 November 2026 on the Diamond tenant, against synthetic data held in real Azure services: the plane's smoke test passed 31 of 31 checks, including a negative control (the same pressure note for a healthy site came back `not-confirmed`, 2 of 2); Catalyst's own code, driving a real shift, passed 27 of 27; and each deployed host dispatched 7 of 7 workers with its own managed identity (the second host, `catalyst-a365`, on 24 November). Over six runs of five specialists for site BE-01: 22,189 to 26,635 tokens, 10 to 11 model calls, 48 to 107 s from dispatch to the last result (median about 53 s; starting a worker from zero took 23 to 93 s, depending on the run), and **US$0.016 to US$0.018 a shift** priced at list rates. Tokens, calls and seconds are measured; the dollars are an estimate, not a bill. The evidence files are in [`deck/evidence/`](deck/evidence).
+
+### Gallery
+
+These are screenshots of [the offline mock-up](mockup/README.md), which is built from the real interface, on synthetic data.
+
+<table>
+<tr>
+<td width="50%"><a href="mockup/previews/catalyst__overview.png"><img src="mockup/previews/catalyst__overview.png" alt="The Overview: what is waiting on a person, what Catalyst is doing and what it costs." width="100%"></a><br><b>Overview.</b> What is waiting on a person comes first, and every figure carries a provenance badge.</td>
+<td width="50%"><a href="mockup/previews/catalyst__gates--teams-card.png"><img src="mockup/previews/catalyst__gates--teams-card.png" alt="The Gates panel with the preview of the Teams card an approver would receive." width="100%"></a><br><b>Gates.</b> The decision inbox, and the Teams card an approver would receive, labelled as a preview.</td>
+</tr>
+<tr>
+<td width="50%"><a href="mockup/previews/catalyst__flux.png"><img src="mockup/previews/catalyst__flux.png" alt="The Flux panel: one shift, its specialists, the lifecycle and the live worker cards." width="100%"></a><br><b>Flux.</b> One shift: the engine, its specialist workers, their lifecycle and the receipt.</td>
+<td width="50%"><a href="mockup/previews/catalyst__cost--workers-detail.png"><img src="mockup/previews/catalyst__cost--workers-detail.png" alt="The Cost panel with the specialist workers detail drawer open." width="100%"></a><br><b>Cost.</b> Priced from counted usage and a rate card, with the specialist workers in detail.</td>
+</tr>
+<tr>
+<td width="50%"><a href="mockup/previews/catalyst__impact--unfolded.png"><img src="mockup/previews/catalyst__impact--unfolded.png" alt="The Impact panel with one figure unfolded into its gross value, haircut, net and cost to run." width="100%"></a><br><b>Impact.</b> One click unfolds the modelled value into its parts; the headline stays simple.</td>
+<td width="50%"><a href="mockup/previews/catalyst__network.png"><img src="mockup/previews/catalyst__network.png" alt="The Starfield: the people, agents, gates, studies and sites around Catalyst." width="100%"></a><br><b>Network.</b> The Starfield, with a keyboard-operable list twin of the same map.</td>
+</tr>
+<tr>
+<td width="50%"><a href="mockup/previews/page__avatar.png"><img src="mockup/previews/page__avatar.png" alt="The Azure avatar page with the recorded conversation in its transcript." width="100%"></a><br><b>Avatar.</b> The conversation streams as text beside the voice.</td>
+<td width="50%"><a href="mockup/previews/page__avatar--accessible.png"><img src="mockup/previews/page__avatar--accessible.png" alt="The avatar page in accessible mode: the video stage is hidden and the conversation fills the page." width="100%"></a><br><b>Accessible mode.</b> The stage steps aside; the conversation fills the page.</td>
+</tr>
+</table>
+
+## 5. Architecture on the Microsoft stack
+
+The picture at the top of this page shows what runs where and what is real. In words, with the Microsoft service each part uses:
+
+| Layer | Microsoft service | State |
+|---|---|---|
+| Mission Control and the API | Azure App Service (F1, Sweden Central), Node 22, Express | Live |
+| The reasoning loop | Azure OpenAI tool calling inside the Microsoft 365 Agents SDK host | Live |
+| The deterministic engine (Flux) | In-process; the portable core the Agent Factory generated | Live |
+| Ephemeral specialists | Azure Container Apps Jobs, scaled from zero by KEDA from an Azure Queue; a Microsoft Agent Framework agent on `gpt-5-mini` through Microsoft Foundry | Live, synthetic data |
+| The four stand-in systems | eTMF on Blob Storage; CTMS, EDC and the CTIS preparation calendar on Cosmos DB; private endpoints, managed identity | Live stand-ins, synthetic data |
+| The other nine of thirteen systems | none | Fixtures |
+| Voice and avatar | Azure AI Services Voice Live (`gpt-5`), Azure Speech avatar, and a D-ID presenter | Live service; a typed-input exchange with it was verified, a signed-in session with microphone and speakers was not run |
+| Teams and calling | Azure Communication Services Call Automation, `gpt-realtime-mini`, Microsoft Graph, Azure Bot | A call into Teams connected on 22 Nov; card delivery to a real recipient not verified live |
+| The AI teammate | The Agent 365 SDK 2.0 on a second host, `catalyst-a365` | Host live; creating the instance in Teams is an admin step |
+| Identity | Microsoft Entra ID: sign-in, managed identities, the gateway's app roles | Live; managed identities and app roles proved, the sign-in redirect checked, a real signed-in session not on record |
+| Operations | Application Insights, Log Analytics, audit events with correlation IDs | Live |
+| Work IQ, Foundry IQ, Fabric IQ, Microsoft IQ tools | none | Simulated from the domain pack |
+
+How one live shift flows (a person starts it; Flux picks the specialists; the gateway mints a task for each; KEDA starts a job per task; each reads the stand-ins with read-only tools and calls the model; Catalyst collects the results and attaches each draft to its pending gate) is drawn as a sequence in [`docs/architecture.md`](docs/architecture.md), together with the governance flow, the provenance labels and a table of the decisions and the alternatives that were rejected. The threat model is in [`docs/security-and-responsible-ai.md`](docs/security-and-responsible-ai.md).
+
+## 6. Rubric alignment
+
+The programme assesses 20 criteria in four sections for 100 points: **A** Technical Excellence (35), **B** Communication and Executive Presence (35), **C** Consultative and Stakeholder Skills (15) and **D** Thought Leadership Artifact (15). To graduate, the floors include: each section reaches 60% (A and B at least 21, C and D at least 9), no criterion scores 1, and the artifact is submitted. The [pinned programme rubric](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/CAPSTONE-RUBRIC.md) (a copy in the private v2 repository, at the commit of 12 November 2026) is authoritative.
+
+**This table maps evidence to criteria. It awards no points: only the assessors do.** Each row says what was built, where the evidence is, and the gap that remains. Section B and C criteria are assessed live; for them the repository holds the preparation, not the performance.
+
+### A. Technical Excellence
+
+| Criterion | What we built | Evidence | The gap, stated plainly |
+|---|---|---|---|
+| **A1** Architecture, modularity and scalability | A layered design with defined contracts: a portable engine, a supervisor, a gateway that mints a task contract, gated approvals. Workers scale from zero to ten on a queue. Failure domains are explicit: a site's scope bounds a failure, one failed worker is marked and the others used, and an unreachable gateway leaves a deterministic shift. | [architecture](docs/architecture.md); the worker plane's "How it fails" table in the [runbook](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/blob/integrate/docs/specialist-worker-plane.md); [`capstone.blueprint.json`](capstone.blueprint.json) | Scaling is argued from the mechanism (KEDA, a queue bounded at 40, at most 10 executions), not load-tested. Five synthetic sites, not 900. Two hosts on one F1 plan. |
+| **A2** Trade-off reasoning and design patterns | A table of decisions with the alternative rejected and the price paid: code against a model for routing, ephemeral against always-on specialists, a gateway against direct access, an Entra token against a shared secret, a turn gate against letting the voice service answer. Patterns used on purpose: hub and spoke (the host dispatches tasks and collects the results), queue-based load levelling (an Azure Queue between the gateway and the workers, with KEDA scaling on its depth), an ephemeral worker, a gateway, a human gate bound to a digest, idempotent task IDs. | [architecture, "Decisions, and what was rejected"](docs/architecture.md#decisions-and-what-was-rejected); the interface's [component decisions](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/blob/integrate/docs/design/component-decisions.md) | The always-on comparison is modelled, not measured. There is no model-against-model contest in v3. |
+| **A3** Security, compliance and responsible AI | A stated [threat model](docs/security-and-responsible-ai.md): Entra and managed identity, with no shared secret on the worker gateway (the host keeps one scheduled-job secret); read-only, site-scoped worker tools; the model cannot record an approval, and the email, Teams-message and calendar tools are denied (draft-only); approvals need an allow-listed approver and the digest they saw; one redaction path; a test that sweeps every route for anonymous and forged access; notification text treated as untrusted; evidence references required for every finding. | [security and responsible AI](docs/security-and-responsible-ai.md); the plane's [smoke test](deck/evidence/specialist-plane-smoke-2026-11-23-v3.json) (401 without a token, 422 for caller-supplied powers, no invented evidence) | The threat model is the team's own, not an independent review, and there was no penetration test. Two ACS webhooks are unauthenticated, and the model-callable live-contact tools (a Teams call to the sponsor-side colleague, Planner, Word, callbacks) are not yet behind an L2 gate; the product records both as known gaps. Nothing is claimed as GxP-validated, and no real data is used. |
+| **A4** Implementation completeness | The five work streams run end to end under pressure, in the reference implementation and in the product with real specialist workers. In the product: gates with owners, clocks and escalation; cost and impact; the avatar conversation (exercised against the real Voice Live service with typed input); a call into Teams; and an Agent 365 host. Teams cards are built and unit-tested. `npm test` reports 61 passing here and 226 in the product (24 Nov 2026), and the live proofs are 31 of 31, 27 of 27 and 7 of 7 per host. | `npm test`; [`deck/evidence/`](deck/evidence); the [mock-up](mockup/README.md) | Four of the thirteen systems are live stand-ins and nine are fixtures. Delivery of a Teams card to a real recipient, a signed-in avatar session and Teams chat starting a shift were not verified live. FlightDeck on Dataverse is not connected, and the in-process scheduler is off by default. |
+| **A5** Operations: observability, reliability, performance and cost | Application Insights and Log Analytics; audit events with correlation IDs; every tool call in Agent Mind; a Cost panel priced from counted usage; a health endpoint that reports degraded storage honestly. Task IDs are idempotent and workers are bounded (150 s, 3,000 output tokens, 8 tool calls). Measured: 48 to 107 s for five specialists. Priced at list rates from measured usage: **US$0.016 to US$0.018 a shift**. The Impact panel models value against the cost to run, labelled *Estimated*. | the [worker plane runbook](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/blob/integrate/docs/specialist-worker-plane.md); the Cost and Impact screens in the [mock-up](mockup/README.md) | No SLA, no billed cloud cost (billing was not queried) and no pilot KPI. Cold start adds 23 to 93 s, which suits a study shift and not a chat. |
+| **A6** AI solution design and evaluation | A model per job: `gpt-5-mini` at low reasoning effort for bounded specialists, `gpt-5` through Voice Live for conversation, `gpt-realtime-mini` on calls. An evaluation harness with a negative control, a verdict that can say no, a check that every cited evidence reference was really read, and a dissent run kept in the evidence. Failure modes are documented. | the three [smoke runs](deck/evidence) and [live runs](deck/evidence); `npm run evaluate` for the engine's repeatability | No frozen, blinded evaluation set and no human adjudication. The model's verdict on one gate varies between runs, which is why the smoke asks for four of five rather than five of five. |
+| **A7** Agentic autonomy and orchestration | A supervisor that selects capabilities from typed signals and creates and releases specialists: a routine site needs none, a pressure site needs several, a missing signal produces a hold rather than a guess. Each specialist checks Flux's note against live data (a verification step). Handoff to humans happens at gates with an owner, a clock and an escalation contact. Who may start workers is bounded. | the live host proof ([`catalyst-live-host-a365-managed-identity-2026-11-24.json`](deck/evidence/catalyst-live-host-a365-managed-identity-2026-11-24.json)): BE-01 pressure ran 5 workers, DE-01 missing 2, routine sites none | Autonomy is deliberately bounded: nothing decides clinically, the case's "L4 autonomous scheduling" is a reversible internal task, and the scheduler is off by default. |
+
+### B. Communication and Executive Presence
+
+| Criterion | What we built | Evidence | The gap, stated plainly |
+|---|---|---|---|
+| **B1** Narrative structure and argument | A story-led arc: the Monday morning, the problem and its scale, the stakes, the engine, the proof, the economics, then the ask (fund a Belgian shadow pilot and keep the human gates). | [`deck/Catalyst-Capstone-Live-Visual.md`](deck/Catalyst-Capstone-Live-Visual.md) and the [panel deck](deck/Catalyst-Capstone-Panel-Deck.md) | Assessed live. |
+| **B2** Audience calibration and register | Four decks for four uses (a live visual talk, a detailed take-away, a panel deck, a demo back-up) and a Q&A sheet organised by audience: executive and business, regulatory and risk, technical, and token economics. The avatar and its accessibility modes serve executives and people who use voice because of a disability. | [deck README](deck/README.md); [Q&A prep](deck/Catalyst-Capstone-QA-Prep.md) | Assessed live. |
+| **B3** Demo and executive hook | The Monday-morning hook opens the talk. The two-minute demo route above, a 15-minute walk-through with the presenter's lines for the avatar and Teams, a Markdown fallback and an offline mock-up for when the network fails. | [section 4](#4-the-demo); [`deck/Catalyst-Capstone-Demo-Backup.md`](deck/Catalyst-Capstone-Demo-Backup.md) | The recovery is prepared, not rehearsed in front of a panel. |
+| **B4** Q&A composure and depth under challenge | A prepared Q&A sheet that separates what is proved from what is assumed, with one-line answers to the hard questions and a section on what the live worker plane proves. | [`deck/Catalyst-Capstone-QA-Prep.md`](deck/Catalyst-Capstone-QA-Prep.md) | Assessed live. |
+| **B5** Delivery craft - pace, presence and time discipline | Timing tags on the Live-Visual and Panel decks are generated from the speaker notes at 144 words a minute: the live business talk is 15:15 for a 20-minute slot, and the panel deck's first part is 23:00 if every note is read. The demo back-up's slide times are set as data, and its build stops unless they add up to exactly 15:00 (its notes are written at about 140 words a minute). | [deck README](deck/README.md) | The panel's actual slot was not confirmed, and delivery is assessed live. |
+| **B6** Written communication: deck and capstone documentation | One idea per slide, full speaker notes, alt text on every picture and a Markdown copy of every deck. This README, an indexed set of documents, an architecture and a threat-model write-up, and a mock-up of the interface. A hand-run claims guard flags 12 known wrong phrasings in the decks' Markdown, the READMEs and the docs. | this README; [`docs/`](docs/README.md); [`deck/check-claims.js`](deck/check-claims.js) | The decks include detail slides that a panel can review as a take-away, so some carry more than a talk would. |
+| **B7** Use of evidence and data storytelling | Claims carry numbers the audience can act on, each labelled synthetic, estimated, measured, target or sourced. The proof slide is drawn natively from the saved evidence file, not retyped. | the [proof evidence](deck/evidence); [architecture, "Provenance"](docs/architecture.md#provenance) | Where a number is a target or a model, the slide says so; the strongest claims are bounded to five synthetic sites. |
+
+### C. Consultative and Stakeholder Skills
+
+| Criterion | What we built | Evidence | The gap, stated plainly |
+|---|---|---|---|
+| **C1** Discovery and business framing | The value at stake (EUR 20 to 40 million per Phase III month, 120 trials, 900 sites), the success measures (site activation time, recruitment attainment, monitoring cost per patient, CTIS turnaround), the cost of inaction, and the discovery questions for a pilot. | [panel evidence](docs/panel-evidence.md) | The sponsor is fictional. There were no real stakeholder interviews, and the baselines are the case's, not measured. |
+| **C2** Active listening and disagreement navigation | Prepared handling of the hard challenges, for example a sponsor who asks for automated submission: restate the speed goal, show the held draft, and agree how to measure preparation time without removing sign-off. | [Q&A prep](deck/Catalyst-Capstone-QA-Prep.md); [panel evidence](docs/panel-evidence.md) | Assessed live. |
+| **C3** Influence and intellectual honesty | A recommendation that is defended and bounded (a supervised Belgian pilot, read-only first, stop if scope leaks or false authority appears). Risk is disclosed unprompted: the limitations below, the dissent run kept in the evidence, and a hand-run claims guard that exits non-zero on 12 known over-claims. | [section 8](#8-limitations-and-what-is-not-proved); [`deck/evidence/`](deck/evidence) | Assessed live. |
+
+### D. Thought Leadership Artifact
+
+The rubric accepts "a reference implementation or accelerator: working code in a repository with a README covering purpose, architecture, setup and known limitations". If this repository is the artifact, those four are [Purpose](#2-purpose-and-the-case), [Architecture](#5-architecture-on-the-microsoft-stack), [Setup](#9-setup) and [Limitations](#8-limitations-and-what-is-not-proved). Which artifact is submitted is the author's decision.
+
+| Criterion | What we built | Evidence | The gap, stated plainly |
+|---|---|---|---|
+| **D1** Substance and originality | A reference implementation of ephemeral multi-agent orchestration with a portable core, a worker plane with measured economics, gates bound to a digest, and a stated threat model. Another architect can run the reference implementation with Node 20 and no account, and read the measured numbers. | [setup](#9-setup); [`deck/evidence/`](deck/evidence); [architecture](docs/architecture.md) | The "engagement evidence" is a fictional case. The author's own verified engagement observation is not included, and none was invented. |
+| **D2** Craft and publish-readiness | A README with purpose, architecture, setup and limitations; an indexed docs folder; reproducible commands for the tests, the diagrams, the decks and the mock-up. | this README; [`docs/README.md`](docs/README.md) | A review of IP, privacy and publication rights has not been done, especially for programme material kept under `.local/` and out of version control. |
+| **D3** Dissemination and reach | None claimed. | n/a | The repository is private and unsubmitted. There is no publication, acceptance or delivery to an outside audience. |
+
+## 7. Beyond the rubric
+
+These are things the rubric did not ask for, each with the criteria it supports and what is and is not proved.
+
+### Accessibility, designed in and measured
+
+The people the avatars serve include executives and people who use voice because of a disability, so accessibility was treated as a requirement, not a polish pass.
+
+**The avatars.** The avatar pages (an Azure Speech avatar and a D-ID presenter) show a speaking face with the conversation streaming as text beside the voice, so a person can lip-read and read along. The voice prompt asks for short, plain answers (about 20 to 40 words, no lists, no tool names, the source named once); the replies measured after the change ran 32 to 76 words. *This is design intent for people who lip-read or are deaf or hard of hearing; it has not been tested with such users.*
+
+**A mode for people who cannot or do not want to watch.** *Accessible mode* hides the video stage and gives the conversation the whole page. The status pill, the "Catalyst is working" overlay, the conversation and the activity log are marked up as ARIA live regions, which is how a page asks a screen reader to announce updates. The overlay is revealed by un-hiding it, a pattern some screen readers do not announce; the conversation and the activity log are present from page load. *No screen reader was run against any of it, and there are no audio tones: progress is marked up for a screen reader, not played.*
+
+**Bigger text and stronger contrast, now real.** Large is 125% and Extra large 150% of the text people read on both avatar pages (the video stage's overlays grow a little less). In High contrast, which is black surfaces with white text and borders and bright state colours, the lowest contrast axe measures is 16.1:1, with no violation. The toggles say which is on, and the choice is remembered.
+
+This one has a story worth telling. The settings existed, and a reading of the stylesheet looked right, but measured on the page they changed only the body font size: the conversation stayed 13 px and High contrast left the glass surfaces. That was found on 24 November 2026, fixed, deployed to both hosts (each serves the new rules at `/voice` and `/voice/did`), and put under a [64-check browser test](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/blob/integrate/scripts/qa-panels/avatar-accessibility.cjs) at 1440, 1024 and 390 px that fails on the old pages (10 of 22 checks at 1440, as the fixing commit `05c0ae6` records, along with the 16.1:1). You can see both modes in the [mock-up](mockup/README.md), under *Avatar page and accessibility modes*.
+
+**Mission Control itself** follows a WCAG 2.2 AA design language: 118 text, status and control-boundary contrast pairs computed in a test; axe-core in browser QA at three viewports; a command palette (`Ctrl/Cmd+K`) and `g` plus a letter for navigation; targets of at least 24 px; status never carried by colour alone; a Calm mode and `prefers-reduced-motion` support; `forced-colors` and `prefers-contrast` support; "No signal" instead of a false zero; tables with captions and sort state; and a list twin of the Starfield, a keyboard-operable listbox of the same map that is the default under reduced motion, in narrow windows and in forced colours. *Axe cannot measure about 5 to 10% of the text because of an ambient glow, as the product's own notes record; no user study was run.* The decks carry alt text on every picture.
+
+**Supports:** A3 (responsible AI and inclusion), A4 (completeness), B2 (audience calibration), D1 (originality).
+
+### Provenance and a claims guard
+
+Every figure carries a label (synthetic, estimated, measured, target or sourced), a "Synthetic" chip is always on screen, and a fixture is never presented as live. A [guard](deck/check-claims.js), run by hand with `node deck/check-claims.js`, scans the decks' Markdown copies, the READMEs, the docs and the text read from each demo screenshot for 12 known phrasings the evidence has made untrue (for example that no system is live, that a shift's specialists are free, or that a dollar figure was measured), and exits with an error on a hit. It is not part of `npm test` or the deck build, and it is a net for the wrongs already found, not a proof of consistency. In the product, tests fail on a dollar figure called measured. **Supports:** A3, A5, B7, C3.
+
+### Governance by construction, and a security finding fixed
+
+The model cannot approve, and a decision is bound to the digest of what the approver saw. A real hole (a forged identity header that could pass as a signed-in user on one host) was found by reading the guard and closed, and a route sweep that fails on any anonymous or forged-header access now guards against its return. **Supports:** A3, A7.
+
+### Evidence over assertion
+
+A negative control that must come back "not confirmed", a dissent run kept rather than discarded, a check that every cited evidence reference was really read, and a plane that must return to zero executions. **Supports:** A6, B7, C3.
+
+### A design system chosen from researched alternatives
+
+Components were picked one at a time from researched alternatives, each decision recorded, then reviewed together. A living style guide is part of the product (`/mission-control/styleguide`, included in the mock-up). **Supports:** A2, B6.
+
+### Communication assets
+
+Four decks tuned to different uses, each with a Markdown copy, full speaker notes and alt text; CGI visuals rendered in Blender and labelled illustrative; a demo back-up deck with the presenter's lines for the avatar and Teams; and a Q&A sheet. **Supports:** B1 to B6.
+
+### An offline copy of Mission Control
+
+The [mock-up](mockup/README.md) is built by snapshotting the real interface, not redrawing it, and is compared with the live pages it was taken from: the mean difference is under 2 of 255 on every screen. **Supports:** B3 (a fallback when the network fails), B6, D2.
+
+### Teams, calling and Agent 365
+
+Gate cards for Teams are built and unit-tested (a digest per action, and a submit bound to the Teams sender); delivery to a real recipient was not verified on the live host. Catalyst can place a call to the approver through Azure Communication Services (a live call connected on 22 November 2026; the words spoken are not on record), and a second host carries the Agent 365 AI-teammate path. **Supports:** A4, A7.
+
+## 8. Limitations and what is not proved
+
+- **Everything is synthetic.** Nine of the thirteen systems are fixtures and four are live stand-ins holding made-up data. No sponsor system, participant or real CTIS submission is touched. It is not a validated GxP system.
+- **Scale is untested.** Five synthetic sites prove the handoff contract. Nothing was run at 900 sites and there is no load test.
+- **Latency is real.** A five-specialist shift takes 48 to 107 s, mostly Azure starting workers from zero. That suits a study shift and not a chat.
+- **Dollars are priced, never billed.** Azure billing was not queried. The always-on comparison (US$23.75 a day for five hosted agents) is modelled, and the break-even of about 1,300 shifts a day follows from that assumption.
+- **Evaluation is bounded.** There is no frozen, blinded evaluation set and no human adjudication. One gate's verdict varies between runs.
+- **Some live paths were not exercised.** A signed-in avatar session with a microphone and speakers, the words heard on a Teams call, Teams chat starting a shift through the AI-teammate host, and Graph delivery to a real recipient were not run. Creating the Agent 365 instance in Teams is an admin step.
+- **Accessibility was measured, not user-tested.** No screen reader was run, there are no audio cues, and the lip-reading benefit is design intent.
+- **Security is a design-time analysis.** Two ACS webhooks are unauthenticated, the model-callable live-contact tools (a Teams call to the sponsor-side colleague, Planner, Word, callbacks) are not yet behind an L2 gate, there was no penetration test, and approvals use Entra identities, not qualified electronic signatures.
+- **Operations are small.** Two hosts on one F1 plan in Sweden Central, a worker plane in East US 2, an in-process scheduler that is off by default, and conversation state in memory because a tenant policy blocks Cosmos DB from the F1 hosts (`/api/health` says so).
+- **The case's outcomes are targets.** Forty percent faster start-up, 75% recruitment attainment and 30% lower monitoring cost have not been achieved or measured here.
+- **No real discovery and no dissemination.** The sponsor is fictional, no stakeholders were interviewed, and the repository is private and unpublished.
+
+## 9. Setup
+
+**The reference implementation** needs Node.js 20 or later. No install, model account, Azure subscription or patient data is required.
 
 ```powershell
-npm test
-npm run demo          # Belgian site under pressure: open the printed mission-control.html
-npm run routine       # Same core, no specialist required
-npm run portfolio     # Five synthetic sites, separate scopes, one study-level brief
-npm run evaluate      # Measured local repeatability, p50/p95, human gates, role counts
-npm run factory:check # Optional: compare a fresh Factory generation with the bundled core
-npm run ledger:check  # Optional: exercise Morgan's actual economics-v1 router on injected, synthetic site outcomes
+npm test              # the runner reports 61 passing
+npm run demo          # a Belgian site under pressure: open the printed mission-control.html
+npm run routine       # the same core with no specialist required
+npm run portfolio     # five synthetic sites, separate scopes, one study-level brief
+npm run evaluate      # measured local repeatability, p50 and p95, human gates, role counts
+npm run factory:check # optional: compare a fresh Factory generation with the bundled core
+npm run ledger:check  # optional: exercise Morgan's economics-v1 router on injected, synthetic outcomes
 ```
 
-Each shift produces its own HTML Mission Control, Markdown executive brief and JSON evidence receipt under `receipts/`. The HTML is a snapshot of a real **local** run; it does not pretend to stream Azure. All three are usable offline. The portfolio links from the sponsor summary to each site's evidence. The demo does not connect to a patient, CTIS, a hospital or a vendor.
+Each shift writes its own HTML Mission Control, Markdown executive brief and JSON evidence receipt under `receipts/`. The full notes, including the hosted showcase and the human-gate review, are in [`docs/reference-implementation.md`](docs/reference-implementation.md).
 
-## Who owns what
+**The product** (the deployed Mission Control and the worker plane) is in [its own repository](https://github.com/ITSpecialist111/Catalyst-Capstone-Mission-Control/tree/integrate); its README has the setup and the deployment steps. It needs an Azure OpenAI endpoint and `az login`; there is no API-key path.
 
-**Present a live shift:** Sign in, choose a site and scenario under **Today**, then click **Start CorpGen shift** in the Starfield. Signing in does not start work. Catalyst selects the mission subset and assigns objectives; Flux opens specialist sessions and invokes each scoped read adapter with its operator work card. In **Shift execution**, tool, knowledge and connector orbs appear on attach, disappear on release, and outstanding decisions link to human owners. The server deliberately waits 850 ms at operation boundaries in presenter mode so the real execution can be observed. This time is included in elapsed duration; it is not a performance benchmark. Ending a shift never automatically starts a replay.
+**The offline mock-up** needs only a browser; see [`mockup/README.md`](mockup/README.md) to open or rebuild it.
 
-**Open this shift** follows the same operator-owned run after a page change, without dispatching it twice. The short-lived harness owns execution independently of any connected browser. The authenticated watch stream sends buffered checkpoints, follows new events, and ends with the correlated receipt. History is in memory on the current replica (15 minutes after completion; up to 30 runs, one active presenter run). It is not a restart-safe Morgan archive or scheduler. In this repository's local reference implementation, where the worker plane is off, these are deterministic in-process specialists and synthetic knowledge, not separately deployed LLM workers; the deployed Catalyst product can also run each specialist as a real, short-lived worker (see [Live specialist worker plane](#live-specialist-worker-plane-update-24-nov-2026)). No external actions or human approvals are manufactured. **Preview a sample shift → Shift execution → Replay events** rehearses the sequence without any live call.
+**The decks** are built with `deck/` (see [`deck/README.md`](deck/README.md)), and `node deck/check-claims.js` runs the claims guard. **The architecture diagram** is regenerated with `node scripts/render-diagrams.cjs --png`.
 
-**Reading the Starfield:** **Study estate** includes configured sites, scoped capability mappings and offline example receipts; **This shift only** removes them. **Run trace** and **Shift execution** exclude portfolio reference nodes. Two specialist activations and four human gates in the pressure case remain two and four regardless of graph scope. `node scripts/make-estate.cjs` regenerates the catalogue and `node scripts/make-panel-sample.cjs` regenerates the synthetic preview. **Replay events** follows receipt order, not elapsed production time.
+## 10. Repository map
 
-**Pictures:** **People**, zoom, or hover over a counterpart to see a portrait on the map; the same picture appears in the directory and profile card. The five JPEGs are illustrative stand-ins for the v3 role profiles, not employees or directory identities. They come from the [v2 synthetic portrait set and its provenance](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/demo/web/assets/people/README.md): `e-claes` for site lead, `h-maes` for clinician, `m-wouters` for monitoring, `l-vermeulen` for data management and `r-janssens` for sponsor signatory. Images are served locally by the app; initials remain the fallback.
+| Path | What it holds |
+|---|---|
+| [`README.md`](README.md) | This page |
+| [`docs/`](docs/README.md) | The architecture, the threat model, the rubric evidence index, the reference implementation notes, avatar and service-parity notes, and `images/` with the diagrams |
+| [`mockup/`](mockup/README.md) | The offline Mission Control mock-up, its builder, previews and screen index |
+| [`deck/`](deck/README.md) | Four decks and the Q&A sheet (PPTX and Markdown), their builders, the saved evidence, the demo captures and the visual assets |
+| [`core/`](core/README.md), [`src/`](src), [`operator/`](operator) | The reference implementation: the portable Flux core the Agent Factory generated, the supervisor, portfolio, review, economics and evaluation modules, and the synthetic operator records |
+| [`test/`](test) | The reference implementation's tests (`npm test` reports 61 passing) |
+| [`public/`](public), [`teams/`](teams/README.md), [`deploy/`](deploy), [`Dockerfile`](Dockerfile) | The hosted showcase, its Teams tab package and its Container Apps deployment |
+| [`scripts/`](scripts) | Checks, generators and the diagram renderer |
+| [`capstone.blueprint.json`](capstone.blueprint.json) | The Agent Factory blueprint that generated the core |
+| [`CapStone v3.code-workspace`](CapStone%20v3.code-workspace) | The VS Code workspace (it also opens the Morgan source and the Factory checkouts, which are not part of this repository) |
 
-| Site operation | What Catalyst actually does here | Where autonomy stops |
-|---|---|---|
-| Start-up (case L3) | Reads document status and raises a specific blocker. | Site lead owns missing evidence; the app cannot activate a site. |
-| Recruitment (L2) | Allocates a specialist on an aggregate shortfall; requests staff review. | No EHR access, patient prescreening, eligibility decision or outreach. |
-| Risk-based monitoring (L4) | A pre-existing operational flag creates a remote-review task on the local board. | No clinical risk prediction or external calendar booking. |
-| Query resolution (L3) | Routes a draft clarification and its source to the data manager. | Cannot amend EDC data or adjudicate a medical query. |
-| CTIS preparation (L3) | Prepares an amendment cover checklist and a sponsor review challenge. | A human can accept or return a **draft**. No decision transmits a submission. |
+## 11. Credits and notices
 
-These are the **case's autonomy levels**, not proof of regulatory validation or an automatic translation of Morgan's financial approval tiers. The common principle is that a model cannot grant authority. Belgian, Dutch, German, Spanish and Polish fixtures are separate operations scopes. A missing signal creates a hold; it is not interpreted as good news. No blinded or individual-level health records are loaded.
-
-## Architecture and provenance
-
-**Watch a formation without signing in:** open [the synthetic formation walkthrough](https://ca-capstone-v3.thankfulstone-dd36c257.swedencentral.azurecontainerapps.io/mission-control?view=formation#starfield). A recorded assignment traces a dotted route from Catalyst to an empty dock. A worker forms only after its open/scope checkpoint. The tool, knowledge card and connector unfold separately after attachment; evidence travels back, the bindings retract and the specialist contracts to a receipt marker. Amber handoffs are pending decisions, not approvals. The on-canvas explanation uses the actual assignment reason and binding names. Motion is illustrative; buffered checkpoints are presented in order rather than pretending they all happened at animation speed. Pause motion or use Next checkpoint during the sample walkthrough. The estate map, live sign-in and execution permissions are unchanged.
-
-**Presenter route (ECIF finals reference).** The Starfield now leads the cockpit, above Today and Study Digest. Start with **Walk the pitch** and advance at your own pace: overview → delegation close-up → human approval boundary → audit-memory spokes → overview. Selecting a star or using the keyboard selector also focuses the camera. Most modes dim the surrounding graph rather than removing it; Run trace isolates the observed execution path. The counters and phase bars come from the selected Catalyst receipt, not the counts shown in the ECIF recording. For a longer walkthrough continue to Site Kanban, specialist work, a pending sponsor decision, the signed-in avatar briefing and measured shift economics. The ECIF videos, voices, identities and company records are not included.
-
-**People, controls and observed work.** In Starfield, **People** and the **Study team** directory open fictional counterpart profiles (initials, role, responsibility, capability, scope and handoff). A role mapping is not a recorded approval or contact. **Security** shows the scope and binding checks, **Governance** the decision boundaries, and **Observability / Run trace** the supervisor's ordered checkpoints. Starting an authenticated shift streams those checkpoints as newline-delimited JSON on the same authorised request; the final receipt carries the same sequence and workflow ID. Short runs can arrive in one network chunk. Replay uses illustrative timing; the sample shows only a sanitised fixture trace. No tenant-wide monitoring, Graph profile lookup, patient record or human signature is inferred.
-
-`site signals → study supervisor → allowed mission subset → Flux tools/services/specialists → work board → human draft review → verifiable local decision`
-
-- [Blueprint](./capstone.blueprint.json): the Agent Factory generated [the executable core](./core). It contains the same versioned portable runtime used by Morgan, not a bespoke copy of the routing algorithm. The source of authority is the [operator binding](./src/supervisor.cjs), not the role description. The generated core runner can also be exercised directly: `node core/src/run.cjs workday cli-proof`.
-- [Supervisor](./src/supervisor.cjs): selects work from typed fixture signals. A routine shift uses one tool and no specialist; the pressure shift needs two temporary roles. Their creation and release appear in the receipt. When the worker plane is off, as in this repository, each specialist is a logical runtime role, **not** a newly deployed container; in the deployed Catalyst product a worker plane can run each as its own short-lived Azure Container Apps Job execution (see below). [Portfolio](./src/portfolio.cjs) isolates each site's receipt; counting five is not a load test for 900.
-- [Human gates](./src/review.cjs): Ed25519 signatures bound to workflow, role, site scope, action content and a 15-minute window. A second decision on an action cannot overwrite the first. [Review instructions](./docs/reviewer.md). No runtime path generates a human signature. This is a lab trust model, not an Entra deployment, qualified electronic signature, GxP records system or sponsor sign-off.
-- [Economics](./src/economics.cjs): separate **observed** execution from **estimated** steering. The local checks need zero model calls, and so does the Flux engine itself; the live specialist workers of the deployed product are measured and priced apart (see below). The optional profile comparison filters by budget and a quality floor and can abstain; the profiles and tariffs are illustrative. No model-quality result, cross-model saving or clinical benefit is inferred from this.
-- **Sources:** [case](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/CAPSTONE.md) and [programme rubric](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/CAPSTONE-RUBRIC.md). Six pinned v2 Markdown files were retrieved with verified Git blob hashes under `.local/programme/`, outside version control. The original workspace, protected v2 deployment, Morgan and Factory remain untouched.
-
-## Live specialist worker plane (update, 24 Nov 2026)
-
-The commands above run this repository's deterministic reference implementation. The deployed Catalyst product (the Catalyst-Capstone-Mission-Control repository) can also run each Flux specialist as a **real, short-lived worker**: its own Azure Container Apps Job execution that scales from zero and back to zero, a Microsoft Agent Framework agent on gpt-5-mini (reasoning effort low) through Foundry, with read-only, site-scoped tools over four live stand-in systems (the eTMF on Azure Blob Storage; the CTMS, EDC and CTIS preparation calendar on Azure Cosmos DB; private endpoints, managed identity). The data in them is synthetic: 4 of 13 systems are live stand-ins, the other 9 are fixtures, and no sponsor system is read.
-
-- **Proved on the Diamond tenant, 23 Nov 2026:** 31 of 31 checks in the plane's smoke test (including a negative control: the same pressure note for healthy site NL-01 came back “not confirmed”, 2 of 2); 27 of 27 checks from Catalyst's own code (a real shift, gates that carry drafts and stay pending, the avatar starting a live shift, cost and telemetry); and 7 of 7 workers dispatched by the deployed host with its own managed identity. Copies of the evidence are in `deck/evidence/`; the originals and the runbook are in the Catalyst-Capstone-Mission-Control repository.
-- **Measured, six runs of five specialists for BE-01:** about 22,000 to 27,000 tokens, 10 to 11 model calls, about 50 to 58 s of work in all (about 9 to 14 s per specialist), and 48 to 107 s from click to last result, most of it Azure starting each worker from zero (23 to 93 s). Dollars are those quantities priced at list rates, about US$0.016 to US$0.018 a shift: an estimate of cost, not a bill. The always-on comparison (five hosted agents at US$23.75 a day) is **modelled**, and on that assumption ephemeral workers are cheaper until about 1,300 shifts a day.
-- **Unchanged:** the Flux engine is deterministic and makes zero model calls; a worker only drafts, the draft sits on a pending gate and a named person decides; nothing is approved, sent or signed by a model; nothing was run at portfolio scale and none of it is a validated GxP system.
-
-## Carry-over: what “everything from Morgan and the Factory” means today
-
-| Capability family | Available in v3 | Not a v3 proof |
-|---|---|---|
-| Factory schema, generator, CLI, Studio, reusable customer core | Generated core is bundled and runs standalone. The full local Factory is available through the source-lab workspace. `factory:check` regenerates into a temporary directory, never over the operator adapters. | Public package publication, hosted Studio and tenant provisioning. |
-| Persistent coordinator, task board, source references, reporting, audit | Shift/study summaries, per-run receipts, source-linked findings, held decisions and signed draft review/resume. | Continuous operation, durable multi-host leases, immutable audit storage, live site events. |
-| Flux specialisation, model routing, observability and cost | Demand-driven workload, lifecycle events, measured local processing, zero-call inference ledger and offline model comparison. In the deployed Catalyst product, live specialist workers measured on the Diamond plane (see above). | P0 Diamond proved a finance worker: that is Morgan's, not Catalyst's. Catalyst's own plane (queue-triggered Container Apps Jobs with KEDA, Cosmos, Queue Storage, private endpoints, managed identity, measured model statistics) is proved separately, on synthetic data, as above. Not portfolio-scale evidence, and Morgan's P1 review image is still not CapStone production evidence. |
-| Approvals, external/mutable actions, agents and connectors | Local scope checks and human draft gates; no external action connectors granted. | Real EHR, CTMS, EDC, eTMF, CTIS, e-signatures, access to blinded arms, or medical decisions. |
-| CFO tools, Mission Control/Orb Atlas, scheduling, retrospectives and knowledge | The original implementations remain available in the Morgan source-lab root. Trial-specific local oversight and economics replace CFO numbers in the runnable showcase. | Morgan's live scheduler, Orb Atlas, ERP/cost reads, Graph/MCP, Fabric, Work IQ and Power BI have not been retargeted to the sponsor. |
-| Agent 365, Foundry hosting, Teams/voice/ACS, avatar, badge and hardware | Full upstream source and manifests remain inspectable. | No cloned identity, live calls, deployments, new Azure resources, Teams app registration or hardware configuration. Agent 365 identity and Foundry hosting are separate. |
-
-**Next integration decision:** use sponsor-authorised, read-only shadow data from one Belgian site before enabling any external write. Confirm data classification, residency, separation of blinded roles, identity/role revocation, retention and human signatory controls. Run independent clinical-quality and regulatory validation, fault-injection and concurrency tests. Keep live outreach, medical decisions and regulatory submission outside this reference implementation.
-
-For the panel and graduation requirements, use [the rubric evidence guide](./docs/panel-evidence.md). Neither rubric points nor the case's business outcomes have been awarded or measured by this project.
+- The **case** (Case Study 7) and the **rubric** belong to the Azure Master Architect programme. The sponsor, its sites and its people are fictional.
+- The **portraits** are AI-generated, illustrative images of fictional people, not employees or directory identities. The **CGI visuals** in the decks are Blender renders, labelled illustrative.
+- The mock-up embeds the **Geist** and **Geist Mono** fonts under the SIL Open Font License 1.1.
+- The **D-ID** presenter is a third-party service. Microsoft services are used under the Diamond tenant's own subscription.
+- This work was built with AI-assisted development (GitHub Copilot) under the author's direction, and each claim in this README was checked against the repositories before it was written.

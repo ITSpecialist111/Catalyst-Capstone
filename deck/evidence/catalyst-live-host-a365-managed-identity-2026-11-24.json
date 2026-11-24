@@ -1,0 +1,26 @@
+{
+  "schema": "catalyst-live-host-proof/1",
+  "what": "The deployed Agent 365 AI-teammate host (Azure App Service, Diamond tenant) dispatched real specialist workers on the plane with its own managed identity.",
+  "runAt": "2026-11-24T12:38:53Z",
+  "finishedAt": "2026-11-24T12:39:40Z",
+  "wallClockSeconds": 47,
+  "host": "catalyst-a365",
+  "auth": "The host's system-assigned managed identity obtained the gateway token (Catalyst.Dispatch role, granted with provision-specialist-plane.ps1 -AdditionalCatalystApps). The route was called with the scheduled secret, which is not recorded here.",
+  "request": { "route": "POST /api/mission-control/run-workday", "body": { "trigger": "a365-managed-identity-check", "deliverDigest": false, "workers": "on" } },
+  "result": "pass",
+  "headline": "Catalyst ran 5 site shift(s): 10 work item(s), 6 human gate(s) pending, 1 hold(s); 7 of 7 specialist workers delivered (15 model calls, 36675 tokens, US$0.0241 priced from measured usage).",
+  "shifts": [
+    { "siteId": "BE-01", "scenario": "pressure", "workflowId": "shift-91c4485d-11fc-4012-bcf7-edee9aad6903", "workers": { "mode": "live", "requested": 5, "completed": 5, "failed": 0, "totalTokens": 26745, "totalCostUsd": 0.017019, "workerSeconds": 56.3 } },
+    { "siteId": "DE-01", "scenario": "missing", "workers": { "mode": "live", "requested": 2, "completed": 2, "failed": 0, "totalTokens": 9930, "totalCostUsd": 0.007102, "workerSeconds": 25.8 } },
+    { "siteId": "NL-01", "scenario": "routine", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "No trigger on a routine site: nothing needed checking, so no worker started." },
+    { "siteId": "ES-01", "scenario": "routine", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "As NL-01." },
+    { "siteId": "PL-01", "scenario": "routine", "workers": { "mode": "off", "requested": 0, "completed": 0, "failed": 0, "totalTokens": 0, "totalCostUsd": 0, "workerSeconds": 0 }, "note": "As NL-01." }
+  ],
+  "totals": { "workersDelivered": 7, "modelCalls": 15, "totalTokens": 36675, "pricedUsd": 0.0241, "engineModelCalls": 0 },
+  "nothingSent": { "email": "skipped", "teamsChat": "skipped", "gateReachOut": "skipped", "gateCall": "skipped", "why": "deliverDigest:false: the digest was archived and nothing was delivered" },
+  "caveats": [
+    "All data the workers read is synthetic, held in real Azure services.",
+    "Dollars are tokens and seconds priced at list rates. Azure billing was not queried and nothing here is a bill.",
+    "Teams chat starting a live shift through this host was not exercised: this proves the host's identity, the gateway grant and the dispatch path."
+  ]
+}

@@ -24,3 +24,7 @@ deck/shots/demo/debug/
 
 # 4K photoreal originals (about 30 MB each, regenerated from the Blender projects). The 1080 plates, cut-outs and films are tracked.
 deck/art/photoreal/*_2160.png
+
+# Offline mock-up: the recorded voice exchange it was built from and the live screenshots it was compared with are build by-products.
+mockup/.voice-exchange.json
+mockup/.live/

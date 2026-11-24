@@ -17,7 +17,7 @@ Rehearse with a clock; these are allotted times, not a measured presentation res
 
 ## Twenty criteria, evidence and gaps
 
-Short descriptions below are an evidence index, not substitute scoring descriptors. The [pinned participant rubric](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/CAPSTONE-RUBRIC.md) is authoritative.
+Short descriptions below are an evidence index, not substitute scoring descriptors. The [pinned participant rubric](https://github.com/ITSpecialist111/Capstone-v2-Catalyst/blob/68eb6d1b6d1dc8deb0ef42bab00687b8f234ffe2/CAPSTONE-RUBRIC.md) is authoritative. The [README's rubric alignment](../README.md#6-rubric-alignment) is the current, fuller map from each criterion to what was built, the evidence and the gap; this table is the earlier index and the source of the demonstration above.
 
 | Criterion | Evidence to show or obtain |
 |---|---|

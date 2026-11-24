@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1444" width="1800" height="1444" role="img" aria-labelledby="t d" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title id="t">Catalyst on Azure: where each part runs</title>
+<desc id="d">A topology of the Catalyst capstone. People and channels (an approver, Mission Control, the avatar pages, Microsoft Teams) reach two App Service hosts: catalyst-mission-control, with its reasoning loop, governance layer, deterministic Flux engine, voice proxy, and provenance and audit, and catalyst-a365, the Agent 365 AI-teammate host. The hosts use Microsoft and partner services: Azure AI Foundry with Voice Live, Azure Speech avatar, D-ID, Azure Communication Services, Microsoft Graph and Entra ID, plus simulated Work IQ, Foundry IQ, Fabric IQ and Microsoft IQ tools. Catalyst dispatches specialist tasks with its managed identity to a gateway Container App, which writes a task to Cosmos DB and a message to a queue. KEDA starts a Container Apps Job, one task per execution, which calls a gpt-5-mini model and reads four live stand-in systems with read-only tools, then writes its result to Blob Storage. Every card is marked as a live Azure service, a live stand-in with synthetic data, simulated or a fixture, not built, or a person.</desc>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#6ea8fe"/></marker><marker id="ah-start" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto-start-reverse"><path d="M10,0 L0,4 L10,8 z" fill="#6ea8fe"/></marker></defs>
+<rect width="1800" height="1444" fill="#0b0f17"/>
+<text x="40" y="54" font-size="30" font-weight="700" fill="#eef2f9">Catalyst on Azure: where each part runs</text>
+<text x="40" y="82" font-size="14" fill="#b4bdd0">Zennevalle Pharma NV (fictional) · Capstone Case Study 7 · Diamond tenant · all data is synthetic, and every figure is labelled synthetic, estimated or measured</text>
+<text x="40" y="124" font-size="12" font-weight="700" fill="#36c2b4" letter-spacing="1.4">PEOPLE AND CHANNELS</text>
+<rect x="40" y="138" width="340" height="150" rx="11" fill="#141c2c" stroke="#f5b942" stroke-width="2"/>
+<text x="56" y="165" font-size="10.5" font-weight="700" fill="#f5b942" letter-spacing="0.9">PERSON</text>
+<text x="56" y="186" font-size="15.5" font-weight="700" fill="#eef2f9">Approver, site lead, executive</text>
+<text x="56" y="208" font-size="12.5" fill="#b4bdd0">Every L2 and L3 gate has a named human</text>
+<text x="56" y="225.5" font-size="12.5" fill="#b4bdd0">owner who signs in with Entra. The model</text>
+<text x="56" y="243" font-size="12.5" fill="#b4bdd0">can never record a decision.</text>
+<rect x="410" y="138" width="340" height="150" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="426" y="165" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="426" y="186" font-size="15.5" font-weight="700" fill="#eef2f9">Mission Control in a browser</text>
+<text x="426" y="208" font-size="12.5" fill="#b4bdd0">Catalyst lens: Overview, Flux, Gates, Work,</text>
+<text x="426" y="225.5" font-size="12.5" fill="#b4bdd0">Impact, Cost, Mind, Network, Voice,</text>
+<text x="426" y="243" font-size="12.5" fill="#b4bdd0">Profile. Operations lens: seven clinical</text>
+<text x="426" y="260.5" font-size="12.5" fill="#b4bdd0">views.</text>
+<rect x="780" y="138" width="340" height="150" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="796" y="165" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="796" y="186" font-size="15.5" font-weight="700" fill="#eef2f9">Avatar pages in a browser</text>
+<text x="796" y="208" font-size="12.5" fill="#b4bdd0">An Azure Speech avatar and a D-ID</text>
+<text x="796" y="225.5" font-size="12.5" fill="#b4bdd0">presenter, with the transcript streaming</text>
+<text x="796" y="243" font-size="12.5" fill="#b4bdd0">beside the voice. Accessible mode, text</text>
+<text x="796" y="260.5" font-size="12.5" fill="#b4bdd0">size and high contrast.</text>
+<rect x="1230" y="138" width="530" height="150" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1246" y="165" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1246" y="186" font-size="15.5" font-weight="700" fill="#eef2f9">Microsoft Teams</text>
+<text x="1246" y="208" font-size="12.5" fill="#b4bdd0">Gate cards are built and unit-tested; delivery to a real recipient</text>
+<text x="1246" y="225.5" font-size="12.5" fill="#b4bdd0">was not verified live. The approver decides against the digest shown.</text>
+<text x="1246" y="243" font-size="12.5" fill="#b4bdd0">Catalyst can also place a call to the approver (one connected on 22</text>
+<text x="1246" y="260.5" font-size="12.5" fill="#b4bdd0">Nov); that call has no lookup tools.</text>
+<rect x="40" y="354" width="1150" height="286" rx="16" fill="#0f1522" stroke="#27324d" stroke-width="1.5"/>
+<text x="60" y="384" font-size="15" font-weight="700" fill="#eef2f9" letter-spacing="0.2">catalyst-mission-control</text>
+<text x="60" y="404" font-size="12.5" fill="#b4bdd0">Azure App Service F1 (one plan), Sweden Central · Node 22, Express, Microsoft 365 Agents SDK · keyless: managed identity in Azure</text>
+<rect x="54" y="420" width="213" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="70" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="70" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Reasoning loop</text>
+<text x="70" y="490" font-size="12" fill="#b4bdd0">Azure OpenAI tool calling</text>
+<text x="70" y="507" font-size="12" fill="#b4bdd0">inside the Agents SDK</text>
+<text x="70" y="524" font-size="12" fill="#b4bdd0">host. Zod validates the</text>
+<text x="70" y="541" font-size="12" fill="#b4bdd0">clinical, portfolio,</text>
+<text x="70" y="558" font-size="12" fill="#b4bdd0">report, IQ and Flux tool</text>
+<text x="70" y="575" font-size="12" fill="#b4bdd0">inputs.</text>
+<rect x="278" y="420" width="213" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="294" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="294" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Governance</text>
+<text x="294" y="490" font-size="12" fill="#b4bdd0">Unknown tools are refused;</text>
+<text x="294" y="507" font-size="12" fill="#b4bdd0">the email, message and</text>
+<text x="294" y="524" font-size="12" fill="#b4bdd0">calendar tools are</text>
+<text x="294" y="541" font-size="12" fill="#b4bdd0">draft-only. Approval tools</text>
+<text x="294" y="558" font-size="12" fill="#b4bdd0">are hidden from and denied</text>
+<text x="294" y="575" font-size="12" fill="#b4bdd0">to the model. A decision</text>
+<text x="294" y="592" font-size="12" fill="#b4bdd0">carries the digest the</text>
+<text x="294" y="609" font-size="12" fill="#b4bdd0">approver saw.</text>
+<rect x="502" y="420" width="213" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="518" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="518" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Flux engine</text>
+<text x="518" y="490" font-size="12" fill="#b4bdd0">Deterministic. Decides</text>
+<text x="518" y="507" font-size="12" fill="#b4bdd0">which specialists run and</text>
+<text x="518" y="524" font-size="12" fill="#b4bdd0">keeps every finding, owner</text>
+<text x="518" y="541" font-size="12" fill="#b4bdd0">and gate level. Makes zero</text>
+<text x="518" y="558" font-size="12" fill="#b4bdd0">model calls.</text>
+<rect x="726" y="420" width="213" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="742" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="742" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Voice proxy</text>
+<text x="742" y="490" font-size="12" fill="#b4bdd0">VoiceTurnGate decides when</text>
+<text x="742" y="507" font-size="12" fill="#b4bdd0">a reply starts. The prompt</text>
+<text x="742" y="524" font-size="12" fill="#b4bdd0">asks for 20 to 40 words;</text>
+<text x="742" y="541" font-size="12" fill="#b4bdd0">replies measured 32 to 76.</text>
+<text x="742" y="558" font-size="12" fill="#b4bdd0">Tool calls are shown</text>
+<text x="742" y="575" font-size="12" fill="#b4bdd0">beside the voice.</text>
+<rect x="950" y="420" width="213" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="966" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="966" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Provenance, cost,</text>
+<text x="966" y="488" font-size="15.5" font-weight="700" fill="#eef2f9">audit</text>
+<text x="966" y="510" font-size="12" fill="#b4bdd0">Synthetic, Estimated,</text>
+<text x="966" y="527" font-size="12" fill="#b4bdd0">Measured, Target or</text>
+<text x="966" y="544" font-size="12" fill="#b4bdd0">Sourced on every figure.</text>
+<text x="966" y="561" font-size="12" fill="#b4bdd0">One redaction path and a</text>
+<text x="966" y="578" font-size="12" fill="#b4bdd0">correlation ID on every</text>
+<text x="966" y="595" font-size="12" fill="#b4bdd0">event.</text>
+<rect x="1230" y="354" width="530" height="286" rx="16" fill="#0f1522" stroke="#27324d" stroke-width="1.5"/>
+<text x="1250" y="384" font-size="15" font-weight="700" fill="#eef2f9" letter-spacing="0.2">catalyst-a365</text>
+<text x="1250" y="404" font-size="12.5" fill="#b4bdd0">A second App Service on the same F1 plan</text>
+<rect x="1244" y="420" width="502" height="204" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1260" y="447" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1260" y="468" font-size="15.5" font-weight="700" fill="#eef2f9">Agent 365 AI teammate</text>
+<text x="1260" y="490" font-size="12.5" fill="#b4bdd0">Its own blueprint and messaging endpoint on the Agent 365 SDK.</text>
+<text x="1260" y="507.5" font-size="12.5" fill="#b4bdd0">The same governed loop; notifications get a read-only tool</text>
+<text x="1260" y="525" font-size="12.5" fill="#b4bdd0">allowlist and produce drafts only. Its managed identity can</text>
+<text x="1260" y="542.5" font-size="12.5" fill="#b4bdd0">dispatch workers. Creating the instance in Teams is an admin</text>
+<text x="1260" y="560" font-size="12.5" fill="#b4bdd0">step, and Teams chat starting a shift was not verified.</text>
+<rect x="40" y="706" width="900" height="506" rx="16" fill="#0f1522" stroke="#27324d" stroke-width="1.5"/>
+<text x="60" y="736" font-size="15" font-weight="700" fill="#eef2f9" letter-spacing="0.2">Microsoft and partner services</text>
+<text x="60" y="756" font-size="12.5" fill="#b4bdd0">Reached with a managed identity or a scoped key; nothing is stored in code</text>
+<rect x="54" y="772" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="70" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="70" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">Azure AI Foundry, gpt-5</text>
+<text x="70" y="842" font-size="12" fill="#b4bdd0">Voice Live holds the spoken</text>
+<text x="70" y="859" font-size="12" fill="#b4bdd0">conversation and does not answer by</text>
+<text x="70" y="876" font-size="12" fill="#b4bdd0">itself. gpt-realtime-mini speaks on</text>
+<text x="70" y="893" font-size="12" fill="#b4bdd0">Teams calls. East US 2.</text>
+<rect x="346" y="772" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="362" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="362" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">Azure Speech avatar</text>
+<text x="362" y="842" font-size="12" fill="#b4bdd0">The talking face on the Azure avatar</text>
+<text x="362" y="859" font-size="12" fill="#b4bdd0">page. Speech runs in East US 2.</text>
+<rect x="638" y="772" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="654" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE, THIRD PARTY</text>
+<text x="654" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">D-ID presenter</text>
+<text x="654" y="842" font-size="12" fill="#b4bdd0">A second, third-party talking face</text>
+<text x="654" y="859" font-size="12" fill="#b4bdd0">on the D-ID page. Its client key is</text>
+<text x="654" y="876" font-size="12" fill="#b4bdd0">restricted to the Catalyst host.</text>
+<rect x="54" y="924" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="70" y="951" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="70" y="972" font-size="15.5" font-weight="700" fill="#eef2f9">Azure Communication Services</text>
+<text x="70" y="994" font-size="12" fill="#b4bdd0">Call Automation places the call into</text>
+<text x="70" y="1011" font-size="12" fill="#b4bdd0">Teams through a Teams resource</text>
+<text x="70" y="1028" font-size="12" fill="#b4bdd0">account bound to this ACS resource.</text>
+<text x="70" y="1045" font-size="12" fill="#b4bdd0">Europe data location.</text>
+<rect x="346" y="924" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="362" y="951" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="362" y="972" font-size="15.5" font-weight="700" fill="#eef2f9">Microsoft Graph</text>
+<text x="362" y="994" font-size="12" fill="#b4bdd0">Where configured: people lookup,</text>
+<text x="362" y="1011" font-size="12" fill="#b4bdd0">mail and Teams chat. Delivery to a</text>
+<text x="362" y="1028" font-size="12" fill="#b4bdd0">real recipient was not verified</text>
+<text x="362" y="1045" font-size="12" fill="#b4bdd0">live.</text>
+<rect x="638" y="924" width="284" height="142" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="654" y="951" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="654" y="972" font-size="15.5" font-weight="700" fill="#eef2f9">Microsoft Entra ID</text>
+<text x="654" y="994" font-size="12" fill="#b4bdd0">Sign-in, managed identities and the</text>
+<text x="654" y="1011" font-size="12" fill="#b4bdd0">gateway roles Dispatch and Admin. No</text>
+<text x="654" y="1028" font-size="12" fill="#b4bdd0">real signed-in session on record.</text>
+<rect x="54" y="1076" width="872" height="122" rx="11" fill="#141c2c" stroke="#8b95a8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="70" y="1103" font-size="10.5" font-weight="700" fill="#b4bdd0" letter-spacing="0.9">SIMULATED</text>
+<text x="70" y="1124" font-size="15.5" font-weight="700" fill="#eef2f9">Work IQ, Foundry IQ, Fabric IQ and Microsoft IQ tools</text>
+<text x="70" y="1146" font-size="12" fill="#b4bdd0">Always answered from the synthetic domain pack, whatever is configured. Each statement names one source, and the Voice</text>
+<text x="70" y="1163" font-size="12" fill="#b4bdd0">panel lists what is configured, simulated or missing.</text>
+<rect x="980" y="706" width="780" height="506" rx="16" fill="#0f1522" stroke="#27324d" stroke-width="1.5"/>
+<text x="1000" y="736" font-size="15" font-weight="700" fill="#eef2f9" letter-spacing="0.2">Ephemeral specialist worker plane</text>
+<text x="1000" y="756" font-size="12.5" fill="#b4bdd0">Container Apps, East US 2, private data plane. A specialist exists only while its task runs</text>
+<rect x="994" y="772" width="236" height="186" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1010" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1010" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">catalyst-flux-gateway</text>
+<text x="1010" y="842" font-size="12" fill="#b4bdd0">The only public entry.</text>
+<text x="1010" y="859" font-size="12" fill="#b4bdd0">Validates the Entra token</text>
+<text x="1010" y="876" font-size="12" fill="#b4bdd0">itself. Mints persona, tools,</text>
+<text x="1010" y="893" font-size="12" fill="#b4bdd0">limits and scope from a</text>
+<text x="1010" y="910" font-size="12" fill="#b4bdd0">server-owned catalogue; any</text>
+<text x="1010" y="927" font-size="12" fill="#b4bdd0">extra field is refused.</text>
+<rect x="1250" y="772" width="236" height="186" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1266" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1266" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">Cosmos DB and Queue</text>
+<text x="1266" y="840" font-size="15.5" font-weight="700" fill="#eef2f9">Storage</text>
+<text x="1266" y="862" font-size="12" fill="#b4bdd0">Task state and usage in</text>
+<text x="1266" y="879" font-size="12" fill="#b4bdd0">Cosmos. The task message</text>
+<text x="1266" y="896" font-size="12" fill="#b4bdd0">waits in a queue that refuses</text>
+<text x="1266" y="913" font-size="12" fill="#b4bdd0">new work at 40.</text>
+<rect x="1506" y="772" width="240" height="186" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1522" y="799" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1522" y="820" font-size="15.5" font-weight="700" fill="#eef2f9">catalyst-specialist-job</text>
+<text x="1522" y="842" font-size="12" fill="#b4bdd0">KEDA starts one Container Apps</text>
+<text x="1522" y="859" font-size="12" fill="#b4bdd0">Job execution per task, 0.5</text>
+<text x="1522" y="876" font-size="12" fill="#b4bdd0">vCPU and 1 GiB, up to 10 at</text>
+<text x="1522" y="893" font-size="12" fill="#b4bdd0">once, and back to zero.</text>
+<text x="1522" y="910" font-size="12" fill="#b4bdd0">Microsoft Agent Framework</text>
+<text x="1522" y="927" font-size="12" fill="#b4bdd0">agent.</text>
+<rect x="994" y="1004" width="330" height="194" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1010" y="1031" font-size="10.5" font-weight="700" fill="#f5b942" letter-spacing="0.9">LIVE STAND-IN, SYNTHETIC DATA</text>
+<text x="1010" y="1052" font-size="15.5" font-weight="700" fill="#eef2f9">Four systems, read-only and</text>
+<text x="1010" y="1072" font-size="15.5" font-weight="700" fill="#eef2f9">site-scoped</text>
+<text x="1010" y="1094" font-size="12" fill="#b4bdd0">eTMF on Blob Storage; CTMS, EDC and the</text>
+<text x="1010" y="1111" font-size="12" fill="#b4bdd0">CTIS preparation calendar on Cosmos DB.</text>
+<text x="1010" y="1128" font-size="12" fill="#b4bdd0">Private endpoints and managed identity.</text>
+<text x="1010" y="1145" font-size="12" fill="#b4bdd0">Every tool result carries an evidence</text>
+<text x="1010" y="1162" font-size="12" fill="#b4bdd0">reference.</text>
+<rect x="1344" y="1004" width="190" height="194" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1360" y="1031" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1360" y="1052" font-size="15.5" font-weight="700" fill="#eef2f9">gpt-5-mini</text>
+<text x="1360" y="1074" font-size="12" fill="#b4bdd0">Through Foundry. At</text>
+<text x="1360" y="1091" font-size="12" fill="#b4bdd0">most 150 s, 3,000</text>
+<text x="1360" y="1108" font-size="12" fill="#b4bdd0">output tokens and 8</text>
+<text x="1360" y="1125" font-size="12" fill="#b4bdd0">tool calls per task.</text>
+<rect x="1554" y="1004" width="192" height="194" rx="11" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="1570" y="1031" font-size="10.5" font-weight="700" fill="#36c2b4" letter-spacing="0.9">LIVE</text>
+<text x="1570" y="1052" font-size="15.5" font-weight="700" fill="#eef2f9">Blob, create-only</text>
+<text x="1570" y="1074" font-size="12" fill="#b4bdd0">The result lands as a</text>
+<text x="1570" y="1091" font-size="12" fill="#b4bdd0">draft on a pending</text>
+<text x="1570" y="1108" font-size="12" fill="#b4bdd0">gate. A named person</text>
+<text x="1570" y="1125" font-size="12" fill="#b4bdd0">decides; nothing is</text>
+<text x="1570" y="1142" font-size="12" fill="#b4bdd0">sent or approved by a</text>
+<text x="1570" y="1159" font-size="12" fill="#b4bdd0">model.</text>
+<text x="40" y="1248" font-size="12" font-weight="700" fill="#36c2b4" letter-spacing="1.4">AROUND THE EDGES</text>
+<rect x="40" y="1262" width="560" height="112" rx="11" fill="#141c2c" stroke="#27324d" stroke-width="1.25"/>
+<text x="56" y="1289" font-size="15.5" font-weight="700" fill="#eef2f9">Observability and audit</text>
+<text x="56" y="1311" font-size="12" fill="#b4bdd0">Application Insights and Log Analytics; audit events with correlation IDs;</text>
+<text x="56" y="1328" font-size="12" fill="#b4bdd0">every tool call in Agent Mind.</text>
+<rect x="620" y="1262" width="560" height="112" rx="11" fill="#141c2c" stroke="#8b95a8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="636" y="1289" font-size="10.5" font-weight="700" fill="#b4bdd0" letter-spacing="0.9">FIXTURES</text>
+<text x="636" y="1310" font-size="15.5" font-weight="700" fill="#eef2f9">The other nine of thirteen systems</text>
+<text x="636" y="1332" font-size="12" fill="#b4bdd0">Answer from the Catalyst domain pack and are labelled fixtures. No sponsor</text>
+<text x="636" y="1349" font-size="12" fill="#b4bdd0">system is read.</text>
+<rect x="1200" y="1262" width="560" height="112" rx="11" fill="#141c2c" stroke="#6b7488" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="1216" y="1289" font-size="10.5" font-weight="700" fill="#b4bdd0" letter-spacing="0.9">NOT BUILT OR NOT RUN</text>
+<text x="1216" y="1310" font-size="15.5" font-weight="700" fill="#eef2f9">Designed, not built or not run</text>
+<text x="1216" y="1332" font-size="12" fill="#b4bdd0">900-site scale; FlightDeck on Dataverse; Teams chat starting a shift; durable</text>
+<text x="1216" y="1349" font-size="12" fill="#b4bdd0">state; L2 gates on the Teams call, Planner, Word and callbacks.</text>
+<line x1="580" y1="288" x2="580" y2="354" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="515" y="309.5" width="130" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="580" y="326.5" font-size="11" text-anchor="middle" fill="#eef2f9">HTTPS, Entra sign-in</text>
+<line x1="950" y1="288" x2="950" y2="354" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="889" y="302" width="122" height="38" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="950" y="319" font-size="11" text-anchor="middle" fill="#eef2f9">WebSocket: voice</text>
+<text x="950" y="334" font-size="11" text-anchor="middle" fill="#eef2f9">and transcript</text>
+<line x1="1495" y1="288" x2="1495" y2="354" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)" marker-start="url(#ah-start)"/>
+<rect x="1420" y="309.5" width="150" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="1495" y="326.5" font-size="11" text-anchor="middle" fill="#eef2f9">cards, messages, a call</text>
+<line x1="490" y1="640" x2="490" y2="706" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="434" y="661.5" width="112" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="490" y="678.5" font-size="11" text-anchor="middle" fill="#eef2f9">managed identity</text>
+<line x1="1100" y1="640" x2="1100" y2="706" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)" marker-start="url(#ah-start)"/>
+<rect x="1024" y="654" width="152" height="38" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="1100" y="671" font-size="11" text-anchor="middle" fill="#eef2f9">Entra token, no secret:</text>
+<text x="1100" y="686" font-size="11" text-anchor="middle" fill="#eef2f9">task out, result back</text>
+<line x1="1230" y1="865" x2="1250" y2="865" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<line x1="1486" y1="865" x2="1506" y2="865" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<line x1="1626" y1="958" x2="1626" y2="974" stroke="#6ea8fe" stroke-width="2.25"/>
+<line x1="1159" y1="974" x2="1650" y2="974" stroke="#6ea8fe" stroke-width="2.25"/>
+<line x1="1159" y1="974" x2="1159" y2="1004" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="1107" y="977.5" width="104" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="1159" y="994.5" font-size="11" text-anchor="middle" fill="#eef2f9">read-only tools</text>
+<line x1="1439" y1="974" x2="1439" y2="1004" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="1411" y="977.5" width="56" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="1439" y="994.5" font-size="11" text-anchor="middle" fill="#eef2f9">model</text>
+<line x1="1650" y1="974" x2="1650" y2="1004" stroke="#6ea8fe" stroke-width="2.25" marker-end="url(#ah)"/>
+<rect x="1622" y="977.5" width="56" height="23" rx="6" fill="#0b0f17" stroke="#27324d"/>
+<text x="1650" y="994.5" font-size="11" text-anchor="middle" fill="#eef2f9">result</text>
+<text x="40" y="1419" font-size="12" font-weight="700" fill="#b4bdd0">KEY</text>
+<rect x="96" y="1406" width="34" height="18" rx="5" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="140" y="1419" font-size="12.5" fill="#b4bdd0">Live Azure service</text>
+<rect x="396" y="1406" width="34" height="18" rx="5" fill="#141c2c" stroke="#36c2b4" stroke-width="2"/>
+<text x="440" y="1419" font-size="12.5" fill="#b4bdd0">Live stand-in, synthetic data</text>
+<rect x="696" y="1406" width="34" height="18" rx="5" fill="#141c2c" stroke="#8b95a8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="740" y="1419" font-size="12.5" fill="#b4bdd0">Simulated or fixture</text>
+<rect x="996" y="1406" width="34" height="18" rx="5" fill="#141c2c" stroke="#6b7488" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="1040" y="1419" font-size="12.5" fill="#b4bdd0">Not built or not run</text>
+<rect x="1296" y="1406" width="34" height="18" rx="5" fill="#141c2c" stroke="#f5b942" stroke-width="2"/>
+<text x="1340" y="1419" font-size="12.5" fill="#b4bdd0">A person</text>
+</svg>
