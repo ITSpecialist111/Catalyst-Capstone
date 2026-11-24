@@ -305,4 +305,4 @@ Each shift writes its own HTML Mission Control, Markdown executive brief and JSO
 - The **portraits** are AI-generated, illustrative images of fictional people, not employees or directory identities. The **CGI visuals** in the decks are Blender renders, labelled illustrative.
 - The mock-up embeds the **Geist** and **Geist Mono** fonts under the SIL Open Font License 1.1.
 - The **D-ID** presenter is a third-party service. Microsoft services are used under the Diamond tenant's own subscription.
-- This work was built with AI-assisted development (GitHub Copilot) under the author's direction, and each claim in this README was checked against the repositories before it was written.
+- This work was built with AI-assisted development (GitHub Copilot) under the author's direction. The README and the docs were then checked against the code and the saved evidence by a separate AI review, and the errors it found were corrected.
