@@ -192,13 +192,13 @@ The programme assesses 20 criteria in four sections for 100 points: **A** Techni
 
 ### D. Thought Leadership Artifact
 
-The rubric accepts "a reference implementation or accelerator: working code in a repository with a README covering purpose, architecture, setup and known limitations". If this repository is the artifact, those four are [Purpose](#2-purpose-and-the-case), [Architecture](#5-architecture-on-the-microsoft-stack), [Setup](#9-setup) and [Limitations](#8-limitations-and-what-is-not-proved). Which artifact is submitted is the author's decision.
+The artifact for submission is a white paper, [*Governance Doesn't Copy*](thought-leadership/README.md): architecture guidance on keeping agent authority intact when digital workers are forked, generated and cloned on Azure. It draws on the author's own builds from March to November 2026 (Morgan, the CorpGen SDK, Morgan ECIF Director and Catalyst) and on this repository's evidence. A curated snapshot of the CorpGen SDK is in [`corpgen-sdk/`](corpgen-sdk/PROVENANCE.md). This repository still meets the rubric's reference-implementation definition ([Purpose](#2-purpose-and-the-case), [Architecture](#5-architecture-on-the-microsoft-stack), [Setup](#9-setup), [Limitations](#8-limitations-and-what-is-not-proved)), but the paper is the artifact.
 
 | Criterion | What we built | Evidence | The gap, stated plainly |
 |---|---|---|---|
-| **D1** Substance and originality | A reference implementation of ephemeral multi-agent orchestration with a portable core, a worker plane with measured economics, gates bound to a digest, and a stated threat model. Another architect can run the reference implementation with Node 20 and no account, and read the measured numbers. | [setup](#9-setup); [`deck/evidence/`](deck/evidence); [architecture](docs/architecture.md) | The "engagement evidence" is a fictional case. The author's own verified engagement observation is not included, and none was invented. |
-| **D2** Craft and publish-readiness | A README with purpose, architecture, setup and limitations; an indexed docs folder; reproducible commands for the tests, the diagrams, the decks and the mock-up. | this README; [`docs/README.md`](docs/README.md) | A review of IP, privacy and publication rights has not been done, especially for programme material kept under `.local/` and out of version control. |
-| **D3** Dissemination and reach | None claimed. | n/a | The repository is private and unsubmitted. There is no publication, acceptance or delivery to an outside audience. |
+| **D1** Substance and originality | A copy test for digital workers: seven invariants, each with a safety and a liveness probe, run against the destination before release. It rests on the author's own engagement evidence (an August 2026 audit of his estate and the regressions found when he cloned Catalyst in November) and on an Azure pattern that keeps the test small, with measured usage and list-priced costs. | [the paper](thought-leadership/governance-doesnt-copy.md), Appendix A; [`thought-leadership/evidence/`](thought-leadership/evidence) | Some working records are not yet in public version control (hashes are given). The probes that need a signed-in approver have run only in the test harness, not on a deployed host. |
+| **D2** Craft and publish-readiness | A structured, cited paper with evidence labels, three figures, a worksheet and templates, built to PDF and DOCX, with companion pieces for each channel. | [`thought-leadership/`](thought-leadership/README.md) | The review of IP, open-source release and publication rights has not been done, so nothing has been posted publicly. |
+| **D3** Dissemination and reach | Planned: a curated public repository, a LinkedIn article, a Tech Community post and an internal guild session. The drafts are ready. | [submission pack](thought-leadership/submission/submission-pack.md) (D3 tracker and receipt log) | Nothing is published yet, so no reach is claimed. |
 
 ## 7. Beyond the rubric
 
@@ -222,7 +222,7 @@ This one has a story worth telling. The settings existed, and a reading of the s
 
 ### Provenance and a claims guard
 
-Every figure carries a label (synthetic, estimated, measured, target or sourced), a "Synthetic" chip is always on screen, and a fixture is never presented as live. A [guard](deck/check-claims.js), run by hand with `node deck/check-claims.js`, scans the decks' Markdown copies, the READMEs, the docs and the text read from each demo screenshot for 12 known phrasings the evidence has made untrue (for example that no system is live, that a shift's specialists are free, or that a dollar figure was measured), and exits with an error on a hit. It is not part of `npm test` or the deck build, and it is a net for the wrongs already found, not a proof of consistency. In the product, tests fail on a dollar figure called measured. **Supports:** A3, A5, B7, C3.
+Every figure carries a label (synthetic, estimated, measured, target or sourced), a "Synthetic" chip is always on screen, and a fixture is never presented as live. A [guard](deck/check-claims.js), run by hand with `node deck/check-claims.js`, scans the decks' Markdown copies, the READMEs, the docs, the white paper with its companions, and the text read from each demo screenshot for 12 known phrasings the evidence has made untrue (for example that no system is live, that a shift's specialists are free, or that a dollar figure was measured), and exits with an error on a hit. It is not part of `npm test` or the deck build, and it is a net for the wrongs already found, not a proof of consistency. In the product, tests fail on a dollar figure called measured. **Supports:** A3, A5, B7, C3.
 
 ### Governance by construction, and a security finding fixed
 
@@ -272,7 +272,7 @@ npm run demo          # a Belgian site under pressure: open the printed mission-
 npm run routine       # the same core with no specialist required
 npm run portfolio     # five synthetic sites, separate scopes, one study-level brief
 npm run evaluate      # measured local repeatability, p50 and p95, human gates, role counts
-npm run factory:check # optional: compare a fresh Factory generation with the bundled core
+npm run factory:check # optional: compare a fresh Factory generation with the bundled core (build corpgen-sdk first: cd corpgen-sdk; npm ci; npm run build)
 npm run ledger:check  # optional: exercise Morgan's economics-v1 router on injected, synthetic outcomes
 ```
 
@@ -282,7 +282,7 @@ Each shift writes its own HTML Mission Control, Markdown executive brief and JSO
 
 **The offline mock-up** needs only a browser; see [`mockup/README.md`](mockup/README.md) to open or rebuild it.
 
-**The decks** are built with `deck/` (see [`deck/README.md`](deck/README.md)), and `node deck/check-claims.js` runs the claims guard. **The architecture diagram** is regenerated with `node scripts/render-diagrams.cjs --png`.
+**The decks** are built with `deck/` (see [`deck/README.md`](deck/README.md)), and `node deck/check-claims.js` runs the claims guard. **The architecture diagram** is regenerated with `node scripts/render-diagrams.cjs --png`. **The white paper's** PDF and DOCX are built with `thought-leadership/build/` (see [`thought-leadership/README.md`](thought-leadership/README.md)).
 
 ## 10. Repository map
 
@@ -295,7 +295,9 @@ Each shift writes its own HTML Mission Control, Markdown executive brief and JSO
 | [`core/`](core/README.md), [`src/`](src), [`operator/`](operator) | The reference implementation: the portable Flux core the Agent Factory generated, the supervisor, portfolio, review, economics and evaluation modules, and the synthetic operator records |
 | [`test/`](test) | The reference implementation's tests (`npm test` reports 61 passing) |
 | [`public/`](public), [`teams/`](teams/README.md), [`deploy/`](deploy), [`Dockerfile`](Dockerfile) | The hosted showcase, its Teams tab package and its Container Apps deployment |
-| [`scripts/`](scripts) | Checks, generators and the diagram renderer |
+| [`scripts/`](scripts) | Checks, generators and the diagram renderer; `run-tests.cjs` is the test runner behind `npm test`, and `probe-decision-live.cjs` runs the white paper's signed-in decision probe against a deployed host |
+| [`thought-leadership/`](thought-leadership/README.md) | The Section D artifact: the white paper *Governance Doesn't Copy* (Markdown, PDF and DOCX), its figures, evidence and receipts, the dissemination drafts, the submission pack and the build |
+| [`corpgen-sdk/`](corpgen-sdk/PROVENANCE.md) | A curated, redacted snapshot of the author's CorpGen SDK (the Agent Factory), with its provenance; `npm run factory:check` uses it to regenerate the core |
 | [`capstone.blueprint.json`](capstone.blueprint.json) | The Agent Factory blueprint that generated the core |
 | [`CapStone v3.code-workspace`](CapStone%20v3.code-workspace) | The VS Code workspace (it also opens the Morgan source and the Factory checkouts, which are not part of this repository) |
 

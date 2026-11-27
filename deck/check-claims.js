@@ -18,6 +18,11 @@ const FILES = [
   path.join(__dirname, 'README.md'),
   ...['README.md', 'SCREENS.md'].map((f) => path.join(ROOT, 'mockup', f)).filter((f) => fs.existsSync(f)),
   ...(fs.existsSync(path.join(ROOT, 'docs')) ? fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => path.join(ROOT, 'docs', f)) : []),
+  // The Section D white paper and its companions.
+  ...['', 'dissemination', 'submission', 'evidence'].flatMap((dir) => {
+    const at = path.join(ROOT, 'thought-leadership', dir);
+    return fs.existsSync(at) ? fs.readdirSync(at).filter((f) => f.endsWith('.md')).map((f) => path.join(at, f)) : [];
+  }),
 ];
 
 const BANNED = [

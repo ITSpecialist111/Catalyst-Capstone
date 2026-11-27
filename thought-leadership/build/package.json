@@ -1,0 +1,16 @@
+{
+  "name": "governance-doesnt-copy-build",
+  "private": true,
+  "type": "module",
+  "description": "Builds the PDF and DOCX of the white paper from its Markdown source",
+  "scripts": {
+    "build": "node build.mjs",
+    "pdf": "node build.mjs --pdf",
+    "docx": "node build.mjs --docx"
+  },
+  "dependencies": {
+    "docx": "^9.16.1",
+    "marked": "^18.3.0",
+    "playwright-core": "^1.65.1"
+  }
+}

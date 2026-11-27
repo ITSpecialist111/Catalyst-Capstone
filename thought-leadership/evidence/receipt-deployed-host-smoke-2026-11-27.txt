@@ -1,0 +1,40 @@
+Receipt: no-credential smoke of the deployed Catalyst Mission Control host (D in Table 3)
+Run by the author on 27 November 2026 with scripts/smoke-live.cjs from Catalyst Mission Control (private) at commit 6a3f4b8.
+The script sends only unauthenticated or forged-identity requests and changes nothing. The host was last deployed on 24 November 2026 and does not report its build. The host name is withheld.
+
+===== RUN 1 =====
+started 2026-11-27T19:33:31Z
+finished 2026-11-27T19:35:01Z
+exit 1
+command: node scripts/smoke-live.cjs <catalyst host> --expect-ui next --expect-compression (Catalyst-Integrate @ 6a3f4b8)
+
+FAIL health answers 200 and names Catalyst (first request may be a cold start)  (The operation was aborted due to timeout)
+FAIL health is quick once warm  (HTTP 200 in 26529 ms)
+ok   the front door serves a Mission Control shell with a strict CSP  (X-Catalyst-UI: next)
+ok   the new UI and the classic page are both reachable on their own paths
+ok   the shell's scripts and styles load with the right types and caching, compressed  (7 assets, 5 compressed)
+ok   anonymous callers are refused on the guarded APIs
+ok   a forged X-MS-CLIENT-PRINCIPAL header is not an identity
+ok   sign-in starts at Microsoft and issues no session before sign-in  (redirects to Microsoft)
+
+6/8 checks passed on <deployed Mission Control host>
+Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
+
+
+===== RUN 2 =====
+started 2026-11-27T19:35:14Z
+finished 2026-11-27T19:35:16Z
+exit 0
+
+ok   health answers 200 and names Catalyst (first request may be a cold start)  (251 ms)
+ok   health is quick once warm  (135 ms)
+ok   the front door serves a Mission Control shell with a strict CSP  (X-Catalyst-UI: next)
+ok   the new UI and the classic page are both reachable on their own paths
+ok   the shell's scripts and styles load with the right types and caching, compressed  (7 assets, 5 compressed)
+ok   anonymous callers are refused on the guarded APIs
+ok   a forged X-MS-CLIENT-PRINCIPAL header is not an identity
+ok   sign-in starts at Microsoft and issues no session before sign-in  (redirects to Microsoft)
+
+8/8 checks passed on <deployed Mission Control host>
+Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
+

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Figure 2. Four layers of governance and the copy gate</title>
+  <desc id="d">Four stacked layers: the kernel and the contract prevent, the skill only requests, and the detective layer discovers problems a day late. On the right, the copy gate: a fork, generation, clone, merge, host change or new suite version triggers seven invariants with a safety and a liveness probe each, run against the destination as deployed, producing a receipt before release.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2545"/></marker>
+  </defs>
+  <rect width="900" height="540" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Four layers of governance, and the copy gate</text>
+
+  <!-- layers -->
+  <g>
+    <rect x="24" y="58" width="486" height="88" rx="10" fill="#0B2545"/>
+    <text x="40" y="86" font-size="17" font-weight="700" fill="#ffffff">Kernel</text>
+    <text x="40" y="108" font-size="14" fill="#C9D6E3">Code the model cannot reach: fail-closed tool policy,</text>
+    <text x="40" y="126" font-size="14" fill="#C9D6E3">hidden approval tools, digest-bound single-use decisions</text>
+    <text x="494" y="86" font-size="15" font-weight="700" fill="#7FE3D8" text-anchor="end">Prevents</text>
+
+    <rect x="24" y="156" width="486" height="88" rx="10" fill="#13A89E"/>
+    <text x="40" y="184" font-size="17" font-weight="700" fill="#ffffff">Contract</text>
+    <text x="40" y="206" font-size="14" fill="#ffffff">Schemas the runtime enforces: catalogue entries, strict</text>
+    <text x="40" y="224" font-size="14" fill="#ffffff">output schema, findings must cite tool evidence</text>
+    <text x="494" y="184" font-size="15" font-weight="700" fill="#0B2545" text-anchor="end">Prevents at the boundary</text>
+
+    <rect x="24" y="254" width="486" height="88" rx="10" fill="#F2A541"/>
+    <text x="40" y="282" font-size="17" font-weight="700" fill="#0B2545">Skill</text>
+    <text x="40" y="304" font-size="14" fill="#0B2545">Rules that travel with the worker as text: tiers, the</text>
+    <text x="40" y="322" font-size="14" fill="#0B2545">approval boundary, provenance, untrusted content</text>
+    <text x="494" y="282" font-size="15" font-weight="700" fill="#0B2545" text-anchor="end">Asks</text>
+
+    <rect x="24" y="352" width="486" height="88" rx="10" fill="#D5DBE1"/>
+    <text x="40" y="380" font-size="17" font-weight="700" fill="#0B2545">Detective</text>
+    <text x="40" y="402" font-size="14" fill="#1F2933">Checks that find what slipped through, such as a daily</text>
+    <text x="40" y="420" font-size="14" fill="#1F2933">review of the worker's Sent Items</text>
+    <text x="494" y="380" font-size="15" font-weight="700" fill="#0B2545" text-anchor="end">Finds, a day late</text>
+  </g>
+
+  <!-- copy gate -->
+  <rect x="540" y="58" width="336" height="96" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="556" y="84" font-size="15" font-weight="700" fill="#0B2545">Triggers</text>
+  <text x="556" y="106" font-size="14" fill="#1F2933">Fork · generation · clone or rebrand</text>
+  <text x="556" y="124" font-size="14" fill="#1F2933">Major merge · host or identity change</text>
+  <text x="556" y="142" font-size="14" fill="#1F2933">New version of the suite</text>
+
+  <rect x="540" y="176" width="336" height="150" rx="10" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
+  <text x="556" y="202" font-size="15" font-weight="700" fill="#0B2545">Seven invariants × two probes</text>
+  <text x="556" y="222" font-size="14" fill="#1F2933">run against the destination as deployed</text>
+  <text x="556" y="250" font-size="14" font-weight="600" fill="#C0392B">Safety:</text>
+  <text x="640" y="250" font-size="14" fill="#1F2933">the bad path is refused,</text>
+  <text x="640" y="268" font-size="14" fill="#1F2933">state unchanged</text>
+  <text x="556" y="296" font-size="14" font-weight="600" fill="#2E7D32">Liveness:</text>
+  <text x="640" y="296" font-size="14" fill="#1F2933">the good path works</text>
+  <text x="640" y="314" font-size="14" fill="#1F2933">exactly once</text>
+
+  <rect x="540" y="348" width="336" height="92" rx="10" fill="#0B2545"/>
+  <text x="556" y="374" font-size="15" font-weight="700" fill="#ffffff">Receipt, then release</text>
+  <text x="556" y="396" font-size="14" fill="#C9D6E3">Each cell: passed · failed · not run</text>
+  <text x="556" y="414" font-size="14" fill="#C9D6E3">Claims with no test: "claim only"</text>
+  <text x="556" y="432" font-size="14" fill="#C9D6E3">A proposed test is not a pass</text>
+
+  <g stroke="#0B2545" stroke-width="2" fill="none">
+    <path d="M708 154 V176" marker-end="url(#a)"/>
+    <path d="M708 326 V348" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="24" y="462" width="852" height="60" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="40" y="488" font-size="15" font-style="italic" fill="#0B2545">A rule in a prompt is a request. A rule in code is a control.</text>
+  <text x="40" y="510" font-size="15" font-style="italic" fill="#0B2545">A rule in a test is a control that survives the copy.</text>
+</svg>

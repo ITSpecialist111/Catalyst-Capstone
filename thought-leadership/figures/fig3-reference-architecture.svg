@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 656" width="900" height="656" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Figure 3. Persistent accountability, ephemeral capability on Azure</title>
+  <desc id="d">An accountable supervisor in Mission Control on Azure App Service dispatches tasks through a gateway that mints each specialist from a server-owned catalogue. Tasks pass through a Storage queue and KEDA to Azure Container Apps job executions that scale to zero. Specialists read synthetic stand-in systems, write create-only evidence and return drafts to a digest-bound human gate. Authority lives in the supervisor, the catalogue and the runtime.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2545"/></marker>
+  </defs>
+  <rect width="900" height="656" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Persistent accountability, ephemeral capability on Azure</text>
+
+  <!-- people -->
+  <rect x="24" y="56" width="246" height="54" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="36" y="80" font-size="15" font-weight="700" fill="#0B2545">People</text>
+  <text x="36" y="100" font-size="13" fill="#1F2933">Allow-listed approvers · operators</text>
+
+  <!-- mission control / supervisor -->
+  <rect x="24" y="130" width="246" height="318" rx="10" fill="#0B2545"/>
+  <text x="36" y="158" font-size="16" font-weight="700" fill="#ffffff">Mission Control</text>
+  <text x="36" y="178" font-size="13" fill="#C9D6E3">Azure App Service · Entra ID sign-in</text>
+  <rect x="36" y="192" width="222" height="92" rx="6" fill="#13324F"/>
+  <text x="46" y="214" font-size="14" font-weight="700" fill="#7FE3D8">Accountable supervisor</text>
+  <text x="46" y="234" font-size="13" fill="#ffffff">identity · sponsor · schedule</text>
+  <text x="46" y="252" font-size="13" fill="#ffffff">memory · approvals · ledger</text>
+  <text x="46" y="272" font-size="13" fill="#C9D6E3">authority place 1</text>
+  <rect x="36" y="294" width="222" height="56" rx="6" fill="#13324F"/>
+  <text x="46" y="316" font-size="14" font-weight="700" fill="#7FE3D8">Flux engine</text>
+  <text x="46" y="336" font-size="13" fill="#ffffff">deterministic · zero model calls</text>
+  <rect x="36" y="360" width="222" height="76" rx="6" fill="#F2A541"/>
+  <text x="46" y="382" font-size="14" font-weight="700" fill="#0B2545">Human gate</text>
+  <text x="46" y="402" font-size="13" fill="#0B2545">digest-bound · single use</text>
+  <text x="46" y="420" font-size="13" fill="#0B2545">a new draft changes the digest</text>
+
+  <!-- runtime -->
+  <rect x="24" y="466" width="246" height="86" rx="10" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
+  <text x="36" y="490" font-size="15" font-weight="700" fill="#0B2545">Runtime (authority place 3)</text>
+  <text x="36" y="509" font-size="13" fill="#1F2933">@corpgen/flux-runtime 1.0.0</text>
+  <text x="36" y="527" font-size="13" fill="#1F2933">refuses ungranted capabilities;</text>
+  <text x="36" y="545" font-size="13" fill="#1F2933">findings must cite evidence</text>
+
+  <!-- gateway -->
+  <rect x="316" y="130" width="270" height="164" rx="10" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
+  <text x="330" y="156" font-size="16" font-weight="700" fill="#0B2545">Gateway (authority place 2)</text>
+  <text x="330" y="176" font-size="13" fill="#5B6770">Container Apps environment in a VNet</text>
+  <text x="330" y="198" font-size="13" fill="#1F2933">Caller sends: specialist, site, note, facts</text>
+  <text x="330" y="218" font-size="13" fill="#1F2933">Entra token for its own audience,</text>
+  <text x="330" y="236" font-size="13" fill="#1F2933">allow-listed caller role</text>
+  <text x="330" y="258" font-size="13" fill="#1F2933">Mints persona, tools, limits, scope</text>
+  <text x="330" y="276" font-size="13" fill="#1F2933">rejects extra fields · refuses at 40 queued</text>
+
+  <!-- queue and keda -->
+  <rect x="316" y="312" width="124" height="44" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="378" y="339" font-size="14" text-anchor="middle" fill="#0B2545">Storage queue</text>
+  <rect x="462" y="312" width="124" height="44" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="524" y="339" font-size="14" text-anchor="middle" fill="#0B2545">KEDA</text>
+
+  <!-- ephemeral specialists -->
+  <rect x="316" y="378" width="270" height="182" rx="10" fill="#ffffff" stroke="#0B2545" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="330" y="402" font-size="15" font-weight="700" fill="#0B2545">Ephemeral specialists</text>
+  <text x="330" y="420" font-size="13" fill="#5B6770">Container Apps job:</text>
+  <text x="330" y="436" font-size="13" fill="#5B6770">one execution per task, scale to zero</text>
+  <g fill="#E6F6F4" stroke="#13A89E">
+    <rect x="330" y="448" width="40" height="26" rx="5"/><rect x="378" y="448" width="40" height="26" rx="5"/><rect x="426" y="448" width="40" height="26" rx="5"/><rect x="474" y="448" width="40" height="26" rx="5"/><rect x="522" y="448" width="40" height="26" rx="5"/>
+  </g>
+  <text x="330" y="494" font-size="13" fill="#1F2933">Agent Framework agent, gpt-5-mini</text>
+  <text x="330" y="512" font-size="13" fill="#1F2933">through Microsoft Foundry</text>
+  <text x="330" y="530" font-size="13" fill="#1F2933">150 s · 3,000 tokens · 8 tool calls</text>
+  <text x="330" y="546" font-size="13" fill="#1F2933">drafts only · strict output schema</text>
+
+  <!-- right column -->
+  <rect x="624" y="130" width="252" height="150" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="638" y="156" font-size="15" font-weight="700" fill="#0B2545">Read-only stand-ins</text>
+  <text x="638" y="176" font-size="13" fill="#5B6770">synthetic data · private endpoints</text>
+  <text x="638" y="200" font-size="13" fill="#1F2933">eTMF on Blob Storage</text>
+  <text x="638" y="220" font-size="13" fill="#1F2933">CTMS, EDC, CTIS calendar</text>
+  <text x="638" y="238" font-size="13" fill="#1F2933">on Cosmos DB</text>
+  <text x="638" y="262" font-size="13" fill="#5B6770">bound to one site per task</text>
+  <rect x="624" y="312" width="252" height="80" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="638" y="338" font-size="15" font-weight="700" fill="#0B2545">State and evidence</text>
+  <text x="638" y="358" font-size="13" fill="#1F2933">Cosmos DB: task state and usage</text>
+  <text x="638" y="376" font-size="13" fill="#1F2933">Blob Storage: create-only results</text>
+  <rect x="624" y="410" width="252" height="80" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="638" y="436" font-size="15" font-weight="700" fill="#0B2545">Observability</text>
+  <text x="638" y="456" font-size="13" fill="#1F2933">Application Insights, Log Analytics</text>
+  <text x="638" y="474" font-size="13" fill="#1F2933">correlation IDs, one redaction path</text>
+  <rect x="624" y="508" width="252" height="44" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
+  <text x="638" y="535" font-size="13" fill="#1F2933">Managed identities per component</text>
+
+  <!-- arrows -->
+  <g stroke="#0B2545" stroke-width="2" fill="none">
+    <path d="M147 110 V130" marker-end="url(#a)"/>
+    <path d="M270 210 H316" marker-end="url(#a)"/>
+    <path d="M378 294 V312" marker-end="url(#a)"/>
+    <path d="M440 334 H462" marker-end="url(#a)"/>
+    <path d="M524 356 V378" marker-end="url(#a)"/>
+    <path d="M586 430 H603 V205 H624" marker-end="url(#a)"/>
+    <path d="M586 470 H611 V352 H624" marker-end="url(#a)"/>
+    <path d="M316 470 H293 V398 H270" marker-end="url(#a)"/>
+  </g>
+  <text x="612" y="300" font-size="12" fill="#5B6770">read</text>
+
+  <rect x="24" y="572" width="852" height="64" rx="10" fill="#0B2545"/>
+  <text x="40" y="598" font-size="16" font-weight="700" fill="#ffffff">Authority lives in three places: the supervisor, the catalogue at the gateway, and the runtime.</text>
+  <text x="40" y="620" font-size="14" fill="#C9D6E3">Specialists read one site per task, write only their own result and cannot approve. A persona is not a permission.</text>
+</svg>
