@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/integration.schema.json",
+  "title": "Integration Flags",
+  "type": "object",
+  "properties": {
+    "microsoft365AgentsToolkit": { "type": "boolean" },
+    "agent365BlueprintMetadata": { "type": "boolean" },
+    "microsoftAgentFramework": { "type": "boolean" },
+    "microsoft365AgentsSdk": { "type": "boolean" },
+    "microsoftAgentsSdk": { "type": "boolean" },
+    "foundry": { "type": "boolean" },
+    "mcp": { "type": "boolean" },
+    "graph": { "type": "boolean" },
+    "voice": { "type": "boolean" },
+    "acsTeamsCalling": { "type": "boolean" },
+    "cosmos": { "type": "boolean" },
+    "applicationInsights": { "type": "boolean" },
+    "azureFunctionsScheduler": { "type": "boolean" },
+    "fabricPowerBi": { "type": "boolean" },
+    "costManagement": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

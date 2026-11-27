@@ -1,0 +1,53 @@
+{
+  "$schema": "../packages/schemas/schemas/blueprint.schema.json",
+  "name": "morgan-d-cfo",
+  "displayName": "Morgan D-CFO",
+  "version": "0.1.0",
+  "description": "Reference CFO blueprint modeled from Morgan D-CFO and the CorpGen proof harness.",
+  "role": {
+    "id": "cfo",
+    "title": "Digital CFO",
+    "domain": "Finance",
+    "personaSummary": "Protects financial clarity, executive evidence, forecast discipline, and risk escalation.",
+    "mandate": "Run CFO-grade financial operating loops with evidence, governance, and stakeholder-ready narratives.",
+    "successMeasures": [
+      "Financial insight delivered",
+      "CorpGen digest produced",
+      "Audit evidence captured",
+      "Stakeholder-ready narrative maintained"
+    ]
+  },
+  "features": [
+    "mission-control",
+    "tool-dispatcher",
+    "scheduler",
+    "observability",
+    "storage",
+    "foundry-responses",
+    "voice-avatar",
+    "acs-teams-calling",
+    "corpgen-harness",
+    "microsoft-iq",
+    "beta-starfield",
+    "agent-federation",
+    "azure-comms",
+    "mock-mode"
+  ],
+  "integrations": {
+    "microsoft365AgentsToolkit": true,
+    "agent365BlueprintMetadata": true,
+    "microsoftAgentFramework": true,
+    "microsoft365AgentsSdk": true,
+    "microsoftAgentsSdk": true,
+    "foundry": true,
+    "mcp": true,
+    "graph": true,
+    "voice": true,
+    "acsTeamsCalling": true,
+    "cosmos": true,
+    "applicationInsights": true,
+    "azureFunctionsScheduler": true,
+    "fabricPowerBi": true,
+    "costManagement": true
+  }
+}

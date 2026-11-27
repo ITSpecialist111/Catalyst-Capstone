@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.template
+.DS_Store
+*.log
+.generated/
+examples/generated/
+.sensitive-sync/*
+!.sensitive-sync/README.md
+!.sensitive-sync/*.json
+!.sensitive-sync/*.enc

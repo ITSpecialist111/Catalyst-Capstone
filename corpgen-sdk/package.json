@@ -1,0 +1,58 @@
+{
+  "name": "morgan-agent-blueprint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local wizard and CLI generator for Morgan-style enterprise agent blueprints.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @morgan-blueprint/schemas && npm run build -w @morgan-blueprint/engine && npm run build -w @morgan-blueprint/cli && npm run build -w @morgan-blueprint/wizard-server && npm run build -w @morgan-blueprint/wizard",
+    "typecheck": "npm run typecheck -w @morgan-blueprint/schemas && npm run typecheck -w @morgan-blueprint/engine && npm run typecheck -w @morgan-blueprint/cli && npm run typecheck -w @morgan-blueprint/wizard-server && npm run typecheck -w @morgan-blueprint/wizard",
+    "test": "npm run test --workspaces --if-present",
+    "validate": "npm run build && npm run typecheck && npm run test",
+    "wizard": "npm run dev -w @morgan-blueprint/wizard",
+    "server": "npm run dev -w @morgan-blueprint/wizard-server",
+    "cli": "npm run start -w @morgan-blueprint/cli --",
+    "check:m365": "node scripts/check-m365-preview.mjs",
+    "configure:foundry": "node scripts/collect-foundry-deployment-answers.mjs",
+    "configure:rowen-ecif": "node scripts/collect-foundry-deployment-answers.mjs --blueprint examples/rowen-ecif-director.blueprint.json --output .generated/deployment/rowen-ecif-director.foundry.answers.json",
+    "configure:rowen-ecif:noninteractive": "node scripts/collect-foundry-deployment-answers.mjs --blueprint examples/rowen-ecif-director.blueprint.json --output .generated/deployment/rowen-ecif-director.foundry.answers.json --non-interactive",
+    "setup:rowen-cloud": "node scripts/setup-rowen-cloud.mjs",
+    "provision:rowen-foundry": "node scripts/provision-rowen-foundry.mjs",
+    "deploy:rowen-model": "node scripts/deploy-rowen-model.mjs",
+    "prepare:rowen-clean-container-source": "node scripts/write-rowen-clean-container-source.mjs",
+    "build:rowen-image": "node scripts/build-push-rowen-image.mjs",
+    "prepare:rowen-hosted-definition": "node scripts/prepare-rowen-hosted-agent-definition.mjs",
+    "seed:rowen-evals": "node scripts/seed-rowen-eval-artifacts.mjs",
+    "prepare:rowen-foundry-deploy": "node scripts/prepare-rowen-foundry-deploy-manifest.mjs",
+    "diagnose:morgan-hosted": "npm --prefix ../Morgan-D-CFO run foundry:diagnose-hosted",
+    "prepare:morgan-hosted": "npm --prefix ../Morgan-D-CFO run foundry:prepare-hosted",
+    "inventory:morgan": "npm run cli -- export-morgan-inventory ../Morgan-D-CFO .generated/morgan-inventory",
+    "matrix:morgan": "npm run cli -- matrix ../Morgan-D-CFO",
+    "plan:coo": "npm run cli -- plan examples/coo.blueprint.json",
+    "plan:cfo": "npm run cli -- plan examples/cfo.blueprint.json",
+    "plan:ceo": "npm run cli -- plan examples/ceo.blueprint.json",
+    "plan:rowen-ecif": "npm run cli -- plan examples/rowen-ecif-director.blueprint.json",
+    "generate:coo": "npm run cli -- generate examples/coo.blueprint.json .generated/coo-agent",
+    "generate:cfo": "npm run cli -- generate examples/cfo.blueprint.json .generated/cfo-agent",
+    "generate:ceo": "npm run cli -- generate examples/ceo.blueprint.json .generated/ceo-agent",
+    "generate:rowen-ecif": "npm run cli -- generate examples/rowen-ecif-director.blueprint.json .generated/rowen-ecif-director-agent",
+    "verify:workspace": "node scripts/verify-blueprint-workspace.mjs",
+    "verify:generated": "node scripts/verify-generated-output.mjs",
+    "verify:generated:rowen": "node scripts/verify-generated-output.mjs rowen-ecif",
+    "sensitive:bundle": "pwsh -File ./scripts/create-sensitive-sync-bundle.ps1",
+    "diagnose:rowen-cloud": "node scripts/diagnose-rowen-cloud-readiness.mjs",
+    "prepare:rowen-source": "npm run validate && npm run check:m365 && npm run verify:workspace && npm run cli -- validate examples/rowen-ecif-director.blueprint.json && npm run plan:rowen-ecif && npm run generate:rowen-ecif && npm run verify:generated:rowen",
+    "prepare:rowen-ecif": "npm run prepare:rowen-source",
+    "verify:e2e": "npm run validate && npm run check:m365 && npm run verify:workspace && npm run cli -- validate examples/coo.blueprint.json && npm run cli -- validate examples/cfo.blueprint.json && npm run cli -- validate examples/ceo.blueprint.json && npm run cli -- validate examples/rowen-ecif-director.blueprint.json && npm run plan:coo && npm run plan:cfo && npm run plan:ceo && npm run plan:rowen-ecif && npm run inventory:morgan && npm run generate:coo && npm run generate:cfo && npm run generate:ceo && npm run generate:rowen-ecif && npm run verify:generated"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.0"
+  }
+}

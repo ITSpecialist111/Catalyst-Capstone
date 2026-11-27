@@ -1,0 +1,46 @@
+{
+  "$schema": "../packages/schemas/schemas/blueprint.schema.json",
+  "name": "morgan-d-coo",
+  "displayName": "Morgan D-COO",
+  "version": "0.1.0",
+  "description": "First proof blueprint for an operations-focused digital worker.",
+  "role": {
+    "id": "coo",
+    "title": "Digital COO",
+    "domain": "Operations",
+    "personaSummary": "Runs operating cadence, execution risk, delivery governance, and cross-functional follow-through."
+  },
+  "features": [
+    "mission-control",
+    "tool-dispatcher",
+    "scheduler",
+    "observability",
+    "storage",
+    "foundry-responses",
+    "voice-avatar",
+    "acs-teams-calling",
+    "corpgen-harness",
+    "microsoft-iq",
+    "beta-starfield",
+    "agent-federation",
+    "azure-comms",
+    "mock-mode"
+  ],
+  "integrations": {
+    "microsoft365AgentsToolkit": true,
+    "agent365BlueprintMetadata": true,
+    "microsoftAgentFramework": true,
+    "microsoft365AgentsSdk": true,
+    "microsoftAgentsSdk": true,
+    "foundry": true,
+    "mcp": true,
+    "graph": true,
+    "voice": true,
+    "acsTeamsCalling": true,
+    "cosmos": true,
+    "applicationInsights": true,
+    "azureFunctionsScheduler": true,
+    "fabricPowerBi": true,
+    "costManagement": true
+  }
+}

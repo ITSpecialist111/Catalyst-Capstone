@@ -10,7 +10,7 @@
     "version": "2.0.0",
     "tasks": [
       { "label": "Catalyst: run shift and render Mission Control", "type": "process", "command": "node", "args": ["src/showcase.cjs","pressure"], "options": {"cwd":"${workspaceFolder:CapStone v3}"}, "problemMatcher": [] },
-      { "label": "Catalyst: run assurance tests", "type": "process", "command": "node", "args": ["--test"], "options": {"cwd":"${workspaceFolder:CapStone v3}"}, "problemMatcher": [] }
+      { "label": "Catalyst: run assurance tests", "type": "process", "command": "node", "args": ["scripts/run-tests.cjs"], "options": {"cwd":"${workspaceFolder:CapStone v3}"}, "problemMatcher": [] }
     ]
   }
 }

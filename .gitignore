@@ -28,3 +28,13 @@ deck/art/photoreal/*_2160.png
 # Offline mock-up: the recorded voice exchange it was built from and the live screenshots it was compared with are build by-products.
 mockup/.voice-exchange.json
 mockup/.live/
+
+# CorpGen SDK snapshot (corpgen-sdk/): never commit tenant metadata, deployment logs or sensitive-sync bundles its setup scripts can create.
+corpgen-sdk/.foundry/
+corpgen-sdk/.sensitive-sync/
+corpgen-sdk/verification/
+corpgen-sdk/.generated/
+
+# The white paper's build scratch (the PDF and DOCX themselves are tracked), and programme material kept out of version control.
+thought-leadership/build/out/
+AMA_Capstone_Rubric_*.pdf

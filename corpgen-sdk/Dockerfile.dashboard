@@ -1,0 +1,31 @@
+FROM node:22-slim AS build
+WORKDIR /app
+
+COPY . .
+RUN npm install --workspaces --include-workspace-root
+RUN npm run build
+
+FROM node:22-slim AS runtime
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=8080
+
+COPY package.json package-lock.json ./
+COPY packages/schemas/package.json packages/schemas/package.json
+COPY packages/engine/package.json packages/engine/package.json
+COPY --from=build /app/packages/engine/dist/flux-runtime/ packages/flux-runtime/
+COPY packages/cli/package.json packages/cli/package.json
+COPY packages/wizard/package.json packages/wizard/package.json
+COPY packages/wizard-server/package.json packages/wizard-server/package.json
+RUN npm install --omit=dev --workspaces --include-workspace-root
+
+COPY --from=build /app/packages/schemas/dist packages/schemas/dist
+COPY --from=build /app/packages/engine/dist packages/engine/dist
+COPY --from=build /app/packages/wizard-server/dist packages/wizard-server/dist
+COPY --from=build /app/packages/wizard/dist packages/wizard/dist
+COPY examples examples
+COPY templates templates
+COPY DESIGN.md DESIGN.md
+
+EXPOSE 8080
+CMD ["node", "packages/wizard-server/dist/index.js"]

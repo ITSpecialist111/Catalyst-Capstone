@@ -1,0 +1,20 @@
+{
+  "id": "platform",
+  "version": "0.1.0",
+  "description": "Morgan-style enterprise agent platform skeleton.",
+  "features": [
+    "agent-runtime",
+    "express-host",
+    "mission-control",
+    "tool-dispatcher",
+    "scheduler",
+    "observability",
+    "mock-mode"
+  ],
+  "files": [
+    "package.json.hbs",
+    "README.md.hbs",
+    "src/index.ts.hbs",
+    "src/agent.ts.hbs"
+  ]
+}

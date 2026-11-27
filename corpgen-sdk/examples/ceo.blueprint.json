@@ -1,0 +1,53 @@
+{
+  "$schema": "../packages/schemas/schemas/blueprint.schema.json",
+  "name": "morgan-d-ceo",
+  "displayName": "Morgan D-CEO",
+  "version": "0.1.0",
+  "description": "Executive leadership blueprint for a Morgan-style CEO digital worker.",
+  "role": {
+    "id": "ceo",
+    "title": "Digital CEO",
+    "domain": "Executive Leadership",
+    "personaSummary": "Synthesizes company direction, strategic trade-offs, investor narrative, leadership cadence, and worker-agent evidence.",
+    "mandate": "Maintain strategic clarity, decision velocity, executive communications, and accountable follow-through across the worker-agent mesh.",
+    "successMeasures": [
+      "Strategic narrative maintained",
+      "Leadership risks surfaced",
+      "Decision evidence prepared",
+      "Cross-functional follow-through visible"
+    ]
+  },
+  "features": [
+    "mission-control",
+    "tool-dispatcher",
+    "scheduler",
+    "observability",
+    "storage",
+    "foundry-responses",
+    "voice-avatar",
+    "acs-teams-calling",
+    "corpgen-harness",
+    "microsoft-iq",
+    "beta-starfield",
+    "agent-federation",
+    "azure-comms",
+    "mock-mode"
+  ],
+  "integrations": {
+    "microsoft365AgentsToolkit": true,
+    "agent365BlueprintMetadata": true,
+    "microsoftAgentFramework": true,
+    "microsoft365AgentsSdk": true,
+    "microsoftAgentsSdk": true,
+    "foundry": true,
+    "mcp": true,
+    "graph": true,
+    "voice": true,
+    "acsTeamsCalling": true,
+    "cosmos": true,
+    "applicationInsights": true,
+    "azureFunctionsScheduler": true,
+    "fabricPowerBi": true,
+    "costManagement": true
+  }
+}

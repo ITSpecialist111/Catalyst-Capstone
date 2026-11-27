@@ -12,7 +12,7 @@
     "evaluate": "node src/evaluate.cjs",
     "factory:check": "node scripts/check-factory.cjs",
     "ledger:check": "node scripts/check-ledger.cjs",
-    "test": "node --test"
+    "test": "node scripts/run-tests.cjs"
   },
   "dependencies": {
     "@azure/communication-call-automation": "1.6.0",

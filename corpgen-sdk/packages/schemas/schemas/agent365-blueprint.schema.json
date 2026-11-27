@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/agent365-blueprint.schema.json",
+  "title": "Agent 365 Blueprint Metadata",
+  "type": "object",
+  "required": ["capabilities", "workIqToolAccess", "securityConstraints", "complianceConstraints", "auditRequirements", "lifecycleMetadata", "governancePolicyHooks"],
+  "properties": {
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "workIqToolAccess": { "type": "array", "items": { "type": "string" } },
+    "securityConstraints": { "type": "array", "items": { "type": "string" } },
+    "complianceConstraints": { "type": "array", "items": { "type": "string" } },
+    "auditRequirements": { "type": "array", "items": { "type": "string" } },
+    "lifecycleMetadata": { "type": "object", "additionalProperties": { "type": "string" } },
+    "governancePolicyHooks": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

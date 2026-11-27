@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/role.schema.json",
+  "title": "Role Definition",
+  "type": "object",
+  "required": ["id", "title", "domain", "personaSummary"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "personaSummary": { "type": "string", "minLength": 1 },
+    "mandate": { "type": "string" },
+    "autonomyPrinciples": { "type": "array", "items": { "type": "string" } },
+    "escalationRules": { "type": "array", "items": { "type": "string" } },
+    "successMeasures": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

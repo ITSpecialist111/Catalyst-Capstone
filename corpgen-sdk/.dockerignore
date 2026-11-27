@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.github
+.vscode
+.foundry
+.generated
+.env
+.env.*
+*.log
+npm-debug.log*
+Dockerfile.*
+!Dockerfile.dashboard

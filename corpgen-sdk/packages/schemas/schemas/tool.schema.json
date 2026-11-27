@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/tool.schema.json",
+  "title": "Tool Definition",
+  "type": "object",
+  "required": ["id", "name", "description", "parameters"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "source": { "enum": ["generated", "mcp", "graph", "role-pack", "custom-api", "sub-agent"] },
+    "parameters": { "type": "object" },
+    "requiresApproval": { "type": "boolean" },
+    "auditCategory": { "type": "string" }
+  },
+  "additionalProperties": false
+}

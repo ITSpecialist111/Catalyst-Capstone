@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/ephemeral-workers.schema.json",
+  "title": "Ephemeral Worker Blueprint Contract",
+  "type": "object",
+  "required": [
+    "executionBackend",
+    "broker",
+    "stateStore",
+    "outputStore",
+    "capabilityCatalog",
+    "defaultMutationMode",
+    "minExecutions",
+    "maxExecutions",
+    "cooldownSeconds",
+    "perTaskLimits",
+    "resourceNames",
+    "policyVersion",
+    "personaProfileVersion"
+  ],
+  "properties": {
+    "executionBackend": { "const": "azure-container-apps-job" },
+    "broker": { "const": "azure-storage-queue" },
+    "stateStore": { "const": "azure-cosmos-db" },
+    "outputStore": { "const": "azure-blob-storage" },
+    "capabilityCatalog": {
+      "type": "object",
+      "required": ["owner", "capabilities"],
+      "properties": {
+        "owner": { "const": "operator" },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "mutationMode"],
+            "properties": {
+              "id": { "enum": ["azure-resource-inventory", "azure-cost-analysis"] },
+              "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+              "mutationMode": { "const": "read-only" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaultMutationMode": { "const": "read-only" },
+    "minExecutions": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "maxExecutions": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "cooldownSeconds": { "type": "integer", "minimum": 0, "maximum": 86400 },
+    "perTaskLimits": {
+      "type": "object",
+      "required": ["maxDurationSeconds", "maxTokens", "maxBudgetUsd"],
+      "properties": {
+        "maxDurationSeconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+        "maxTokens": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "maxBudgetUsd": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "resourceNames": {
+      "type": "object",
+      "required": ["registry", "queue", "container"],
+      "properties": {
+        "registry": { "$ref": "#/$defs/nameReference" },
+        "queue": { "$ref": "#/$defs/nameReference" },
+        "container": { "$ref": "#/$defs/nameReference" }
+      },
+      "additionalProperties": false
+    },
+    "policyVersion": { "$ref": "#/$defs/version" },
+    "personaProfileVersion": { "$ref": "#/$defs/version" },
+    "sharedConsultationPolicy": {
+      "description": "Optional operator-declared regulatory review consultation policy. Omission means disabled; this is declarative metadata, not runtime enforcement.",
+      "type": "object",
+      "required": ["owner", "enabled", "capabilityId", "mutationMode", "reuseBoundary", "missingEvidence"],
+      "properties": {
+        "owner": { "const": "operator" },
+        "enabled": { "const": true },
+        "capabilityId": { "const": "regulatory-review" },
+        "mutationMode": { "const": "read-only" },
+        "reuseBoundary": { "const": "same-workflow-and-scope-only" },
+        "missingEvidence": { "const": "block" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "version": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "nameReference": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$" }
+  }
+}

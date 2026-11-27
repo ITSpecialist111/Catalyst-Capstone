@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/ephemeral-worker-result.schema.json",
+  "title": "Ephemeral Worker Result",
+  "description": "A terminal view of the authoritative EphemeralWorkerTask lifecycle record.",
+  "allOf": [
+    { "$ref": "./ephemeral-worker-task.schema.json" },
+    {
+      "properties": {
+        "status": { "enum": ["completed", "failed", "cancelled", "expired"] }
+      }
+    }
+  ]
+}

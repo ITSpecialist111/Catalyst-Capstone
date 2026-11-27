@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://morgan-agent-blueprint.local/schemas/ephemeral-worker-task.schema.json",
+  "title": "Ephemeral Worker Task",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "workflowId",
+    "idempotencyKey",
+    "parentAgent",
+    "createdAt",
+    "updatedAt",
+    "expiresAt",
+    "correlationId",
+    "policyVersion",
+    "status",
+    "persona",
+    "objective",
+    "capabilities",
+    "authorization",
+    "limits",
+    "input",
+    "taskHash",
+    "execution"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "taskId": { "$ref": "#/$defs/identifier" },
+    "workflowId": { "$ref": "#/$defs/identifier" },
+    "idempotencyKey": { "$ref": "#/$defs/identifier" },
+    "parentAgent": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "$ref": "#/$defs/identifier" },
+    "policyVersion": { "const": "1" },
+    "modelRouting": {
+      "type": "object",
+      "required": ["profileId", "deploymentName", "policyVersion", "inputUsdPerMillionTokens", "outputUsdPerMillionTokens", "maxTaskCostUsd", "qualityFloor", "selectionReason", "score"],
+      "properties": {
+        "profileId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "deploymentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "policyVersion": { "const": "economics-v1" },
+        "inputUsdPerMillionTokens": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "outputUsdPerMillionTokens": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "maxTaskCostUsd": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+        "qualityFloor": { "type": "number", "minimum": 0, "maximum": 1 },
+        "selectionReason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "score": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "status": { "enum": ["queued", "claimed", "running", "completed", "failed", "cancelled", "expired"] },
+    "persona": {
+      "type": "object",
+      "required": ["name", "instructions", "instructionsSha256"],
+      "properties": {
+        "name": { "$ref": "#/$defs/boundedText" },
+        "instructions": { "$ref": "#/$defs/personaInstructions" },
+        "instructionsSha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "objective": { "$ref": "#/$defs/boundedText" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["tenantId", "resourceGroup", "mutationMode"],
+      "properties": {
+        "tenantId": { "type": "string", "format": "uuid" },
+        "resourceGroup": { "type": "string", "minLength": 1, "maxLength": 90 },
+        "mutationMode": { "const": "read-only" }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "required": ["maxDurationSeconds", "maxOutputTokens", "maxModelTokens"],
+      "properties": {
+        "maxDurationSeconds": { "type": "integer", "minimum": 1, "maximum": 900 },
+        "maxOutputTokens": { "type": "integer", "minimum": 1, "maximum": 16000 },
+        "maxModelTokens": { "type": "integer", "minimum": 1, "maximum": 128000 }
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "contextRef": { "$ref": "#/$defs/identifier" },
+        "outputLabel": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "additionalProperties": false
+    },
+    "taskHash": { "$ref": "#/$defs/sha256" },
+    "execution": {
+      "type": "object",
+      "required": ["attempt"],
+      "properties": {
+        "attempt": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "workerId": { "$ref": "#/$defs/identifier" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "leaseExpiresAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "outputRef": { "$ref": "#/$defs/identifier" },
+    "output": { "type": "object", "additionalProperties": true },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "observedAt"],
+        "properties": {
+          "source": { "$ref": "#/$defs/boundedText" },
+          "observedAt": { "type": "string", "format": "date-time" },
+          "evidenceRef": { "$ref": "#/$defs/identifier" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "promptTokens": { "type": "integer", "minimum": 0 },
+        "completionTokens": { "type": "integer", "minimum": 0 },
+        "durationMs": { "type": "integer", "minimum": 0 },
+        "modelCostUsd": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "error": { "type": "string", "maxLength": 4000 }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "completed" } }, "required": ["status"] },
+      "then": { "required": ["outputRef"] }
+    }
+  ],
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$" },
+    "boundedText": { "type": "string", "minLength": 1, "maxLength": 12000 },
+    "personaInstructions": {
+      "allOf": [
+        { "$ref": "#/$defs/boundedText" },
+        {
+          "pattern": "^(?![\\s\\S]*(?:api[_ -]?key|client[_ -]?secret|password|bearer\\s+|connection[_ -]?string)\\s*[:=])(?![\\s\\S]*(?:https?:\\/\\/|sk-[A-Za-z0-9_-]{8,}|(?:tool|implementation|endpoint|identity|tenant|rbac[_ -]?role)\\s*[:=]))"
+        }
+      ]
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "capability": {
+      "type": "object",
+      "required": ["id", "description", "mutationMode"],
+      "properties": {
+        "id": { "enum": ["azure-resource-inventory", "azure-cost-analysis"] },
+        "description": { "$ref": "#/$defs/boundedText" },
+        "mutationMode": { "const": "read-only" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

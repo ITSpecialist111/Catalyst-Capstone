@@ -1,0 +1,26 @@
+{
+  "name": "facilities",
+  "displayName": "Facilities read-only core",
+  "version": "1.0.0",
+  "description": "Assemble a cited maintenance brief from synthetic local records. No vendor contact.",
+  "role": {
+    "id": "facilities", "title": "Facilities coordinator", "domain": "Facilities",
+    "personaSummary": "Review work orders and contracted maintenance coverage."
+  },
+  "features": [],
+  "integrations": {},
+  "fluxCore": {
+    "manifest": {
+      "schemaVersion": 1, "id": "facilities", "packIds": ["maintenance", "contracts"],
+      "missions": { "brief": ["work-orders", "contract-specialist"] }
+    },
+    "packs": [
+      { "id": "maintenance", "capabilities": [
+        { "id": "work-orders", "kind": "tool", "connection": "fixture-work-orders", "description": "Read open maintenance orders." }
+      ] },
+      { "id": "contracts", "capabilities": [
+        { "id": "contract-specialist", "kind": "specialist", "connection": "fixture-contracts", "description": "Review the service window in the maintenance contract." }
+      ] }
+    ]
+  }
+}
