@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Figure 1. Four builds and three copy paths, 2026</title>
-  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and claims arrived but enforced authority controls did not. In November, the versioned runtime package, carried whole into Catalyst rather than edited by hand, arrived byte-identical in three places, with its tests in the SDK; every regression found sat in host code cloned by hand.</desc>
+  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and claims arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for the clone had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
   <rect width="900" height="600" fill="#ffffff"/>
   <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Four builds, three copy paths (2026)</text>
 
@@ -20,7 +20,7 @@
     <text x="312" y="56" text-anchor="middle">ECIF fork · SDK (May)</text>
     <text x="482" y="110" text-anchor="middle" fill="#13A89E" font-weight="600">Hardening, Morgan only (11 Jul)</text>
     <text x="555" y="56" text-anchor="middle" fill="#C0392B" font-weight="600">Estate audit (8 Aug)</text>
-    <text x="872" y="56" text-anchor="end">Flux · Catalyst clone (18–24 Nov)</text>
+    <text x="872" y="56" text-anchor="end">Flux · Catalyst clone (18–21 Nov)</text>
   </g>
 
   <!-- column headers -->
@@ -62,12 +62,12 @@
   <text x="28" y="390" font-size="14" fill="#5B6770">ECIF Director → Catalyst</text>
   <text x="28" y="410" font-size="14" fill="#5B6770">November</text>
   <g font-size="14" fill="#1F2933">
-    <text x="214" y="368">✓ Mission Control surfaces, mapped</text>
-    <text x="230" y="388">section by section (29 sections)</text>
-    <text x="214" y="410">✓ A 29-section feature-parity review</text>
-    <text x="556" y="368" fill="#7A1F14">✗ Approver identity check (name only)</text>
-    <text x="556" y="390" fill="#7A1F14">✗ Digest in the new interface</text>
-    <text x="556" y="412" fill="#7A1F14">✗ Platform-auth assumption on a new host</text>
+    <text x="214" y="368">✓ Mission Control panels and workflows;</text>
+    <text x="230" y="388">the August guard against self-approval</text>
+    <text x="214" y="410">✓ Six of the nine defects found on 21 Nov</text>
+    <text x="556" y="368" fill="#7A1F14">✗ Approver allow-list (open since August)</text>
+    <text x="556" y="390" fill="#7A1F14">✗ Protection from a forged identity header</text>
+    <text x="556" y="412" fill="#7A1F14">✗ Tests: the 42 written for it missed both</text>
   </g>
 
   <!-- lane 4: runtime (November only) -->
@@ -76,14 +76,14 @@
   <text x="28" y="492" font-size="14" fill="#5B6770">November, as a package:</text>
   <text x="28" y="512" font-size="14" fill="#5B6770">@corpgen/flux-runtime 1.0.0</text>
   <g font-size="14" fill="#1F2933">
-    <text x="214" y="470">✓ Byte-identical in Morgan, the SDK and</text>
-    <text x="230" y="490">Catalyst (SHA-256 b780af77…)</text>
+    <text x="214" y="470">✓ Byte-identical in four places: Morgan,</text>
+    <text x="230" y="490">the SDK, both Catalyst builds (b780af77…)</text>
     <text x="214" y="512">✓ Its 3 tests pass in the SDK, where they live</text>
-    <text x="556" y="470" fill="#0B2545">Nothing lost. Every regression found sat</text>
-    <text x="556" y="490" fill="#0B2545">in host code cloned by hand: approval</text>
-    <text x="556" y="510" fill="#0B2545">handler, auth middleware, interface, routes</text>
+    <text x="556" y="470" fill="#0B2545">Arrived whole, but it holds only capability</text>
+    <text x="556" y="490" fill="#0B2545">and evidence checks: no identity or approval</text>
+    <text x="556" y="510" fill="#0B2545">code. Those stay in the host, so probe them.</text>
   </g>
 
-  <text x="24" y="570" font-size="15" font-style="italic" fill="#0B2545">Defects copied; fixes didn't. A control survives a copy only if its absence fails a test.</text>
+  <text x="24" y="570" font-size="15" font-style="italic" fill="#0B2545">Gaps copy as faithfully as safeguards. A control survives a copy only if its absence fails a test.</text>
   <text x="24" y="590" font-size="12" fill="#5B6770">Sources: commits and the author's 8 August 2026 audit (Appendix A: E1, E2, E4–E7). The ECIF Director ran on deterministic demonstration data.</text>
 </svg>

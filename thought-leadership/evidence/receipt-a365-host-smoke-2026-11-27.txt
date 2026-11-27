@@ -1,0 +1,37 @@
+Receipt: no-credential smoke of the deployed Catalyst Agent 365 host (D in Table 3b)
+Run by the author on 27 November 2026 with scripts/smoke-live.cjs from Catalyst Mission Control (private) at commit 6a3f4b8. The script sends only unauthenticated or forged-identity requests and changes nothing. The host name is withheld.
+Configuration, read with the Azure CLI on 27 November 2026 at about 20:55 UTC, before the runs: App Service authentication is OFF on this host, and neither WEBSITE_AUTH_ENABLED nor ASSUME_PLATFORM_AUTH is set. This is the condition under which a forged X-MS-CLIENT-PRINCIPAL header was accepted before the fix of 21 November 2026. The host was last modified on 24 November 2026 and does not report its build.
+Script coverage (scripts/smoke-live.cjs at 6a3f4b8, lines 103-116): the anonymous check calls seven routes (GET /api/hitl/approvals, GET /api/mission-control, GET /api/web-auth/me, POST /api/hitl/approvals/smoke-nonexistent/decision, POST /responses, POST /api/mission-control/run-workday, POST /api/mission-control/teams-call); the forged-header check calls four (GET /api/web-auth/me, GET /api/hitl/approvals, POST /api/hitl/approvals/smoke-nonexistent/decision, POST /responses). The decision calls name a request ID that does not exist, so no gate is touched.
+
+===== RUN 1 =====
+started 2026-11-27T20:56:21Z
+exit 1
+
+FAIL health answers 200 and names Catalyst (first request may be a cold start)  (The operation was aborted due to timeout)
+FAIL health is quick once warm  (HTTP 200 in 8689 ms)
+ok   the front door serves a Mission Control shell with a strict CSP  (X-Catalyst-UI: next)
+ok   the new UI and the classic page are both reachable on their own paths
+ok   the shell's scripts and styles load with the right types and caching  (7 assets, 5 compressed)
+ok   anonymous callers are refused on the guarded APIs
+ok   a forged X-MS-CLIENT-PRINCIPAL header is not an identity
+ok   sign-in starts at Microsoft and issues no session before sign-in  (redirects to Microsoft)
+
+6/8 checks passed on <deployed Agent 365 host>
+Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
+
+===== RUN 2 =====
+started 2026-11-27T20:57:33Z
+exit 0
+
+ok   health answers 200 and names Catalyst (first request may be a cold start)  (232 ms)
+ok   health is quick once warm  (121 ms)
+ok   the front door serves a Mission Control shell with a strict CSP  (X-Catalyst-UI: next)
+ok   the new UI and the classic page are both reachable on their own paths
+ok   the shell's scripts and styles load with the right types and caching  (7 assets, 5 compressed)
+ok   anonymous callers are refused on the guarded APIs
+ok   a forged X-MS-CLIENT-PRINCIPAL header is not an identity
+ok   sign-in starts at Microsoft and issues no session before sign-in  (redirects to Microsoft)
+
+8/8 checks passed on <deployed Agent 365 host>
+Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
+

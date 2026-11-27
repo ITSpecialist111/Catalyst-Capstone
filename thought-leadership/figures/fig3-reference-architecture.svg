@@ -40,7 +40,7 @@
   <rect x="316" y="130" width="270" height="164" rx="10" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
   <text x="330" y="156" font-size="16" font-weight="700" fill="#0B2545">Gateway (authority place 2)</text>
   <text x="330" y="176" font-size="13" fill="#5B6770">Container Apps environment in a VNet</text>
-  <text x="330" y="198" font-size="13" fill="#1F2933">Caller sends: specialist, site, note, facts</text>
+  <text x="330" y="198" font-size="12" fill="#1F2933">Caller sends: specialist, site, task text, IDs</text>
   <text x="330" y="218" font-size="13" fill="#1F2933">Entra token for its own audience,</text>
   <text x="330" y="236" font-size="13" fill="#1F2933">allow-listed caller role</text>
   <text x="330" y="258" font-size="13" fill="#1F2933">Mints persona, tools, limits, scope</text>

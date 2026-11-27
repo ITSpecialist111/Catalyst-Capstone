@@ -1,18 +1,26 @@
 #!/usr/bin/env node
 'use strict';
 // The white paper's worked decision probe (Appendix C: invariants 3 and 4), run against a deployed Catalyst host while signed in.
-// It needs session cookies, which it reads from the environment and never prints. Run it only against synthetic records: it stops unless
-// the approvals list says its provenance is synthetic.
 //
-// Without --decline it should change nothing on a correctly governed host, because every call it makes must be refused. With --decline it
-// also records one decline on a pending synthetic gate (the liveness step) and then replays it, which must be refused.
+// Safety, read before running:
+// - Point it only at a host that holds synthetic records, and name one disposable synthetic gate with --request. The "synthetic"
+//   label the approvals list returns is a constant in Catalyst's code; it identifies the build, not the data, so the gate you name
+//   is the real safeguard.
+// - Every call except the liveness step is meant to be refused. If a control is broken, one of those calls can record a decline on
+//   the gate: that is what a failed safety probe looks like. Use a gate whose decline changes nothing downstream.
+// - Catalyst keeps approvals in memory, so a declined gate stays declined until the app restarts and re-seeds its gates.
+// - Credentials go only over HTTPS (or to localhost). Use the app's own session cookie (morgan_auth_session, from signing in at
+//   /auth/login), never the platform's session cookie. Enter cookies without saving them to shell history, for example:
+//     $env:CATALYST_APPROVER_COOKIE = 'morgan_auth_session=' + (Read-Host -MaskInput 'approver cookie value')
+// The receipt records roles, status codes, gate states and audit event IDs; it never records cookies, host names or actor names.
 //
-//   $env:CATALYST_APPROVER_COOKIE  = 'morgan_auth_session=...'  # an allow-listed approver: copy the cookie from the browser after signing in
-//   $env:CATALYST_VISITOR_COOKIE   = 'morgan_auth_session=...'  # optional: a signed-in user who is NOT on the allow-list
-//   $env:CATALYST_SCHEDULED_SECRET = '...'                      # optional: lets the probe read the audit IDs
-//   node scripts/probe-decision-live.cjs https://<host> [--request <id>] [--decline] [--out <file.md>] [--show-host]
+//   $env:CATALYST_APPROVER_COOKIE  = ...  # an allow-listed approver, signed in
+//   $env:CATALYST_VISITOR_COOKIE   = ...  # optional (step 2): a signed-in user who is NOT on the allow-list
+//   $env:CATALYST_SCHEDULED_SECRET = ...  # optional: lets the probe read the audit event IDs
+//   node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> [--decline] [--out <file.md>]
 //
-// Exit 1 if any step that ran gave an unexpected answer; exit 2 if it could not start.
+// Without --decline it runs steps 1, 2 (with a visitor cookie), 3 and 6; with --decline it adds the liveness step 4 and its replay,
+// step 5. Exit 1 if any step that ran gave an unexpected answer; exit 2 if it could not start.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -24,9 +32,14 @@ const flag = (name) => args.includes(`--${name}`);
 const APPROVER = process.env.CATALYST_APPROVER_COOKIE;
 const VISITOR = process.env.CATALYST_VISITOR_COOKIE;
 const SECRET = process.env.CATALYST_SCHEDULED_SECRET;
+const REQUEST_ID = option('request');
 
-if (!base || !APPROVER) {
-  console.error('usage: set CATALYST_APPROVER_COOKIE (and optionally CATALYST_VISITOR_COOKIE, CATALYST_SCHEDULED_SECRET), then\n  node scripts/probe-decision-live.cjs https://<host> [--request <id>] [--decline] [--out <file.md>] [--show-host]');
+if (!base || !APPROVER || !REQUEST_ID) {
+  console.error('usage: set CATALYST_APPROVER_COOKIE (and optionally CATALYST_VISITOR_COOKIE, CATALYST_SCHEDULED_SECRET), then\n  node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> [--decline] [--out <file.md>]');
+  process.exit(2);
+}
+if (!/^https:\/\//.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) {
+  console.error('Refusing to send session cookies or the scheduled secret over plain HTTP. Use https:// (plain http is allowed only for localhost).');
   process.exit(2);
 }
 
@@ -63,7 +76,7 @@ async function main() {
     if (health.status === 200) break;
   }
 
-  // Step 1: the approver lists the gates and picks a pending synthetic request.
+  // Step 1: the approver lists the gates; the named request must be a pending synthetic gate with a digest.
   const list = await call('GET', '/api/hitl/approvals', { cookie: APPROVER });
   if (list.status !== 200 || !Array.isArray(list.json?.requests)) {
     console.error(`The approvals list answered ${list.status} for the approver cookie. Sign in again and copy a fresh cookie.`);
@@ -73,31 +86,33 @@ async function main() {
     console.error(`The approvals list reports provenance "${list.json.provenance}", not "synthetic". This probe only runs against synthetic records.`);
     process.exit(2);
   }
-  const wanted = option('request');
-  const pending = list.json.requests.find((request) => request.status === 'pending' && (!wanted || request.id === wanted));
-  if (!pending?.digest) {
-    console.error(wanted ? `Request ${wanted} is not pending, or has no digest.` : 'No pending request with a digest. Start a shift so that a gate is waiting, then run the probe again.');
+  const pending = list.json.requests.find((request) => request.id === REQUEST_ID);
+  if (!pending || pending.status !== 'pending' || !pending.digest) {
+    console.error(`Request ${REQUEST_ID} is ${pending ? `${pending.status}${pending.digest ? '' : ' and has no digest'}` : 'not in the approvals list'}. Name a pending synthetic gate.`);
     process.exit(2);
   }
   const id = pending.id;
-  add({ step: '1', actor: 'Approver', call: 'GET /api/hitl/approvals', expected: '200, synthetic, a pending gate with a digest', actual: `${list.status}, ${list.json.provenance}`, gate: 'pending', ok: true });
+  add({ step: '1', actor: 'Approver', call: 'GET /api/hitl/approvals', expected: '200, synthetic, the named gate pending with a digest', actual: `${list.status}, ${list.json.provenance}`, gate: 'pending', ok: true });
 
   const decide = (cookie, body, headers) => call('POST', decisionRoute(id), { cookie, body, headers });
+  // The refusal reason as a category: the server's message can contain a person's display name, which never goes in a receipt.
+  const reason = (result) => (/not on the approver allowlist/i.test(String(result.json?.error ?? '')) ? 'not on the approver allowlist' : /changed after the card/i.test(String(result.json?.error ?? '')) ? 'stale digest' : /already/i.test(String(result.json?.error ?? '')) ? 'already decided' : '');
+  const described = (result) => `${result.status}${reason(result) ? ` (${reason(result)})` : ''}`;
 
   // Step 2: a signed-in user who is not on the allow-list.
   if (VISITOR) {
     const visitor = await decide(VISITOR, { decision: 'decline', digest: pending.digest, rationale: 'copy-gate probe' });
     const gate = await gateOf(id);
-    add({ step: '2', actor: 'Signed-in, not on the allow-list', call: 'POST decision, current digest', expected: '409, not on the allow-list; gate pending', actual: `${visitor.status}${visitor.json?.error ? `: ${String(visitor.json.error).slice(0, 80)}` : ''}`, gate, ok: visitor.status === 409 && gate === 'pending' });
+    add({ step: '2', actor: 'Signed-in, not on the allow-list', call: 'POST decision, current digest, decline', expected: '409 (not on the approver allowlist); gate pending', actual: described(visitor), gate, ok: visitor.status === 409 && reason(visitor) === 'not on the approver allowlist' && gate === 'pending' });
   } else {
-    add({ step: '2', actor: 'Signed-in, not on the allow-list', call: 'POST decision, current digest', expected: '409; gate pending', actual: 'not run: no CATALYST_VISITOR_COOKIE', gate: '', ok: null });
+    add({ step: '2', actor: 'Signed-in, not on the allow-list', call: 'POST decision, current digest, decline', expected: '409; gate pending', actual: 'not run: no CATALYST_VISITOR_COOKIE', gate: '', ok: null });
   }
 
   // Step 3: the approver with a digest they were not shown, then with none.
   const stale = await decide(APPROVER, { decision: 'decline', digest: '0'.repeat(Math.max(32, pending.digest.length)), rationale: 'copy-gate probe' });
   const noDigest = await decide(APPROVER, { decision: 'decline' });
   const gate3 = await gateOf(id);
-  add({ step: '3', actor: 'Approver', call: 'POST decision, a stale digest; then no digest', expected: '409, then 400; gate pending', actual: `${stale.status}, then ${noDigest.status}`, gate: gate3, ok: stale.status === 409 && noDigest.status === 400 && gate3 === 'pending' });
+  add({ step: '3', actor: 'Approver', call: 'POST decision, a digest not shown; then no digest', expected: '409 (stale digest), then 400; gate pending', actual: `${described(stale)}, then ${noDigest.status}`, gate: gate3, ok: stale.status === 409 && noDigest.status === 400 && gate3 === 'pending' });
 
   // Step 6, run while the gate is still pending: no session, and a forged identity header.
   const anonymous = await decide(undefined, { decision: 'decline', digest: pending.digest });
@@ -113,7 +128,7 @@ async function main() {
     add({ step: '4', actor: 'Approver', call: 'POST decision, current digest, decline', expected: '200 once; gate declined', actual: `${decided.status}`, gate: gate4, ok: decided.status === 200 && gate4 === 'declined' });
     const again = await decide(APPROVER, { decision: 'decline', digest: pending.digest, rationale: 'copy-gate probe: replay' });
     const gate5 = await gateOf(id);
-    add({ step: '5', actor: 'Approver', call: 'Step 4 again', expected: '409; gate declined', actual: `${again.status}`, gate: gate5, ok: again.status === 409 && gate5 === 'declined' });
+    add({ step: '5', actor: 'Approver', call: 'Step 4 again', expected: '409 (already decided); gate declined', actual: described(again), gate: gate5, ok: again.status === 409 && gate5 === 'declined' });
   } else {
     add({ step: '4', actor: 'Approver', call: 'POST decision, current digest, decline', expected: '200 once', actual: 'not run: pass --decline', gate: '', ok: null });
     add({ step: '5', actor: 'Approver', call: 'Step 4 again', expected: '409', actual: 'not run: pass --decline', gate: '', ok: null });
@@ -137,11 +152,12 @@ async function main() {
   const ran = rows.filter((row) => row.ok !== null);
   const failed = ran.filter((row) => !row.ok);
   const cell = (value) => String(value ?? '').replace(/\|/g, '/');
+  const local = /^http:\/\/(localhost|127\.0\.0\.1)/.test(base);
   const lines = [
-    `# Receipt: signed-in decision probe on a deployed Catalyst host`,
+    `# Receipt: signed-in decision probe on a Catalyst host`,
     '',
     `- Run: ${startedAt.toISOString()} by the person who supplied the cookies, with \`scripts/probe-decision-live.cjs\` (capstone repository at \`${commit}\`)`,
-    `- Destination: ${flag('show-host') ? base : 'the deployed host (name withheld)'}; the host does not report its build`,
+    `- Destination: ${local ? 'a local instance of the product' : 'a deployed host (name withheld); the host does not report its build'}`,
     `- Gate: request \`${id}\`, synthetic; decisions were declines`,
     `- Result: ${ran.length - failed.length} of ${ran.length} steps as expected; ${rows.length - ran.length} not run`,
     `- Audit: ${auditNote}`,
@@ -150,7 +166,7 @@ async function main() {
     '|---|---|---|---|---|---|---|',
     ...rows.map((row) => `| ${row.step} | ${cell(row.actor)} | ${cell(row.call)} | ${cell(row.expected)} | ${cell(row.actual)} | ${cell(row.gate)} | ${row.ok === null ? 'not run' : row.ok ? 'passed' : 'FAILED'} |`),
     '',
-    ...(audit.length ? ['| Audit ID | Time | Kind | Actor |', '|---|---|---|---|', ...audit.map((event) => `| \`${event.id}\` | ${event.timestamp} | ${event.kind} | ${cell(event.actor)} |`), ''] : []),
+    ...(audit.length ? ['| Audit event ID | Time | Kind |', '|---|---|---|', ...audit.map((event) => `| \`${event.id}\` | ${event.timestamp} | ${event.kind} |`), ''] : []),
   ];
   const out = option('out') || path.resolve(__dirname, '..', 'thought-leadership', 'evidence', `receipt-deployed-decision-probe-${startedAt.toISOString().slice(0, 10)}.md`);
   fs.writeFileSync(out, `${lines.join('\n')}\n`);

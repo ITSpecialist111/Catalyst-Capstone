@@ -1,0 +1,37 @@
+# Author checklist (not part of the submission)
+
+The author's own working list for the dates, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead.
+
+## Dates
+
+- [ ] Confirm panel day. The artifact is due no later than two weeks before it, so filing on 30 November 2026 is on time only if panel day is 14 December 2026 or later.
+- [ ] Before filing, take one real publication step, so that the tracker shows a publication rather than a plan: submit the Tech Community post (tracker step 3) or book the guild session (step 4). If release approval is not back in time, book the internal guild session, which needs no public release.
+
+## Decisions only the author can make
+
+- [ ] **Dragon's Den wording.** The paper says "I presented the Morgan work". The alternative is to name the entry exactly ("Morgan ECIF Director"). The paper does not state that the audit's findings applied to the build that was presented, and it should not.
+- [ ] **Cowork sentence.** Section 7 keeps one author-reported sentence about running the CorpGen harness as a scheduled Copilot Cowork skill. Keep it only if it involves no customer data; the August record notes customer data as blocked pending compliance.
+- [ ] **AI-use attribution.** Confirm the disclosure: models critiqued the drafts and proposed wording, including the title, and prompted the decision probe; the audits, builds, evidence, invariants and the 8 August decision are yours.
+- [ ] **Copyright and licence.** Confirm who holds the copyright (you or Microsoft) and whether the MIT licence is approved before anything is published.
+
+## Before anything is made public
+
+1. [ ] Get manager approval and settle the copyright and licence (above).
+2. [ ] Anchor the working records in version control without making them public. The Morgan repository is public, so do not commit them there, not even on a branch: put them in a separate private repository. They are `docs/morgan-next-level-plan.md`, `docs/morgan-flux-ephemeral-agents.md`, `verification/morgan-flux-diamond-p0-v1.json` and the governance skill file. Commit the ECIF Director's uncommitted working-tree files (including `src/tools/index.ts` and `src/mission/agenticKanban.ts`) in its own private repository. Re-check each SHA-256 against `evidence/working-records.md` after committing.
+3. [ ] Scrub `docs/diamond-service-parity.md` in this repository: it holds real tenant and subscription identifiers from before this work.
+4. [ ] In the public repository, publish the runtime package and the probe specification only. The full SDK snapshot stays private until it has its own review.
+5. [ ] Review the receipts before publishing them. Test names in the harness receipt describe known gaps in plain words (for example, a test named for a call that is not yet blocked).
+6. [ ] Close, or re-verify, the open gaps in Section 7, then describe them in the past tense.
+7. [ ] Replace `[link]` in the blog post and the LinkedIn article with the public URL, and add each publication to the paper's document history.
+
+## Before panel day
+
+1. [ ] **Run the signed-in decision probe on a deployed host**, so that Table 3b gains a deployed receipt for invariants 3 and 4.
+   - Use a disposable synthetic gate, and decline: `node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> --decline`.
+   - Sign in at `/auth/login` as an allow-listed approver, and in a second browser as a user who is not on the list. Load each app session cookie (`morgan_auth_session`) with `Read-Host -MaskInput`, never the platform's session cookie. Put the scheduled secret in `CATALYST_SCHEDULED_SECRET` if you want the audit IDs.
+   - Add the receipt to Table 3b, Appendix A (a new E item) and Appendix C, then rebuild the PDF and DOCX.
+2. [ ] Warm both hosts before any live demonstration. They share a free-tier plan with one instance; on 27 November each first health check timed out.
+3. [ ] Agent storage reports "degraded": the hosts cannot reach the private Cosmos DB account, because the plan has no virtual-network integration. Decide whether to move to a plan that supports it, or say so if asked.
+4. [ ] Consider making `/api/health` report the build's commit, so that every receipt can name the revision it tested.
+5. [ ] Re-run `npm test`, the governance tests, the worker-plane tests and both smokes, and add the receipts to the evidence folder, so that the numbers on panel day are current.
+6. [ ] Read [`../panel-defence.md`](../panel-defence.md): the numbers card and the questions most likely to be asked.

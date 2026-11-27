@@ -1,6 +1,7 @@
-Receipt: no-credential smoke of the deployed Catalyst Mission Control host (D in Table 3)
+Receipt: no-credential smoke of the deployed Catalyst Mission Control host (D in Table 3b)
 Run by the author on 27 November 2026 with scripts/smoke-live.cjs from Catalyst Mission Control (private) at commit 6a3f4b8.
 The script sends only unauthenticated or forged-identity requests and changes nothing. The host was last deployed on 24 November 2026 and does not report its build. The host name is withheld.
+Script coverage (scripts/smoke-live.cjs at 6a3f4b8, lines 103-116): the anonymous check calls seven routes (GET /api/hitl/approvals, GET /api/mission-control, GET /api/web-auth/me, POST /api/hitl/approvals/smoke-nonexistent/decision, POST /responses, POST /api/mission-control/run-workday, POST /api/mission-control/teams-call); the forged-header check calls four (GET /api/web-auth/me, GET /api/hitl/approvals, POST /api/hitl/approvals/smoke-nonexistent/decision, POST /responses). The decision calls name a request ID that does not exist, so no gate is touched.
 
 ===== RUN 1 =====
 started 2026-11-27T19:33:31Z
@@ -38,3 +39,5 @@ ok   sign-in starts at Microsoft and issues no session before sign-in  (redirect
 8/8 checks passed on <deployed Mission Control host>
 Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
 
+
+Configuration, read with the Azure CLI on 27 November 2026 after the runs: App Service authentication is ON on this host, and unauthenticated requests are passed to the app (unauthenticatedClientAction AllowAnonymous). The platform therefore overwrites any client-supplied X-MS-CLIENT-PRINCIPAL header here; the Agent 365 host, which runs without platform authentication, is the stronger test of the header fix (see receipt-a365-host-smoke-2026-11-27.txt).

@@ -8,29 +8,31 @@
 | **Format** | White paper / architecture guidance (Section D accepted format) |
 | **Author** | Graham Hosking, Azure Master Architect Program, FY27 cohort |
 | **Version and date** | 1.0, 30 November 2026 |
-| **Length** | About 4,800 words of prose in the body (sections 1 to 8), plus about 2,000 words in its tables; about 9,500 words in total with front matter, references and three appendices; three figures; 22 pages as PDF |
+| **Length** | About 6,100 words of prose in the body (sections 1 to 8), plus about 2,400 words in its tables; about 12,300 words in total with front matter, references and three appendices; three figures; 24 pages as PDF |
 | **Files** | [`../governance-doesnt-copy.md`](../governance-doesnt-copy.md) (source), [`../governance-doesnt-copy.pdf`](../governance-doesnt-copy.pdf) and [`../governance-doesnt-copy.docx`](../governance-doesnt-copy.docx), built by [`../build/`](../build) |
-| **Supporting material** | Evidence notes and receipts in [`../evidence/`](../evidence); the CorpGen SDK snapshot ([`../../corpgen-sdk/`](../../corpgen-sdk)); the capstone reference build in this repository |
+| **Supporting material** | Evidence notes and receipts in [`../evidence/`](../evidence); the CorpGen SDK snapshot ([`../../corpgen-sdk/`](../../corpgen-sdk)); the decision probe ([`../../scripts/probe-decision-live.cjs`](../../scripts/probe-decision-live.cjs)); the capstone reference build in this repository |
 | **Frozen version** | Record the commit hash of this repository at submission: `__________` |
 
-**Summary.** Microsoft Research's CorpGen paper (February 2026) defined the capability architecture of digital employees; it did not define who such a worker may act for, or who answers for what it does. The author built four related digital workers between March and November 2026: a digital CFO, an agent factory, a fork for an internal funding process, and the Catalyst capstone. Each time the work was copied, by fork, by generator or by clone, the features arrived and the authority controls did not. The paper explains why: controls are negative space, and post-copy checks test what should happen. It then specifies a copy test, seven invariants each with a safety probe and a liveness probe, run against the destination before release. Finally, it describes an Azure pattern that makes the test small enough to run on every copy, with measured usage and list-priced costs.
+**Summary.** Microsoft Research's CorpGen paper (February 2026) defined the capability architecture of digital employees; it did not define who such a worker may act for, or who answers for what it does. Between March and November 2026 the author built three related digital workers and an agent factory, extracted from the first, that generates new ones: a digital CFO, the factory, a fork for an internal funding process, and the Catalyst capstone. Each time the work was copied, by fork, by generator or by clone, the features arrived, and the authority controls arrived only where the source already held them. The tests written for each copy could not tell the difference: we write tests for the controls we can see, so a control that never arrived has no test to fail. The paper then specifies a copy test, seven invariants each with a safety probe and a liveness probe, run against the destination build on its host before release. Finally, it describes an Azure pattern that makes the test small enough to run on every copy, with measured usage and list-priced costs, and it says plainly that the author's own build does not yet pass every cell.
 
-**How it meets the format.** The paper runs to about 4,800 words of structured prose in the body, with the specifics carried in its tables. It is sourced through 16 external references (research, Microsoft Learn, standards and regulation) and an 18-item evidence register with commits, test receipts and SHA-256 hashes. It is reusable beyond the originating engagement: Table 3, the copy gate, Appendix B and Appendix C are written for any team that copies agents.
+**How it meets the format.** The paper is structured prose with the specifics carried in its tables. It is sourced through 16 external references (research, Microsoft Learn, standards and regulation) and a 19-item evidence register with commits, test receipts and SHA-256 hashes. It is reusable beyond the originating engagement: Table 3a, the copy gate, Appendix B and Appendix C are written for any team that copies agents.
+
+**Publication path.** The paper's "Status and publication path" section names it: a companion post for the Azure Architecture Blog on Microsoft Tech Community, a LinkedIn article, and a recorded session for an internal architecture community, each subject to release approval. The tracker below records what has actually happened.
 
 ## Ownership of insight, evidence and recommendation
 
-- **Insight.** The paper's insight is that authority controls fail to propagate on copy paths because they are defined by what must not happen, and that in the November copies the only enforced authority that arrived intact was a small versioned package that travelled whole, with its tests, into the new build. This comes from the author's own audit of his estate on 8 August 2026 and from his clone of Catalyst in November 2026.
-- **Engagement evidence.** All of the evidence comes from the author's own builds, commits, audits and test runs, and from his presentation of Morgan ECIF Director at an internal Dragon's Den judged by EMEA leadership, where it was one of three finalists. No customer data or customer engagement is claimed.
-- **Recommendation.** The recommendation, to make release conditional on the destination passing the seven-invariant copy test and to keep authority in three places, is the author's own.
+- **Insight.** A hand copy carries whatever its source held on the day it was taken, safeguards and gaps alike, and a generator carries only what its templates emit. The tests written for a copy check the controls that can be seen in it, so a control that never arrived fails nothing. Every copy therefore has to be tested against a fixed list of what must hold, as built, on its own host, in both directions. The author first stated the core of this in his working record on 8 August 2026, after auditing his estate: the governance layer was "the one thing that does not replicate". His clone of Catalyst in November, and his check on 27 November of where each of the clone's nine defects came from (six inherited, three new), refined it into the claim the paper makes.
+- **Engagement evidence.** All of the evidence comes from the author's own builds, commits, audits and test runs, and from his presentation of the Morgan work at an internal Dragon's Den judged by EMEA leadership, where it was one of three finalists. No customer data or customer engagement is claimed.
+- **Recommendation.** Gate every copy of an agent on the seven-invariant copy test, run against the destination build on the host it will run on, and keep authority in three places. The author first recorded this as a decision on 8 August 2026: to build a conformance suite first, an executable version of his audit that scores any worker.
 
 ## AI-use disclosure
 
-AI tools assisted with research, drafting, figure layout and checking. A three-model review (Anthropic Claude Opus 5.5, OpenAI GPT-6.2 Astra and Google Gemini 4 Carbon, run through a multi-model review harness) critiqued the thesis and the draft against the Section D descriptors. The author directed the work, chose the thesis, supplied and confirmed the engagement evidence, and reviewed every claim against the sources listed in Appendix A.
+AI tools assisted with research, drafting, figure layout and checking. Models from three vendors (Anthropic Claude Opus 5.5, OpenAI GPT-6.2 Astra and Google Gemini 4 Carbon, run through a multi-model review harness) critiqued the thesis and the drafts against the Section D descriptors, proposed wording including the title, and prompted the author to run the decision probe in Appendix C. In the final review they also debated the central claim. The author verified every finding against primary evidence before applying it, and rejected findings that did not hold: for example, one model inferred that most of the clone's defects came from new code, and the source history showed that six of nine were inherited. The audits, the builds, the evidence, the seven invariants and the recommendation are the author's.
 
 ## Data and confidentiality
 
-- Catalyst uses a fictional sponsor and synthetic records. The ECIF Director ran in a demonstration tenant on deterministic demonstration data. Morgan's finance figures are deterministic demonstration fixtures; its first Flux task read resource inventory and cost data from the author's own Azure tenant. No customer, partner, patient or funding data is used or disclosed.
-- No tenant, subscription or application identifiers appear in the paper, and the deployed host's name is withheld from the receipts. The SDK snapshot was scanned and redacted (see [`../../corpgen-sdk/PROVENANCE.md`](../../corpgen-sdk/PROVENANCE.md)).
+- Catalyst uses a fictional sponsor and synthetic records. The ECIF Director ran in a demonstration tenant on deterministic demonstration data. Morgan's finance figures are deterministic demonstration fixtures; its first Flux task read the resource inventory and cost data of one resource group in the author's demonstration tenant, read-only. No customer, partner, patient or funding data appears in the paper or its evidence notes.
+- No tenant, subscription or application identifiers appear in the paper, and the deployed hosts' names are withheld from the receipts. The SDK snapshot was scanned and redacted (see [`../../corpgen-sdk/PROVENANCE.md`](../../corpgen-sdk/PROVENANCE.md)).
 - The paper names no internal Microsoft tools or process details beyond "an internal funding process".
 
 ## Dissemination tracker (D3)
@@ -39,31 +41,15 @@ D3 scores real publication and reach, so this table records only what has actual
 
 | Step | Channel | What to do | Evidence to record | Status |
 |---|---|---|---|---|
-| 1 | Programme | Submit the white paper (one artifact) by the deadline | Submission receipt, date, frozen commit | Planned for 30 Nov 2026 |
+| 1 | Programme | Submit the white paper (one artifact) by the deadline, two weeks before panel day | Submission receipt, date, frozen commit | Planned for 30 Nov 2026 |
 | 2 | Sign-off | Get manager approval for public release and confirm who holds the copyright, through the open-source release process if required | Approval email or record | To do |
-| 3 | Curated public GitHub repository | Publish the paper, figures, evidence notes, the MIT-licensed runtime and the probe specification | Repository URL, first-publish date | To do after step 2 |
-| 4 | LinkedIn | Publish [`../dissemination/linkedin-article.md`](../dissemination/linkedin-article.md), linking the repository | URL, date, reactions and comments from architects outside the programme | To do after step 3 |
-| 5 | Tech Community | Submit [`../dissemination/tech-community-blog.md`](../dissemination/tech-community-blog.md) to the Azure Architecture Blog (or the Microsoft Foundry Blog) | Submission receipt, then the publication URL and date | To do after step 2 |
-| 6 | Internal architecture community or guild | Deliver [`../dissemination/guild-session-kit.md`](../dissemination/guild-session-kit.md), recorded | Date, audience, attendance, recording link, questions asked | Book within 4 weeks |
+| 3 | Tech Community | Submit [`../dissemination/tech-community-blog.md`](../dissemination/tech-community-blog.md) to the Azure Architecture Blog (or the Microsoft Foundry Blog) | Submission receipt, then the publication URL and date | To do after step 2 |
+| 4 | Internal architecture community or guild | Deliver [`../dissemination/guild-session-kit.md`](../dissemination/guild-session-kit.md), recorded, with the live decision-probe demo | Date, audience, attendance, recording link, questions asked | Book now; deliver within 4 weeks |
+| 5 | Curated public GitHub repository | Publish the paper, figures, evidence notes, the runtime (MIT licence intended, subject to step 2) and the probe specification | Repository URL, first-publish date | To do after step 2 |
+| 6 | LinkedIn | Publish [`../dissemination/linkedin-article.md`](../dissemination/linkedin-article.md), linking the paper | URL, date, reactions and comments from architects outside the programme | To do after steps 2 and 5 |
 | 7 | Practitioner trial | Ask two architects outside the programme to run the seven probes against one of their own agents | Names (with permission), what they found | Within 4 weeks |
 
-## Before anything is made public
-
-1. Get manager approval (step 2) and settle who holds the copyright: the author or Microsoft.
-2. Commit the author's untracked working records to a private branch of the Morgan repository, so that the hashes in Appendix A are anchored in version control: `docs/morgan-next-level-plan.md`, `docs/morgan-flux-ephemeral-agents.md`, `verification/morgan-flux-diamond-p0-v1.json` and the governance skill file (`…/skills/corpgen-governance/SKILL.md`).
-3. In the public repository, publish the runtime package and the probe specification only. The full SDK snapshot stays in the private capstone repository until it has its own review.
-4. Close, or re-verify, the open gaps that Section 7 describes generically (a few model-callable actions and two call-back routes not yet behind the same controls), then describe them in the past tense.
-5. Replace `[link]` in the blog post and the LinkedIn article with the public URL.
-6. Add each publication to the paper's document history with its date and link.
-
-## Before panel day
-
-1. **Run the signed-in decision probe on the deployed host.** It is the one receipt both reviewers in the multi-model check said would lift D1 to a 5. Sign in to Mission Control as the allow-listed approver (the demonstration tenant's MOD Administrator), and in a second browser as another demonstration user who is not on the list. Copy each session cookie (`morgan_auth_session`, or `AppServiceAuthSession` if you signed in through `/.auth/login/aad`) into `CATALYST_APPROVER_COOKIE` and `CATALYST_VISITOR_COOKIE`, put the scheduled secret in `CATALYST_SCHEDULED_SECRET` if you want the audit IDs, make sure a synthetic gate is pending, then run `node scripts/probe-decision-live.cjs https://<host> --decline`. It writes a receipt to `evidence/`. Add it to Table 3 (the D surface for invariants 3 and 4), Appendix A and Appendix C, then rebuild the PDF and DOCX.
-2. Warm the deployed host before any live demonstration: it runs on a free-tier plan, and on 27 November the first health check timed out and the second took 26.5 seconds while it started from cold.
-3. Check agent storage on the deployed host. On 27 November its health check reported agent storage as degraded: access to Cosmos DB was blocked (HTTP 403), which usually means the Cosmos DB network firewall.
-4. Consider making `/api/health` report the build's commit, so that every receipt can name the revision it tested.
-5. Re-run `npm test`, the governance tests and the no-credential smoke, and add the receipts to the evidence folder, so the numbers on panel day are current.
-6. Read [`../panel-defence.md`](../panel-defence.md): the numbers card and the questions most likely to be asked.
+The author's working checklist for release and panel preparation is in [`author-checklist.md`](author-checklist.md). It is not part of the submission.
 
 ## Receipt log
 
