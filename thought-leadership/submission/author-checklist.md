@@ -1,6 +1,6 @@
 # Author checklist (not part of the submission)
 
-The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 28 November 2026, after the final vet.
+The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 28 November 2026, after the final vet and the voice pass.
 
 ## Before you file on 30 November
 
@@ -14,6 +14,7 @@ The author's own working list for filing, release approval and panel preparation
 - [ ] **Read E26's code references yourself.** The paper now lists seven open gaps from the final review of Catalyst's code: Table 3b rows 3, 4, 5 and 7, the numbered list in Section 4, two rows in the Azure settings table, and evidence item E26. You will be asked about them. The one that matters most: the model, a Teams chat request or the avatar page's typed fallback can start a workday that tries to email the daily summary and send the gate cards, and can ring the approver, while the tool's description says "It sends nothing externally". Panel brief question 23 has the answer.
 - [ ] **Decide whether to land fixes 12 to 16 before you file.** Each is small, and `.local/catalyst-fixes.md` gives the change, its test and what then changes in the paper. For each one you land: rerun its tests and keep the receipt; change its "Open" text in Table 3b to "Fixed", with the receipt as a new evidence item; and lower the count of seven wherever it appears (the executive summary, Section 4, Table 5, Limits, Appendix C, the companions and the submission pack). If you land none, file as it stands: the paper discloses all seven, and its rule is that they are fixed and retested before the pilot.
 - [ ] **Book the guild session before you file, if you can (worth up to 2 points).** All three review models scored D3 at 2 of 5 for one reason: nothing is booked, submitted or delivered yet. On the rubric's guide (Dissemination, below), a booking is a 4. A booking discloses nothing, so it need not wait for the intellectual-property review; the session itself does. If you book it, add one sentence to the paper's "Status and publication path" section naming the community and the date, rebuild, and check that the PDF still has 33 pages with no near-empty page.
+- [ ] **Read it aloud once.** Read the executive summary, Section 1's opening and Section 8 aloud, and change any sentence you would not say to the panel. The rubric examines you on the insight and the recommendation, so the words you defend should be yours.
 - [ ] **Freeze and file.**
   1. Rebuild and check: `cd thought-leadership/build; node build.mjs`, then `node deck/check-claims.js` from the repository root. The PDF should be 33 pages, with the front matter ending on page 2 and no near-empty page.
   2. Commit, then push. The repository is private, so pushing discloses nothing, and the commit you record must exist on GitHub.
@@ -33,7 +34,7 @@ The author's own working list for filing, release approval and panel preparation
   - three console lines bypass redaction.
 
   Fixes 12 to 17 in `.local/catalyst-fixes.md` give each change, its test and what then changes in the paper.
-- [x] **The CxO pass.** The executive summary now leads with the decision: a pilot for the Chief Medical Officer to approve, what Catalyst cannot do, a conditional approval with four requirements before the first sponsor record is read, and a day-90 go rule. Its safety half is fixed (independent clinical-quality sign-off, and no scope leakage or false authority, which includes any channel stating what the gate's record does not hold); its value half, net preparation time per item and the share of drafts accepted without rework, is for the sponsor's leaders to set before day one. Do not offer a threshold yourself (panel brief, C3b). Table 5 adds residency, blinded-data separation, and a copy test run by someone outside the team that made the copy.
+- [x] **The CxO pass.** The executive summary now leads with the decision: a pilot for the Chief Medical Officer to approve, what Catalyst cannot do, a conditional approval with four requirements before the first sponsor record is read, and a day-90 go rule. Its safety half is non-negotiable (independent clinical-quality sign-off, and no scope leakage or false authority, which includes any channel stating what the gate's record does not hold); its value half, the preparation time associates get back per item and the share of drafts accepted without rework, is for the sponsor's leaders to set before day one. Do not offer a threshold yourself (panel brief, C3b). Table 5 adds residency, blinded-data separation, and a copy test run by someone outside the team that made the copy.
 - [x] **The vet, in rounds.** Three models (Fusion lanes V1, V2, vet3 and vet4) read the paper as its two reviewers would, and scripted checks confirmed that every cross-reference resolves (8 sections, 3 appendices, 8 tables, 4 figures, 18 references, E1 to E26) and that the numbers agree with the receipts, the live-run evidence and `deck/facts.js`. Every finding was checked against the code or a receipt before it was applied.
   - **Round 1 (V1).** Before its fixes the models scored D1 4 (all three), D2 3, 3 and 4, and D3 1 or 2, and all three said "not ready". What they found, now fixed:
     - **The release rule read three ways.** Now everywhere: the open gaps are fixed and retested, and a missing result needs a result or a named exception with an owner and an expiry date.
@@ -72,6 +73,30 @@ The author's own working list for filing, release approval and panel preparation
   - **Storage errors on the decision route** (vet4): a failed write leaves the gate pending and returns an error. It is not a refusal under the gate's rule, so "every refusal is audited" stands, as the harness test asserts. Auditing those errors too is listed as optional hardening in `.local/catalyst-fixes.md`.
 
   The full record is in the session's `result-v1.md`, `result-v2.md`, `result-vet3.md` and `result-vet4.md`.
+- [x] **Your voice.** On 28 November, after the vet, you asked whether the paper sounds like you. I measured it against your LinkedIn article (September 2026) and your Techstrong article (July 2023), and the Fusion team scored it section by section (lanes voice1 and voice2; Claude's slot failed in voice1 and ran in voice2).
+  - **What already sounded like you:**
+    - the investigator's dated account in your own words ("Gaps stayed open, and I logged them");
+    - one aphorism per section;
+    - the Techstrong question ("But how many of those copies are tested for who can approve?");
+    - "It is achievable";
+    - the imperative close.
+  - **What the vets had added that did not:** definitions in place of sentences, clauses joined by semicolons, and passives that hid you as the actor. The longest was a 53-word sentence in the executive summary.
+  - **What changed:**
+    - **The executive summary.** The go rule has its own paragraph, in short sentences. Its safety half is "non-negotiable". Its value half is the preparation time associates get back per item (also in Section 7 and the panel brief's C3b), replacing "net preparation time". It ends on "That is this paper's point."
+    - **Semicolons** that joined two clauses are now full stops.
+    - **"I" and "you" are back where you act or advise.** For example: "I rebuilt the hosting", "I have not yet probed a signed-in decision", and "so you probe them where they run".
+    - **The release rule** reads as plain instructions: "Any check that has not run must run, or carry a named exception with an owner and an expiry date".
+    - **Section 4** opens with "Test the destination, not the source", and its receipts paragraph is split in two.
+    - **Status and publication path** now has full sentences.
+    - **Section 8** ends on its imperatives.
+
+    A script confirmed that every citation, number, cross-reference, evidence label and bold phrase is unchanged. On average the paper's sentences are now 16.7 words long, between your two articles (18.8 and 13.3).
+  - **The verdict.** All three models now say it sounds like you:
+    - Sections 1, 3 and 6 and Limits score 5 from all three, and Section 8 scores 5 from two;
+    - the executive summary, the takeaways and Sections 2, 5 and 7 score 4;
+    - Section 4 scores 3 or 4, because it carries the receipts;
+    - the back matter scores 3, by convention.
+  - **Kept on purpose:** the business case leads, not the 42-test story, because you asked for the business first. The AI disclosure keeps "Every fact was checked", which does not say who checked it.
 - [x] **Flux.** Added on 28 November at your request: Section 5 is now "Flux on Azure", with a "Where it came from" subsection; Section 2 adds Flux's clean-copy acceptance (19 November, re-run on 28 November, E24); the feature catalogue is E23.
 - [x] **Flux's business case.** Added later on 28 November at your request, aligned with the case: Section 5 is now "Flux on Azure: no standing specialists, fewer places to test", and leads with what Flux does for the sponsor (Table 4a: start on a signal, stand down, built for one purpose, bounded spend, scale by configuration); Table 1 names the specialist Flux mints for each of the brief's five agents; Section 6 is now "Token economics: pay for the work, not for standing agents", led by the 24 November workday (E25: the three routine sites started no specialist); Section 7 adds Table 6, what the pilot can record against the brief's four success measures. Check the wording you will defend: the dollars are priced or modelled, never measured; the value model is modelled, covers its running cost at about 70 site work items a month, and has not been timed at a sponsor site; and a 90-day pilot records early indicators, it cannot attribute a seven-month outcome.
 
