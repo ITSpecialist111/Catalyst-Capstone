@@ -1,6 +1,6 @@
 # LinkedIn article: source
 
-Paste target: LinkedIn, Write article. About 1,000 words. Cover image: Figure 4 of the white paper (`../figures/fig4-rollout-copies.png`). Publish subject to release approval.
+Paste target: LinkedIn, Write article. About 1,000 words. Cover image: Figure 4 of the white paper (`../figures/fig4-rollout-copies.png`). Publish only after release approval and intellectual-property review.
 
 ---
 

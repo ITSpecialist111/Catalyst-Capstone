@@ -65,7 +65,7 @@ npm test                       # 17 tests, 17 pass
 - **Governance is only partly emitted.** Flux-mode generation emits a capability boundary that the runtime enforces: before any adapter runs, it rejects unknown missions, capabilities not granted to the mission, missing bindings and a tenant or scope mismatch, and it rejects findings that cite no source. Ordinary generated agents still only map and document approval boundaries; they do not get an enforced per-tool approval policy. This is the gap described in the white paper [*Governance Doesn't Copy*](../thought-leadership/README.md).
 - **The capability-trace "nothing lost" matrix is incomplete.** `docs/nothing-lost-matrix.md` still marks its rows *Pending*.
 - **No cloud path in this snapshot.** Cloud setup commands need deployment answers and tenant resources that were left out; treat them as documentation.
-- **There is no licence file in this folder yet.** The author intends to release a curated public kit under the MIT licence once the copyright holder and open-source release approval are confirmed. Until a `LICENSE` file is added here, do not redistribute this folder outside the capstone.
+- **There is no licence file in this folder yet.** A curated public kit may follow release approval and intellectual-property review, which will decide its contents and its licence. Until a `LICENSE` file is added here, do not redistribute this folder outside the capstone.
 
 ## How it relates to Catalyst
 

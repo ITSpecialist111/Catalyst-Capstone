@@ -39,6 +39,8 @@ const BANNED = [
   [/\bnothing runs between tasks\b/i, 'the gateway keeps one replica warm: say "no specialist runs between tasks"', false],
   [/\bdid the overnight work\b/i, 'the scheduler is off by default: the engine does not run overnight by itself', false],
   [/\bworker (spend|usage) is counted apart\b|apart from the modelled run[- ]rate/i, 'worker usage has its own panel and also feeds the Flux runtime line of the run cost', false],
+  // Nothing is filed, so a patent claim would be false. A quoted mention, as in guidance that says never to write "patent pending", is allowed.
+  [/(?<!["'“‘`])\bpatent[- ]pending\b|(?<!["'“‘`])\bpatented\b/i, 'nothing is filed: never call Flux or Catalyst "patent pending" or "patented"', false],
 ];
 
 // A hit is fine when the same line scopes the zero to the engine, to the plane being off, or to an earlier build.

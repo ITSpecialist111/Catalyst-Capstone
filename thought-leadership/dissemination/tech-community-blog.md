@@ -1,6 +1,6 @@
 # Governance doesn't copy: what building Catalyst for clinical-trial site operations taught me about agent authority on Azure
 
-*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,250 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted subject to release approval.*
+*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,250 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted only after release approval and intellectual-property review.*
 
 ---
 

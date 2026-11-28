@@ -1,6 +1,6 @@
 # Guild session kit: *Governance Doesn't Copy*
 
-For an internal architecture community call or guild session: 20 minutes plus 10 minutes of questions. It is built from the white paper, so every number matches it. Record the session and keep the recording link, the date, the audience and the attendance for Section D (dissemination and reach).
+For an internal architecture community call or guild session: 20 minutes plus 10 minutes of questions. It is built from the white paper, so every number matches it. Book it now, but deliver and record it only once the intellectual-property review confirms that internal sharing is fine (submission pack, step 2a). Record the session and keep the recording link, the date, the audience and the attendance for Section D (dissemination and reach).
 
 ## Listing
 

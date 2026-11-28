@@ -4,7 +4,7 @@
 
 Graham Hosking · Azure Master Architect Program, FY27 cohort · Section D thought leadership artifact
 
-**Status:** version 1.0, prepared for submission on 30 November 2026. Not yet published. Format: white paper and architecture guidance. Publication path: inside Microsoft first, with a recorded internal architecture-community session and a copy submitted to the internal architecture library; then, once release approval is given, a companion post for the Azure Architecture Blog on Microsoft Tech Community and a LinkedIn article.
+**Status:** version 1.0, prepared for submission on 30 November 2026. Not yet published. Format: white paper and architecture guidance. Publication path: inside Microsoft first, with a recorded internal architecture-community session and a copy submitted to the internal architecture library; then, once release approval and intellectual-property review are complete, a companion post for the Azure Architecture Blog on Microsoft Tech Community and a LinkedIn article.
 
 ## What it says
 
@@ -77,4 +77,4 @@ It sends credentials only over HTTPS (plain HTTP only to `localhost`), refuses t
 
 ## Licence and rights
 
-No licence is granted yet. The author intends to publish a curated public kit (the paper, the figures, the runtime package and the probe specification) under the MIT licence once the copyright holder and open-source release approval are confirmed. The SDK is the author's own work and is not affiliated with, or endorsed by, the authors of the CorpGen paper or Microsoft Research.
+No licence is granted yet. A curated public kit may follow release approval and intellectual-property review, which will decide its contents and its licence. The SDK is the author's own work and is not affiliated with, or endorsed by, the authors of the CorpGen paper or Microsoft Research.
