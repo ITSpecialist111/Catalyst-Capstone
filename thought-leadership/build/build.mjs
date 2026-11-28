@@ -23,7 +23,7 @@ const wantDocx = !args.includes('--pdf') || args.includes('--docx');
 const markdown = fs.readFileSync(SOURCE, 'utf8');
 const isExternal = (href) => /^(https?:|mailto:)/i.test(href || '');
 const slug = (text) => text.toLowerCase().replace(/[`*_]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const startsNewPage = (text) => /^(1\.\s|About the author|References|Appendix )/.test(text);
+const startsNewPage = (text) => /^(1\.\s|References|Appendix )/.test(text);
 // The first of these H2s ends the title block: H2s before it render as the subtitle, and the contents list starts at it.
 const FRONT = new Set(['Executive summary', 'Abstract']);
 const decode = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
