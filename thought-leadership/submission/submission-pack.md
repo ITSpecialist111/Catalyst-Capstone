@@ -8,7 +8,7 @@
 | **Format** | White paper / architecture guidance (Section D accepted format) |
 | **Author** | Graham Hosking, Azure Master Architect Program, FY27 cohort |
 | **Version and date** | 1.0, 30 November 2026 |
-| **Length** | About 7,400 words of prose in the body (sections 1 to 8), plus about 2,400 words in its tables; about 13,900 words in total with front matter, references and three appendices; four figures; 27 pages as PDF |
+| **Length** | About 7,500 words of prose in the body (sections 1 to 8), plus about 2,500 words in its tables; about 14,000 words in total with front matter, references and three appendices; four figures; 27 pages as PDF |
 | **Files** | [`../governance-doesnt-copy.md`](../governance-doesnt-copy.md) (source), [`../governance-doesnt-copy.pdf`](../governance-doesnt-copy.pdf) and [`../governance-doesnt-copy.docx`](../governance-doesnt-copy.docx), built by [`../build/`](../build) |
 | **Supporting material** | Evidence notes and receipts in [`../evidence/`](../evidence); the CorpGen SDK snapshot ([`../../corpgen-sdk/`](../../corpgen-sdk)); the decision probe ([`../../scripts/probe-decision-live.cjs`](../../scripts/probe-decision-live.cjs)); the capstone reference build in this repository |
 | **Frozen version** | Record the commit hash of this repository at submission: `__________` |
