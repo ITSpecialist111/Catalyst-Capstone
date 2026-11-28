@@ -10,7 +10,7 @@ Graham Hosking · Azure Master Architect Program, FY27 cohort · Section D thoug
 
 Case Study 7 describes a sponsor that runs 120 trials across 900 sites, where each month removed from a Phase III programme is worth EUR 20–40 million. It asks for trial-operations agents: a supervisor for each protocol, site agents with delegated scopes, and approval gates held by named roles. That design multiplies the agent, so rolling it out is a series of copies. Catalyst, my capstone answer, continues a line of digital workers I began with Morgan. After evaluating the case with a fresh prototype, I built the product on that line's reusable chassis: I copied Morgan ECIF Director's Mission Control, kept its platform, and replaced its domain and its engine with ones built for the case. The copy passed 42 tests while anyone signed in to the demonstration tenant could approve. The next day I found nine governance defects in it: six were already in the source, and three came from code I wrote while rebuilding it.
 
-The paper traces that chassis back through a fork and an agent factory, the CorpGen SDK (my own work, not affiliated with the CorpGen authors or Microsoft Research), and finds the same thing on every copy: the features arrived, and the authority controls arrived only where the source already held them, gaps included. The tests written for each copy could not tell the difference, because we write tests for the controls we can see. The paper explains why, specifies a copy test that the destination must pass before it ships (seven invariants, each with a probe that must be refused and a legitimate path that must still work exactly once), and describes the Azure pattern in Catalyst that keeps the test small enough to run on every copy. It recommends the copy test as a necessary exit criterion for the capstone's Belgian shadow pilot and each stage after it, alongside its clinical-quality sign-off, and for every build, host and study. It also says where Catalyst does not yet pass.
+The paper traces that chassis back through a fork and an agent factory, the CorpGen SDK (my own work, not affiliated with the CorpGen authors or Microsoft Research), and finds the same thing on every copy: the features arrived, and the authority controls arrived only where the source already held them, gaps included. The tests written for each copy could not tell the difference, because we write tests for the controls we can see. The paper explains why, specifies a copy test that the destination must pass before it ships (seven invariants, each with a probe that must be refused and a legitimate path that must still work exactly once), and describes Flux, the Azure pattern I built in November that keeps the test small enough to run on every copy; its runtime is the one part I had tested as a copy before Catalyst took it, and it arrived byte-identical in every copy that carries it. It recommends the copy test as a necessary exit criterion for the capstone's Belgian shadow pilot and each stage after it, alongside its clinical-quality sign-off, and for every build, host and study. It also says where Catalyst does not yet pass: the four gaps that blocked release on 27 November were fixed and retested on 28 November, and the signed-in probe on a deployed host is still to run.
 
 **A control survives a copy only if its absence fails a test.**
 
@@ -22,14 +22,14 @@ The paper traces that chassis back through a fork and an agent factory, the Corp
 | [`governance-doesnt-copy.docx`](governance-doesnt-copy.docx) | The same paper as a Word document |
 | [`governance-doesnt-copy.md`](governance-doesnt-copy.md) | The source; the PDF and DOCX are generated from it |
 
-In twenty minutes: the executive summary and key takeaways, Table 1 in Section 1 (the brief's five agents, and where Catalyst stops), Tables 3a and 3b in Section 4 (the copy test, and Catalyst's results), Table 5 in Section 7 (the copy test in the pilot's exit criteria) and Appendix C (the worked probe and the receipt).
+In twenty minutes: the executive summary and key takeaways, Table 1 in Section 1 (the brief's five agents, and where Catalyst stops), Tables 3a and 3b in Section 4 (the copy test, and Catalyst's results), Table 4a in Section 5 (Flux, as built), Table 5 in Section 7 (the copy test in the pilot's exit criteria) and Appendix C (the worked probe and the receipts).
 
 ## Folder map
 
 | Path | What it holds |
 |---|---|
 | [`figures/`](figures) | The four figures, as SVG source and PNG renders |
-| [`evidence/`](evidence) | Excerpts and SHA-256 hashes of the working records, and the receipts of the 27 November runs: governance tests, worker-plane tests, both deployed hosts' smokes and the local decision probe |
+| [`evidence/`](evidence) | Excerpts and SHA-256 hashes of the working records; the receipts of the 27 November runs and of the 28 November re-runs after the fixes (governance tests, worker-plane tests, both deployed hosts' smokes and the local decision probe); and the 28 November re-run of Flux's clean-copy acceptance |
 | [`dissemination/`](dissemination) | Drafts for Tech Community and LinkedIn, and a kit for a 20-minute guild session |
 | [`submission/submission-pack.md`](submission/submission-pack.md) | Cover note, ownership and AI-use statements, data statement, the publication path, the D3 tracker and the receipt log |
 | [`submission/author-checklist.md`](submission/author-checklist.md) | The author's working list for dates, release approval and panel preparation; not part of the submission |
@@ -63,7 +63,7 @@ $env:CATALYST_APPROVER_COOKIE = 'morgan_auth_session=' + (Read-Host -MaskInput '
 node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> [--decline] [--out <file.md>]
 ```
 
-It sends credentials only over HTTPS (plain HTTP only to `localhost`), refuses to start without a named synthetic gate, stops unless the approvals list labels its records synthetic, and records roles, status codes, gate states and, given the scheduled secret, the audit event IDs. It never records cookies, host names or actor names. Without `--decline` every call it makes should be refused; with it, it also records one decline and its replay. Use a disposable gate: if a control is broken, a call that should be refused can record a decline. Against a local instance it passed 6 of 6 on 27 November ([receipt](evidence/receipt-local-decision-probe-2026-11-27.md)); its run against a deployed host, signed in, is still to do.
+It sends credentials only over HTTPS (plain HTTP only to `localhost`), refuses to start without a named synthetic gate, stops unless the approvals list labels its records synthetic, and records roles, status codes, gate states and, given the scheduled secret, the audit event IDs. It never records cookies, host names or actor names. Without `--decline` every call it makes should be refused; with it, it also records one decline and its replay. Use a disposable gate: if a control is broken, a call that should be refused can record a decline. Against a local instance it passed 6 of 6 on 27 November ([receipt](evidence/receipt-local-decision-probe-2026-11-27.md)), and 7 of 7 on 28 November, after the fixes, including step 2b, which needs a second allow-listed approver who does not own the gate in `CATALYST_NON_OWNER_COOKIE` ([receipt](evidence/receipt-local-decision-probe-2026-11-28.md)); its run against a deployed host, signed in, is still to do.
 
 ## Known limitations
 
@@ -71,7 +71,7 @@ It sends credentials only over HTTPS (plain HTTP only to `localhost`), refuses t
 - Catalyst's sponsor is fictional, its data is synthetic and no stakeholders were interviewed; it is not a validated GxP system, and its approvals are not qualified electronic signatures.
 - The live samples are small, and the dollars are priced, not billed.
 - The probes that need a signed-in approver have run in the test harness and against a local instance, not against a deployed host.
-- Catalyst does not yet pass its own copy gate: approval expiry is not built, and single use holds only within one process.
+- Catalyst does not yet pass its own copy gate. The four gaps that blocked release on 27 November were fixed and retested on 28 November; still missing are, among others, the signed-in probe on a deployed host and a test of two instances sharing the approval store.
 - Some working records are not yet in version control; their hashes are given so they can be checked later.
 - Section 7 of the paper lists the open gaps in Catalyst and in the SDK.
 

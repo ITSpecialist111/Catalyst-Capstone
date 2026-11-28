@@ -10,7 +10,7 @@ Read as an architecture, that line multiplies the agent: 120 supervisors, site a
 
 ## Catalyst, and the question I now ask first
 
-Catalyst is my answer: a study supervisor on Azure that reads a site's documents and records, names what is blocking the site, assembles the evidence and drafts the next step, then stops at a gate where an allow-listed approver decides. Preparation is not permission. It keeps no standing site agents: each specialist is minted for one task from a catalogue the server owns, so a new site adds a scope and its gate bindings, not an agent. It never goes beyond the brief's autonomy level, and in all five work streams it stops short of it: no access to health records and no outreach to participants, no negotiation with the sites' EDC agents over queries, no site activation, no external booking, and no transmission to CTIS, the EU's trial portal. Its sponsor is fictional and its sites, people and records are synthetic.
+Catalyst is my answer: a study supervisor on Azure that reads a site's documents and records, names what is blocking the site, assembles the evidence and drafts the next step, then stops at a gate where the gate's named owner decides. Preparation is not permission. It keeps no standing site agents: with Flux, a pattern I built in November, each specialist is minted for one task from a catalogue the server owns, so a new site adds a scope and its gate bindings, not an agent. It never goes beyond the brief's autonomy level, and in all five work streams it stops short of it: no access to health records and no outreach to participants, no negotiation with the sites' EDC agents over queries, no site activation, no external booking, and no transmission to CTIS, the EU's trial portal. Its sponsor is fictional and its sites, people and records are synthetic.
 
 Here is the first question I now ask of any agent that acts on its own: **if the draft changes after the approval card has been sent, can the old card still approve it?**
 
@@ -61,14 +61,14 @@ Each invariant gets two probes. The **safety** probe shows that the bad action i
 
 Run the suite on every fork, generation, clone or rebrand, major merge, host or identity change, and new version of the suite. Mark each cell passed, failed or not run, and keep the receipt.
 
-Would Catalyst pass? Not yet. Two inbound call-back routes accept anonymous callers, approval expiry is not built, single use holds only within one process, and I have not yet run the signed-in decision probe against a deployed host. Both deployed hosts do refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
+Would Catalyst pass? Not yet, but the test already works. On 27 November four gaps blocked release: two inbound call-back routes accepted anonymous callers, approval expiry was not built, single use did not survive a restart, and approval audits carried no correlation ID. I fixed all four the next day, tied each approval to its gate's named owner, and every check I re-ran passed. Still missing, among others, are the signed-in decision probe against a deployed host and a test of two instances sharing the approval store. Both deployed hosts refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
 
 ## The pattern that makes the test small
 
-The test is only practical if authority lives in a few places. In Catalyst it lives in three:
+The test is only practical if authority lives in a few places. Flux, the pattern I built in November, keeps it in three:
 - **One accountable supervisor**, which holds the identity, sponsor, schedule, memory and approvals.
 - **A catalogue at a gateway.** The caller names a specialist and a site and passes a scenario, its facts and IDs; the gateway mints the persona, tools, limits and scope. A caller that supplies its own persona or tools gets HTTP 422.
-- **A small runtime**, which refuses capabilities that were not granted and findings without evidence.
+- **A small runtime**, which refuses capabilities that were not granted and findings without evidence. It was the one part I had tested as a copy before Catalyst took it: on 19 November, two unrelated cores generated from it and copied away from their sources refused another tenant, another scope and capabilities they had not been granted before any connector ran, and it arrived byte-identical in every copy that carries it.
 
 Each specialist runs as one Azure Container Apps job execution, started from a Storage queue by KEDA and scaling back to zero: a Microsoft Agent Framework agent on gpt-5-mini that can read and draft, and cannot approve anything. A specialist's draft becomes part of the digest the approver is shown, and whatever a worker returns, the gate stays pending until a person decides.
 
@@ -92,7 +92,7 @@ So my recommendation is to make the copy test a necessary exit criterion for eac
 
 ## Limits
 
-This is one case, one lineage and one author, so it is evidence, not a law. Catalyst runs on synthetic data for a fictional sponsor, no stakeholders were interviewed, and it is not a validated clinical system; approvals use Entra identities, not qualified electronic signatures. Four model-callable actions are not yet behind an approval gate, and no signed-in decision has been probed on a deployed host. The full paper sets out every open gap, the test status of each invariant and the sources for every number.
+This is one case, one lineage and one author, so it is evidence, not a law. Catalyst runs on synthetic data for a fictional sponsor, no stakeholders were interviewed, and it is not a validated clinical system; approvals use Entra identities, not qualified electronic signatures. No signed-in decision has been probed on a deployed host yet, and single use has not been tested across two instances. The full paper sets out every open gap, the test status of each invariant and the sources for every number.
 
 **Try it this week.** Appendix C of the paper turns invariants 3 and 4 into six HTTP calls. Pick one agent you own, point them at a disposable synthetic approval, and see which ones come back refused.
 

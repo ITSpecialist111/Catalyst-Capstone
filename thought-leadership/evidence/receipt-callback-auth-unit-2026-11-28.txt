@@ -1,0 +1,20 @@
+Receipt: Catalyst call-back and Teams-calling unit tests (post-fixes)
+Run: 2026-11-28T05:39:17Z on Windows with Node v24.19.0; exit code 0
+Repository: Catalyst Mission Control (private), commit b824218, working tree clean: True; the compiled build in dist/ dates from 2026-11-28T04:05Z, after that commit
+Command: node --test test/teams-calling.test.cjs
+The tests sign tokens with locally generated keys and use a stubbed key fetcher; nothing leaves the machine. Test names and the summary are verbatim.
+
+✔ the call bridge speaks the Realtime GA protocol: /openai/v1/realtime?model=, no api-version, no preview fields (3.0358ms)
+✔ on the phone Catalyst may say only what its instructions state, and never accepts an approval (0.2709ms)
+✔ the call brief carries the real pending gates, soonest first, and says when there are none (0.6161ms)
+✔ the Mission Control call brief opens as Catalyst, only collects a direction, and no longer talks about POE (1.695ms)
+✔ "Invalid source identity" tells the admin to run the wiring script and why a copied resource account fails (0.4726ms)
+✔ ACS Call Automation and Event Grid webhooks accept validly signed OIDC JWTs and refuse missing, expired, wrong-audience or forged tokens (100.8351ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.5794

@@ -1,0 +1,25 @@
+Receipt: no-credential smoke of the deployed Catalyst Agent 365 host (post-fixes 1-9)
+Run on 28 November 2026 with scripts/smoke-live.cjs from Catalyst Mission Control (private) at commit b824218.
+App Service authentication remains OFF on this host (platform header untrusted). The host is on a Basic (B1) Linux plan with Always On enabled and regional VNet integration to a private endpoint on Cosmos DB.
+/api/health reported buildCommit=b824218, buildTime=11/28/2026 04:05:40, agentStorage.backend=cosmos, agentStorage.reachable=True, agentStorage.degraded=False.
+Anonymous POST probes to /api/calls/acs-events and /api/calls/incoming answered HTTP 401 and HTTP 401.
+The host name is withheld.
+
+===== RUN 1 (first attempt, no retry required) =====
+started 2026-11-28T04:34:35Z
+finished 2026-11-28T04:34:51Z
+exit 0
+command: node scripts/smoke-live.cjs <deployed Agent 365 host> --expect-ui next --expect-compression (Catalyst-Integrate @ b824218)
+
+ok   health answers 200 and names Catalyst (first request may be a cold start)  (324 ms)
+ok   health is quick once warm  (221 ms)
+ok   the front door serves a Mission Control shell with a strict CSP  (X-Catalyst-UI: next)
+ok   the new UI and the classic page are both reachable on their own paths
+ok   the shell's scripts and styles load with the right types and caching, compressed  (7 assets, 5 compressed)
+ok   anonymous callers are refused on the guarded APIs
+ok   a forged X-MS-CLIENT-PRINCIPAL header is not an identity
+ok   sign-in starts at Microsoft and issues no session before sign-in  (redirects to Microsoft)
+
+8/8 checks passed on <deployed Agent 365 host>
+Not proven here: a real sign-in, a Teams card, an avatar or voice session, Graph delivery, and the signed-in panels. Run those by hand.
+

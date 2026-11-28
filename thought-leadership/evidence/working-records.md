@@ -1,8 +1,8 @@
 # Evidence notes: working records behind *Governance Doesn't Copy*
 
-These notes quote the passages that the white paper relies on from my own working records. Some of those records sit in private repositories, or are not yet committed to version control. Each one has a SHA-256 hash taken on 27 November 2026, so a reviewer who is given the file can confirm it is the one quoted here. Quotations are verbatim, except that tenant, subscription and host identifiers have been removed.
+These notes quote the passages that the white paper relies on from my own working records. Some of those records sit in private repositories, or are not yet committed to version control. Each one has a SHA-256 hash taken on 27 November 2026, or on 28 November for the Flux records added then (E23, E24), so a reviewer who is given the file can confirm it is the one quoted here. Quotations are verbatim, except that tenant, subscription, host and environment identifiers have been removed.
 
-| Paper ID | Record | Repository and status | SHA-256 (27 Nov 2026) |
+| Paper ID | Record | Repository and status | SHA-256 (taken 27 or 28 Nov 2026) |
 |---|---|---|---|
 | E2 | `docs/morgan-flux-ephemeral-agents.md` | Morgan D-CFO, working tree, not committed | `b72d3c95dc2bc88b1786dd47b54ff17c977cdbf187cccfe13408a13be661f5c1` |
 | E2 | `verification/morgan-flux-diamond-p0-v1.json` | Morgan D-CFO, working tree, not committed | `50afc9a70f25431eb7b5d225f3822306d018847abe12448a444de222a48a4e79` |
@@ -14,6 +14,9 @@ These notes quote the passages that the white paper relies on from my own workin
 | E7 (Table 2 sources) | `src/tools/index.ts` | Morgan ECIF Director (private), working tree, changed by the 8 August fix | `8c468aed5e71b7a64c5e0d73237d84c3eaef711a1c338b1e6d8923ebea9bd52d` |
 | E7 (Table 2 sources) | `src/mission/agenticKanban.ts` | Morgan ECIF Director (private), working tree | `4fff54f26cdcc9b662c7807f93a6d2466f531b3573e35b857a2df62e28bdc4b9` |
 | E11 | `docs/specialist-worker-plane.md` | Catalyst Mission Control (private), commit `dd28e70` (23 Nov 2026) | `bb01d2809203d8c23e794168c0293f0c0187e9e53a5e7249646a9dcf3e7e8f1b` |
+| E23 | `docs/morgan-flux-feature-catalogue.md` | Morgan D-CFO, working tree, not committed (hash taken 28 Nov 2026) | `f0c594b521e2bd697898edf635b25481642bbea4fe4c4debf39bdceea6caf6d0` |
+| E23 | `src/orchestrator/ephemeralModelRouter.ts` | Morgan D-CFO, working tree, not committed (hash taken 28 Nov 2026) | `04931f65aed638d775782bcbd9f3523b5f9cacc807b4ea31f56a83c1a4e1418d` |
+| E24 | `scripts/test-flux-portability.cjs` | Morgan D-CFO, working tree, not committed (hash taken 28 Nov 2026) | `c08de56da7397d5e5201bbef5f9662a2ca3ee7cb48cf6d029c157df1fe47f7bb` |
 
 ## E4: the estate audit, 8 August 2026
 
@@ -117,9 +120,63 @@ From the receipt `verification/morgan-flux-diamond-p0-v1.json` (identifiers remo
 
 From the Flux design record: one queue item triggered a Container Apps job execution from zero; the managed identity reached the model and the read-only inventory and cost sources; a duplicate dispatch resolved to the same task; KEDA returned the plane to zero; no write capability was available. The record also states its own boundary: this was a smoke producer inside the private network, not Morgan's deployed application dispatching work end to end.
 
+From the same record, its vocabulary and its rule on authority:
+
+> "**Morgan Flux** is the name for Morgan's dynamic specialist-agent system.
+> - **Core Morgan** is the persistent orchestration and accountability plane.
+> - A **Flux Agent** is one temporary, task-bounded specialist with an injected persona and a server-approved capability set.
+> - A **Flux Cycle** is dispatch → claim → execute → evidence commit → teardown.
+> - The **Flux Ledger** stores task outcomes, token usage, latency, model cost, provenance, and model-routing decisions."
+
+> "The model may propose task decomposition and persona wording. It cannot mint a tool implementation, endpoint, tenant, identity, RBAC role, secret, or mutation authority."
+
+## E23: Flux as built, 18–19 November 2026
+
+From `docs/morgan-flux-feature-catalogue.md`, the status of each part at the end of the session (the environment's name is removed):
+
+> "**P0: on-demand inventory and cost worker** | **Verified live in [the demonstration tenant].** A private producer triggered one worker, which read two Azure sources, saved evidence and scaled back to zero. This did not test the CFO web app."
+
+> "**P1: shared Regulation Analyst** | **Implemented and image-tested, not deployed.** The rules and reviewer lifecycle ran against synthetic purchase facts."
+
+> "**Orb Atlas: desktop lifecycle visualisation** | **Built and browser-tested locally.** The interface distinguishes an illustrated scenario, a recorded [demonstration tenant] result and events actually observed by Morgan."
+
+> "**Factory blueprint and model steering** | **Implemented and tested.** The Factory generates contracts, not permissions. The model router uses recorded outcomes, but no live head-to-head model comparison was performed."
+
+On the ledger's model steering:
+
+> "Once a profile has at least three observations, its observed success rate must meet its quality floor. If none qualify, routing fails rather than silently selecting an unsuitable model."
+
+> "This is the session's **self-learning** feature: prior outcomes inform a bounded choice among operator-approved models. It is not model retraining, and a completed task with evidence is not an independent grade of answer quality."
+
+The router's code agrees: a profile with fewer than three recorded outcomes stays eligible, one with three or more must meet its quality floor, and if none remains it throws "All eligible model profiles are below their observed quality floors." (`src/orchestrator/ephemeralModelRouter.ts`).
+
+On Orb Atlas, the view of the cycle:
+
+> "A dotted route appears before a specialist forms. Labels explain the proposed job, purpose, status and time-to-live; smaller orbs attach for its tools, knowledge and connectors. Signals show requests, replies and evidence transfers. During teardown, bindings retract before the temporary agent disappears."
+
+On the shared reviewer:
+
+> "Each gets a stable request ID and a caller-bound finding with a source, revision and section. [...] Duplicate messages do not reopen completed work; expired, cancelled or mismatched requests cannot unblock it."
+
+> "These lab findings make **zero model calls** and confer no authority to spend money, change access, retain data or certify compliance."
+
+On using Flux for another customer's core, two of its four steps:
+
+> "1. **Copy the portable output, not this repository.** Take the Factory-generated core, pack definitions and bundled runtime. Do not copy `.env`, managed identities, prior findings, finance policy, tenant settings or the [demonstration tenant's] release scripts."
+
+> "4. **Prove the boundary before going live.** Run one cited mission, try a forbidden action, omit a connection, and try the same work under a different tenant or scope. A denied plan must not invoke even its first tool."
+
+## E24: Flux's clean-copy acceptance, 19 and 28 November 2026
+
+From the same catalogue, the first run:
+
+> "**Clean-copy acceptance (19 November 2026).** Factory CLI and Studio accept an opt-in `fluxCore: { manifest, packs }`; older blueprints keep their existing generator. Independent QA generated Facilities and Library projects and relocated the output outside both repositories. Facilities returned separate work-order and contract citations and rejected vendor contact; Library returned a shelf finding only after its own adapter was bound. Cross-tenant, cross-scope, missing-binding and inherited-finance requests made zero connector calls. The three runtime distribution files matched byte-for-byte across Factory, Morgan and the copies."
+
+The re-run on 28 November 2026, against the SDK snapshot in the capstone repository, is the receipt [`receipt-flux-portability-2026-11-28.txt`](receipt-flux-portability-2026-11-28.txt): 13 checks passed, and the six instrumented refusals reached no connector.
+
 ## How to verify
 
 1. Obtain the file from the author, compute its SHA-256 (for example `Get-FileHash -Algorithm SHA256 <file>` in PowerShell) and compare it with the table above.
 2. For committed records, check out the stated commit and compare.
 3. For the measurements, the Catalyst evidence files are in [`../../deck/evidence/`](../../deck/evidence), and the figures used in the paper are in [`../../deck/facts.js`](../../deck/facts.js).
-4. The 27 November 2026 test, smoke and probe receipts behind Table 3b are in this folder (the files named `receipt-…`).
+4. The 27 and 28 November 2026 test, smoke and probe receipts behind Table 3b, and the 28 November re-run of Flux's portability harness (E24), are in this folder (the files named `receipt-…`).

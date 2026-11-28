@@ -10,7 +10,7 @@
   <!-- people -->
   <rect x="24" y="56" width="246" height="54" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="36" y="80" font-size="15" font-weight="700" fill="#0B2545">People</text>
-  <text x="36" y="100" font-size="13" fill="#1F2933">Allow-listed approvers · operators</text>
+  <text x="36" y="100" font-size="13" fill="#1F2933">Named gate owners · operators</text>
 
   <!-- mission control / supervisor -->
   <rect x="24" y="130" width="246" height="318" rx="10" fill="#0B2545"/>
@@ -62,7 +62,7 @@
   </g>
   <text x="330" y="494" font-size="13" fill="#1F2933">Agent Framework agent, gpt-5-mini</text>
   <text x="330" y="512" font-size="13" fill="#1F2933">through Microsoft Foundry</text>
-  <text x="330" y="530" font-size="13" fill="#1F2933">150 s · 3,000 tokens · 8 tool calls</text>
+  <text x="330" y="530" font-size="13" fill="#1F2933">150 s · 3,000 output tokens · 8 tools</text>
   <text x="330" y="546" font-size="13" fill="#1F2933">drafts only · strict output schema</text>
 
   <!-- right column -->

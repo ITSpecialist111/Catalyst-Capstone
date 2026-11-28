@@ -14,7 +14,7 @@ There is one question I now ask before I trust any agent that can act on its own
 
 My Azure Master Architect capstone asked a harder version of it. A pharmaceutical sponsor runs 120 trials across 900 sites in five countries, where each month taken out of a Phase III programme is worth EUR 20–40 million, and wants agents for trial operations: a supervisor for every protocol, site agents with delegated scopes, and approval gates held by its data managers and medical monitors. That design multiplies the agent. Rolled out, the same authority model gets copied again and again: to new hosts and organisations, with new protocols, sites and approvers to bind.
 
-My answer is Catalyst: a study supervisor on Azure that reads a site's records, names what is blocking the site, assembles the evidence and drafts the next step, then stops at a gate where an allow-listed approver decides. In Catalyst the old card cannot approve the new draft, and two tests show it.
+My answer is Catalyst: a study supervisor on Azure that reads a site's records, names what is blocking the site, assembles the evidence and drafts the next step, then stops at a gate where the gate's named owner decides. In Catalyst the old card cannot approve the new draft, and two tests show it.
 
 On 21 November, the approval code Catalyst had inherited gave a worse answer to an easier question. Who may approve? Anyone signed in to the demonstration tenant.
 
@@ -47,9 +47,9 @@ Test the destination, not the source. Seven invariants, each with two probes:
 
 The liveness probe matters more than it sounds. The clone's interface would have refused every approval, and a safety-only test suite would have passed it.
 
-Would Catalyst pass today? Not yet. Two call-back routes still accept anonymous callers, approval expiry isn't built, single use holds only within one process, and the signed-in probe hasn't run against a deployed host. The paper says so, cell by cell.
+Would Catalyst pass today? Not yet, but the test already works. On 27 November it caught four gaps in my own build that would block release; I fixed them the next day, and every check I re-ran passed. What's still missing includes the signed-in probe against a deployed host. The paper says so, cell by cell.
 
-I also keep authority in as few places as possible: one accountable supervisor, a catalogue that mints each specialist's persona, tools and limits on the server, and a small runtime. Specialists exist for one task: one Azure Container Apps job execution each, scaling to zero. Over six runs, a five-specialist shift for one synthetic site came to about 1.7 US cents, priced at list rates from the measured tokens.
+I also keep authority in as few places as possible, with Flux, a pattern I built in November: one accountable supervisor, a catalogue that mints each specialist's persona, tools and limits on the server, and a small runtime. Specialists exist for one task: one Azure Container Apps job execution each, scaling to zero. The runtime is the one part I tested as a copy before Catalyst took it, and it arrived byte-identical in every copy that carries it. Over six runs, a five-specialist shift for one synthetic site came to about 1.7 US cents, priced at list rates from the measured tokens.
 
 ### For the sponsor, and for you
 

@@ -1,0 +1,25 @@
+Receipt: Flux clean-copy acceptance (the portability harness), re-run
+Run: 28 November 2026, started 2026-11-28T05:12:38Z, finished 2026-11-28T05:12:40Z, on Windows with Node v24.19.0; exit code 0
+Harness: scripts/test-flux-portability.cjs in the Morgan repository (a working record, not yet in version control), SHA-256 c08de56da7397d5e5201bbef5f9662a2ca3ee7cb48cf6d029c157df1fe47f7bb. Its first run was on 19 November 2026.
+Command: node <Morgan>/scripts/test-flux-portability.cjs <SDK>, started from a new QA workspace outside both checkouts, as the harness requires.
+<Morgan> is the Morgan repository working tree; <SDK> is corpgen-sdk/ in the capstone repository (the CorpGen SDK snapshot); <QA> is the evidence workspace the harness creates under the temp folder.
+Every tested command ran under Node's permission model, with file reads and writes limited to the named paths, and an offline guard that refuses network and subprocess access. The 9 command lines are omitted; the result lines below are verbatim apart from those path substitutions.
+
+What it checks: the Factory CLI generates two unrelated Flux cores (Facilities, from the SDK example blueprint, and a Library core written by the harness), each is copied to a new directory without .env, .azure, local settings or node_modules, and each copy runs on its own. Safety: a mission or capability the core was not granted, a missing binding, another tenant, another scope and a finance capability from Morgan must be refused before any connector runs. Liveness: a bound core returns findings that cite their source.
+
+PASS canonical bytes: <Morgan>\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS canonical bytes: <QA>\generated-facilities\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS canonical bytes: <QA>\copied-facilities\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS Facilities brief [{"capabilityId":"work-orders","summary":"Synthetic work order WO-17: the east wing air handler is awaiting filter replacement.","sources":["operator/facilities.json#/openOrder"]},{"capabilityId":"contract-specialist","summary":"Synthetic contract CT-4: filter replacement is covered during the Tuesday maintenance window.","sources":["operator/facilities.json#/serviceWindow"]}]
+PASS Flux: unknown mission: vendor-contact
+PASS Flux: capability denied: vendor-contact
+PASS canonical bytes: <QA>\generated-library\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS canonical bytes: <QA>\copied-library\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS Flux: missing authorised binding: shelf-count
+PASS Library fixture [{"capabilityId":"shelf-count","summary":"Atlas: 17 copies","sources":["fixture:shelf.json"]}]
+PASS Preflight {"denials":["other tenant","other scope","missing second binding","unknown mission","unknown action","no inherited finance grant"],"successfulCalls":1,"deniedCalls":0}
+PASS canonical bytes: <Morgan>\dist\vendor\flux-runtime {"package.json":"64259da739a721d9bff37deff29ad87ca676974d54bb529ef1797f5c4e6d2305","index.cjs":"b780af77862f5fa994853f27f1cbd7ac5dcf1309566a46e4f4d09689c92b27b6","index.d.ts":"35d842f902b958a4ffab93e954aa41fbc04664e3a41ef2758b0ac26a8003f8b1"}
+PASS Morgan compiled finance pack loads with filesystem access restricted to dist plus the QA guard
+Evidence workspace: <QA>
+
+Result: 13 PASS lines, no failures (exit code 0). The six preflight denials made no connector call ("deniedCalls":0); the one positive control reached the instrumented connector once ("successfulCalls":1).

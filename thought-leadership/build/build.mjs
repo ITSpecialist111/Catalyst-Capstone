@@ -90,6 +90,7 @@ figure { margin: 10pt 0 3pt; text-align: center; break-inside: avoid; }
 figure img { width: 100%; }
 p > em:only-child { color: #5B6770; }
 hr { border: none; border-top: 0.6pt solid #D5DBE1; margin: 12pt 0; }
+hr:has(+ h2.new-page) { display: none; } /* a rule before a forced page break can only strand itself on a blank page */
 a { color: #0B5CAD; text-decoration: none; }
 .repo-path { color: inherit; }
 .contents { margin: 0 0 14pt; padding: 8pt 12pt; background: #F4F6F8; border-left: 3pt solid #13A89E; }

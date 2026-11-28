@@ -21,10 +21,10 @@
   <text x="38" y="190" font-size="13" fill="#ffffff">five countries</text>
   <line x1="38" y1="208" x2="190" y2="208" stroke="#13324F" stroke-width="1.5"/>
   <text x="38" y="230" font-size="12" font-weight="700" fill="#C9D6E3">Receipts (Table 3b)</text>
-  <text x="38" y="250" font-size="12" fill="#C9D6E3">harness 88/88, 86/86</text>
+  <text x="38" y="250" font-size="12" fill="#C9D6E3">harness 90/90, 87/87</text>
   <text x="38" y="268" font-size="12" fill="#C9D6E3">worker plane 31/31</text>
   <text x="38" y="286" font-size="12" fill="#C9D6E3">both hosts 8/8</text>
-  <text x="38" y="304" font-size="12" fill="#C9D6E3">local probe 6/6</text>
+  <text x="38" y="304" font-size="12" fill="#C9D6E3">local probe 7/7</text>
 
   <!-- Stage 1 -->
   <rect x="248" y="96" width="180" height="244" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
@@ -46,10 +46,10 @@
   <text x="486" y="170" font-size="13" fill="#1F2933">by study and role</text>
   <line x1="486" y1="208" x2="638" y2="208" stroke="#D5DBE1" stroke-width="1.5"/>
   <text x="486" y="230" font-size="12" font-weight="700" fill="#5B6770">What changes</text>
-  <text x="486" y="250" font-size="12" fill="#1F2933">an owner list for each</text>
-  <text x="486" y="268" font-size="12" fill="#1F2933">gate, after independent</text>
-  <text x="486" y="286" font-size="12" fill="#1F2933">clinical-quality</text>
-  <text x="486" y="304" font-size="12" fill="#1F2933">sign-off</text>
+  <text x="486" y="250" font-size="12" fill="#1F2933">people bound to each</text>
+  <text x="486" y="268" font-size="12" fill="#1F2933">gate's owner role, after</text>
+  <text x="486" y="286" font-size="12" fill="#1F2933">independent clinical-</text>
+  <text x="486" y="304" font-size="12" fill="#1F2933">quality sign-off</text>
 
   <!-- Stage 3 -->
   <rect x="696" y="96" width="180" height="244" rx="10" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
