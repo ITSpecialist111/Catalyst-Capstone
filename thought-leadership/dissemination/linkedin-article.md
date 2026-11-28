@@ -18,9 +18,9 @@ My answer is Catalyst: a study supervisor on Azure that reads a site's records, 
 
 On 21 November, the approval code Catalyst had inherited gave a worse answer to an easier question. Who may approve? Anyone signed in to the demonstration tenant.
 
-### Catalyst began as a copy
+### Catalyst's platform began as a copy
 
-My capstone deck says it plainly: "The chassis is fixed. The domain is swappable." That is how I built Catalyst. I copied the Mission Control of an earlier digital worker I had built for an internal funding process, kept its platform, and replaced the domain, personas, data and engine. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
+My capstone deck says it plainly: "The chassis is fixed. The domain is swappable." That is how I built Catalyst's product. After a fresh prototype for the case, I copied the Mission Control of an earlier digital worker I had built for an internal funding process, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
 The next day I found nine governance defects: six already in the source on the day I copied it, and three from code I wrote while rebuilding it. Among them:
 - an approval check that only looked for a name;

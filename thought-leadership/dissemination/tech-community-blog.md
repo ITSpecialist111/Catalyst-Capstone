@@ -1,6 +1,6 @@
 # Governance doesn't copy: what building Catalyst for clinical-trial site operations taught me about agent authority on Azure
 
-*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,150 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted subject to release approval.*
+*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,200 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted subject to release approval.*
 
 ---
 
@@ -18,9 +18,9 @@ In Catalyst, no. The card carries a digest of what the approver is shown, includ
 
 On 21 November, the approval code Catalyst had inherited gave a different answer to a simpler question. Who may approve? Anyone signed in to the demonstration tenant.
 
-## Catalyst began as a copy
+## Catalyst's platform began as a copy
 
-My capstone deck says of the platform: "The chassis is fixed. The domain is swappable." That is how I built Catalyst. On 20 November I copied the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. The platform came across: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. The content was replaced: the domain, the personas, the data and the engine.
+My capstone deck says of the platform: "The chassis is fixed. The domain is swappable." That is how I built Catalyst's product. I had started a fresh prototype for the case on 6 November. On 20 November, for the product, I copied the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. I kept its platform: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. I replaced the content, the domain, the personas, the data and the engine, with ones built for the case. Reuse meant I didn't rebuild sign-in, approvals or Teams plumbing, and it brought their assumptions about who could approve along with them.
 
 The same day the clone was recorded as verified: a clean build and 42 passing tests, written for it that morning because the source had none. Some were refusals: the model could not see the approval tools, and a decision could not be made twice. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 

@@ -2,7 +2,7 @@
 
 The panel receives the artifact five business days before panel day and may ask about it. Two things the rubric rewards matter most here: restating a challenge before answering it (C2), and saying "I don't know, here is how I would find out" (C3, B4). Every answer below points to evidence that you can open in the room.
 
-**The artifact in one sentence.** Case Study 7's orchestration multiplies the agent, so its rollout is a series of copies; building Catalyst, which began as a copy, showed me that governance doesn't survive a copy unless its absence fails a test, so I recommend the copy test as a necessary exit criterion for the capstone's Belgian pilot and each stage after it, alongside clinical-quality sign-off, and for every build, host and study.
+**The artifact in one sentence.** Case Study 7's orchestration multiplies the agent, so its rollout is a series of copies; building Catalyst, whose platform began as a copy, showed me that governance doesn't survive a copy unless its absence fails a test, so I recommend the copy test as a necessary exit criterion for the capstone's Belgian pilot and each stage after it, alongside clinical-quality sign-off, and for every build, host and study.
 
 ## Numbers to know cold
 
@@ -34,7 +34,7 @@ The panel receives the artifact five business days before panel day and may ask 
 ## The capstone questions
 
 **C1. "Is this paper about your capstone, or about your earlier builds?"**
-Restate: "You're asking whether the artifact grows out of Catalyst and the case, or out of other work." Answer: It starts from Case Study 7 and Catalyst's answer to it. The brief's orchestration, a supervisor per protocol, site agents with delegated scopes and gates held by named roles, multiplies the agent, so the sponsor's rollout is a series of copies. Catalyst itself began as a copy, and that is where I found the nine defects in Table 2. The earlier builds appear only as where Catalyst's chassis came from, because the August audit shows that the gaps were known and still travelled. The recommendation is for the capstone's own pilot, and then for any architect: that is the "useful beyond your capstone" part.
+Restate: "You're asking whether the artifact grows out of Catalyst and the case, or out of other work." Answer: It starts from Case Study 7 and Catalyst's answer to it. The brief's orchestration, a supervisor per protocol, site agents with delegated scopes and gates held by named roles, multiplies the agent, so the sponsor's rollout is a series of copies. Catalyst's platform began as a copy, and that is where I found the nine defects in Table 2. The earlier builds appear only as where Catalyst's chassis came from, because the August audit shows that the gaps were known and still travelled. The recommendation is for the capstone's own pilot, and then for any architect: that is the "useful beyond your capstone" part.
 
 **C2. "Your deck says 'The chassis is fixed. The domain is swappable.' Doesn't the paper undercut it?"**
 It qualifies it. A fixed chassis is the right design, and it is why Catalyst could be rebuilt for trial operations in days. But a chassis is only as governed as the copy you took of it, and swapping the domain proves nothing about the controls. The speaker notes promise that "we change the domain layer and keep the controls". The copy test is how each destination shows that it kept them.
@@ -55,6 +55,19 @@ Not LangChain: no LangChain or LangGraph package appears in any of the builds; t
 - **The specialists** are Microsoft Agent Framework agents (Python, `agent-framework-core` and `agent-framework-foundry`) on `gpt-5-mini` through Foundry, one Container Apps job execution each.
 
 If the panel asks why the supervisor is not on Agent Framework too: its chassis came across from Morgan, which was built on the Microsoft 365 Agents SDK, and the worker plane was added on 23 November. Moving the supervisor would be another copy, and the copy test would apply to it.
+
+**C7. "Did you build this for the capstone, or reuse an earlier internal project?"**
+Restate: "You're asking which parts are mine for this case." Answer: both, and the paper says which. The copy supplied the platform, not the answer. From 6 November I built a fresh prototype for the case, and the following were built for it:
+- the clinical domain, with its seven gate-owner roles;
+- the mapping of the brief's five agents, which stops short of the brief's autonomy in every stream;
+- the specialist workers;
+- the costing at 900 sites;
+- the Belgian pilot.
+
+For the product, on 20 November, I copied my own earlier worker's Mission Control and kept its platform: the shell, sign-in, approvals, and the voice and Teams plumbing. That reuse is also my evidence. It brought the platform's assumptions about who could approve, and the copy carried six governance defects that 42 passing tests missed.
+- If asked why you reused the platform rather than carry the prototype forward, give your own reason. The paper states only the consequence, because no record from the time gives a reason.
+- If asked about "carbon copy", it is the baseline commit's own message, and two hours later the clinical content replaced the funding content.
+- Don't call the platform "proven".
 
 ## Likely questions
 
