@@ -24,6 +24,8 @@ const markdown = fs.readFileSync(SOURCE, 'utf8');
 const isExternal = (href) => /^(https?:|mailto:)/i.test(href || '');
 const slug = (text) => text.toLowerCase().replace(/[`*_]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const startsNewPage = (text) => /^(1\.\s|About the author|References|Appendix )/.test(text);
+// The first of these H2s ends the title block: H2s before it render as the subtitle, and the contents list starts at it.
+const FRONT = new Set(['Executive summary', 'Abstract']);
 const decode = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 // Typographic quotes for prose. A double quote opens when it follows a space or an opening bracket and precedes a non-space;
@@ -55,7 +57,7 @@ function sectionTitles(tokens) {
   let afterFrontMatter = false;
   for (const token of tokens) {
     if (token.type !== 'heading' || token.depth !== 2) continue;
-    if (token.text === 'Abstract') afterFrontMatter = true;
+    if (FRONT.has(token.text)) afterFrontMatter = true;
     if (afterFrontMatter) titles.push(token.text.replace(/[`*]/g, ''));
   }
   return titles;
@@ -105,9 +107,9 @@ function buildHtml(tokens) {
     renderer: {
       heading(token) {
         const inner = this.parser.parseInline(token.tokens);
-        if (token.depth === 2 && !seenAbstract && token.text !== 'Abstract') return `<p class="subtitle">${inner}</p>\n`;
+        if (token.depth === 2 && !seenAbstract && !FRONT.has(token.text)) return `<p class="subtitle">${inner}</p>\n`;
         let prefix = '';
-        if (token.depth === 2 && token.text === 'Abstract') { seenAbstract = true; prefix = contents; }
+        if (token.depth === 2 && !seenAbstract && FRONT.has(token.text)) { seenAbstract = true; prefix = contents; }
         const cls = token.depth === 2 && startsNewPage(token.text) ? ' class="new-page"' : '';
         return `${prefix}<h${token.depth} id="${slug(token.text)}"${cls}>${inner}</h${token.depth}>\n`;
       },
@@ -269,11 +271,11 @@ async function buildDocx(tokens) {
   for (const token of tokens) {
     switch (token.type) {
       case 'heading': {
-        if (token.depth === 2 && !seenAbstract && token.text !== 'Abstract') {
+        if (token.depth === 2 && !seenAbstract && !FRONT.has(token.text)) {
           children.push(new Paragraph({ spacing: { after: 280 }, children: runs(token.tokens, { size: 28, bold: true, color: '0E7C74' }) }));
           break;
         }
-        if (token.depth === 2 && token.text === 'Abstract') {
+        if (token.depth === 2 && !seenAbstract && FRONT.has(token.text)) {
           seenAbstract = true;
           children.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun('Contents')] }));
           titles.forEach((title) => children.push(new Paragraph({
@@ -320,7 +322,7 @@ async function buildDocx(tokens) {
   const doc = new Document({
     creator: 'Graham Hosking',
     title: "Governance Doesn't Copy",
-    description: 'What building Catalyst for clinical-trial site operations taught me about keeping agent authority intact on Azure',
+    description: 'Scaling clinical-trial agents without losing control of approvals: what building Catalyst on Azure taught me',
     styles: {
       default: { document: { run: { font: 'Arial', size: BODY, color: '1F2933' }, paragraph: { spacing: { line: 276 } } } },
       paragraphStyles: [

@@ -1,6 +1,6 @@
 # LinkedIn article: source
 
-Paste target: LinkedIn, Write article. About 950 words. Cover image: Figure 4 of the white paper (`../figures/fig4-rollout-copies.png`). Publish subject to release approval.
+Paste target: LinkedIn, Write article. About 1,000 words. Cover image: Figure 4 of the white paper (`../figures/fig4-rollout-copies.png`). Publish subject to release approval.
 
 ---
 
@@ -12,15 +12,15 @@ Building Catalyst for clinical-trial operations taught me that governance doesn'
 
 There is one question I now ask before I trust any agent that can act on its own. If the draft changes after the approval card has been sent, can the old card still approve it?
 
-My Azure Master Architect capstone asked a harder version of it. A pharmaceutical sponsor runs 120 trials across 900 sites in five countries, and wants agents for trial operations: a supervisor for every protocol, site agents with delegated scopes, and approval gates held by its data managers and medical monitors. That design multiplies the agent. Rolled out, the same authority model gets copied again and again: to new hosts and organisations, with new protocols, sites and approvers to bind.
+My Azure Master Architect capstone asked a harder version of it. A pharmaceutical sponsor runs 120 trials across 900 sites in five countries, where each month taken out of a Phase III programme is worth EUR 20–40 million, and wants agents for trial operations: a supervisor for every protocol, site agents with delegated scopes, and approval gates held by its data managers and medical monitors. That design multiplies the agent. Rolled out, the same authority model gets copied again and again: to new hosts and organisations, with new protocols, sites and approvers to bind.
 
 My answer is Catalyst: a study supervisor on Azure that reads a site's records, names what is blocking the site, assembles the evidence and drafts the next step, then stops at a gate where an allow-listed approver decides. In Catalyst the old card cannot approve the new draft, and two tests show it.
 
 On 21 November, the approval code Catalyst had inherited gave a worse answer to an easier question. Who may approve? Anyone signed in to the demonstration tenant.
 
-### Catalyst's platform began as a copy
+### A continuation of earlier work, on a copied platform
 
-My capstone deck says it plainly: "The chassis is fixed. The domain is swappable." That is how I built Catalyst's product. After a fresh prototype for the case, I copied the Mission Control of an earlier digital worker I had built for an internal funding process, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
+My capstone deck says it plainly: "The chassis is fixed. The domain is swappable." Catalyst continues a line of digital workers I have built since March, and its product was built that way. I evaluated the case first, with a fresh prototype. Then I built the product on the line's reusable chassis: I copied the Mission Control of an earlier digital worker I had built for an internal funding process, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
 The next day I found nine governance defects: six already in the source on the day I copied it, and three from code I wrote while rebuilding it. Among them:
 - an approval check that only looked for a name;

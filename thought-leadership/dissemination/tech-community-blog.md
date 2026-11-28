@@ -1,10 +1,10 @@
 # Governance doesn't copy: what building Catalyst for clinical-trial site operations taught me about agent authority on Azure
 
-*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,200 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted subject to release approval.*
+*Draft for the Microsoft Tech Community (Azure Architecture Blog). About 2,250 words. A shortened version of the white paper* Governance Doesn't Copy *(link to the published paper). To be submitted subject to release approval.*
 
 ---
 
-A pharmaceutical sponsor runs 120 clinical trials across 900 sites in five countries, and wants agents to take on the follow-through of trial operations. That is Case Study 7 in my Azure Master Architect capstone, and the most important sentence in it is the orchestration line: "Study-level supervisor agent per protocol; site agents run at CRO/site level with delegated scopes; sponsor data managers and medical monitors hold approval gates."
+A pharmaceutical sponsor runs 120 clinical trials across 900 sites in five countries, and wants agents to take on the follow-through of trial operations. Its sites take seven months to start up, and the case values each month removed from a Phase III programme at EUR 20–40 million. That is Case Study 7 in my Azure Master Architect capstone, and the most important sentence in it is the orchestration line: "Study-level supervisor agent per protocol; site agents run at CRO/site level with delegated scopes; sponsor data managers and medical monitors hold approval gates."
 
 Read as an architecture, that line multiplies the agent: 120 supervisors, site agents on other organisations' hosts, and approvers to bind to every study's gates. Rolled out, it is the same authority model copied again and again. So the question I had to answer was not only whether the controls were right. It was whether they survive the copy.
 
@@ -18,9 +18,9 @@ In Catalyst, no. The card carries a digest of what the approver is shown, includ
 
 On 21 November, the approval code Catalyst had inherited gave a different answer to a simpler question. Who may approve? Anyone signed in to the demonstration tenant.
 
-## Catalyst's platform began as a copy
+## A continuation of earlier work, on a copied platform
 
-My capstone deck says of the platform: "The chassis is fixed. The domain is swappable." That is how I built Catalyst's product. I had started a fresh prototype for the case on 6 November. On 20 November, for the product, I copied the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. I kept its platform: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. I replaced the content, the domain, the personas, the data and the engine, with ones built for the case. Reuse meant I didn't rebuild sign-in, approvals or Teams plumbing, and it brought their assumptions about who could approve along with them.
+My capstone deck says of the platform: "The chassis is fixed. The domain is swappable." Catalyst continues the line of digital workers I began with Morgan, a digital CFO, and its product was built that way. I evaluated the case first, with a fresh prototype from 6 November. Then, on 20 November, I built the product on the line's reusable chassis by copying the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. I kept its platform: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. I replaced the content, the domain, the personas, the data and the engine, with ones built for the case, and extended Flux, the engine my agent factory generates, with specialists created for one task each. Reuse meant I didn't rebuild sign-in, approvals or Teams plumbing, and it brought their assumptions about who could approve along with them.
 
 The same day the clone was recorded as verified: a clean build and 42 passing tests, written for it that morning because the source had none. Some were refusals: the model could not see the approval tools, and a decision could not be made twice. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
