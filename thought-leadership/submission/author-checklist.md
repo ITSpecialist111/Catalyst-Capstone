@@ -23,6 +23,8 @@ The author's own working list for the dates, release approval and panel preparat
 5. [ ] Review the receipts before publishing them. Test names in the harness receipt describe known gaps in plain words (for example, a test named for a call that is not yet blocked).
 6. [ ] Close, or re-verify, the open gaps in Section 7, then describe them in the past tense.
 7. [ ] Replace `[link]` in the blog post and the LinkedIn article with the public URL, and add each publication to the paper's document history.
+8. [ ] **Repositories.** Keep `Catalyst-Capstone` and `Catalyst-Capstone-Mission-Control` private (both were confirmed private on 28 November 2026). Never make either of them public: that would publish its whole history, including anything scrubbed later. Publish a fresh, curated repository instead (tracker step 6).
+9. [ ] **`Morgan-D-CFO` is already public**, with a public Pages site and three forks. On 28 November 2026 it had no open secret-scanning alerts, and its main branch had no ECIF mentions. But about 40 lines on its main branch hold Azure subscription, client and principal IDs: remove them from the current files. Its history still holds the ECIF material from May and June, including the Dragon's Den submission that evidence item E3 cites. Do not rewrite that history: the paper cites Morgan commits by hash (E1), E3 points into that history, and the forks keep the old history anyway. Mention it in the release approval instead.
 
 ## Before panel day
 
