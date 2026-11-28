@@ -54,7 +54,7 @@
   <rect x="540" y="348" width="336" height="92" rx="10" fill="#0B2545"/>
   <text x="556" y="374" font-size="15" font-weight="700" fill="#ffffff">Receipt, then release</text>
   <text x="556" y="396" font-size="14" fill="#C9D6E3">Each cell: passed · failed · not run</text>
-  <text x="556" y="414" font-size="14" fill="#C9D6E3">Claims with no test: "claim only"</text>
+  <text x="556" y="414" font-size="14" fill="#C9D6E3">Promises with no test: "untested"</text>
   <text x="556" y="432" font-size="14" fill="#C9D6E3">A proposed test is not a pass</text>
 
   <g stroke="#0B2545" stroke-width="2" fill="none">

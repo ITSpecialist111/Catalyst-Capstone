@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Figure 1. Where Catalyst came from: three copies, 2026</title>
-  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and claims arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for the clone had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
+  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and promises arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for the clone had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
   <rect width="900" height="600" fill="#ffffff"/>
   <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Where Catalyst came from: three copies (2026)</text>
 
@@ -20,7 +20,7 @@
     <text x="312" y="56" text-anchor="middle">ECIF fork · SDK (May)</text>
     <text x="482" y="110" text-anchor="middle" fill="#13A89E" font-weight="600">Hardening, Morgan only (11 Jul)</text>
     <text x="555" y="56" text-anchor="middle" fill="#C0392B" font-weight="600">Estate audit (8 Aug)</text>
-    <text x="872" y="56" text-anchor="end">Flux · Catalyst clone (18–21 Nov)</text>
+    <text x="872" y="56" text-anchor="end">Flux · Catalyst clone (18 to 21 Nov)</text>
   </g>
 
   <!-- column headers -->
@@ -85,5 +85,5 @@
   </g>
 
   <text x="24" y="570" font-size="15" font-style="italic" fill="#0B2545">Gaps copy as faithfully as safeguards. A control survives a copy only if its absence fails a test.</text>
-  <text x="24" y="590" font-size="12" fill="#5B6770">Sources: commits and the author's 8 August 2026 audit (Appendix A: E1, E2, E4–E7). The ECIF Director ran on deterministic demonstration data.</text>
+  <text x="24" y="590" font-size="12" fill="#5B6770">Sources: commits and the author's 8 August 2026 audit (Appendix A: E1, E2, E4 to E7). The ECIF Director ran on deterministic demonstration data.</text>
 </svg>
