@@ -6,6 +6,11 @@ The author's own working list for the dates, release approval and panel preparat
 
 - [ ] Confirm panel day. The artifact is due no later than two weeks before it, so filing on 30 November 2026 is on time only if panel day is 14 December 2026 or later.
 - [ ] Before filing, take at least one real publication step, so that the tracker shows a publication rather than a plan. The quickest are internal and need no public release: book the guild session (tracker step 3) or submit the paper to the internal architecture library (step 4). On the D3 scale, a submission is a 3; a booking or an acceptance, with release approval in progress, is a 4; and a delivered session, or a publication that architects outside the programme can find, is a 5. Record each step in the tracker and in the paper's "Status and publication path" section, then rebuild before you file. The public channels (steps 5 to 7: Tech Community, the public repository and LinkedIn) wait for release approval, and LinkedIn comes last because it links to the public paper.
+- [ ] **The 28 November receipts.** Version 1.0 describes Catalyst as it stood on 27 November. Since then the product gained commit `b824218`, "Close governance copy-gate gaps (fixes 1-7 and 9)", and five receipts dated 28 November sit uncommitted in [`../evidence/`](../evidence). They report both deployed hosts on a Basic (B1) plan with Always On and virtual-network integration, Cosmos DB reachable, health naming the build, and anonymous callers refused on the two call-back routes. The local decision probe passed 7 of 7, including a new step that refuses an allow-listed approver who does not own the gate. So the open gaps in the executive summary, Section 4, Table 3b, Section 7 and Appendix C's example receipt are out of date. Decide before filing:
+   - **Fold them in** (recommended). Check each fix against the commit, add E items with hashes, and rewrite those sections. The account becomes the copy test finding the gaps and the fixes closing them, with receipts.
+   - **Or freeze version 1.0** on the 27 November evidence. Keep the new receipts out of the frozen commit, and add a line to the cover note saying they post-date it.
+
+   Don't file with the receipts in the folder and the paper silent about them. Fix 10, the signed-in probe on a deployed host, is still open.
 
 ## Decisions only the author can make
 
@@ -31,13 +36,13 @@ The author's own working list for the dates, release approval and panel preparat
 
 ## Before panel day
 
-0. [ ] Work through the code fixes in `.local/catalyst-fixes.md`, which is kept out of version control. It lists ten fixes with locations, changes, tests, and what each one changes in the paper.
+0. [ ] Work through the code fixes in `.local/catalyst-fixes.md`, which is kept out of version control. It lists ten fixes with locations, changes, tests, and what each one changes in the paper. Fixes 1 to 9 landed on 28 November (see the receipts item under Dates); fix 10 is item 1 below.
 1. [ ] **Run the signed-in decision probe on a deployed host**, so that Table 3b gains a deployed receipt for invariants 3 and 4.
    - Use a disposable synthetic gate, and decline: `node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> --decline`.
    - Sign in at `/auth/login` as an allow-listed approver, and in a second browser as a user who is not on the list. Load each app session cookie (`morgan_auth_session`) with `Read-Host -MaskInput`, never the platform's session cookie. Put the scheduled secret in `CATALYST_SCHEDULED_SECRET` if you want the audit IDs.
    - Add the receipt to Table 3b, Appendix A (a new E item) and Appendix C, then rebuild the PDF and DOCX.
-2. [ ] Warm both hosts before any live demonstration. They share a free-tier plan with one instance; on 27 November each first health check timed out.
-3. [ ] Agent storage reports "degraded": the hosts cannot reach the private Cosmos DB account, because the plan has no virtual-network integration. Decide whether to move to a plan that supports it, or say so if asked.
-4. [ ] Consider making `/api/health` report the build's commit, so that every receipt can name the revision it tested.
-5. [ ] Re-run `npm test`, the governance tests, the worker-plane tests and both smokes, and add the receipts to the evidence folder, so that the numbers on panel day are current.
+2. [ ] Check both hosts before any live demonstration. On 28 November both were on a Basic (B1) plan with Always On, and both smokes passed at the first attempt; on 27 November, on the free tier, each first health check had timed out.
+3. [x] Agent storage: resolved on 28 November. Both hosts report Cosmos DB reachable and not degraded, through virtual-network integration to its private endpoint.
+4. [x] `/api/health` reports the build's commit (`b824218` on 28 November), so every receipt can name the revision it tested.
+5. [ ] Re-run `npm test`, the governance tests, the worker-plane tests and both smokes, and add the receipts to the evidence folder, so that the numbers on panel day are current. All but `npm test` have receipts dated 28 November, not yet committed.
 6. [ ] Read [`../panel-defence.md`](../panel-defence.md): the numbers card and the questions most likely to be asked.

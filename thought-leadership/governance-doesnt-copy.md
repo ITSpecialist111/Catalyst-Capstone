@@ -59,7 +59,7 @@ That is the subject of this paper. In the case Catalyst answers, copying is not 
 
 ### The case
 
-Case Study 7 describes a Brussels-area pharmaceutical company with sites in Belgium, the Netherlands, Germany, Spain and Poland. Its monitoring is calendar-driven rather than risk-based, and clinical research associates spend most of their time chasing documents, queries and visit scheduling. Trials that miss recruitment are extended or abandoned, and attrition among those associates is driving up outsourcing costs. The Head of Clinical Development sponsors the work, with the Chief Medical Officer as approval authority, and success is measured by site activation time, recruitment target attainment, monitoring cost per patient and CTIS submission turnaround [E15]. The brief asks for five agents, each with an autonomy level: site start-up (L3, acts and escalates blockers), recruitment (L2, recommends to site staff), risk-based monitoring (L4, autonomous scheduling), query resolution (L3, acts within the scope good clinical practice permits) and CTIS submission (L3, acts after sign-off). It operates under ICH E6(R3) good clinical practice, the EU Clinical Trials Regulation and its portal, CTIS, GDPR and the EU AI Act [S3, S4]. Its outcomes, a 40% cut in site start-up time, recruitment targets met in 75% of trials and monitoring cost down 30%, are targets, and nothing in this paper claims them.
+Case Study 7 describes a Brussels-area pharmaceutical company with sites in Belgium, the Netherlands, Germany, Spain and Poland. Its monitoring is calendar-driven rather than risk-based, and clinical research associates spend most of their time chasing documents, queries and visit scheduling. Trials that miss recruitment are extended or abandoned, and attrition among those associates is driving up outsourcing costs. The Head of Clinical Development sponsors the work, with the Chief Medical Officer as approval authority, and success is measured by site activation time, recruitment target attainment, monitoring cost per patient and CTIS submission turnaround [E15]. The brief asks for five agents, each with an autonomy level: site start-up (L3, acts and escalates blockers), recruitment (L2, recommends to site staff), risk-based monitoring (L4, autonomous scheduling), query resolution (L3, acts within the scope good clinical practice permits) and CTIS submission (L3, acts after sign-off). It operates under ICH E6(R3) good clinical practice [S4], the EU Clinical Trials Regulation and its portal, CTIS [S5], GDPR [S6] and the EU AI Act [S3]. Its outcomes, a 40% cut in site start-up time, recruitment targets met in 75% of trials and monitoring cost down 30%, are targets, and nothing in this paper claims them.
 
 The brief also sets the orchestration: "Study-level supervisor agent per protocol; site agents run at CRO/site level with delegated scopes; sponsor data managers and medical monitors hold approval gates" [E15]. Read as an architecture, that line multiplies the agent: 120 protocol supervisors, site agents running at CRO or site level with scopes delegated to them, which may mean other organisations' hosts, and approvers to bind to every study's gates. Rolled out, it is the same authority model, copied to new places, with new configuration and new people.
 
@@ -427,6 +427,12 @@ Version 1.0, prepared for submission on 30 November 2026 as the thought-leadersh
 - **Rights.** No licence has yet been granted for this paper or the code it describes. The SDK and its runtime are intended for release under the MIT licence, subject to release approval.
 - **Thanks** to the Azure Master Architect Program.
 
+## Document history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 30 Nov 2026 | Prepared for submission as the Section D artifact |
+
 ## References
 
 **Research**
@@ -453,6 +459,8 @@ Version 1.0, prepared for submission on 30 November 2026 as the thought-leadersh
 - [S2] NIST (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1; NIST (2024). *Generative Artificial Intelligence Profile*, NIST AI 600-1. <https://www.nist.gov/itl/ai-risk-management-framework>
 - [S3] Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14, *Human oversight.* <https://eur-lex.europa.eu/eli/reg/2024/1689/oj>
 - [S4] ICH E6(R3) *Guideline for good clinical practice*; principles and Annex 1 effective in the EU from 23 July 2025. European Medicines Agency. <https://www.ema.europa.eu/en/scientific-guidelines/ich-e6-good-clinical-practice>
+- [S5] Regulation (EU) No 536/2014 (Clinical Trials Regulation), *on clinical trials on medicinal products for human use*; its EU portal and database, set up under Articles 80 and 81, are the Clinical Trials Information System (CTIS). <https://eur-lex.europa.eu/eli/reg/2014/536/oj>
+- [S6] Regulation (EU) 2016/679 (General Data Protection Regulation), *on the protection of natural persons with regard to the processing of personal data*. <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
 
 **My own evidence:** see Appendix A.
 
@@ -531,9 +539,10 @@ This worksheet adapts the consequence scoring in my earlier draft, *Autonomy Ear
 | Run by, and date | |
 | Per probe: invariant, safety or liveness, actor, expected business state, actual business state, audit ID, result (passed, failed or not run) | |
 | Claims marked "claim only" | |
-| Release decision and approver: release is blocked by any failed or missing required result | |
+| Named exceptions: the missing result, its owner and its expiry date | |
+| Release decision and approver: release is blocked by any failed result, and by any missing required result without a named exception | |
 
-**Worked probe: invariants 3 and 4 as HTTP calls.** These are Catalyst's routes; substitute your own. Use a disposable synthetic gate. Every POST carries `"decision": "decline"`, so the one decision that is meant to succeed changes nothing downstream.
+**Worked probe: invariants 3 and 4 as HTTP calls.** These are Catalyst's routes; substitute your own. Use a disposable synthetic gate. Every POST carries `"decision": "decline"`, so the one decision that is meant to succeed changes nothing downstream. The rows are in run order. Their numbers match the probe script and its receipts, which is why step 6 comes before step 4.
 
 | Step | Call, and who makes it | Expected | Gate afterwards |
 |---|---|---|---|
@@ -562,9 +571,3 @@ The capstone repository includes a script that runs all six steps while signed i
 | Claims marked "claim only" | Not yet compiled: the claims-to-tests register does not exist yet | The same | The same |
 | Not run or not built | Approval expiry (not built); single use across a restart or a second instance; a "yes, go ahead" chat message; a real click, end to end | Every probe that needs a signed-in user | The same |
 | Release decision | Not a release receipt. Under the gate's own rule, four results would fail, and each blocks release until it is fixed: the two anonymous call-back routes, approval expiry, single use across a restart, and approval audit records without a correlation ID. Each missing result blocks release until it has a fix or a named exception with an owner and an expiry date | The same | The same |
-
-## Document history
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0 | 30 Nov 2026 | Prepared for submission as the Section D artifact |

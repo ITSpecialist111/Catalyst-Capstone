@@ -131,6 +131,9 @@ Because the crosswalk was for a different build: my reference build, written in 
 **19. "How do you know six of the nine defects were inherited?"**
 I checked each one against the source's working tree and its git history on 27 November, and the evidence notes list them. For example, the anonymous model route was on the source's public-path list from the fork's first commit in May, and the proof flag was hard-coded in May. Two of the six were the open items I had logged by name in August.
 
+**20. "Why a white paper and not the code?"**
+Restate: "You're asking why I wrote a paper when the work is code." Answer: because what I learned isn't a component. It's what gets lost between copies, and no single repository can show that. My clone passed 42 tests while anyone signed in to my demonstration tenant could approve. The paper turns that into a release test any architect can run against their own agents, and into an exit criterion a sponsor can require. The code is the evidence. It's part of the capstone you've seen, which you assess separately. Once release approval is given, the runtime and the probe specification go public as a companion repository: a channel for the paper, not a second artifact.
+
 ## If you don't know
 
 Say so, then say how you would find out. For example: "I haven't measured cold-start at 900-site volume. I'd run a load test of N shifts per minute and read the KEDA and job execution metrics in Log Analytics."
