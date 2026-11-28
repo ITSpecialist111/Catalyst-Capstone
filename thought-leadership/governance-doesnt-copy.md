@@ -408,7 +408,7 @@ Graham Hosking is a solutions engineer at Microsoft and a member of the FY27 coh
 
 ## Status and publication path
 
-Version 1.0, submitted on 30 November 2026 as the thought-leadership artifact for the Azure Master Architect Program capstone. I intend to publish it in three ways, each subject to Microsoft's release approval: a companion post submitted to the Azure Architecture Blog on Microsoft Tech Community, a LinkedIn article, and a recorded session for an internal architecture community. The copy test in Section 4 and Appendix C is written to be reused on any agent estate, not only this one.
+Version 1.0, submitted on 30 November 2026 as the thought-leadership artifact for the Azure Master Architect Program capstone. I intend to share it in two stages. Inside Microsoft, where no public release is needed: a recorded session for an internal architecture community, and a copy submitted to the internal architecture library. In public, once Microsoft's release approval is given: a companion post for the Azure Architecture Blog on Microsoft Tech Community, and a LinkedIn article that links to the paper. The copy test in Section 4 and Appendix C is written to be reused on any agent estate, not only this one.
 
 ## Affiliation, disclosures and acknowledgements
 

@@ -5,7 +5,7 @@ The author's own working list for the dates, release approval and panel preparat
 ## Dates
 
 - [ ] Confirm panel day. The artifact is due no later than two weeks before it, so filing on 30 November 2026 is on time only if panel day is 14 December 2026 or later.
-- [ ] Before filing, take one real publication step, so that the tracker shows a publication rather than a plan: submit the Tech Community post (tracker step 3) or book the guild session (step 4). If release approval is not back in time, book the internal guild session, which needs no public release.
+- [ ] Before filing, take at least one real publication step, so that the tracker shows a publication rather than a plan. The quickest are internal and need no public release: book the guild session (tracker step 3) or submit the paper to the internal architecture library (step 4). On the D3 scale, a submission is a 3; a booking or an acceptance, with release approval in progress, is a 4; and a delivered session, or a publication that architects outside the programme can find, is a 5. Record each step in the tracker and in the paper's "Status and publication path" section, then rebuild before you file. The public channels (steps 5 to 7: Tech Community, the public repository and LinkedIn) wait for release approval, and LinkedIn comes last because it links to the public paper.
 
 ## Decisions only the author can make
 

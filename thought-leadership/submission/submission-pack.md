@@ -17,7 +17,7 @@
 
 **How it meets the format.** The paper is structured prose with the specifics carried in its tables. It is sourced through 16 external references (research, Microsoft Learn, standards and regulation) and a 19-item evidence register with commits, test receipts and SHA-256 hashes. It is reusable beyond the originating engagement: Table 3a, the copy gate, Table 5, Appendix B and Appendix C are written for any team that copies agents or rolls them out to new hosts, organisations and people.
 
-**Publication path.** The paper's "Status and publication path" section names it: a companion post for the Azure Architecture Blog on Microsoft Tech Community, a LinkedIn article, and a recorded session for an internal architecture community, each subject to release approval. The tracker below records what has actually happened.
+**Publication path.** The paper's "Status and publication path" section names it. Inside Microsoft, where no public release is needed: a recorded session for an internal architecture community, and a copy submitted to the internal architecture library. In public, after release approval: a companion post for the Azure Architecture Blog on Microsoft Tech Community, and a LinkedIn article. The tracker below records what has actually happened.
 
 ## Ownership of insight, evidence and recommendation
 
@@ -37,17 +37,18 @@ AI tools assisted with research, drafting, figure layout and checking. Models fr
 
 ## Dissemination tracker (D3)
 
-D3 scores real publication and reach, so this table records only what has actually happened. Fill in the links, dates and reach as each step lands. Do not mark a step done until it is.
+D3 scores real publication and reach, so this table records only what has actually happened. Fill in the links, dates and reach as each step lands. Do not mark a step done until it is. Steps 3 and 4 are inside Microsoft and need no public release; steps 5 to 7 are public and wait for step 2.
 
 | Step | Channel | What to do | Evidence to record | Status |
 |---|---|---|---|---|
-| 1 | Programme | Submit the white paper (one artifact) by the deadline, two weeks before panel day | Submission receipt, date, frozen commit | Planned for 30 Nov 2026 |
-| 2 | Sign-off | Get manager approval for public release and confirm who holds the copyright, through the open-source release process if required | Approval email or record | To do |
-| 3 | Tech Community | Submit [`../dissemination/tech-community-blog.md`](../dissemination/tech-community-blog.md) to the Azure Architecture Blog (or the Microsoft Foundry Blog) | Submission receipt, then the publication URL and date | To do after step 2 |
-| 4 | Internal architecture community or guild | Deliver [`../dissemination/guild-session-kit.md`](../dissemination/guild-session-kit.md), recorded, with the live decision-probe demo | Date, audience, attendance, recording link, questions asked | Book now; deliver within 4 weeks |
-| 5 | Curated public GitHub repository | Publish the paper, figures, evidence notes, the runtime (MIT licence intended, subject to step 2) and the probe specification | Repository URL, first-publish date | To do after step 2 |
-| 6 | LinkedIn | Publish [`../dissemination/linkedin-article.md`](../dissemination/linkedin-article.md), linking the paper | URL, date, reactions and comments from architects outside the programme | To do after steps 2 and 5 |
-| 7 | Practitioner trial | Ask two architects outside the programme to run the seven probes against one of their own agents | Names (with permission), what they found | Within 4 weeks |
+| 1 | Programme | Submit the white paper (one artifact) by the deadline, two weeks before panel day. This is the graduation requirement, separate from dissemination | Submission receipt, date, frozen commit | Planned for 30 Nov 2026 |
+| 2 | Sign-off | Get manager approval for public release and confirm who holds the copyright, through the open-source release process if required | Approval email or record | To do; start now |
+| 3 | Internal architecture community or guild | Book, then deliver [`../dissemination/guild-session-kit.md`](../dissemination/guild-session-kit.md), recorded, with the live decision-probe demo, to architects outside the programme | The booking; then date, audience, attendance, recording link, questions asked | Book before filing; deliver within 4 weeks |
+| 4 | Internal architecture library | Submit the paper to the internal architecture library | Submission receipt, then the library link and date | Submit before filing |
+| 5 | Tech Community | Submit [`../dissemination/tech-community-blog.md`](../dissemination/tech-community-blog.md) to the Azure Architecture Blog (or the Microsoft Foundry Blog) | Submission receipt, then the publication URL and date | To do after step 2 |
+| 6 | Curated public GitHub repository | Publish the paper, figures, evidence notes, the runtime (MIT licence intended, subject to step 2) and the probe specification | Repository URL, first-publish date | To do after step 2 |
+| 7 | LinkedIn | Publish [`../dissemination/linkedin-article.md`](../dissemination/linkedin-article.md), linking the paper | URL, date, reactions and comments from architects outside the programme | To do after steps 2 and 6 |
+| 8 | Practitioner trial | Ask two architects outside the programme to run the seven probes against one of their own agents | Names (with permission), what they found | Within 4 weeks |
 
 The author's working checklist for release and panel preparation is in [`author-checklist.md`](author-checklist.md). It is not part of the submission.
 

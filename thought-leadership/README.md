@@ -4,7 +4,7 @@
 
 Graham Hosking · Azure Master Architect Program, FY27 cohort · Section D thought leadership artifact
 
-**Status:** version 1.0, prepared for submission on 30 November 2026. Not yet published. Format: white paper and architecture guidance. Publication path, subject to release approval: a companion post for the Azure Architecture Blog on Microsoft Tech Community, a LinkedIn article and a recorded internal architecture-community session.
+**Status:** version 1.0, prepared for submission on 30 November 2026. Not yet published. Format: white paper and architecture guidance. Publication path: inside Microsoft first, with a recorded internal architecture-community session and a copy submitted to the internal architecture library; then, once release approval is given, a companion post for the Azure Architecture Blog on Microsoft Tech Community and a LinkedIn article.
 
 ## What it says
 
