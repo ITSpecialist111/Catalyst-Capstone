@@ -2,10 +2,15 @@
 
 The panel receives the artifact five business days before panel day and may ask about it. Two things the rubric rewards matter most here: restating a challenge before answering it (C2), and saying "I don't know, here is how I would find out" (C3, B4). Every answer below points to evidence that you can open in the room.
 
+**The artifact in one sentence.** Case Study 7's orchestration multiplies the agent, so its rollout is a series of copies; building Catalyst, which began as a copy, showed me that governance doesn't survive a copy unless its absence fails a test, so I recommend the copy test as a necessary exit criterion for the capstone's Belgian pilot and each stage after it, alongside clinical-quality sign-off, and for every build, host and study.
+
 ## Numbers to know cold
 
 | Number | What it is | Label | Where |
 |---|---|---|---|
+| 120 · 900 · 5 | Trials, sites and countries in Case Study 7; its 40%, 75% and 30% outcomes are targets, not claims | Source; Target | E15 |
+| 90 days · 2 studies · 5 sites | The capstone's recommended read-only shadow pilot in Belgium, with named gate owners and an agreed baseline first | Source | E14 |
+| 4 of 13 | Systems Catalyst draws on that run as live stand-ins on Azure; the rest are fixtures | Observed | E14 |
 | 15 Feb 2026 | CorpGen posted to arXiv (MSR blog 26 Feb) | Source | R1, R2 |
 | 21 Mar 2026 | Morgan's first commit; CorpGen mechanisms added 4 May | Observed | E1 |
 | 11 Jul 2026 | Morgan's governance hardening | Observed | E1 |
@@ -23,15 +28,41 @@ The panel receives the artifact five business days before panel day and may ask 
 | US$0.016–0.018 a shift | Those tokens at list price; mean about 1.7 cents | Priced | E12 |
 | 48–107 s; 23–93 s | Dispatch to last result; time to start a worker from zero (observed range over six runs, not a ceiling) | Measured | E12 |
 | US$23.75 a day; ~1,300 shifts a day | Always-on comparison; indicative crossover (23.75 ÷ 0.0179 ≈ 1,327), not a break-even | Modelled | E12 |
+| ~US$16 a day; ~US$2,850 a day | The brief's scale: 900 sites × one shift at US$0.0179 (priced from measured usage); 600 standing agents (5 × 120 supervisors) × US$4.75 (modelled); neither has run | Priced; Modelled | E12 |
 | US$56.35 a week; 59% | Catalyst's modelled week, all fixed daily charges before any turn or shift; 59% of it is the always-on readiness baseline | Modelled | E13 |
+
+## The capstone questions
+
+**C1. "Is this paper about your capstone, or about your earlier builds?"**
+Restate: "You're asking whether the artifact grows out of Catalyst and the case, or out of other work." Answer: It starts from Case Study 7 and Catalyst's answer to it. The brief's orchestration, a supervisor per protocol, site agents with delegated scopes and gates held by named roles, multiplies the agent, so the sponsor's rollout is a series of copies. Catalyst itself began as a copy, and that is where I found the nine defects in Table 2. The earlier builds appear only as where Catalyst's chassis came from, because the August audit shows that the gaps were known and still travelled. The recommendation is for the capstone's own pilot, and then for any architect: that is the "useful beyond your capstone" part.
+
+**C2. "Your deck says 'The chassis is fixed. The domain is swappable.' Doesn't the paper undercut it?"**
+It qualifies it. A fixed chassis is the right design, and it is why Catalyst could be rebuilt for trial operations in days. But a chassis is only as governed as the copy you took of it, and swapping the domain proves nothing about the controls. The speaker notes promise that "we change the domain layer and keep the controls". The copy test is how each destination shows that it kept them.
+
+**C3. "What should the pilot's exit criteria be?"**
+Point to Table 5. Before the shadow pilot starts, the copy test passes on the pilot's own build and host, in both directions, with a receipt, running its liveness probes on synthetic gates; every failed cell in Table 3b is fixed and retested, and every open or not-run cell is fixed or carried as a named exception with an owner and an expiry date. Before supervised gates, each gate's named owner can decide on what they were shown, once, anyone else is refused, stale, expired and replayed decisions are refused, and the capstone's independent clinical-quality sign-off is in place. At scale, the copy test runs on each new build and host, the scope and gate probes run for each new study and site, and the suite re-runs on every registered copy when it changes. The capstone's stop rule becomes observable: a failed scope probe is scope leakage, and a failed safety probe is false authority, as is any channel stating an approval, owner or deadline that the gate's record does not hold, which is what Catalyst's tool-less Teams call did. The copy test is necessary, not sufficient: the clinical-quality sign-off, the agreed baseline, and data protection and residency gate the pilot too.
+
+**C4. "The brief sets autonomy up to L4. Why does Catalyst stop short in every stream?"**
+Restate, then answer: the brief's levels are a ceiling, not a starting point. In all five streams Catalyst stops short of them: no health-record access or outreach for recruitment, no negotiation with the sites' EDC agents for queries, no site activation, no external booking for monitoring (it may create one reversible internal review task), and no transmission to CTIS. The tiers in Table 1 are what it may do alone in a synthetic build. Autonomy beyond that has to be delegated by the sponsor and earned stage by stage, which is what the pilot's exit criteria are for.
+
+**C5. "Is Catalyst ready for real trial data?"**
+No, and the paper says so. It is not a validated GxP system, approvals use Entra identities rather than qualified electronic signatures, the separation of blinded data has not been tested, and the worker plane runs in East US 2, so residency would need settling before real data. Its sponsor is fictional and no stakeholders were interviewed. That is why the recommendation starts read-only.
+
+**C6. "Which agent framework is Catalyst built on: LangChain, or Microsoft Agent Framework?"**
+Not LangChain: no LangChain or LangGraph package appears in any of the builds; the Gates panel's design research only studied its human-in-the-loop pattern. Catalyst has three layers:
+- **The supervisor** is a Microsoft 365 Agents SDK host (`@microsoft/agents-hosting`) running its own Azure OpenAI tool-calling loop, with the Agent 365 SDK for identity, tooling and notifications. Its dispatcher and approval code are my own, which is why Table 3a tests them on each host.
+- **The harness** is my CorpGen harness: Flux, the engine my CorpGen SDK generated, which is deterministic and has no model client, and `@corpgen/flux-runtime`, which refuses ungranted capabilities and findings without evidence. Agent 365 is framework-agnostic: it adds identity, tooling and notifications to an agent you already own, so the harness is what I bring.
+- **The specialists** are Microsoft Agent Framework agents (Python, `agent-framework-core` and `agent-framework-foundry`) on `gpt-5-mini` through Foundry, one Container Apps job execution each.
+
+If the panel asks why the supervisor is not on Agent Framework too: its chassis came across from Morgan, which was built on the Microsoft 365 Agents SDK, and the worker plane was added on 23 November. Moving the supervisor would be another copy, and the copy test would apply to it.
 
 ## Likely questions
 
 **1. "Isn't this just least privilege and human-in-the-loop?"**
-Restate: "You're asking what's new, given OWASP and Microsoft already say to limit agency and keep a human in the loop." Answer: Yes, and the paper credits them in its first table. Those are the right controls for a single build. My finding is about what happens to them on a copy. On three copy paths in my own work, the controls arrived only where the source already held them, and the copy's own tests couldn't tell. The copy test, with a safety and a liveness probe per invariant run against the destination, is the addition.
+Restate: "You're asking what's new, given OWASP and Microsoft already say to limit agency and keep a human in the loop." Answer: Yes, and the paper credits them in its first table. Those are the right controls for a single build. My finding is about what happens to them on a copy, and the case's rollout is a series of copies. In Catalyst and the two copies before it, the controls arrived only where the source already held them, and the copy's own tests couldn't tell. The copy test, with a safety and a liveness probe per invariant run against the destination, is the addition.
 
-**2. "Three copies in one lineage is an anecdote."**
-Concede the point: it is one lineage and one author, and the paper says so in its limits. It is evidence, not a law. What makes it more than an anecdote is the mechanism, which is falsifiable: we write tests for the controls we can see in a copy, so a control that never arrived has no test to fail. The clone passed 42 tests written for it that morning, refusals among them, with no approver allow-list. Anyone can run the seven probes against their own forks. If their copies pass, my claim is weakened. I'd welcome that.
+**2. "One case and one lineage is an anecdote."**
+Concede the point: it is one case, one lineage and one author, and the paper says so in its limits. It is evidence, not a law. What makes it more than an anecdote is the mechanism, which is falsifiable: we write tests for the controls we can see in a copy, so a control that never arrived has no test to fail. The clone passed 42 tests written for it that morning, refusals among them, with no approver allow-list. Anyone can run the seven probes against their own forks. If their copies pass, my claim is weakened. I'd welcome that.
 
 **3. "How do you know the runtime 'survived'? A hash only proves the bytes match."**
 Agree: a matching checksum can't tell you who can approve, and the paper says exactly that. The hash shows the package is identical in four locations: the SDK, both Catalyst builds and Morgan's finance pack, where it sits in the working tree, not yet committed. Its three tests live in the SDK and pass there. It travelled whole: the factory generated it into Catalyst's reference core, and the clone vendors it unchanged. The limit is the important part. It holds capability and evidence checks, not identity or approval code, so it shows how a control that doesn't depend on the host can travel intact. It doesn't show that packaging alone would have saved the approval check.
@@ -52,7 +83,7 @@ Choose compute by the shape of the interaction. A study shift runs in the backgr
 The tokens, calls and seconds are measured over six live runs. The dollars are those tokens priced at list rates. I did not query billing, so it is an estimate, not a bill. The label is in the paper.
 
 **9. "How would this scale to the brief's 900 sites?"**
-I haven't tested portfolio scale, and the paper says so. One five-specialist shift a day for each of 900 sites would be about US$16 a day at the price of the dearest of the six shifts, priced from measured usage and not billed, so cost is not the binding constraint. Throughput is: that is 4,500 specialist tasks a day, and the gateway refuses dispatch once 40 are queued, so dispatch would have to be paced, and cold starts of 23 to 93 seconds add up. I'd run a load test at that volume and read the KEDA, job-execution and queue-wait metrics in Log Analytics before claiming anything. The governance surface doesn't grow with scale, because authority lives in three places, but isolation between sites at that scale is unverified (question 17).
+I haven't tested portfolio scale, and the paper says so. One five-specialist shift a day for each of 900 sites would be about US$16 a day at the price of the dearest of the six shifts, priced from measured usage and not billed. Five standing specialists for each of 120 supervisors would be 600 always-on agents and about US$2,850 a day before any work, which is modelled. So cost favours minting specialists, and it is not the binding constraint. Throughput is: that is 4,500 specialist tasks a day, and the gateway refuses dispatch once 40 are queued, so dispatch would have to be paced, and cold starts of 23 to 93 seconds add up. I'd run a load test at that volume and read the KEDA, job-execution and queue-wait metrics in Log Analytics before claiming anything. The governance surface doesn't grow with scale, because authority lives in three places and a new site is a scope and its gate bindings, but isolation between sites at that scale is unverified (question 17). The rollout is staged for exactly that reason: Table 5 puts the copy test before each stage.
 
 **10. "Did you run the copy test against the deployed destination?"**
 Answer precisely: partly. Four receipts. The governance tests passed 88 of 88 in a harness that starts the real server, and the worker plane's tests passed 86 of 86, both on 27 November. The deployed worker plane's live smoke passed 31 of 31 on 23 November, including the gateway's refusals and a no-invented-evidence check. On 27 November the no-credential smoke passed 8 of 8 on both deployed hosts at the second attempt, refusing anonymous calls on seven guarded routes and a forged identity on four, including the decision route; each first attempt failed only its health checks, on a cold start. The Agent 365 host is the stronger test, because it runs with platform authentication off, the condition under which the inherited header defect was exploitable. And the decision probe passed 6 of 6 against a local instance. What has not run on a deployed host is everything that needs a signed-in approver: the stale card, the approver who isn't on the list, and a real click. That is the next receipt.

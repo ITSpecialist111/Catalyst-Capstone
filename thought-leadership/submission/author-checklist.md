@@ -9,7 +9,7 @@ The author's own working list for the dates, release approval and panel preparat
 
 ## Decisions only the author can make
 
-- [ ] **Dragon's Den wording.** The paper says "I presented the Morgan work". The alternative is to name the entry exactly ("Morgan ECIF Director"). The paper does not state that the audit's findings applied to the build that was presented, and it should not.
+- [ ] **Dragon's Den wording.** The paper says "I presented the Morgan work", in Section 1's point about assistants and accountable workers, well away from the August audit in Section 2. The alternative is to name the entry exactly ("Morgan ECIF Director"). The paper does not state that the audit's findings applied to the build that was presented, and it should not.
 - [ ] **Cowork sentence.** Section 7 keeps one author-reported sentence about running the CorpGen harness as a scheduled Copilot Cowork skill. Keep it only if it involves no customer data; the August record notes customer data as blocked pending compliance.
 - [ ] **AI-use attribution.** Confirm the disclosure: models critiqued the drafts and proposed wording, including the title, and prompted the decision probe; the audits, builds, evidence, invariants and the 8 August decision are yours.
 - [ ] **Copyright and licence.** Confirm who holds the copyright (you or Microsoft) and whether the MIT licence is approved before anything is published.
@@ -26,6 +26,7 @@ The author's own working list for the dates, release approval and panel preparat
 
 ## Before panel day
 
+0. [ ] Work through the code fixes in `.local/catalyst-fixes.md`, which is kept out of version control. It lists ten fixes with locations, changes, tests, and what each one changes in the paper.
 1. [ ] **Run the signed-in decision probe on a deployed host**, so that Table 3b gains a deployed receipt for invariants 3 and 4.
    - Use a disposable synthetic gate, and decline: `node scripts/probe-decision-live.cjs https://<host> --request <synthetic-gate-id> --decline`.
    - Sign in at `/auth/login` as an allow-listed approver, and in a second browser as a user who is not on the list. Load each app session cookie (`morgan_auth_session`) with `Read-Host -MaskInput`, never the platform's session cookie. Put the scheduled secret in `CATALYST_SCHEDULED_SECRET` if you want the audit IDs.

@@ -320,7 +320,7 @@ async function buildDocx(tokens) {
   const doc = new Document({
     creator: 'Graham Hosking',
     title: "Governance Doesn't Copy",
-    description: 'Keeping agent authority intact when digital workers are forked, generated and cloned on Azure',
+    description: 'What building Catalyst for clinical-trial site operations taught me about keeping agent authority intact on Azure',
     styles: {
       default: { document: { run: { font: 'Arial', size: BODY, color: '1F2933' }, paragraph: { spacing: { line: 276 } } } },
       paragraphStyles: [

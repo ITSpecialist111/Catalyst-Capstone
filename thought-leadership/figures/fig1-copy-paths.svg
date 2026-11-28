@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Figure 1. Four builds and three copy paths, 2026</title>
+  <title id="t">Figure 1. Where Catalyst came from: three copies, 2026</title>
   <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and claims arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for the clone had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
   <rect width="900" height="600" fill="#ffffff"/>
-  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Four builds, three copy paths (2026)</text>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Where Catalyst came from: three copies (2026)</text>
 
   <!-- timeline: 1 Feb (x=50) to 1 Dec (x=860), 81 px per month -->
   <line x1="40" y1="72" x2="870" y2="72" stroke="#0B2545" stroke-width="2"/>

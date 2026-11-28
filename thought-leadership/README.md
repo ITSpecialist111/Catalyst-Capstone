@@ -1,6 +1,6 @@
 # Governance Doesn't Copy
 
-*Keeping agent authority intact when digital workers are forked, generated and cloned on Azure*
+*What building Catalyst for clinical-trial site operations taught me about keeping agent authority intact on Azure*
 
 Graham Hosking · Azure Master Architect Program, FY27 cohort · Section D thought leadership artifact
 
@@ -8,7 +8,9 @@ Graham Hosking · Azure Master Architect Program, FY27 cohort · Section D thoug
 
 ## What it says
 
-Between March and November 2026 I built three related digital workers on Azure, and an agent factory, extracted from Morgan, that generates new ones: Morgan, a digital CFO; the CorpGen SDK, the factory (my own work, not affiliated with the CorpGen authors or Microsoft Research); Morgan ECIF Director, a fork for an internal funding process; and Catalyst, my capstone, a study supervisor for clinical-trial site operations. Each time the work was copied, by fork, by generator or by clone, the features arrived, and the authority controls arrived only where the source already held them, gaps included. The tests written for each copy could not tell the difference, because we write tests for the controls we can see. The paper explains why, specifies a copy test that the destination must pass before it ships (seven invariants, each with a probe that must be refused and a legitimate path that must still work exactly once), and describes an Azure pattern that keeps the test small enough to run on every copy. It also says where the author's own build does not yet pass.
+Case Study 7 asks for trial-operations agents for a sponsor that runs 120 trials across 900 sites: a supervisor for each protocol, site agents with delegated scopes, and approval gates held by named roles. That design multiplies the agent, so rolling it out is a series of copies. Catalyst, my capstone answer, was itself built as one: a copy of Morgan ECIF Director's Mission Control that kept its platform and replaced its domain and its engine. The copy passed 42 tests while anyone signed in to the demonstration tenant could approve. The next day I found nine governance defects in it: six were already in the source, and three came from code I wrote while rebuilding it.
+
+The paper traces that chassis back through a fork and an agent factory, the CorpGen SDK (my own work, not affiliated with the CorpGen authors or Microsoft Research), and finds the same thing on every copy: the features arrived, and the authority controls arrived only where the source already held them, gaps included. The tests written for each copy could not tell the difference, because we write tests for the controls we can see. The paper explains why, specifies a copy test that the destination must pass before it ships (seven invariants, each with a probe that must be refused and a legitimate path that must still work exactly once), and describes the Azure pattern in Catalyst that keeps the test small enough to run on every copy. It recommends the copy test as a necessary exit criterion for the capstone's Belgian shadow pilot and each stage after it, alongside its clinical-quality sign-off, and for every build, host and study. It also says where Catalyst does not yet pass.
 
 **A control survives a copy only if its absence fails a test.**
 
@@ -20,13 +22,13 @@ Between March and November 2026 I built three related digital workers on Azure, 
 | [`governance-doesnt-copy.docx`](governance-doesnt-copy.docx) | The same paper as a Word document |
 | [`governance-doesnt-copy.md`](governance-doesnt-copy.md) | The source; the PDF and DOCX are generated from it |
 
-In twenty minutes: the abstract and key takeaways, Tables 3a and 3b in Section 4 (the copy test, and Catalyst's results), the Section 7 plan for Monday, and Appendix C (the worked probe and the receipt).
+In twenty minutes: the abstract and key takeaways, Table 1 in Section 1 (the brief's five agents, and where Catalyst stops), Tables 3a and 3b in Section 4 (the copy test, and Catalyst's results), Table 5 in Section 7 (the copy test in the pilot's exit criteria) and Appendix C (the worked probe and the receipt).
 
 ## Folder map
 
 | Path | What it holds |
 |---|---|
-| [`figures/`](figures) | The three figures, as SVG source and PNG renders |
+| [`figures/`](figures) | The four figures, as SVG source and PNG renders |
 | [`evidence/`](evidence) | Excerpts and SHA-256 hashes of the working records, and the receipts of the 27 November runs: governance tests, worker-plane tests, both deployed hosts' smokes and the local decision probe |
 | [`dissemination/`](dissemination) | Drafts for Tech Community and LinkedIn, and a kit for a 20-minute guild session |
 | [`submission/submission-pack.md`](submission/submission-pack.md) | Cover note, ownership and AI-use statements, data statement, the publication path, the D3 tracker and the receipt log |
@@ -65,8 +67,9 @@ It sends credentials only over HTTPS (plain HTTP only to `localhost`), refuses t
 
 ## Known limitations
 
-- The evidence is one lineage of builds by one author: evidence, not a law.
-- Catalyst's data is synthetic, the live samples are small, and the dollars are priced, not billed.
+- The evidence is one capstone case and one lineage of builds by one author: evidence, not a law.
+- Catalyst's sponsor is fictional, its data is synthetic and no stakeholders were interviewed; it is not a validated GxP system, and its approvals are not qualified electronic signatures.
+- The live samples are small, and the dollars are priced, not billed.
 - The probes that need a signed-in approver have run in the test harness and against a local instance, not against a deployed host.
 - Catalyst does not yet pass its own copy gate: approval expiry is not built, and single use holds only within one process.
 - Some working records are not yet in version control; their hashes are given so they can be checked later.
