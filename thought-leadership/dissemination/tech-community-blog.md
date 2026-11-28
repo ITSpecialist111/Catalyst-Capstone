@@ -30,7 +30,7 @@ The next day I reviewed its governance and recorded nine defects. Six were alrea
 - a model endpoint open to anonymous callers (inherited);
 - a new interface that forgot to send the digest, so every approval made from it would have been refused (new).
 
-All nine are fixed, and most now have a test. One part did arrive intact: a 7,553-byte runtime package, carried whole and byte-identical, with its tests in the SDK. It holds capability and evidence checks, not identity or approval code. Identity and approval are tied to the host, so they have to be proven there.
+All nine are fixed, and most now have a test. One part did arrive intact: the runtime package, three small files carried whole and byte-identical, with its tests in the SDK. It holds capability and evidence checks, not identity or approval code. Identity and approval are tied to the host, so they have to be tested there.
 
 ## The chassis had been copied before
 
@@ -42,7 +42,7 @@ In May I forked Morgan into the ECIF Director, two months before I hardened Morg
 
 - **Controls are negative space.** A feature is defined by what happens; a control by what must not. After a copy we check what happens: the demo runs, the build is clean, the tests pass. We write tests for the controls we can see. A control that never arrived has no test to fail.
 - **The defaults point the other way.** In Microsoft Agent Framework's AG-UI integration, a tool's approval mode defaults to "never require". App Service identity headers are trustworthy only while App Service authentication is on, and Catalyst's Agent 365 host runs with it off. Configuration does not travel with code, and when it does it can point at the wrong place. The clone's first Teams calls failed because the copied configuration named a resource account bound to the original's Communication Services resource.
-- **Promises copy better than controls.** READMEs, prompts and interface labels are text, and text copies perfectly. On a Teams call where it had no tools, Catalyst made up a due date and told the approver the gate was theirs. Now a call may say only what its written brief contains, and never accepts an approval.
+- **Promises copy better than controls.** READMEs, prompts and interface labels are text, and text copies perfectly. On a Teams call where it had no tools, Catalyst made up a due date and told the approver the gate was theirs. Now every call carries an instruction to state only what its brief contains, and the default Mission Control and workday calls carry a brief of the real pending gates. The instruction is still a request, not a control.
 - **Host glue is wide.** In Catalyst, as in Morgan, authority is spread across the host: the dispatcher and its policies, the approval store and its approver list, the authentication middleware, the card renderers and the interface client. Each is a place to forget something on the next copy.
 
 ## The copy test
@@ -61,7 +61,7 @@ Each invariant gets two probes. The **safety** probe shows that the bad action i
 
 Run the suite on every fork, generation, clone or rebrand, major merge, host or identity change, and new version of the suite. Mark each cell passed, failed or not run, and keep the receipt.
 
-Would Catalyst pass? Not yet, but the test already works. On 27 November four gaps blocked release: two inbound call-back routes accepted anonymous callers, approval expiry was not built, single use did not survive a restart, and approval audits carried no correlation ID. I fixed all four the next day, tied each approval to its gate's named owner, and every check I re-ran passed. A final review of the fixed code then found seven more, now open, among them a workday the model can start that tries to email the digest and can ring the approver. Still missing, among others, are the signed-in decision probe against a deployed host and a test of two instances sharing the approval store. Both deployed hosts refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
+Would Catalyst pass? Not yet, but the test already works. On 27 November four gaps blocked release: two inbound call-back routes accepted anonymous callers, approval expiry was not built, single use did not survive a restart, and approval audits carried no correlation ID. I fixed all four the next day, tied each approval to its gate's named owner, and every check I re-ran passed. A final review of the fixed code then found seven more, now open, among them a workday the model can start that tries to email the daily summary and can ring the approver. Still missing, among others, are the signed-in decision probe against a deployed host and a test of two instances sharing the approval store. Both deployed hosts refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
 
 ## Flux: pay for the work, and keep authority in few places
 

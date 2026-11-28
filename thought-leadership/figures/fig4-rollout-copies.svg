@@ -43,7 +43,7 @@
   <rect x="472" y="96" width="180" height="244" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="486" y="124" font-size="14" font-weight="700" fill="#0B2545">2 · Supervised gates</text>
   <text x="486" y="150" font-size="13" fill="#1F2933">named owners decide</text>
-  <text x="486" y="170" font-size="13" fill="#1F2933">by study and role</text>
+  <text x="486" y="170" font-size="13" fill="#1F2933">by study and site</text>
   <line x1="486" y1="208" x2="638" y2="208" stroke="#D5DBE1" stroke-width="1.5"/>
   <text x="486" y="230" font-size="12" font-weight="700" fill="#5B6770">What changes</text>
   <text x="486" y="250" font-size="12" fill="#1F2933">people bound to each</text>

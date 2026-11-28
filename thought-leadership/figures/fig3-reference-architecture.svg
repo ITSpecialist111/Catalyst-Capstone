@@ -62,7 +62,7 @@
   </g>
   <text x="330" y="494" font-size="13" fill="#1F2933">Agent Framework agent, gpt-5-mini</text>
   <text x="330" y="512" font-size="13" fill="#1F2933">through Microsoft Foundry</text>
-  <text x="330" y="530" font-size="13" fill="#1F2933">150 s · 3,000 output tokens · 8 tools</text>
+  <text x="330" y="530" font-size="13" fill="#1F2933">150 s · 3,000 output tokens · 8 tool calls</text>
   <text x="330" y="546" font-size="13" fill="#1F2933">drafts only · strict output schema</text>
 
   <!-- right column -->
@@ -80,7 +80,7 @@
   <rect x="624" y="410" width="252" height="80" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="638" y="436" font-size="15" font-weight="700" fill="#0B2545">Observability</text>
   <text x="638" y="456" font-size="13" fill="#1F2933">Application Insights, Log Analytics</text>
-  <text x="638" y="474" font-size="13" fill="#1F2933">correlation IDs, one redaction path</text>
+  <text x="638" y="474" font-size="13" fill="#1F2933">correlation IDs, redacted events</text>
   <rect x="624" y="508" width="252" height="44" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="638" y="535" font-size="13" fill="#1F2933">Managed identities per component</text>
 
