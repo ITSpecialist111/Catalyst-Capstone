@@ -6,8 +6,8 @@
 //
 // Beyond the 15-page edition's sheets, the web edition adds a chapter strip in the hero, the current section's name in
 // the top bar, an opener where each numbered section starts, the statement sections in the source (<!-- web: ... |
-// statement -->), figures that open full size, and tables as cards that stack on a phone. Every word comes from the
-// source.
+// statement -->), figures and drawings that open full size, and tables as cards that stack on a phone. Every word comes
+// from the source.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -22,6 +22,11 @@ const PDFS = ['governance-doesnt-copy-short.pdf', 'governance-doesnt-copy.pdf'];
 const SHORT_PDF = 'governance-doesnt-copy-short.pdf';
 const WIDE = new Set(['art', 'figure']);
 const strip = (html) => html.replace(/<[^>]+>/g, '');
+// Text taken from rendered HTML still holds its entities; decode them before escaping it again for an attribute.
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+const decode = (s) => s.replace(/&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos|nbsp));/gi,
+  (m, d, h, n) => (d ? String.fromCodePoint(Number(d)) : h ? String.fromCodePoint(parseInt(h, 16)) : NAMED[n.toLowerCase()]));
+const plain = (html) => decode(strip(html));
 // "1 · The business case" -> { num: '1', name: 'The business case' }
 const splitMark = (mark) => { const m = /^(\d+) · (.+)$/.exec(mark); return m ? { num: m[1], name: m[2] } : { num: '', name: mark }; };
 
@@ -61,7 +66,7 @@ function section(s, first) {
 function linkEvidence(html) {
   const entries = new Map();
   const withIds = html.replace(/<li><span class="tag">\[([ERLS]\d+)\]<\/span>([\s\S]*?)<\/li>/g, (m, code, rest) => {
-    entries.set(code, strip(rest).replace(/\s+/g, ' ').trim());
+    entries.set(code, plain(rest).replace(/\s+/g, ' ').trim());
     return `<li id="ref-${code}"><span class="tag">[${code}]</span>${rest}</li>`;
   });
   return withIds.replace(/<span class="tag">\[([^\]]+)\]<\/span>/g, (m, codes, offset, all) => {
@@ -78,7 +83,7 @@ function linkEvidence(html) {
 // title sit in a card.
 function tableCards(html) {
   const labelled = html.replace(/<table([^>]*)>([\s\S]*?)<\/table>/g, (m, attrs, inner) => {
-    const heads = [...inner.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => strip(x[1]).trim());
+    const heads = [...inner.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((x) => plain(x[1]).trim());
     const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
       let i = 0;
       return `<tr>${cells.replace(/<td([^>]*)>([\s\S]*?)<\/td>/g, (t, a, content) => `<td${a} data-label="${escapeHtml(heads[i++] ?? '')}"><span class="cell">${content}</span></td>`)}</tr>`;
@@ -96,7 +101,7 @@ function page(meta, sheets) {
   const body = sheets.filter((s) => s !== cover);
   const printedCount = sheets.filter((s) => !s.web).length;
   const rail = body.filter((s) => !s.web).map((s) => {
-    const title = escapeHtml(strip(textOf(s.headline)));
+    const title = escapeHtml(plain(textOf(s.headline)));
     return `<a href="#${s.id}" title="${title}" aria-label="Page ${Number(s.id.slice(1))}: ${title}">${Number(s.id.slice(1))}</a>`;
   }).join('');
   // The chapter strip: the executive summary and each numbered section, at its first page.
@@ -118,19 +123,21 @@ function page(meta, sheets) {
     + `<title>${escapeHtml(meta.title)} · ${escapeHtml(meta.author)}</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="js.js"></script><link rel="stylesheet" href="site.css"></head><body>`
     + '<a class="skip" href="#p02">Skip to the paper</a>'
     + `<header class="topbar"><a class="brand" href="#top">${escapeHtml(meta.title)}<span>${escapeHtml(meta.author)}</span></a>`
-    + '<span class="now" aria-hidden="true"></span><span class="spacer"></span>'
-    + `<a class="btn hide-sm" href="#catalyst">Catalyst</a><a class="btn" href="${SHORT_PDF}" download>PDF</a><i class="progress"></i></header>`
-    + `<nav class="rail" aria-label="Pages">${rail}</nav><main>`
+    // The section being read, which also leads back to the chapter strip (on a phone it stands in for the title).
+    + '<a class="now" href="#contents"><span class="vh">Contents. Now reading: </span><span class="now-t"></span></a><span class="spacer"></span>'
+    + `<a class="btn hide-sm" href="#catalyst">Catalyst</a><a class="btn" href="${SHORT_PDF}" download>PDF</a><i class="progress"></i></header><main>`
     + `<section class="cover-hero" id="top"><div class="cover-text"><p class="kicker">${escapeHtml(meta.kicker)}</p><h1>${escapeHtml(meta.title)}</h1>`
     + `<p class="subtitle">${escapeHtml(meta.subtitle)}</p><p class="byline"><img class="avatar" src="media/graham-hosking-headshot-192.jpg" alt="" width="48" height="48">`
     + `<span><strong>${escapeHtml(meta.author)}</strong><br>${escapeHtml(meta.affiliation)}</span></p><p class="thesis">${escapeHtml(meta.thesis)}</p>`
     + `<p class="actions"><a class="btn primary" href="#p02">Read the paper</a><a class="btn" href="${SHORT_PDF}" download>Download the PDF, ${printedCount} pages</a>`
     + `<a class="btn" href="governance-doesnt-copy.pdf" download>Full edition, 33 pages</a></p><p class="note">${textOf(meta.web_note)}</p></div>`
     + `<div class="cover-art anim">${renderZone(cover.visual, 'web')}</div>`
-    + `<nav class="chapters" aria-label="Contents">${chapters}</nav></section>`
+    + `<nav class="chapters" id="contents" aria-label="Contents">${chapters}</nav></section>`
     + sections
-    + '<dialog class="lightbox" aria-label="Enlarged figure"><form method="dialog"><button class="close" type="submit">Close</button></form><div class="pan"><img alt=""></div><p class="cap"></p></dialog>'
-    + `</main><footer><span>Version ${escapeHtml(meta.version)} · ${escapeHtml(meta.kicker.split(' · ').pop())} · ${escapeHtml(meta.kicker.split(' · ')[0])}</span><span>·</span>`
+    // The Close button calls close() itself: the site's content security policy allows no form submissions.
+    + '<dialog class="lightbox" aria-label="Enlarged figure"><button class="close" type="button">Close</button><div class="pan in"></div><p class="cap"></p></dialog>'
+    // The rail is fixed to the side of the screen, so it comes after the paper for keyboard and screen-reader users.
+    + `</main><nav class="rail" aria-label="Pages">${rail}</nav><footer><span>Version ${escapeHtml(meta.version)} · ${escapeHtml(meta.kicker.split(' · ').pop())} · ${escapeHtml(meta.kicker.split(' · ')[0])}</span><span>·</span>`
     + `<a href="${SHORT_PDF}" download>PDF, ${printedCount} pages</a><a href="governance-doesnt-copy.pdf" download>Full edition, 33 pages</a><span>·</span>`
     + `<span>${textOf(meta.web_footer)}</span></footer><script src="site.js"></script></body></html>`;
 }

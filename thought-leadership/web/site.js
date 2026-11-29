@@ -46,49 +46,79 @@
   });
   document.querySelectorAll('.anim').forEach((el) => onscreen.observe(el));
 
-  // The page rail lights the page being read, and the top bar names its section.
+  // The page rail lights the page being read and the top bar names its section. Sections outside the rail (the cover,
+  // the statement and the Catalyst section) light no page, and the rail stays out of the way while the cover, which
+  // has its own chapter strip, is on screen.
+  const root = document.documentElement;
   const rail = new Map(Array.from(document.querySelectorAll('.rail a')).map((a) => [a.getAttribute('href').slice(1), a]));
   const now = document.querySelector('.topbar .now');
+  const nowText = now?.querySelector('.now-t');
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      if (rail.has(e.target.id)) {
-        rail.forEach((a) => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
-        const a = rail.get(e.target.id);
-        a.classList.add('on');
-        a.setAttribute('aria-current', 'location');
-      }
-      if (now && e.target.id === 'top') now.classList.remove('on');
-      else if (now && e.target.dataset.mark && now.textContent !== e.target.dataset.mark) {
+      root.classList.toggle('on-cover', e.target.id === 'top');
+      const current = rail.get(e.target.id);
+      rail.forEach((a) => { if (a !== current) { a.classList.remove('on'); a.removeAttribute('aria-current'); } });
+      if (current) { current.classList.add('on'); current.setAttribute('aria-current', 'location'); }
+      if (!nowText) continue;
+      if (e.target.id === 'top') now.classList.remove('on');
+      else if (e.target.dataset.mark && nowText.textContent !== e.target.dataset.mark) {
         now.classList.remove('on');
-        now.textContent = e.target.dataset.mark;
+        nowText.textContent = e.target.dataset.mark;
         requestAnimationFrame(() => now.classList.add('on'));
-      } else if (now && e.target.dataset.mark) now.classList.add('on');
+      } else if (e.target.dataset.mark) now.classList.add('on');
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach((s) => spy.observe(s));
 
-  // Figures and the screenshot open full size in a dialog; Escape, Close or a click outside the image closes it.
+  // Figures, drawings and the screenshot open full size in a dialog; Escape, Close or a click outside the image closes
+  // it, and focus returns to the button. A drawing opens as a finished copy. A citation in the enlarged caption closes
+  // the dialog and goes to its entry in the sources.
   const box = document.querySelector('dialog.lightbox');
   if (box && typeof box.showModal === 'function') {
-    const img = box.querySelector('img');
+    const pan = box.querySelector('.pan');
     const cap = box.querySelector('.cap');
     let opener = null;
+    let follow = null;
     const open = (wrap, from) => {
-      const src = wrap.querySelector('img');
-      img.src = src.currentSrc || src.src;
-      img.alt = src.alt;
-      cap.innerHTML = wrap.closest('figure').querySelector('figcaption')?.innerHTML ?? '';
+      const src = wrap.querySelector('img, svg');
+      let view;
+      if (src.localName === 'img') {
+        view = new Image();
+        view.src = src.currentSrc || src.src;
+        view.alt = src.alt;
+      } else {
+        view = src.cloneNode(true);
+      }
+      pan.replaceChildren(view);
+      cap.innerHTML = wrap.closest('figure')?.querySelector('figcaption')?.innerHTML ?? '';
       opener = from;
+      follow = null;
       box.showModal();
+      pan.scrollTo(0, 0);
     };
     document.querySelectorAll('.zoomwrap').forEach((wrap) => {
       const btn = wrap.querySelector('.zoom');
       btn.addEventListener('click', () => open(wrap, btn));
-      wrap.querySelector('img').addEventListener('click', () => open(wrap, btn));
+      wrap.querySelector('img, svg').addEventListener('click', () => open(wrap, btn));
     });
+    box.querySelector('.close').addEventListener('click', () => box.close());
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-    box.addEventListener('close', () => { opener?.focus(); });
+    cap.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      follow = a.getAttribute('href');
+      box.close();
+    });
+    box.addEventListener('close', () => {
+      const entry = follow && document.getElementById(follow.slice(1));
+      if (!entry) { opener?.focus(); return; }
+      if (location.hash === follow) entry.scrollIntoView({ block: 'start' });
+      else location.hash = follow;
+      entry.setAttribute('tabindex', '-1');
+      entry.focus({ preventScroll: true });
+    });
   } else {
     document.querySelectorAll('.zoom').forEach((b) => { b.hidden = true; });
   }

@@ -18,6 +18,7 @@ This file is the Markdown record of every asset in this folder, so the content s
 | `dragons-den-clip.vtt` | Verbatim captions for the excerpt | Word-level transcript of the same span |
 | `dragons-den-poster.jpg` | Poster for the excerpt and the still on sheet 4: on stage, smiling, one hand open | 13:38.50, inside the excerpt |
 | `graham-hosking-headshot.jpg` | Square headshot, warm smile, 900 × 900 | Interview, 12:28.77 |
+| `graham-hosking-headshot-192.jpg` | The same headshot at 192 × 192, for the web edition | Interview, 12:28.77 |
 | `graham-hosking-headshot-alt.jpg` | Alternative square headshot | Interview, 12:31.10 |
 | `graham-hosking-on-stage-smile-16x9.jpg`, `-4x5.jpg` | On stage, relaxed, smiling, holding the clicker | Pitch, 12:57.61 |
 | `graham-hosking-on-stage-presenting-16x9.jpg`, `-4x5.jpg` | On stage, open hands, mid-explanation | Questions, 16:58.22 |

@@ -1,6 +1,6 @@
 # Author checklist (not part of the submission)
 
-The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, late evening, after the 15-page edition, the web edition and the Dragon's Den excerpt.
+The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, night, after the web edition's review against Microsoft's own report site.
 
 ## Before you file on 30 November
 
@@ -20,6 +20,15 @@ The author's own working list for filing, release approval and panel preparation
   2. Commit, then push. The repository is private, so pushing discloses nothing, and the commit you record must exist on GitHub. Deploy the web edition from the same commit (`web/README.md`) and check that `/version.json` shows it.
   3. Record the commit hash in the submission pack's "Frozen version" field, and the date in tracker step 1 and the receipt log.
   4. Submit `governance-doesnt-copy.pdf`, the copy of record, as your one artefact, with the 15-page edition beside it as the same paper for a reader with ten minutes, if the submission accepts a second file; otherwise name it in your submission note (see "Which edition to file" below).
+
+## What changed on 29 November, night: the web edition against Microsoft's own report site
+
+- [x] **Compared with Microsoft's own long-form site.** Your example link did not come through, so I used Microsoft's 2026 Work Trend Index report on WorkLab as the benchmark, and measured both sites the same way: a reader scrolling at 1440 × 900 and on a phone, with a screenshot at every step, a count of the graphics and a record of every animation. Microsoft's page has photographs, charts built into the page and gentle motion: light that fades as you scroll and chart cells that fade in. Ours has what it lacks, drawings and figures of its own and a video, but it had three defects: page 3's numbers overlapped at laptop width, tables broke into one-word columns on a phone, and the figures were too small to read. Two loops also ran for as long as the page was open.
+- [x] **Reviewed twice by Fusion, all three models each time.** Lane SE4 set the changes. Lane SE5 checked them and found eight more defects, all now fixed: evidence links that landed under the top bar, an "Enlarge" that barely enlarged, a tooltip that showed `Q&amp;A`, citations in an enlarged figure that moved the page behind it, a Close button the site's own security policy could block, uneven right edges, the summary's fourth number alone on a row, and a hole among page 12's paragraphs. For a Chief Medical Officer on a laptop the models scored the site 6 to 7 out of 10 before the review and 8 to 8.4 after SE4, and expect 8.5 to 9.2 with the SE5 fixes. All three said to stop there. The records are `files/walkthrough/decisions-se4.md` and `decisions-se5.md` in the session.
+- [x] **What changed on the site.** Drawings and figures have the full width under their headline and open full size, on a phone too. A chapter strip sits under the title; once reading starts, the top bar names the section (and leads back to the strip) and the page rail appears. Each section starts with its number in outline. One statement stands between pages 8 and 9: "The promise had copied perfectly. The control had not." Page 7's two cost figures are bars to scale, both labelled modelled. Tables are cards that stack on a phone, and every evidence code links to its entry on page 15. The motion is a light touch: each graphic builds once, the two loops stop within five seconds, and nothing moves for a reader who asks for less motion.
+- [x] **One change to the 15-page PDF.** "No gate" in page 5's owners table is now grey rather than amber, because amber marks only a person deciding. No words changed in either PDF.
+- [ ] **A wording option for you.** One model suggested putting page 12's EU-only sentence beside the ask on page 2, since the deployed models may process prompts in any Azure region. I left it, because the decision panel already makes EU-only processing a condition before the first record is read, and the full edition keeps it in Limits too. It is your call; if you take it, change both editions.
+- [ ] **If you meant a different Microsoft site,** send me the link and I will compare against it.
 
 ## What changed on 29 November, late evening: the 15-page edition, the web edition and your Dragon's Den final
 

@@ -113,7 +113,13 @@ export function renderBlock(b, target) {
     case 'cols': return target === 'print' ? `<div class="cols" style="columns:${b.arg}">${renderMd(b.text)}</div>` : `<div class="cols">${renderMd(b.text)}</div>`;
     // Amber marks a person deciding, so a gate column's "No gate" is set apart.
     case 'table': return renderMd(b.text).replace('<table>', `<table class="${b.arg}">`).replace(/<td>No gate<\/td>/g, '<td class="none">No gate</td>');
-    case 'art': return `<figure class="art art-${b.arg}">${artSvg(b.arg)}${b.text ? `<figcaption>${inline(b.text)}</figcaption>` : ''}</figure>`;
+    case 'art': {
+      // On the web every drawing but the cover's opens full size, where its labels can be read on a phone.
+      const svg = target === 'web' && b.arg !== 'cover'
+        ? `<div class="zoomwrap">${artSvg(b.arg)}<button class="zoom" type="button" aria-label="Enlarge the drawing">Enlarge</button></div>`
+        : artSvg(b.arg);
+      return `<figure class="art art-${b.arg}">${svg}${b.text ? `<figcaption>${inline(b.text)}</figcaption>` : ''}</figure>`;
+    }
     case 'figure': {
       const { keys, caption } = keyed(b.text);
       const src = target === 'print' && FIG_EDITS[b.arg]
@@ -135,8 +141,9 @@ export function renderBlock(b, target) {
       const items = lineItems(b.text).filter((x) => x.length >= 3);
       const max = Math.max(...items.map((x) => Number(x[2])));
       const note = b.text.split('\n').filter((l) => l.trim() && !l.startsWith('- ')).join(' ');
+      // Zero-based and to scale: a bar a few pixels long is the point when one value is half a per cent of the other.
       return `<figure class="bars">${items.map(([label, value, n]) => {
-        const w = Math.max(0.6, (100 * Number(n)) / max);
+        const w = (100 * Number(n)) / max;
         return `<div class="bar"><span class="bl">${inline(label)}</span><span class="track"><i style="--w:${w.toFixed(2)}%"></i></span><span class="bv">${escapeHtml(value)}</span></div>`;
       }).join('')}${note ? `<figcaption>${inline(note)}</figcaption>` : ''}</figure>`;
     }
