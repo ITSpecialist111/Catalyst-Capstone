@@ -20,7 +20,7 @@ On 21 November, the approval code Catalyst had inherited gave a worse answer to 
 
 ### A continuation of earlier work, built from a blueprint
 
-My capstone presentation says it plainly: "The chassis is fixed. The domain is swappable." Catalyst continues a line of digital workers I have built since March, and its product was built that way. I evaluated the case first, with a fresh prototype. Then I built the product on the line's reusable chassis. I used an earlier digital worker I had built for an internal funding process as the blueprint, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
+My capstone presentation says it plainly: "The chassis is fixed. The domain is swappable." Catalyst continues a line of digital workers I have built since March, and its product was built that way. I evaluated the case first, with a fresh prototype. Then I built the product on the line's reusable chassis. I used an earlier digital worker I had built for an internal funding process as the blueprint, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. It passed 42 tests written for it that day, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
 The next day I found nine governance defects: six already in the source on the day I took it as a blueprint, and three from code I wrote while rebuilding it. Among them:
 - an approval check that only looked for a name;

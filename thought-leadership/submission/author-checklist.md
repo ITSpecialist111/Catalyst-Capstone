@@ -1,6 +1,6 @@
 # Author checklist (not part of the submission)
 
-The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, after the business-led restructure.
+The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, after the max-score review.
 
 ## Before you file on 30 November
 
@@ -13,13 +13,32 @@ The author's own working list for filing, release approval and panel preparation
   - Grant reviewers read access to the repository only after the review answers, and keep a list of who has it.
 - [ ] **Read E26's code references yourself.** The paper now lists seven open gaps from the final review of Catalyst's code: Table D2 rows 3, 4, 5 and 7, the numbered list in Section 6, two rows in Table D3, and evidence item E26. You will be asked about them. The one that matters most: the model, a Teams chat request or the avatar page's typed fallback can start a workday that tries to email the daily summary and send the gate cards, and can ring the approver, while the tool's description says "It sends nothing externally". Panel brief question 23 has the answer.
 - [ ] **Decide whether to land fixes 12 to 16 before you file.** Each is small, and `.local/catalyst-fixes.md` gives the change, its test and what then changes in the paper. For each one you land: rerun its tests and keep the receipt; change its "Open" text in Table D2 to "Fixed", with the receipt as a new evidence item; and lower the count of seven wherever it appears (the executive summary, Section 6, Table 5, Limits, Appendix D, the companions and the submission pack). If you land none, file as it stands: the paper discloses all seven, and its rule is that they are fixed and retested before the pilot.
-- [ ] **Book the guild session before you file, if you can (worth up to 2 points).** All three review models scored D3 at 2 of 5 for one reason: nothing is booked, submitted or delivered yet. On the rubric's guide (Dissemination, below), a booking is a 4. A booking discloses nothing, so it need not wait for the intellectual-property review; the session itself does. If you book it, add one sentence to the paper's "Status and publication path" section naming the community and the date, rebuild, and check that the PDF still has 33 pages with no near-empty page.
+- [ ] **Book the guild session before you file, if you can (worth up to 2 points).** All three review models scored D3 at 2 of 5 again in RS4 and RS5, for one reason: nothing is booked, submitted or delivered yet. On the rubric's guide (Dissemination, below), a booking with the intellectual-property request in progress is a 4. A booking discloses nothing, so it need not wait for the review; the session itself does. Send texts 1 and 2 under "Ready-to-send texts" below, then put Status line (a) into the paper, rebuild, and check that the PDF still has 33 pages with no near-empty page.
 - [ ] **Read it aloud once.** Read the executive summary, Section 1's opening and Section 8 aloud, and change any sentence you would not say to the panel. The rubric examines you on the insight and the recommendation, so the words you defend should be yours.
 - [ ] **Freeze and file.**
   1. Close the DOCX in Word first (the build cannot overwrite an open file). Rebuild and check: `cd thought-leadership/build; node build.mjs`, then `node deck/check-claims.js` from the repository root. The PDF should be 33 pages, with the front matter ending on page 2 and no near-empty page.
   2. Commit, then push. The repository is private, so pushing discloses nothing, and the commit you record must exist on GitHub.
   3. Record the commit hash in the submission pack's "Frozen version" field, and the date in tracker step 1 and the receipt log.
   4. Submit `governance-doesnt-copy.pdf`, the copy of record, as your one artefact.
+
+## What changed on 29 November, afternoon: the max-score review (read before you file)
+
+You asked for 100% and maximum impact. Fusion lane RS4 scored the paper as the two reviewers would, RS5 checked the changes, and RS6 checked RS5's fixes. Every finding was checked against the code, the receipts or Microsoft Learn before it went in; the record is `files/walkthrough/decisions-rs4.md` in the session.
+
+- [x] **The scores.** Before: D1 4 to 5, D2 4, D3 2, about 10.5 of 15. After RS6's last fixes (grammar, the exception and stop rules in the summary and Table 5, "no drafted submissions for start-up", shadow review in Table 1), the models expect D2 at 5 from both reviewers and D1 at 5 and 4; the second reviewer's 4 comes from the synthetic case, which the paper states and no wording changes. D3 stays at 2 until you act. As filed, that is about 11.5 of 15; with a booking and the IP request, about 13 to 13.5; once the paper is filed in the internal library or the session is delivered, about 14 to 14.5.
+- [x] **The decision for the CMO.** Summary paragraph 5 is now one decision: approve a 90-day, read-only shadow pilot, where shadow means "the study team works as it does today, no validated system changes", with three bullets: what must be true before the first sponsor record is read, what the sponsor does before day one, and what moving on at day 90 needs. Scope leakage or false authority stops the pilot at any point.
+- [x] **Accuracy fixes, each confirmed in the code or receipts.**
+  - The dissent run. The CTIS specialist disagreed in two of six live runs, but those were gateway smoke runs with no gate, so the paper no longer says a gate showed the Sponsor Signatory. It says how Catalyst shows such a draft (`src/ui/panels/gates/card.ts`).
+  - EU residency. The supervisor's gpt-5 and the voice model are Global Standard deployments on an AI account in East US 2 (`infra/resources.bicep`), and Microsoft Learn says global types "may be processed in any Azure region" (new reference L9). The condition is now "sponsor data is stored and processed only in the EU".
+  - Flux. You built it in Morgan on 18 and 19 November and took it into Catalyst, so Section 8 no longer says it was built for this case.
+  - Shared faults. Table 5 and Figure 5 no longer say a failed copy stops "that copy, not the portfolio". A fault other copies may share stops that path on each of them, which is your own finding that six of nine defects were inherited.
+  - Citations. [S6] is now cited, and "Every number carries a label, beside it or in Appendix A". Limits no longer cite GDPR for the EU-only condition, which is your pilot condition, not a GDPR rule.
+  - Start-up. The brief's start-up agent "drafts submissions" and never activates sites, so Section 2 now says Catalyst makes "no drafted submissions for start-up" (it drafts the chase).
+- [x] **New for a CxO reader.** The opening leads with the price of a month. Section 1 adds that the brief's figures hold only if faster start-up and recruitment bring a programme's end forward, which you have not tested; that each gate has a clock of 24 to 72 hours and an escalation contact, and Catalyst drafts the escalation but never decides; and the platform's modelled cost at five sites, about US$244 a month, with the staff time it excludes. Table 2 now says who decides each stream.
+- [x] **Tighter rules you will defend.** A named exception may cover only a path proved disabled on that host (Section 6, the copy gate, Appendix C). Section 7 now says how a shadow pilot measures the value half: blind, against human review, timing review and rework, and checking site days with no draft. That comes from your Q&A preparation (questions 9 and 28), now cited in E14.
+- [x] **Kept on purpose.** Your power phrase ("A rule in a test is a control that survives the copy"), your on-behalf-of framing ("so the person is the control") and the crossover wording in Section 3. One model challenged each, and each stands. The ask stays the pilot; one model wanted "approve preparation only".
+- [x] **Panel brief.** New questions 25 to 30: a gate owner who is away, the dissent run, "isn't this a conformance suite?", what the pilot reads, whether an earlier site opening brings revenue forward, and a site day with no draft. The 30-second pitch now ends with the ask, and C3b gives a floor if pressed for a number.
+- [ ] **Check the new sentences in your own words.** Read the decision on page 2, Section 1's "What the agents would cost" and "What I recommend", and Section 7's "Set the go rule before day one".
 
 ## What changed on 29 November: the business-led restructure (read before you file)
 
@@ -129,6 +148,51 @@ Numbering map, for the 28 November record below and anything else written before
 - [ ] **Book the guild session now** (tracker step 3), and record the booking in the paper (see "Before you file"). A booking discloses nothing; deliver it after step 2a.
 - [ ] **Submit to the internal architecture library** (step 4) once the intellectual-property review confirms that internal sharing is fine (step 2a). Record each step in the tracker and in the paper's "Status and publication path" section, then rebuild.
 - [ ] **The public channels are optional** (steps 5 to 7: Tech Community, the public repository and LinkedIn). They wait for release approval and the intellectual-property review.
+
+### Ready-to-send texts (D3)
+
+Send 1 and 2 before you file on 30 November, then put Status line (a) into the paper and rebuild. Record each step, with its receipt or link, in the submission pack's tracker and receipt log.
+
+**1. Booking request**, to the organiser of an internal architecture community or guild:
+
+> Subject: Session request: governing AI agents that get reused (20 minutes plus questions)
+>
+> Hi [name],
+>
+> Could I book a 20-minute session, with 10 minutes of questions, at [community] in [month]? The title is "Governance doesn't copy: what building Catalyst for clinical-trial operations taught me about agent authority on Azure". It comes from my Azure Master Architect capstone: a release test any architect can run against their own agents, with a live demo of the decision probe. I'd like to record it.
+>
+> Part of the material is in Microsoft's intellectual-property review, so I'll confirm the content once that review clears internal sharing. Could you confirm a date in writing so I can plan around it?
+>
+> Thanks,
+> Graham
+
+Keep the organiser's confirmation. An invitation you sent is not a booking.
+
+**2. Intellectual-property and release request**, to the IP review team, copying your manager:
+
+> Subject: IP review: Flux, and internal sharing of a white paper
+>
+> Hi,
+>
+> I'd like to submit Flux, an agent-orchestration pattern I built in November 2026, to the intellectual-property review, and to ask for two written answers, separately:
+>
+> 1. Internal sharing. May my white paper "Governance Doesn't Copy" (attached), whose Sections 2 and 3 describe Flux as a pattern, go into the internal architecture library and be presented in a recorded internal architecture-community session? It is filed with the Azure Master Architect programme on 30 November and goes to programme reviewers and my panel.
+> 2. Public release. What, if anything, may appear in public (a Tech Community post, a LinkedIn article, a public repository), and how much of Flux?
+>
+> The disclosure, its chronology and where Flux has been shown so far are attached.
+>
+> Thanks,
+> Graham
+
+**3. Question for the programme office:**
+
+> My Section D artefact is filed on 30 November. If the session is delivered, or the paper is filed in the internal architecture library, before the reviewers score it, how should I send that evidence to them?
+
+**4. Status lines for the paper.** In "Status and publication path", replace the sentence that begins "First, inside Microsoft" with the line for where you are:
+
+- **(a) Booked, with the IP request submitted (D3 about 4):** "First, inside Microsoft: a recorded session for [community], open to architects outside the programme, is booked for [date], and a copy will go to the internal architecture library. Both wait for the intellectual-property review I requested on [date] to clear internal sharing."
+- **(b) Filed in the library (D3 about 5):** "First, inside Microsoft: after the intellectual-property review cleared internal sharing on [date], I filed this paper in the internal architecture library on [date], where architects outside the programme can find it at [link]. A recorded session for [community] follows on [date]."
+- **(c) Delivered:** "First, inside Microsoft: I presented it to [community] on [date], to [number] architects, most from outside the programme, and the recording is at [link]."
 
 ## Decisions only the author can make
 

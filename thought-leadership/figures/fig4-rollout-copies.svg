@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Figure 5. From the pilot to 120 studies: every stage is a new destination to test</title>
-  <desc id="d">Catalyst today runs in a demonstration tenant on synthetic data for five synthetic sites in five countries. The capstone's rollout has three stages: a read-only shadow pilot in Belgium on two studies and five sites for 90 days; supervised gates decided by named owners; and scale to more protocols, 900 sites through CROs and five countries. Each stage moves Catalyst to a new host or identity provider, or binds it to new gate owners, studies and sites, so a copy-test gate stands before each stage. At every gate the wrong caller, signer or proposal is refused, the named owner deciding on what they were shown succeeds exactly once, and a receipt is kept. The pilot stops if scope leakage or false authority is observed: a failed scope probe, or a failed safety probe of invariants 2 to 5. Either stops that copy, not the portfolio.</desc>
+  <desc id="d">Catalyst today runs in a demonstration tenant on synthetic data for five synthetic sites in five countries. The capstone's rollout has three stages: a read-only shadow pilot in Belgium on two studies and five sites for 90 days; supervised gates decided by named owners; and scale to more protocols, 900 sites through CROs and five countries. Each stage moves Catalyst to a new host or identity provider, or binds it to new gate owners, studies and sites, so a copy-test gate stands before each stage. At every gate the wrong caller, signer or proposal is refused, the named owner deciding on what they were shown succeeds exactly once, and a receipt is kept. The pilot stops if scope leakage or false authority is observed: a failed scope probe, a failed safety probe of invariants 2 to 5, or a channel stating an approval, owner or deadline that the gate's record does not hold. Either stops that copy, and that path on any other copy that may share the fault.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2545"/></marker>
   </defs>
@@ -86,8 +86,9 @@
   <text x="472" y="491" font-size="13" fill="#1F2933">and its audit record</text>
 
   <!-- stop rule -->
-  <rect x="24" y="508" width="852" height="56" rx="10" fill="#0B2545"/>
-  <text x="42" y="532" font-size="15" font-weight="700" fill="#ffffff">Stop if scope leakage or false authority is observed.</text>
-  <text x="42" y="552" font-size="13" fill="#C9D6E3">A failed scope probe is scope leakage; a failed safety probe of invariants 2 to 5 is false authority. Either stops that copy, not the portfolio.</text>
-  <text x="24" y="588" font-size="12" fill="#5B6770">Illustrative. Stages from the capstone recommendation (E14); scale from the Case Study 7 brief (E15). Nothing has run beyond five synthetic sites.</text>
+  <rect x="24" y="506" width="852" height="70" rx="10" fill="#0B2545"/>
+  <text x="42" y="529" font-size="15" font-weight="700" fill="#ffffff">Stop if scope leakage or false authority is observed.</text>
+  <text x="42" y="549" font-size="13" fill="#C9D6E3">A failed scope probe is scope leakage. A failed safety probe of invariants 2 to 5, or a channel stating an approval, owner or</text>
+  <text x="42" y="566" font-size="13" fill="#C9D6E3">deadline the gate's record does not hold, is false authority. Either stops that copy, and that path on any copy that may share it.</text>
+  <text x="24" y="594" font-size="12" fill="#5B6770">Illustrative. Stages from the capstone recommendation (E14); scale from the Case Study 7 brief (E15). Nothing has run beyond five synthetic sites.</text>
 </svg>
