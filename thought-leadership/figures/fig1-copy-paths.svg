@@ -2,37 +2,37 @@
   <title id="t">Figure 2. Where Catalyst came from: a fork, a generator and a blueprint, 2026</title>
   <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst build in November, above four lanes. For the fork, the generator and the blueprint, features, prompts and promises arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for Catalyst had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
   <rect width="900" height="600" fill="#ffffff"/>
-  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Where Catalyst came from: a fork, a generator and a blueprint (2026)</text>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0A1A33">Where Catalyst came from: a fork, a generator and a blueprint (2026)</text>
 
   <!-- timeline: 1 Feb (x=50) to 1 Dec (x=860), 81 px per month -->
-  <line x1="40" y1="72" x2="870" y2="72" stroke="#0B2545" stroke-width="2"/>
+  <line x1="40" y1="72" x2="870" y2="72" stroke="#0A1A33" stroke-width="2"/>
   <g font-size="13" fill="#5B6770" text-anchor="middle">
     <text x="90" y="90">Feb</text><text x="171" y="90">Mar</text><text x="252" y="90">Apr</text><text x="333" y="90">May</text><text x="414" y="90">Jun</text>
     <text x="495" y="90">Jul</text><text x="576" y="90">Aug</text><text x="657" y="90">Sep</text><text x="738" y="90">Oct</text><text x="819" y="90">Nov</text>
   </g>
-  <g fill="#0B2545">
+  <g fill="#0A1A33">
     <circle cx="90" cy="72" r="6"/><circle cx="184" cy="72" r="6"/><circle cx="312" cy="72" r="6"/>
-    <circle cx="482" cy="72" r="6" fill="#13A89E"/><circle cx="555" cy="72" r="6" fill="#C0392B"/><circle cx="830" cy="72" r="6"/>
+    <circle cx="482" cy="72" r="6" fill="#0A6F96"/><circle cx="555" cy="72" r="6" fill="#C0392B"/><circle cx="830" cy="72" r="6"/>
   </g>
-  <g font-size="13" fill="#0B2545">
+  <g font-size="13" fill="#0A1A33">
     <text x="90" y="56" text-anchor="middle">CorpGen paper (15 Feb)</text>
     <text x="184" y="110" text-anchor="middle">Morgan D-CFO (21 Mar)</text>
     <text x="312" y="56" text-anchor="middle">ECIF fork · SDK (May)</text>
-    <text x="482" y="110" text-anchor="middle" fill="#13A89E" font-weight="600">Hardening, Morgan only (11 Jul)</text>
+    <text x="482" y="110" text-anchor="middle" fill="#0A6F96" font-weight="600">Hardening, Morgan only (11 Jul)</text>
     <text x="555" y="56" text-anchor="middle" fill="#C0392B" font-weight="600">Estate audit (8 Aug)</text>
     <text x="872" y="56" text-anchor="end">Flux · Catalyst build (18 to 21 Nov)</text>
   </g>
 
   <!-- column headers -->
   <g font-size="15" font-weight="700">
-    <text x="24" y="138" fill="#0B2545">How it was reused</text>
+    <text x="24" y="138" fill="#0A1A33">How it was reused</text>
     <text x="214" y="138" fill="#2E7D32">Arrived</text>
     <text x="556" y="138" fill="#C0392B">Did not arrive</text>
   </g>
 
   <!-- lane 1: fork -->
   <rect x="16" y="148" width="868" height="92" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
-  <text x="28" y="176" font-size="16" font-weight="700" fill="#0B2545">Fork</text>
+  <text x="28" y="176" font-size="16" font-weight="700" fill="#0A1A33">Fork</text>
   <text x="28" y="198" font-size="14" fill="#5B6770">Morgan → ECIF Director</text>
   <text x="28" y="218" font-size="14" fill="#5B6770">May</text>
   <g font-size="14" fill="#1F2933">
@@ -46,7 +46,7 @@
 
   <!-- lane 2: generator -->
   <rect x="16" y="250" width="868" height="80" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
-  <text x="28" y="278" font-size="16" font-weight="700" fill="#0B2545">Generator</text>
+  <text x="28" y="278" font-size="16" font-weight="700" fill="#0A1A33">Generator</text>
   <text x="28" y="300" font-size="14" fill="#5B6770">Morgan → generated agents</text>
   <text x="28" y="320" font-size="14" fill="#5B6770">May (audited August)</text>
   <g font-size="14" fill="#1F2933">
@@ -58,7 +58,7 @@
 
   <!-- lane 3: blueprint -->
   <rect x="16" y="340" width="868" height="92" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
-  <text x="28" y="368" font-size="16" font-weight="700" fill="#0B2545">Blueprint</text>
+  <text x="28" y="368" font-size="16" font-weight="700" fill="#0A1A33">Blueprint</text>
   <text x="28" y="390" font-size="14" fill="#5B6770">ECIF Director → Catalyst</text>
   <text x="28" y="410" font-size="14" fill="#5B6770">November</text>
   <g font-size="14" fill="#1F2933">
@@ -71,19 +71,19 @@
   </g>
 
   <!-- lane 4: runtime (November only) -->
-  <rect x="16" y="442" width="868" height="92" rx="8" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
-  <text x="28" y="470" font-size="16" font-weight="700" fill="#0B2545">Versioned runtime</text>
+  <rect x="16" y="442" width="868" height="92" rx="8" fill="#E8F4FA" stroke="#0A6F96" stroke-width="2"/>
+  <text x="28" y="470" font-size="16" font-weight="700" fill="#0A1A33">Versioned runtime</text>
   <text x="28" y="492" font-size="14" fill="#5B6770">November, as a package:</text>
   <text x="28" y="512" font-size="14" fill="#5B6770">@corpgen/flux-runtime 1.0.0</text>
   <g font-size="14" fill="#1F2933">
     <text x="214" y="470">✓ Byte-identical in four places: Morgan,</text>
     <text x="230" y="490">the SDK, both Catalyst builds (b780af77…)</text>
     <text x="214" y="512">✓ Its 3 tests pass in the SDK, where they live</text>
-    <text x="556" y="470" fill="#0B2545">Arrived whole, but it holds only capability</text>
-    <text x="556" y="490" fill="#0B2545">and evidence checks: no identity or approval</text>
-    <text x="556" y="510" fill="#0B2545">code. Those stay in the host, so probe them.</text>
+    <text x="556" y="470" fill="#0A1A33">Arrived whole, but it holds only capability</text>
+    <text x="556" y="490" fill="#0A1A33">and evidence checks: no identity or approval</text>
+    <text x="556" y="510" fill="#0A1A33">code. Those stay in the host, so probe them.</text>
   </g>
 
-  <text x="24" y="570" font-size="15" font-style="italic" fill="#0B2545">Gaps copy as faithfully as safeguards. A control survives a copy only if its absence fails a test.</text>
+  <text x="24" y="570" font-size="15" font-style="italic" fill="#0A1A33">Gaps copy as faithfully as safeguards. A control survives a copy only if its absence fails a test.</text>
   <text x="24" y="590" font-size="12" fill="#5B6770">Sources: commits and the author's 8 August 2026 audit (Appendix A: E1, E2, E4 to E7). The ECIF Director ran on deterministic demonstration data.</text>
 </svg>

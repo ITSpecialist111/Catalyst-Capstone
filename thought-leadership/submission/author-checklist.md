@@ -1,6 +1,6 @@
 # Author checklist (not part of the submission)
 
-The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, after the max-score review.
+The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 29 November 2026, after the max-score review and the new look.
 
 ## Before you file on 30 November
 
@@ -20,6 +20,16 @@ The author's own working list for filing, release approval and panel preparation
   2. Commit, then push. The repository is private, so pushing discloses nothing, and the commit you record must exist on GitHub.
   3. Record the commit hash in the submission pack's "Frozen version" field, and the date in tracker step 1 and the receipt log.
   4. Submit `governance-doesnt-copy.pdf`, the copy of record, as your one artefact.
+
+## What changed on 29 November, evening: the paper's look (no word changes)
+
+You asked for a look and feel that does not match other participants' papers. The old look, navy and teal in Segoe UI with pale teal tables, is the one most generated papers share.
+
+- [x] **A look of its own: "Blueprint".** The paper now uses your Catalyst deck's colours: ink, cyan and amber. Amber marks only the places where a person decides: the Chief Medical Officer decision, now in its own panel on page 2, and the human gate in Figure 1. Headings, tables, table titles, captions and evidence tags are set in Bahnschrift, a DIN face; the prose is in Constantia. The title sits on an ink plate with a blueprint grid and two isometric stacks of four layers; in the copy, the amber top layer did not arrive. The five figures were recoloured to the same palette, and nothing else in them changed. The Word copy carries the same fonts, colours, title plate, two-column contents and decision panel.
+- [x] **Checked by Fusion.** Lane TH1 compared this look with two alternatives, and both models that answered chose it. Their fixes are in: Figure 4's Skill layer and Figure 5's copy-test bars are now cyan, because neither is a person deciding; table headers lost their tint; table titles are set as captions; and the cyan is darker, so the evidence tags read at 5.2:1 even on the amber panel. Two fixes were declined: larger table text (it pushed the paper to 34 pages) and Bahnschrift in the figures (Segoe UI reads better at their size). The record is `files/walkthrough/decisions-th1.md` in the session.
+- [x] **No words changed.** A word-by-word comparison with the previous commit finds the Word copy identical. The PDF is identical apart from line breaks, and Table 4's header row, which now repeats where the table runs onto a second page. The 31-passage check still passes in every format. The PDF is still 33 pages, with the front matter ending on page 2.
+- [x] **Three figures float in the PDF.** Figures 3, 4 and 5 are set a few paragraphs later in the PDF than in the Markdown, so that the text fills the page instead of leaving a quarter-page gap. The Markdown and the Word copy keep them where the text introduces them. If you edit the text, rebuild and look at pages 11 to 18; `PDF_FLOAT` in `build/build.mjs` sets how far each one moves.
+- [ ] **Decide the look.** Two alternatives were rendered for comparison and not applied: a clinical dossier (Franklin Gothic and Palatino, oxblood) and an editorial quarterly (Sitka, vermilion, a drop capital). The board is `files/theme/theme-board.png` in the session. To go back to the old look, revert the theme commit with `git revert`.
 
 ## What changed on 29 November, afternoon: the max-score review (read before you file)
 

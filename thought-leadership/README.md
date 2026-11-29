@@ -54,6 +54,8 @@ node build.mjs            # both; or --pdf or --docx
 
 Re-render the figure PNGs after editing an SVG with `sharp` at 192 dpi (the decks' `node_modules` already include it). On Windows, run the DOCX validator in Python's UTF-8 mode (`$env:PYTHONUTF8 = "1"`).
 
+The look uses Bahnschrift for headings, tables and captions and Constantia for prose, both shipped with Windows. The PDF embeds them; Word on another system substitutes its own fonts in the DOCX. In the PDF only, three figures are set a few paragraphs after the text that introduces them, so the text fills the page instead of leaving a gap. `PDF_FLOAT` in `build/build.mjs` sets how far each one moves, so after editing the text, rebuild and look at the pages around Figures 3, 4 and 5.
+
 ## Run the decision probe
 
 Appendix C's worked probe runs with [`../scripts/probe-decision-live.cjs`](../scripts/probe-decision-live.cjs):

@@ -2,13 +2,13 @@
   <title id="t">Figure 3. What the tests saw on 20 November, and what the review found on 21 November 2026</title>
   <desc id="d">Three panels. On 20 November the Catalyst build was recorded as verified with 42 passing tests in four files. Their refusals covered the approval tools hidden from the model, a second decision on a gate, an unknown request and a decision with no identity, but none tested that the wrong person is refused. On 21 November a governance review found nine defects: six inherited from the blueprint and three from the rebuild, each breaking one of the copy test's seven invariants. All nine were fixed that day, and the release gate at 15:31 UTC passed 159 of 159 node tests and 423 of 423 interface tests, including new tests for anonymous and forged callers on every guarded route, the approver allow-list and digest, an empty allow-list, redaction at source, read-only notifications and a model that cannot record an approval from the interface. Owner-role checks, and card expiry where signed cards are required, came later, on 28 November, and seven gaps remain open. Times are commit times.</desc>
   <rect width="900" height="630" fill="#ffffff"/>
-  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Twenty-four hours in November: what the tests could not see</text>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0A1A33">Twenty-four hours in November: what the tests could not see</text>
 
   <!-- panel 1: 20 November -->
   <rect x="16" y="52" width="276" height="500" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="30" y="76" font-size="12" fill="#5B6770" letter-spacing="1">20 NOVEMBER, 15:28 UTC</text>
-  <text x="30" y="99" font-size="17" font-weight="700" fill="#0B2545">Recorded as verified</text>
-  <text x="30" y="150" font-size="44" font-weight="700" fill="#0B2545">42</text>
+  <text x="30" y="99" font-size="17" font-weight="700" fill="#0A1A33">Recorded as verified</text>
+  <text x="30" y="150" font-size="44" font-weight="700" fill="#0A1A33">42</text>
   <text x="90" y="150" font-size="16" fill="#1F2933">tests pass</text>
   <text x="30" y="172" font-size="12" fill="#5B6770">A clean build; tests written that day</text>
   <g font-size="13" fill="#1F2933">
@@ -17,7 +17,7 @@
     <text x="30" y="248">Domain data</text><rect x="168" y="238" width="48" height="12" fill="#9FB3C8"/>
     <text x="30" y="270">Flux engine</text><rect x="168" y="260" width="42" height="12" fill="#9FB3C8"/>
   </g>
-  <g font-size="12" fill="#0B2545">
+  <g font-size="12" fill="#0A1A33">
     <text x="270" y="204">16</text>
     <text x="240" y="226">11</text>
     <text x="222" y="248">8</text>
@@ -46,7 +46,7 @@
   <text x="326" y="150" font-size="44" font-weight="700" fill="#C0392B">9</text>
   <text x="358" y="150" font-size="16" fill="#1F2933">defects found</text>
   <text x="326" y="172" font-size="12" fill="#5B6770">All nine fixed the same day</text>
-  <text x="326" y="202" font-size="13" font-weight="700" fill="#0B2545">From the blueprint: 6</text>
+  <text x="326" y="202" font-size="13" font-weight="700" fill="#0A1A33">From the blueprint: 6</text>
   <g font-size="13" fill="#1F2933">
     <text x="326" y="225">Any signed-in user could approve</text>
     <text x="326" y="247">Forged identity headers accepted</text>
@@ -55,13 +55,13 @@
     <text x="326" y="313">A hard-coded proof flag</text>
     <text x="326" y="335">Raw tool arguments, unredacted</text>
   </g>
-  <text x="326" y="368" font-size="13" font-weight="700" fill="#0B2545">From my rebuild: 3</text>
+  <text x="326" y="368" font-size="13" font-weight="700" fill="#0A1A33">From my rebuild: 3</text>
   <g font-size="13" fill="#1F2933">
     <text x="326" y="391">The new interface omitted the digest</text>
     <text x="326" y="413">Panels could act without a click</text>
     <text x="326" y="435">A notification could run the tools</text>
   </g>
-  <g fill="#0B2545">
+  <g fill="#0A1A33">
     <circle cx="568" cy="221" r="9"/><circle cx="568" cy="243" r="9"/><circle cx="568" cy="265" r="9"/>
     <circle cx="568" cy="287" r="9"/><circle cx="568" cy="309" r="9"/><circle cx="568" cy="331" r="9"/>
     <circle cx="568" cy="387" r="9"/><circle cx="568" cy="409" r="9"/><circle cx="568" cy="431" r="9"/>
@@ -82,13 +82,13 @@
   <polygon points="591,296 603,302 591,308" fill="#5B6770"/>
 
   <!-- panel 3: release gate -->
-  <rect x="608" y="52" width="276" height="500" rx="8" fill="#E6F6F4" stroke="#13A89E" stroke-width="2"/>
+  <rect x="608" y="52" width="276" height="500" rx="8" fill="#E8F4FA" stroke="#0A6F96" stroke-width="2"/>
   <text x="622" y="76" font-size="12" fill="#5B6770" letter-spacing="1">21 NOVEMBER, 15:31 UTC</text>
   <text x="622" y="99" font-size="17" font-weight="700" fill="#2E7D32">Fixed, tested, gated</text>
   <text x="622" y="146" font-size="34" font-weight="700" fill="#2E7D32">159 of 159</text>
   <text x="622" y="168" font-size="12" fill="#5B6770">node tests at the release gate,</text>
   <text x="622" y="185" font-size="12" fill="#5B6770">and 423 of 423 interface tests</text>
-  <text x="622" y="214" font-size="13" font-weight="700" fill="#0B2545">New tests that day</text>
+  <text x="622" y="214" font-size="13" font-weight="700" fill="#0A1A33">New tests that day</text>
   <g font-size="13" fill="#1F2933">
     <text x="622" y="238">✓ Every guarded route refuses</text>
     <text x="638" y="256">anonymous callers</text>
@@ -112,9 +112,9 @@
 
   <!-- legend and power phrase -->
   <g font-size="11" fill="#5B6770">
-    <circle cx="30" cy="571" r="7" fill="#0B2545"/><text x="30" y="575" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">n</text>
+    <circle cx="30" cy="571" r="7" fill="#0A1A33"/><text x="30" y="575" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">n</text>
     <text x="44" y="575">The copy-test invariant each defect broke: 1 tools fail closed · 3 an approval binds what the approver was shown · 4 approver identity is verified ·</text>
     <text x="44" y="591">5 nothing simulates a human · 6 provenance is structural · 7 decisions are attributable and secrets redacted</text>
   </g>
-  <text x="24" y="618" font-size="15" font-weight="700" font-style="italic" fill="#0B2545">42 passing tests could not see a control that never arrived.</text>
+  <text x="24" y="618" font-size="15" font-weight="700" font-style="italic" fill="#0A1A33">42 passing tests could not see a control that never arrived.</text>
 </svg>
