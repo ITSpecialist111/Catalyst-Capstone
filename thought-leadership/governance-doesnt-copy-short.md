@@ -180,9 +180,19 @@ For the sponsor, the economics are the reason to build this way. My capstone pre
 24 November: five synthetic sites, specialists only where the signals called for them [E25].
 :::
 
-::: heroes
+::: heroes print
 - US$2,850 a day | five specialists kept standing for each of 120 protocols, before any work | Modelled [E12]
 - US$16 a day | one Flux shift at every one of the 900 sites | Modelled [E12]
+- 1.7 US cents | a full five-specialist shift | Priced from measured usage [E12]
+:::
+
+::: bars web
+- five specialists kept standing for each of 120 protocols, before any work | US$2,850 a day | 2850
+- one Flux shift at every one of the 900 sites | US$16 a day | 16
+Both are modelled, for the specialists alone [E12].
+:::
+
+::: heroes web
 - 1.7 US cents | a full five-specialist shift | Priced from measured usage [E12]
 :::
 
@@ -202,6 +212,12 @@ The chassis had been reused before, and the governance did not come along either
 Figure 2. Where Catalyst came from. Features, prompts and promises arrived every time. Authority controls arrived only where the source already held them, gaps included.
 alt: Figure 2. Where Catalyst came from: a fork, a generator and a blueprint, March to November 2026. Features, prompts and promises arrived every time. Authority controls arrived only where the source already held them, gaps included, and the checks that signed each one off did not notice what was missing.
 :::
+
+<!-- web: q2 | statement -->
+
+The promise had copied perfectly.
+
+The control had not. [E4]
 
 <!-- sheet: p09 | figure | 4 · Built from a blueprint -->
 
@@ -347,7 +363,7 @@ Case Study 7 asks for agents that a highly regulated sponsor can trust with real
 - Days 9 and 10 | Put the copy gate in your release path.
 :::
 
-<!-- web: catalyst | In the build -->
+<!-- web: catalyst | build | In the build -->
 
 ## Catalyst, as built and tested
 

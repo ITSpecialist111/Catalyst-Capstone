@@ -4,6 +4,7 @@
     { "route": "/robots.txt", "allowedRoles": ["anonymous"] },
     { "route": "/denied.html", "allowedRoles": ["anonymous"] },
     { "route": "/site.css", "allowedRoles": ["anonymous"] },
+    { "route": "/favicon.svg", "allowedRoles": ["anonymous"] },
     { "route": "/.auth/login/github", "statusCode": 404 },
     { "route": "/.auth/login/twitter", "statusCode": 404 },
     { "route": "/*", "allowedRoles": ["reviewer"] }

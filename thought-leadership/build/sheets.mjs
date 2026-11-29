@@ -4,12 +4,15 @@
 // Source format:
 //   front matter        key: value lines between --- fences
 //   <!-- sheet: p02 | summary | Executive summary -->    a printed page: id | layout classes | section mark
-//   <!-- web: catalyst | In the build -->                a section that only the web edition shows
+//   <!-- web: catalyst | build | In the build -->        a section only the web edition shows: id | kind | mark;
+//                                                        kinds: build (the Catalyst section), statement (one line,
+//                                                        set large between sections)
 //   ## Headline                                          the sheet's statement headline
 //   <!-- visual -->                                      what follows goes in the sheet's visual column
 //   ::: name args ... :::                                directive blocks (not nested): heroes, decision, receipt,
 //                                                        cols N, table CLASS, art NAME, figure FILE, timeline,
-//                                                        video NAME, shot FILE, repos
+//                                                        video NAME, shot FILE, repos, bars. A last argument of
+//                                                        "print" or "web" keeps the block to that edition.
 import fs from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
@@ -74,8 +77,8 @@ export function load() {
     const parts = m[2].split('|').map((s) => s.trim());
     const web = m[1] === 'web';
     const id = parts[0];
-    const layout = web ? ['web'] : parts[1].split(/\s+/);
-    const mark = web ? parts[1] : parts[2] ?? '';
+    const layout = web ? ['web', parts[1]] : parts[1].split(/\s+/);
+    const mark = parts[2] ?? '';
     const lines = chunk.split('\n');
     const h = lines.findIndex((l) => l.startsWith('## '));
     const headline = h >= 0 ? lines[h].slice(3).trim() : '';
@@ -108,22 +111,41 @@ export function renderBlock(b, target) {
     }
     case 'decision': case 'receipt': return `<div class="${b.type}">${renderMd(b.text)}</div>`;
     case 'cols': return target === 'print' ? `<div class="cols" style="columns:${b.arg}">${renderMd(b.text)}</div>` : `<div class="cols">${renderMd(b.text)}</div>`;
-    case 'table': return renderMd(b.text).replace('<table>', `<table class="${b.arg}">`);
+    // Amber marks a person deciding, so a gate column's "No gate" is set apart.
+    case 'table': return renderMd(b.text).replace('<table>', `<table class="${b.arg}">`).replace(/<td>No gate<\/td>/g, '<td class="none">No gate</td>');
     case 'art': return `<figure class="art art-${b.arg}">${artSvg(b.arg)}${b.text ? `<figcaption>${inline(b.text)}</figcaption>` : ''}</figure>`;
     case 'figure': {
       const { keys, caption } = keyed(b.text);
       const src = target === 'print' && FIG_EDITS[b.arg]
         ? `data:image/svg+xml;base64,${Buffer.from(figureSvg(b.arg)).toString('base64')}`
         : `figures/${b.arg}`;
-      const lazy = target === 'web' ? ' loading="lazy"' : '';
-      return `<figure class="fig"><img src="${src}" alt="${escapeHtml(keys.alt ?? '')}"${lazy}><figcaption>${inline(caption)}</figcaption></figure>`;
+      if (target === 'web') {
+        const label = /^Figure \d+/.exec(caption)?.[0] ?? 'the figure';
+        // Intrinsic size from the drawing's viewBox, so the page does not jump when the image loads.
+        const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(figureSvg(b.arg));
+        const dims = vb ? ` width="${vb[1]}" height="${vb[2]}"` : '';
+        return `<figure class="fig"><div class="zoomwrap"><img src="${src}" alt="${escapeHtml(keys.alt ?? '')}"${dims} loading="lazy">`
+          + `<button class="zoom" type="button" aria-label="Enlarge ${label}">Enlarge</button></div><figcaption>${inline(caption)}</figcaption></figure>`;
+      }
+      return `<figure class="fig"><img src="${src}" alt="${escapeHtml(keys.alt ?? '')}"><figcaption>${inline(caption)}</figcaption></figure>`;
+    }
+    case 'bars': {
+      // Web only: horizontal bars that grow once in view. Lines: "- label | value as printed | number".
+      if (target !== 'web') return '';
+      const items = lineItems(b.text).filter((x) => x.length >= 3);
+      const max = Math.max(...items.map((x) => Number(x[2])));
+      const note = b.text.split('\n').filter((l) => l.trim() && !l.startsWith('- ')).join(' ');
+      return `<figure class="bars">${items.map(([label, value, n]) => {
+        const w = Math.max(0.6, (100 * Number(n)) / max);
+        return `<div class="bar"><span class="bl">${inline(label)}</span><span class="track"><i style="--w:${w.toFixed(2)}%"></i></span><span class="bv">${escapeHtml(value)}</span></div>`;
+      }).join('')}${note ? `<figcaption>${inline(note)}</figcaption>` : ''}</figure>`;
     }
     case 'timeline': return `<ol class="timeline">${lineItems(b.text).map(([w, t]) => `<li><span class="when">${inline(w)}</span><span class="what">${inline(t)}</span></li>`).join('')}</ol>`;
     case 'video': {
       const { keys, caption } = keyed(b.text);
       const name = b.arg;
       if (target === 'web') {
-        return `<figure class="clip-web"><video controls muted playsinline preload="metadata" poster="media/${name.replace('-clip', '-poster')}.jpg" data-autoplay>`
+        return `<figure class="clip-web"><video controls muted playsinline preload="none" poster="media/${name.replace('-clip', '-poster')}.jpg" data-autoplay>`
           + `<source src="media/${name}.mp4" type="video/mp4"><track kind="captions" src="media/${name}.vtt" srclang="en" label="English" default>`
           + `</video><figcaption>${inline(caption)}${keys.web ? ` ${inline(keys.web)}` : ''}</figcaption></figure>`;
       }
@@ -133,7 +155,14 @@ export function renderBlock(b, target) {
     }
     case 'shot': {
       const { keys, caption } = keyed(b.text);
-      return `<figure class="shot reveal"><img alt="${escapeHtml(keys.alt ?? '')}" loading="lazy" src="img/${b.arg}"><figcaption>${inline(caption)}</figcaption></figure>`;
+      // A PNG's width and height sit at bytes 16 to 23 of its header.
+      let dims = '';
+      try {
+        const head = fs.readFileSync(path.join(paperDir, 'web', 'img', b.arg)).subarray(0, 24);
+        if (head.toString('latin1', 12, 16) === 'IHDR') dims = ` width="${head.readUInt32BE(16)}" height="${head.readUInt32BE(20)}"`;
+      } catch { /* size unknown: the browser lays it out when it loads */ }
+      return `<figure class="shot reveal"><div class="zoomwrap"><img alt="${escapeHtml(keys.alt ?? '')}"${dims} loading="lazy" src="img/${b.arg}">`
+        + `<button class="zoom" type="button" aria-label="Enlarge the screenshot">Enlarge</button></div><figcaption>${inline(caption)}</figcaption></figure>`;
     }
     case 'repos':
       return `<div class="repos reveal">${lineItems(b.text).map(([name, url, desc, access]) =>
@@ -141,5 +170,11 @@ export function renderBlock(b, target) {
     default: throw new Error(`unknown directive ::: ${b.type}`);
   }
 }
-export const renderZone = (blocks, target) => blocks.map((b) => renderBlock(b, target)).join('');
+// A trailing "print" or "web" argument keeps a block to one edition.
+function forTarget(b, target) {
+  const m = /^(.*?)\s*\b(print|web)$/.exec(b.arg);
+  if (!m) return b;
+  return m[2] === target ? { ...b, arg: m[1] } : null;
+}
+export const renderZone = (blocks, target) => blocks.map((b) => forTarget(b, target)).filter(Boolean).map((b) => renderBlock(b, target)).join('');
 export const textOf = (s) => inline(s);
