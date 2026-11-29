@@ -38,3 +38,4 @@ corpgen-sdk/.generated/
 # The white paper's build scratch (the PDF and DOCX themselves are tracked), and programme material kept out of version control.
 thought-leadership/build/out/
 AMA_Capstone_Rubric_*.pdf
+thought-leadership/web/dist/

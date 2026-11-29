@@ -70,7 +70,7 @@ The case says monitoring runs on a calendar rather than on risk. Risk-based work
 The same design keeps the copy test small, because it keeps authority in three places:
 - **One accountable supervisor**, which holds the identity, sponsor, schedule, memory and approvals.
 - **A catalogue at a gateway.** The caller names a specialist and a site and passes a scenario, its facts and IDs; the gateway mints the persona, tools, limits and scope. A caller that supplies its own persona or tools gets HTTP 422.
-- **A small runtime**, which refuses capabilities that were not granted and findings without evidence. It was the one part I had tested as a copy before Catalyst took it. On 19 November, two unrelated cores generated from it and copied away from their sources refused another tenant, another scope and capabilities they had not been granted, before any connector ran. It arrived byte-identical in every copy that carries it.
+- **A small runtime**, which refuses capabilities that were not granted and findings without evidence. It was the one part I had tested as a copy before Catalyst took it. On 19 November, two unrelated cores generated from it and copied away from their sources refused another tenant, another scope and capabilities they had not been granted, before any connector ran. It arrived byte-identical in every copy I checked.
 
 Each specialist runs as one Azure Container Apps job execution, started from a Storage queue by KEDA and scaling back to zero: a Microsoft Agent Framework agent on gpt-5-mini that can read and draft, and cannot approve anything. A specialist's draft becomes part of the digest the approver is shown, and whatever a worker returns, the gate stays pending until a person decides.
 

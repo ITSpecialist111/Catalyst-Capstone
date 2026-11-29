@@ -1,0 +1,24 @@
+{
+  "routes": [
+    { "route": "/version.json", "allowedRoles": ["anonymous"] },
+    { "route": "/robots.txt", "allowedRoles": ["anonymous"] },
+    { "route": "/denied.html", "allowedRoles": ["anonymous"] },
+    { "route": "/site.css", "allowedRoles": ["anonymous"] },
+    { "route": "/.auth/login/github", "statusCode": 404 },
+    { "route": "/.auth/login/twitter", "statusCode": 404 },
+    { "route": "/*", "allowedRoles": ["reviewer"] }
+  ],
+  "responseOverrides": {
+    "401": { "redirect": "/.auth/login/aad?post_login_redirect_uri=.referrer", "statusCode": 302 },
+    "403": { "rewrite": "/denied.html" },
+    "404": { "rewrite": "/denied.html" }
+  },
+  "globalHeaders": {
+    "X-Robots-Tag": "noindex, nofollow, noarchive",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+  },
+  "mimeTypes": { ".json": "application/json", ".vtt": "text/vtt" }
+}

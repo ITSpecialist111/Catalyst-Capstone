@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
+import { T, FONT } from './theme.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const paperDir = path.resolve(here, '..');
@@ -65,13 +66,7 @@ function sectionTitles(tokens) {
 
 // ---------- Theme ----------
 
-// "Blueprint": ink, cyan and amber are the Catalyst deck's colours. Amber is kept for the places where a person
-// decides, as the human gate is drawn in the architecture figure. Display type is Bahnschrift (DIN), prose is Constantia.
-const T = {
-  ink: '0A1A33', panel: '12305A', cyan: '5CC8E8', cyanInk: '0A6F96', soft: '9FDDF2', amber: 'F5B942', amberInk: '8A5A00',
-  amberWash: 'FDF6E6', text: '1C2533', muted: '5A6878', rule: 'D3DEE6', code: 'F3F7FA',
-};
-const FONT = { display: 'Bahnschrift', body: 'Constantia', mono: 'Cascadia Mono' };
+// The palette and fonts are in theme.mjs, shared with the 15-page edition and the web edition.
 const DECISION_LEAD = 'The decision I ask';
 // PDF typesetting only, tuned to the current pagination: each figure listed here is set after the next N blocks,
 // as a float would be, so the text fills the page instead of leaving a gap. The Markdown and the DOCX keep every
