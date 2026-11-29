@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 656" width="900" height="656" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Figure 3. Persistent accountability, ephemeral capability on Azure</title>
+  <title id="t">Figure 1. Persistent accountability, ephemeral capability on Azure</title>
   <desc id="d">An accountable supervisor in Mission Control on Azure App Service dispatches tasks through a gateway that mints each specialist from a server-owned catalogue. Tasks pass through a Storage queue and KEDA to Azure Container Apps job executions that scale to zero. Specialists read synthetic stand-in systems, write create-only evidence and return drafts to a digest-bound human gate. Authority lives in the supervisor, the catalogue and the runtime.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2545"/></marker>
@@ -72,7 +72,7 @@
   <text x="638" y="200" font-size="13" fill="#1F2933">eTMF on Blob Storage</text>
   <text x="638" y="220" font-size="13" fill="#1F2933">CTMS, EDC, CTIS calendar</text>
   <text x="638" y="238" font-size="13" fill="#1F2933">on Cosmos DB</text>
-  <text x="638" y="262" font-size="13" fill="#5B6770">bound to one site per task</text>
+  <text x="638" y="262" font-size="13" fill="#5B6770">bound to one site and its study per task</text>
   <rect x="624" y="312" width="252" height="80" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="638" y="338" font-size="15" font-weight="700" fill="#0B2545">State and evidence</text>
   <text x="638" y="358" font-size="13" fill="#1F2933">Cosmos DB: task state and usage</text>
@@ -99,5 +99,5 @@
 
   <rect x="24" y="572" width="852" height="64" rx="10" fill="#0B2545"/>
   <text x="40" y="598" font-size="16" font-weight="700" fill="#ffffff">Authority lives in three places: the supervisor, the catalogue at the gateway, and the runtime.</text>
-  <text x="40" y="620" font-size="14" fill="#C9D6E3">Specialists read one site per task, write only their own result and cannot approve. A persona is not a permission.</text>
+  <text x="40" y="620" font-size="14" fill="#C9D6E3">Specialists read one site and its study per task, write only their own result and cannot approve. A persona is not a permission.</text>
 </svg>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Figure 1. Where Catalyst came from: three copies, 2026</title>
-  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst clone in November, above four lanes. For the fork, the generator and the clone, features, prompts and promises arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for the clone had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
+  <title id="t">Figure 2. Where Catalyst came from: a fork, a generator and a blueprint, 2026</title>
+  <desc id="d">A 2026 timeline from the CorpGen paper in February to the Catalyst build in November, above four lanes. For the fork, the generator and the blueprint, features, prompts and promises arrived; authority controls arrived only where the source already held them, gaps included, and the 42 tests written for Catalyst had none that refused the wrong person. In November, the versioned runtime package arrived byte-identical in four places, with its tests in the SDK; it holds capability and evidence checks, not identity or approval code.</desc>
   <rect width="900" height="600" fill="#ffffff"/>
-  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Where Catalyst came from: three copies (2026)</text>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0B2545">Where Catalyst came from: a fork, a generator and a blueprint (2026)</text>
 
   <!-- timeline: 1 Feb (x=50) to 1 Dec (x=860), 81 px per month -->
   <line x1="40" y1="72" x2="870" y2="72" stroke="#0B2545" stroke-width="2"/>
@@ -20,12 +20,12 @@
     <text x="312" y="56" text-anchor="middle">ECIF fork · SDK (May)</text>
     <text x="482" y="110" text-anchor="middle" fill="#13A89E" font-weight="600">Hardening, Morgan only (11 Jul)</text>
     <text x="555" y="56" text-anchor="middle" fill="#C0392B" font-weight="600">Estate audit (8 Aug)</text>
-    <text x="872" y="56" text-anchor="end">Flux · Catalyst clone (18 to 21 Nov)</text>
+    <text x="872" y="56" text-anchor="end">Flux · Catalyst build (18 to 21 Nov)</text>
   </g>
 
   <!-- column headers -->
   <g font-size="15" font-weight="700">
-    <text x="24" y="138" fill="#0B2545">Copy path</text>
+    <text x="24" y="138" fill="#0B2545">How it was reused</text>
     <text x="214" y="138" fill="#2E7D32">Arrived</text>
     <text x="556" y="138" fill="#C0392B">Did not arrive</text>
   </g>
@@ -56,9 +56,9 @@
     <text x="572" y="298" fill="#7A1F14">mapped, never emitted (Morgan: ~30,000 lines)</text>
   </g>
 
-  <!-- lane 3: clone -->
+  <!-- lane 3: blueprint -->
   <rect x="16" y="340" width="868" height="92" rx="8" fill="#F4F6F8" stroke="#D5DBE1"/>
-  <text x="28" y="368" font-size="16" font-weight="700" fill="#0B2545">Clone</text>
+  <text x="28" y="368" font-size="16" font-weight="700" fill="#0B2545">Blueprint</text>
   <text x="28" y="390" font-size="14" fill="#5B6770">ECIF Director → Catalyst</text>
   <text x="28" y="410" font-size="14" fill="#5B6770">November</text>
   <g font-size="14" fill="#1F2933">

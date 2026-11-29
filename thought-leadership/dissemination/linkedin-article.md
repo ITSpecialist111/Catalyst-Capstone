@@ -1,6 +1,6 @@
 # LinkedIn article: source
 
-Paste target: LinkedIn, Write article. About 1,000 words. Cover image: Figure 4 of the white paper (`../figures/fig4-rollout-copies.png`). Publish only after release approval and intellectual-property review.
+Paste target: LinkedIn, Write article. About 1,000 words. Cover image: Figure 5 of the white paper (`../figures/fig4-rollout-copies.png`). Publish only after release approval and intellectual-property review.
 
 ---
 
@@ -18,18 +18,18 @@ My answer is Catalyst: a study supervisor on Azure that reads a site's records, 
 
 On 21 November, the approval code Catalyst had inherited gave a worse answer to an easier question. Who may approve? Anyone signed in to the demonstration tenant.
 
-### A continuation of earlier work, on a copied platform
+### A continuation of earlier work, built from a blueprint
 
-My capstone deck says it plainly: "The chassis is fixed. The domain is swappable." Catalyst continues a line of digital workers I have built since March, and its product was built that way. I evaluated the case first, with a fresh prototype. Then I built the product on the line's reusable chassis. I copied the Mission Control of an earlier digital worker I had built for an internal funding process, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
+My capstone presentation says it plainly: "The chassis is fixed. The domain is swappable." Catalyst continues a line of digital workers I have built since March, and its product was built that way. I evaluated the case first, with a fresh prototype. Then I built the product on the line's reusable chassis. I used an earlier digital worker I had built for an internal funding process as the blueprint, kept its platform, and replaced the domain, personas, data and engine with ones built for the case. The copy passed 42 tests written for it that morning, refusals among them. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
-The next day I found nine governance defects: six already in the source on the day I copied it, and three from code I wrote while rebuilding it. Among them:
+The next day I found nine governance defects: six already in the source on the day I took it as a blueprint, and three from code I wrote while rebuilding it. Among them:
 - an approval check that only looked for a name;
 - an identity header that one host trusted because platform authentication was off;
 - a new interface that forgot to send the approval digest, so every approval from it would have failed.
 
 All nine are fixed now, and most have a test.
 
-The chassis had been copied before. In February 2026 Microsoft Research published CorpGen, a paper about digital employees. I built Morgan, a digital CFO, on its architecture, and then an agent factory, the CorpGen SDK (my own work, not affiliated with the CorpGen authors). When I forked Morgan in May, the fork had none of the governance I added two months later. In August the fork's model could approve its own gates, and typing "yes, go ahead" in chat recorded an approval, while its README still promised human approval. An agent from the factory had no approval gate at all. I wrote then that governance was "the one thing that does not replicate". Three months later, two gaps I had logged arrived in Catalyst.
+The chassis had been reused before. In February 2026 Microsoft Research published CorpGen, a paper about digital employees. I built Morgan, a digital CFO, on its architecture, and then an agent factory, the CorpGen SDK (my own work, not affiliated with the CorpGen authors). When I forked Morgan in May, the fork had none of the governance I added two months later. In August the fork's model could approve its own gates, and typing "yes, go ahead" in chat recorded an approval, while its README still promised human approval. An agent from the factory had no approval gate at all. I wrote then that governance was "the one thing that does not replicate". Three months later, two gaps I had logged arrived in Catalyst.
 
 ### Why it happens
 
@@ -45,9 +45,9 @@ Test the destination, not the source. Seven invariants, each with two probes:
 - a **safety** probe, where the bad action is refused and the business state is unchanged;
 - a **liveness** probe, where the legitimate action still works exactly once.
 
-The liveness probe matters more than it sounds. The clone's interface would have refused every approval, and a safety-only test suite would have passed it.
+The liveness probe matters more than it sounds. Catalyst's rebuilt interface would have refused every approval, and a safety-only test suite would have passed it.
 
-Would Catalyst pass today? Not yet, but the test already works. On 27 November it caught four gaps in my own build that would block release; I fixed them the next day, and every check I re-ran passed. What's still missing includes the signed-in probe against a deployed host. The paper says so, cell by cell.
+Would Catalyst pass today? Not yet. On 27 November every governance check I ran passed, but scoring the results against the seven invariants found four gaps in my own build that would block release; I fixed them the next day, and every check I re-ran passed. What's still missing includes the signed-in probe against a deployed host. The paper says so, cell by cell.
 
 I also keep authority in as few places as possible, with Flux, a pattern I built in November, and it's the business case as much as the governance one. The case says monitoring runs on a calendar rather than on risk, so Flux works the other way. It starts a specialist built for one task only where a site's signals call for one, and removes it when the task is done. On a live workday across five synthetic sites, the three routine sites started none and the day's specialist work came to about 2.4 US cents, priced from measured usage. Authority stays in one accountable supervisor, a catalogue that mints each specialist's persona, tools and limits on the server, and a small runtime. Specialists exist for one task: one Azure Container Apps job execution each, scaling to zero. The runtime is the one part I tested as a copy before Catalyst took it, and it arrived byte-identical in every copy that carries it. Over six runs, a five-specialist shift for one synthetic site came to about 1.7 US cents, priced at list rates from the measured tokens and seconds.
 

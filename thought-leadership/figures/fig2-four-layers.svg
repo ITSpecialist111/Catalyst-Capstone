@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Segoe UI, Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Figure 2. Four layers of governance and the copy gate</title>
-  <desc id="d">Four stacked layers: the kernel and the contract prevent, the skill only requests, and the detective layer discovers problems a day late. On the right, the copy gate: a fork, generation, clone, merge, host change or new suite version triggers seven invariants with a safety and a liveness probe each, run against the destination as deployed, producing a receipt before release.</desc>
+  <title id="t">Figure 4. Four layers of governance and the copy gate</title>
+  <desc id="d">Four stacked layers: the kernel and the contract prevent, the skill only requests, and the detective layer discovers problems a day late. On the right, the copy gate: a fork, generation, blueprint rebuild, merge, host change or new suite version triggers seven invariants with a safety and a liveness probe each, run against the destination as deployed, producing a receipt before release.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B2545"/></marker>
   </defs>
@@ -37,7 +37,7 @@
   <!-- copy gate -->
   <rect x="540" y="58" width="336" height="96" rx="10" fill="#F4F6F8" stroke="#D5DBE1"/>
   <text x="556" y="84" font-size="15" font-weight="700" fill="#0B2545">Triggers</text>
-  <text x="556" y="106" font-size="14" fill="#1F2933">Fork · generation · clone or rebrand</text>
+  <text x="556" y="106" font-size="14" fill="#1F2933">Fork · generation · blueprint rebuild</text>
   <text x="556" y="124" font-size="14" fill="#1F2933">Major merge · host or identity change</text>
   <text x="556" y="142" font-size="14" fill="#1F2933">New version of the suite</text>
 

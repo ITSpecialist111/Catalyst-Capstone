@@ -323,7 +323,7 @@ async function buildDocx(tokens) {
   const doc = new Document({
     creator: 'Graham Hosking',
     title: "Governance Doesn't Copy",
-    description: 'Scaling clinical-trial agents without losing control of approvals: what building Catalyst on Azure taught me',
+    description: 'Autonomy under control in regulated clinical trials: what building Catalyst on Azure taught me',
     styles: {
       default: { document: { run: { font: 'Arial', size: BODY, color: '1F2933' }, paragraph: { spacing: { line: 276 } } } },
       paragraphStyles: [

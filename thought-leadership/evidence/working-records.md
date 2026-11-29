@@ -10,9 +10,9 @@ These notes quote the passages that the white paper relies on from my own workin
 | E10 | The governance skill file (its path names an internal tool, so the path is withheld) | Morgan D-CFO, working tree, not committed | `0f37aa947c98453f3a51fc442e843c6de3b4cf164e2def8ce871cdad92fd1921` |
 | E1 | `docs/governance-and-hitl.md` | Morgan D-CFO, commit `a977d26` (11 Jul 2026), public | `ad0ea91070cff795e869664c0b867a0f20f818ab2cf62a9d79efb617983fdcd6` |
 | E7 | `CLONE.md` | Catalyst Mission Control (private), commit `6a3f4b8` (24 Nov 2026) | `29de61356bcc872e24e9b634ea22d0d32b72cd2db3988ef200a219005248885a` |
-| E7 (Table 2 sources) | `src/index.ts` | Morgan ECIF Director (private), working tree; this file is committed | `3ff9459ccba7c70d532b080590776984bbb630db6b358a13e2e1ac53ed285cb3` |
-| E7 (Table 2 sources) | `src/tools/index.ts` | Morgan ECIF Director (private), working tree, changed by the 8 August fix | `8c468aed5e71b7a64c5e0d73237d84c3eaef711a1c338b1e6d8923ebea9bd52d` |
-| E7 (Table 2 sources) | `src/mission/agenticKanban.ts` | Morgan ECIF Director (private), working tree | `4fff54f26cdcc9b662c7807f93a6d2466f531b3573e35b857a2df62e28bdc4b9` |
+| E7 (Table D1 sources) | `src/index.ts` | Morgan ECIF Director (private), working tree; this file is committed | `3ff9459ccba7c70d532b080590776984bbb630db6b358a13e2e1ac53ed285cb3` |
+| E7 (Table D1 sources) | `src/tools/index.ts` | Morgan ECIF Director (private), working tree, changed by the 8 August fix | `8c468aed5e71b7a64c5e0d73237d84c3eaef711a1c338b1e6d8923ebea9bd52d` |
+| E7 (Table D1 sources) | `src/mission/agenticKanban.ts` | Morgan ECIF Director (private), working tree | `4fff54f26cdcc9b662c7807f93a6d2466f531b3573e35b857a2df62e28bdc4b9` |
 | E11 | `docs/specialist-worker-plane.md` | Catalyst Mission Control (private), commit `dd28e70` (23 Nov 2026) | `bb01d2809203d8c23e794168c0293f0c0187e9e53a5e7249646a9dcf3e7e8f1b` |
 | E23 | `docs/morgan-flux-feature-catalogue.md` | Morgan D-CFO, working tree, not committed (hash taken 28 Nov 2026) | `f0c594b521e2bd697898edf635b25481642bbea4fe4c4debf39bdceea6caf6d0` |
 | E23 | `src/orchestrator/ephemeralModelRouter.ts` | Morgan D-CFO, working tree, not committed (hash taken 28 Nov 2026) | `04931f65aed638d775782bcbd9f3523b5f9cacc807b4ea31f56a83c1a4e1418d` |
@@ -42,7 +42,7 @@ On the fix the same day (item E2 in the audit), made in the working tree, and wh
 
 > "**This stops self-approval. It does not make the gate sound.** Both remaining paths still have **no approver allowlist, no signed decision token, no digest or version check, no expiry, and no single-use reservation**"
 
-The same open item reappears in the Catalyst clone's decision log (E7): "Closes plan item E5: the clone only checked for a non-empty name, so any signed-in tenant user (or any Teams sender) could approve."
+The same open item reappears in Catalyst Mission Control's decision log (E7): "Closes plan item E5: the clone only checked for a non-empty name, so any signed-in tenant user (or any Teams sender) could approve."
 
 From the crown-jewels table in the same section, the invariants the fork lacked (Morgan's column omitted):
 
@@ -51,24 +51,28 @@ From the crown-jewels table in the same section, the invariants the fork lacked 
 > "CJ5 | Structural provenance | `provenance` | **0**"
 > "CJ7 | Redaction + correlation IDs | `src/governance/redaction.ts` / `correlationId` | **ABSENT** / 97"
 
-## E7: where each row of Table 2 came from
+## E7: where each row of Table D1 came from, and the record of 20 to 24 November
 
-Checked on 27 November 2026 against the ECIF Director's working tree, the source of the clone, and its git history. Six rows were already in the source:
+Checked on 27 November 2026 against the ECIF Director's working tree, the blueprint Catalyst Mission Control was built from, and its git history. Six rows were already in the source:
 
 - Row 1, no approver allow-list: the open item E5 above.
-- Row 3, header trust: the open item G10 above. The defect became exploitable on the Agent 365 host because that host runs with platform authentication off. From the clone's decision log: "[the Agent 365 host] had platform authentication off, so any caller could send a forged header and be treated as a signed-in tenant user on every guarded route, including gate decisions and the model."
+- Row 3, header trust: the open item G10 above. The defect became exploitable on the Agent 365 host because that host runs with platform authentication off. From Catalyst Mission Control's decision log: "[the Agent 365 host] had platform authentication off, so any caller could send a forged header and be treated as a signed-in tenant user on every guarded route, including gate decisions and the model."
 - Row 4, anonymous `/responses`: `src/index.ts` lists `'/responses'` among the paths that skip authentication. `git log -S` dates that line to the fork's first commit (10 May 2026).
-- Row 7, a refusal shown as "completed": the 8 August fix in `src/tools/index.ts` returns `{ status: 'denied', reason: ... }` with no error key. The clone's decision log: "The dispatcher returns `{status:'denied'}` with no error key, so a model attempt at an approval tool looked like a success".
+- Row 7, a refusal shown as "completed": the 8 August fix in `src/tools/index.ts` returns `{ status: 'denied', reason: ... }` with no error key. Catalyst Mission Control's decision log: "The dispatcher returns `{status:'denied'}` with no error key, so a model attempt at an approval tool looked like a success".
 - Row 8, the proof flag and the health check: `src/mission/agenticKanban.ts` sets `dataverseBacked: true` (added in a commit of 16 May 2026), and `src/index.ts` reports `durableMemory: agentStorage.configured`, which is configuration, not reachability.
 - Row 9, raw text: the source has no redaction module (CJ7 above). The Agent 365 exporter that also carried raw text arrived with the merge.
 
-Three rows came from code written during the rebuild, per the clone's decision log:
+Three rows came from code written during the rebuild, per Catalyst Mission Control's decision log:
 
 - Row 2: "The first client omitted it, so every approval from the new UI would have returned 400 under the digest check above."
 - Row 5: the new interface's panels.
 - Row 6: the Agent 365 SDK 2.0 merge, "With `USE_AGENTIC_AUTH` off nothing intercepted a notification, so it would have run the full chat tool loop".
 
-The 42 tests behind "Verified 20 Nov 2026" are those at the clone's last commit that day (`5bdabb5`): 8 in `test/domain.test.cjs`, 7 in `test/flux.test.cjs`, 16 in `test/mission.test.cjs` and 11 in `test/tools.test.cjs`. None came from the source: the clone's baseline commit (`a1097f7`, a carbon copy of the ECIF Director's working tree) contains no test files, and every test file was added on the morning of 20 November (`f8bc063` at 08:52 UTC and `1c71050` at 09:10 UTC). Their approval tests include refusals, quoted by name: "HITL seeds mirror domain gates and the approval controls are unchanged" (the approval tools are not visible to the model), "a recorded HITL decision is final: no second decision, no unknown request" and "model tools validate input and never approve anything". None refuses a decision made by someone who is not an approver; the code had no allow-list to refuse with.
+The 42 tests behind "Verified 20 Nov 2026" are those at Catalyst Mission Control's last commit that day (`5bdabb5`, 15:28 UTC): 8 in `test/domain.test.cjs`, 7 in `test/flux.test.cjs`, 16 in `test/mission.test.cjs` and 11 in `test/tools.test.cjs`. None came from the source: the baseline commit (`a1097f7`, taken from the ECIF Director's full working tree) contains no test files, and every test file was added on the morning of 20 November (`f8bc063` at 08:52 UTC and `1c71050` at 09:10 UTC). Their approval tests include refusals, quoted by name: "NEVER_MODEL_TOOLS stay hidden from the model and denied by the dispatcher", "HITL seeds mirror domain gates and the approval controls are unchanged" (the approval tools are not visible to the model), "a recorded HITL decision is final: no second decision, no unknown request", "D3: a decision without an authenticated approver identity is rejected and leaves the gate pending" and "model tools validate input and never approve anything". None refuses a decision made by someone who is not an approver; the code had no allow-list to refuse with.
+
+The release gate the next day, from the decision log's "Release gate and live state (21 Nov 2026)": "Gate on `integrate` at `77cc586`, before the cutover: `npm run build` passes and `npm test` passes (159 of 159, including the auth boundary and route-guard sweep). `npm run check:ui` is clean and the UI unit tests pass (423 of 423)." Commit `77cc586` is dated 21 November 2026 at 15:31 UTC, and every commit that fixed a row of Table D1 precedes it, including `02a9b07` (the proof flag, 08:44 UTC), `9fb4c7d` (the approver allow-list and digest-bound decisions, 08:56 UTC), `1883836` (the review findings on the Agent 365 merge: redaction, denials shown as denied and the notification guard, 12:00 UTC) and `11f0b6a` (the forged header and `POST /responses`, 13:42 UTC). No governance fix was committed between the gate and the end of 22 November. The 159 are every node test file at that commit (19 files); the 88 and 90 counted on 27 and 28 November (E8, E20) are the six governance test files only. New governance tests that day, quoted by name: "every route either refuses an anonymous caller or is on the public list", "a forged X-MS-CLIENT-PRINCIPAL header opens nothing that an anonymous caller cannot reach" and "a gate decision over HTTP is bound to the approver allowlist and to the digest, and is single-use" (`test/auth-sweep.test.cjs`); "an empty approver allowlist denies everyone; listed object ids and emails are accepted case-insensitively" and "decisions need an allowlisted approver and the digest of what they were shown; refusals leave the gate pending" (`test/hitl-governance.test.cjs`); "agent events and audit events are redacted at the source, so every sink sees the same text" (`test/redaction.test.cjs`); "an email notification is drafted through the governed loop with the read-only subset and nothing is sent" (`test/agent365.test.cjs`); and, in the interface suite, "the model can never record an approval from the UI: decideGate demands a trusted event" (`test/ui/safety.test.cjs`).
+
+The worker plane, from the decision log's rows of 23 and 24 November. What changed: "Flux specialists can run as real, short-lived workers on a separate plane ... They are read-only, site-scoped and draft-only; the engine keeps making zero model calls." Why, in the log's words: "The specialists were logical roles in one process; the capstone needs dynamic, ephemeral agents", whose usage is measured rather than asserted. (The log's own sentence ends on cost; it predates the 24 November sweep that stopped calling dollars measured, and this paper says that usage is measured and the dollars priced.) Who may start them: "a signed-in person by default ... The model only through `runSiteShift` with `liveWorkers: true` and an hourly allowance (`FLUX_TOOL_LIVE_SHIFTS_PER_HOUR`, default 6, fails closed) ... The scheduler, the scheduled-secret route and the end-of-day run stay deterministic unless `AUTONOMOUS_WORKDAY_WORKERS=on`." Why: "A model or a timer must not be able to spend money or start workloads without a person choosing it." The code at the same commit, `src/factory/liveBudget.ts`, is more exact about scheduled calls: "The workday route. A person pressing the button chose live workers unless the request declines them; a call made with the scheduled secret runs them only when its body asks (workers:'on') or the operator opted in." The 24 November workday (E25) was such a call: its request body asked for `"workers": "on"`, with `"deliverDigest": false`.
 
 Containment, confirmed by the author on 27 November 2026: the ECIF Director ran in a Microsoft demonstration tenant on deterministic demonstration data, and no real partner, customer or funding data was involved.
 
@@ -130,7 +134,7 @@ From the same record, its vocabulary and its rule on authority:
 
 > "The model may propose task decomposition and persona wording. It cannot mint a tool implementation, endpoint, tenant, identity, RBAC role, secret, or mutation authority."
 
-## E23: Flux as built, 18–19 November 2026
+## E23: Flux as built, 18 and 19 November 2026
 
 From `docs/morgan-flux-feature-catalogue.md`, the status of each part at the end of the session (the environment's name is removed):
 
@@ -179,4 +183,4 @@ The re-run on 28 November 2026, against the SDK snapshot in the capstone reposit
 1. Obtain the file from the author, compute its SHA-256 (for example `Get-FileHash -Algorithm SHA256 <file>` in PowerShell) and compare it with the table above.
 2. For committed records, check out the stated commit and compare.
 3. For the measurements, the Catalyst evidence files are in [`../../deck/evidence/`](../../deck/evidence), and the figures used in the paper are in [`../../deck/facts.js`](../../deck/facts.js).
-4. The 27 and 28 November 2026 test, smoke and probe receipts behind Table 3b, and the 28 November re-run of Flux's portability harness (E24), are in this folder (the files named `receipt-…`).
+4. The 27 and 28 November 2026 test, smoke and probe receipts behind Table D2, and the 28 November re-run of Flux's portability harness (E24), are in this folder (the files named `receipt-…`).

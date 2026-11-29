@@ -4,7 +4,7 @@
 
 ---
 
-A pharmaceutical sponsor runs 120 clinical trials across 900 sites in five countries, and wants agents to take on the follow-through of trial operations. Its sites take seven months to start up, and the case values each month removed from a Phase III programme at EUR 20 to 40 million. That is Case Study 7 in my Azure Master Architect capstone, and the most important sentence in it is the orchestration line: "Study-level supervisor agent per protocol; site agents run at CRO/site level with delegated scopes; sponsor data managers and medical monitors hold approval gates."
+A pharmaceutical sponsor runs 120 clinical trials across 900 sites in five countries, and wants agents to take on the continuous coordination of trial operations. Its sites take seven months to start up, and the case values each month removed from a Phase III programme at EUR 20 to 40 million. That is Case Study 7 in my Azure Master Architect capstone, and the most important sentence in it is the orchestration line: "Study-level supervisor agent per protocol; site agents run at CRO/site level with delegated scopes; sponsor data managers and medical monitors hold approval gates."
 
 Read as an architecture, that line multiplies the agent: 120 supervisors, site agents on other organisations' hosts, and approvers to bind to every study's gates. Rolled out, it is the same authority model copied again and again. So the question I had to answer was not only whether the controls were right. It was whether they survive the copy.
 
@@ -18,13 +18,13 @@ In Catalyst, no. The card carries a digest of what the approver is shown, includ
 
 On 21 November, the approval code Catalyst had inherited gave a different answer to a simpler question. Who may approve? Anyone signed in to the demonstration tenant.
 
-## A continuation of earlier work, on a copied platform
+## A continuation of earlier work, built from a blueprint
 
-My capstone deck says of the platform: "The chassis is fixed. The domain is swappable." Catalyst continues the line of digital workers I began with Morgan, a digital CFO, and its product was built that way. I evaluated the case first, with a fresh prototype from 6 November. Then, on 20 November, I built the product on the line's reusable chassis by copying the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. I kept its platform: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. I replaced the content, the domain, the personas, the data and the engine, with ones built for the case, and extended Flux, the engine my agent factory generates, with specialists created for one task each. Reuse meant I didn't rebuild sign-in, approvals or Teams plumbing, and it brought their assumptions about who could approve along with them.
+My capstone presentation says of the platform: "The chassis is fixed. The domain is swappable." Catalyst continues the line of digital workers I began with Morgan, a digital CFO, and its product was built that way. I evaluated the case first, with a fresh prototype from 6 November. Then, on 20 November, I built the product on the line's reusable chassis by copying the Mission Control of Morgan ECIF Director, a digital worker I had built for an internal funding process. I kept its platform: the shell, the approval screens, the authentication middleware, and the voice, avatar and Teams plumbing. I replaced the content, the domain, the personas, the data and the engine, with ones built for the case, and extended Flux, the engine my agent factory generates, with specialists created for one task each. Reuse meant I didn't rebuild sign-in, approvals or Teams plumbing, and it brought their assumptions about who could approve along with them.
 
-The same day the clone was recorded as verified: a clean build and 42 passing tests, written for it that morning because the source had none. Some were refusals: the model could not see the approval tools, and a decision could not be made twice. None asked whether the wrong person was refused, because nothing in the code could refuse them.
+The same day Catalyst Mission Control was recorded as verified: a clean build and 42 passing tests, written for it that day because the source had none. Some were refusals: the model could not see the approval tools, and a decision could not be made twice. None asked whether the wrong person was refused, because nothing in the code could refuse them.
 
-The next day I reviewed its governance and recorded nine defects. Six were already in the source on the day I copied it, and three came from code I wrote while rebuilding it. Among them:
+The next day I reviewed its governance and recorded nine defects. Six were already in the source on the day I took it as a blueprint, and three came from code I wrote while rebuilding it. Among them:
 - an approval handler that checked only that a name was present (inherited);
 - an identity header trusted on the Agent 365 host, where platform authentication was off (inherited, and exposed by the new host's setting);
 - a model endpoint open to anonymous callers (inherited);
@@ -32,7 +32,7 @@ The next day I reviewed its governance and recorded nine defects. Six were alrea
 
 All nine are fixed, and most now have a test. One part did arrive intact: the runtime package, three small files carried whole and byte-identical, with its tests in the SDK. It holds capability and evidence checks, not identity or approval code. Identity and approval are tied to the host, so they have to be tested there.
 
-## The chassis had been copied before
+## The chassis had been reused before
 
 In February 2026 Microsoft Research published CorpGen, a study of "digital employees": agents with persistent identities that juggle dozens of interleaved tasks. Its question was capability, and authority was outside its scope. I built Morgan, a digital CFO, on that architecture, and it reached the final three of an internal Dragon's Den judged by Microsoft leadership across EMEA. From Morgan I extracted the CorpGen SDK, a factory that generates workers from blueprints. The SDK is my own work and is not affiliated with the CorpGen authors.
 
@@ -41,7 +41,7 @@ In May I forked Morgan into the ECIF Director, two months before I hardened Morg
 ## Why governance doesn't copy
 
 - **Controls are negative space.** A feature is defined by what happens; a control by what must not. After a copy we check what happens: the demo runs, the build is clean, the tests pass. We write tests for the controls we can see. A control that never arrived has no test to fail.
-- **The defaults point the other way.** In Microsoft Agent Framework's AG-UI integration, a tool's approval mode defaults to "never require". App Service identity headers are trustworthy only while App Service authentication is on, and Catalyst's Agent 365 host runs with it off. Configuration does not travel with code, and when it does it can point at the wrong place. The clone's first Teams calls failed because the copied configuration named a resource account bound to the original's Communication Services resource.
+- **The defaults point the other way.** In Microsoft Agent Framework's AG-UI integration, a tool's approval mode defaults to "never require". App Service identity headers are trustworthy only while App Service authentication is on, and Catalyst's Agent 365 host runs with it off. Configuration does not travel with code, and when it does it can point at the wrong place. Catalyst's first Teams calls failed because the configuration I reused named a resource account bound to the original's Communication Services resource.
 - **Promises copy better than controls.** READMEs, prompts and interface labels are text, and text copies perfectly. On a Teams call where it had no tools, Catalyst made up a due date and told the approver the gate was theirs. Now every call carries an instruction to state only what its brief contains, and the default Mission Control and workday calls carry a brief of the real pending gates. The instruction is still a request, not a control.
 - **Host glue is wide.** In Catalyst, as in Morgan, authority is spread across the host: the dispatcher and its policies, the approval store and its approver list, the authentication middleware, the card renderers and the interface client. Each is a place to forget something on the next copy.
 
@@ -57,11 +57,11 @@ So test the destination, not the source, and release only when the new host demo
 6. Provenance is structural.
 7. Every decision is attributable, with secrets redacted.
 
-Each invariant gets two probes. The **safety** probe shows that the bad action is refused and the business state is unchanged. The **liveness** probe shows that the legitimate action still works, exactly once. Liveness matters: the clone's new interface would have refused every approval, and a safety-only suite would have passed it.
+Each invariant gets two probes. The **safety** probe shows that the bad action is refused and the business state is unchanged. The **liveness** probe shows that the legitimate action still works, exactly once. Liveness matters: Catalyst's rebuilt interface would have refused every approval, and a safety-only suite would have passed it.
 
-Run the suite on every fork, generation, clone or rebrand, major merge, host or identity change, and new version of the suite. Mark each cell passed, failed or not run, and keep the receipt.
+Run the suite on every fork, generation, blueprint rebuild or rebrand, major merge, host or identity change, and new version of the suite. Mark each cell passed, failed or not run, and keep the receipt.
 
-Would Catalyst pass? Not yet, but the test already works. On 27 November four gaps blocked release: two inbound call-back routes accepted anonymous callers, approval expiry was not built, single use did not survive a restart, and approval audits carried no correlation ID. I fixed all four the next day, tied each approval to its gate's named owner, and every check I re-ran passed. A final review of the fixed code then found seven more, now open, among them a workday the model can start that tries to email the daily summary and can ring the approver. Still missing, among others, are the signed-in decision probe against a deployed host and a test of two instances sharing the approval store. Both deployed hosts refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
+Would Catalyst pass? Not yet. On 27 November every governance check I ran passed, but scoring the results against the seven invariants found four gaps that blocked release: two inbound call-back routes accepted anonymous callers, approval expiry was not built, single use did not survive a restart, and approval audits carried no correlation ID. I fixed all four the next day, tied each approval to its gate's named owner, and every check I re-ran passed. A final review of the fixed code then found seven more, now open, among them a workday the model can start that tries to email the daily summary and can ring the approver. Still missing, among others, are the signed-in decision probe against a deployed host and a test of two instances sharing the approval store. Both deployed hosts refuse anonymous callers and a forged identity header, including the one running with platform authentication off.
 
 ## Flux: pay for the work, and keep authority in few places
 
@@ -74,7 +74,7 @@ The same design keeps the copy test small, because it keeps authority in three p
 
 Each specialist runs as one Azure Container Apps job execution, started from a Storage queue by KEDA and scaling back to zero: a Microsoft Agent Framework agent on gpt-5-mini that can read and draft, and cannot approve anything. A specialist's draft becomes part of the digest the approver is shown, and whatever a worker returns, the gate stays pending until a person decides.
 
-What it costs, priced from measured usage. Six live runs of a five-specialist shift for one synthetic site used 22,000 to 27,000 tokens: about 1.7 US cents a shift at list prices. The tokens and seconds are measured; the cents are priced from them, not billed. Workers took 23 to 93 seconds to start cold, which suits a study shift and does not suit a chat reply. At the brief's scale, one five-specialist shift a day at each of the 900 sites would come to about US$16 a day, modelled from the dearest priced shift, and that assumes every site needs all five every day. Keeping five standing specialists for each of the 120 supervisors, 600 always-on agents at my cost model's baseline, would come to about US$2,850 a day before any work was done; that figure is modelled. Neither includes people, the gateway or the systems the agents read. At about 1.7 US cents a shift, model spend won't decide this case. What will is whether the follow-through moves site activation, recruitment, monitoring cost per patient and CTIS turnaround, which is why the pilot's first deliverable is an agreed baseline.
+What it costs, priced from measured usage. Six live runs of a five-specialist shift for one synthetic site used 22,000 to 27,000 tokens: about 1.7 US cents a shift at list prices. The tokens and seconds are measured; the cents are priced from them, not billed. Workers took 23 to 93 seconds to start cold, which suits a study shift and does not suit a chat reply. At the brief's scale, one five-specialist shift a day at each of the 900 sites would come to about US$16 a day, modelled from the dearest priced shift, and that assumes every site needs all five every day. Keeping five standing specialists for each of the 120 supervisors, 600 always-on agents at my cost model's baseline, would come to about US$2,850 a day before any work was done; that figure is modelled. Neither includes people, the gateway or the systems the agents read. At about 1.7 US cents a shift, the specialists' model spend won't decide this case. What will is whether the continuous coordination moves site activation, recruitment, monitoring cost per patient and CTIS turnaround, which is why the pilot's first deliverable is an agreed baseline.
 
 ## From the pilot to 120 studies
 
@@ -86,7 +86,7 @@ So my recommendation is to make the copy test a necessary exit criterion for eac
 
 ## What to do on Monday
 
-- List every copy of every worker you own: forks, generated workers, clones and environments.
+- List every copy of every worker you own: forks, generated workers, blueprint rebuilds and environments.
 - Turn the seven invariants into black-box probes against a deployed instance: anonymous and forged-identity calls on every route; "yes, go ahead" in chat; a stale card and an expired one; a replay, including after a restart. Add the liveness probe for each.
 - Move the authority checks you can out of host glue into a small, versioned package that carries its tests, and carry it into each copy whole. Identity and the approval route stay in the host, so keep them under the probes.
 - Keep a register of promised controls, and mark any promise with no test "untested".
