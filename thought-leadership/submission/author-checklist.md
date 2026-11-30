@@ -1,6 +1,6 @@
 # Author checklist (not part of the submission)
 
-The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 30 November 2026, mid-morning, after the web edition's new cover and its intro.
+The author's own working list for filing, release approval and panel preparation behind *Governance Doesn't Copy*. Reviewers should read [`submission-pack.md`](submission-pack.md) instead. Updated on 30 November 2026, late morning, after the cover drawing started building itself in place.
 
 ## Before you file on 30 November
 
@@ -20,6 +20,14 @@ The author's own working list for filing, release approval and panel preparation
   2. Commit, then push. The repository is private, so pushing discloses nothing, and the commit you record must exist on GitHub. Deploy the web edition from the same commit with `cd thought-leadership/web; ./deploy.ps1`, which checks signed out that `/version.json` shows it.
   3. Record the commit hash in the submission pack's "Frozen version" field, and the date in tracker step 1 and the receipt log.
   4. Submit `governance-doesnt-copy.pdf`, the copy of record, as your one artefact, with the 15-page edition beside it as the same paper for a reader with ten minutes, if the submission accepts a second file; otherwise name it in your submission note (see "Which edition to file" below).
+
+## What changed on 30 November, late morning: the cover drawing builds itself
+
+- [x] **The layered blocks build in place.** You asked for the cover drawing to build itself slowly, in about 3 seconds, when someone arrives. The plate now starts with only its construction lines and the words SOURCE and COPY. The source's four layers settle into place one at a time from the bottom, each drawn first as a dashed outline and then filled, the amber guard last with the approver check beside it as an outline. Then each layer is carried across on its link and rebuilt in the copy the same way. The copy's labels arrive with their parts, both approver checks stay empty and pulse twice together, and the line above the thesis draws in. It takes 3.0 seconds. The title, the buttons and the chapter strip work throughout, and a click or key press finishes it at once.
+- [x] **It now plays every time the page opens at the top, a reload included.** This morning's version played once per browser tab, so a reload showed the finished cover. Now you, and anyone you send the link to, see it build each time. Back and forward, links to a section, readers who ask for less motion and browsers without scripts still get the finished cover, and on a phone it still waits until the drawing is on screen.
+- [x] **Two timing fixes.** The build now waits until the page is drawing steadily: I measured the page's own first paint holding a frame for 300 to 400 milliseconds just as the build began, which landed the first two layers together. On a normal machine the wait is about 35 milliseconds. It also now ends when its last movement does, rather than on a fixed timer that could cut the approver checks' second pulse on a slow device.
+- [x] **Checked by Fusion (lane IN3).** All three models said ship it, with nothing to fix. They scored a reviewer's first impression 7 to 7.5 out of 10 for this morning's intro and 8.5 to 9.2 for this one, and said the meaning reads more strongly: while a layer is being drawn it looks exactly like the approver check, and only the approver check stays that way, in both stacks. Two noted that a reload further down the page also arms the build; it waits until the reader scrolls back to the cover and then plays in full, and a new test now checks that. The record is `files/walkthrough/decisions-in3.md` in the session.
+- [x] **Tested.** The intro test now has 27 checks and passes repeated runs. Among them: the layers arrive in order, the source and then the copy, bottom to top; each is drawn as an outline before it fills; each ends exactly in place; both approver checks stay outlines in every frame; it ends at 3.0 seconds, and in five runs no frame took longer than 14 milliseconds at normal speed or 21 at a quarter of it; it replays on a reload but not on back and forward; and it still plays in full when the first frame comes 0.7 seconds late. The 15-page PDF is unchanged, pixel for pixel, and the site's other tests still pass, including through the sign-in gate.
 
 ## What changed on 30 November, mid-morning: the web edition's new cover
 

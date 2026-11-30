@@ -346,32 +346,39 @@ svg.iso .a-flow line { stroke-dashoffset: 0; }
 .js svg.iso .a-blink { opacity: 0; }
 .js .in svg.iso .a-blink { animation: blink 4.8s ease-in-out var(--d, 0s) 1; }
 @keyframes blink { 0%, 100% { opacity: 0; } 15%, 60% { opacity: 1; } 75% { opacity: 0; } }
-/* The cover's intro: the copy is rebuilt from the blueprint. The source is finished from the start; the links draw
-   across, the copy appears as dashed outlines with its labels, then fills layer by layer, the guard last. Its
-   approver check stays an outline throughout, and both approver checks dim twice together before the line above the
-   thesis draws in. About 2.6 s, once: js.js adds .intro only for a fresh visit at the top, site.js adds .play when
-   half the drawing is on screen and .done at 2.7 s or at the first click or key press. */
+/* The cover's intro: the drawing builds itself in place in about 3 s. The plate starts with only its construction
+   lines and the words SOURCE and COPY. The source's layers settle into place from the bottom, one every 0.18 s, each
+   drafted as a dashed outline and then filled; its approver check arrives as an outline with the guard. Then each
+   layer is carried across: its link draws and the copy's layer is rebuilt the same way, one every 0.22 s, the guard
+   last, with the copy's labels as their parts arrive. Both approver checks stay outlines and dim twice together while
+   the line above the thesis draws in. js.js adds .intro when the page opens at the top; site.js adds .play when half
+   the drawing is on screen and the page is drawing steadily, and .done when its last animation ends or at the first
+   click or key press. Each group's --i (cover.svg) is its place in the order. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  html.intro .cover-hero:not(.done) svg.iso :is(.c-src, .c-gap, .c-slab, .c-new, .c-cpy, .c-clab) { opacity: 0; }
   html.intro .cover-hero:not(.done) svg.iso .c-link { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }
-  html.intro .cover-hero:not(.done) svg.iso :is(.c-new, .c-cpy, .c-cgap, .c-clab) { opacity: 0; }
   /* The crop marks settle as the page opens, wherever the drawing is. */
   html.intro .cover-hero:not(.done) .mark { animation: c-mark 0.5s cubic-bezier(.2,.7,.2,1) 0.1s backwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-link { animation: c-draw 0.35s cubic-bezier(.2,.7,.2,1) calc(0.15s + var(--i) * 0.05s) forwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-new { animation: c-in 0.25s ease 0.2s forwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy { animation: c-in 0.25s ease calc(0.35s + var(--i) * 0.05s) forwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy > * { animation: c-build 0.45s cubic-bezier(.2,.7,.2,1) calc(0.8s + var(--i) * 0.12s) backwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-clab { animation: c-in 0.25s ease 0.45s forwards; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-gap { animation: c-dim 0.8s ease-in-out 1.7s; }
-  html.intro .cover-hero.play:not(.done) svg.iso .c-cgap { animation: c-in 0.25s ease 0.45s forwards, c-dim 0.8s ease-in-out 1.7s; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-src { animation: c-settle 0.35s cubic-bezier(.2,.7,.2,1) calc(0.1s + var(--i) * 0.18s) both; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-src > * { animation: c-build 0.35s ease calc(0.35s + var(--i) * 0.18s) backwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-slab { animation: c-in 0.3s ease calc(0.3s + var(--i) * 0.18s) forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-new { animation: c-in 0.3s ease 0.95s forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-link { animation: c-draw 0.35s cubic-bezier(.2,.7,.2,1) calc(0.95s + var(--i) * 0.22s) forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy { animation: c-settle 0.35s cubic-bezier(.2,.7,.2,1) calc(1.12s + var(--i) * 0.22s) both; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy > * { animation: c-build 0.35s ease calc(1.37s + var(--i) * 0.22s) backwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-clab { animation: c-in 0.3s ease calc(1.95s + var(--i) * 0.22s) forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-gap:not(.c-cgap) { animation: c-settle 0.35s cubic-bezier(.2,.7,.2,1) calc(0.1s + var(--i) * 0.18s) both, c-dim 0.6s ease-in-out 2.4s; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cgap { animation: c-settle 0.35s cubic-bezier(.2,.7,.2,1) calc(1.12s + var(--i) * 0.22s) both, c-dim 0.6s ease-in-out 2.4s; }
 }
 /* On a phone the thesis sits above the drawing, so its line is there from the start. */
 @media screen and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   html.intro .cover-hero:not(.done) .thesis::before { transform: scaleX(0); }
-  html.intro .cover-hero.play:not(.done) .thesis::before { animation: c-draw 0.6s cubic-bezier(.2,.7,.2,1) 2s forwards; }
+  html.intro .cover-hero.play:not(.done) .thesis::before { animation: c-draw 0.55s cubic-bezier(.2,.7,.2,1) 2.45s forwards; }
 }
 @keyframes c-in { to { opacity: 1; } }
 @keyframes c-draw { to { transform: none; } }
 @keyframes c-mark { from { opacity: 0; translate: var(--mx, 0) var(--my, 0); } to { opacity: 1; translate: 0 0; } }
+@keyframes c-settle { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 @keyframes c-build { from { fill-opacity: 0; stroke: #9FDDF2; stroke-dasharray: 4 3; } }
 @keyframes c-dim { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) {

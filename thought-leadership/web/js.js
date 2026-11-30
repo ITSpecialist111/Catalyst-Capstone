@@ -6,15 +6,12 @@
   root.classList.add('js');
   const atTop = !location.hash || location.hash === '#top';
   if (atTop) root.classList.add('on-cover');
-  // The cover's intro plays once per tab, on a fresh visit that opens at the top, and never for a reader who asks for
-  // less motion. It is recorded as seen before it is armed, so if the browser cannot store that, it does not play.
-  // Reloads, back and forward and links to a section show the finished cover.
+  // The cover's intro plays whenever the page opens at the top, a reload included, for a reader who has not asked for
+  // less motion. Back and forward and links to a section show the finished cover.
   try {
     const nav = performance.getEntriesByType('navigation')[0];
-    if (atTop && (!nav || nav.type === 'navigate') && !matchMedia('(prefers-reduced-motion: reduce)').matches
-      && !sessionStorage.getItem('gdc-intro')) {
-      sessionStorage.setItem('gdc-intro', '1');
+    if (atTop && (!nav || nav.type === 'navigate' || nav.type === 'reload') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('intro');
     }
-  } catch { /* storage unavailable: the finished cover */ }
+  } catch { /* the finished cover */ }
 }

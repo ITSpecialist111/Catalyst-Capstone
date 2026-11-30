@@ -40,19 +40,36 @@
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal, .anim').forEach((el) => io.observe(el));
 
-  // The cover's intro (js.js decides whether it plays, and records that it has): it starts once at least half the
-  // drawing is in the top four-fifths of the screen, ends at 2.7 s, and any click or key press, or leaving the page,
-  // ends it at once.
+  // The cover's intro (js.js decides whether it plays): it starts once at least half the drawing is in the top
+  // four-fifths of the screen and the page is drawing steadily, and ends when its last animation does, with a timer as
+  // the backstop. Any click or key press, or leaving the page, ends it at once.
   const hero = document.querySelector('.cover-hero');
   if (hero && document.documentElement.classList.contains('intro')) {
     let timer = 0;
+    let ended = false;
+    const play = () => {
+      if (ended) return;
+      hero.classList.add('play');
+      if (hero.getAnimations) Promise.all(hero.getAnimations({ subtree: true }).map((a) => a.finished)).then(finish, () => {});
+      timer = setTimeout(finish, 6000);
+    };
     const start = new IntersectionObserver(([e]) => {
       if (e.intersectionRatio < 0.5) return;
       start.disconnect();
-      hero.classList.add('play');
-      timer = setTimeout(finish, 2700);
+      // The page's first paint can hold up a frame for a few hundred milliseconds, which would land the first layers
+      // together, so the build waits for two frames in a row each within 50 ms of the last (1.5 s at most).
+      const t0 = performance.now();
+      let last = 0;
+      let calm = 0;
+      const tick = (t) => {
+        calm = last && t - last < 50 ? calm + 1 : 0;
+        last = t;
+        if (calm >= 2 || t - t0 > 1500) play(); else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }, { threshold: [0, 0.5], rootMargin: '0px 0px -20% 0px' });
     const finish = () => {
+      ended = true;
       clearTimeout(timer);
       start.disconnect();
       hero.classList.add('done');
