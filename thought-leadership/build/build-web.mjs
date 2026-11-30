@@ -127,13 +127,17 @@ function page(meta, sheets) {
     // The section being read, which also leads back to the chapter strip (on a phone it stands in for the title).
     + '<a class="now" href="#contents"><span class="vh">Contents. Now reading: </span><span class="now-t"></span></a><span class="spacer"></span>'
     + `<a class="btn hide-sm" href="#catalyst">Catalyst</a><a class="btn" href="${SHORT_PDF}" download>PDF</a><i class="progress"></i></header><main>`
-    + `<section class="cover-hero" id="top"><div class="cover-text"><p class="kicker">${escapeHtml(meta.kicker)}</p><h1>${escapeHtml(meta.title)}</h1>`
+    + `<section class="cover-hero" id="top">${['tl', 'tr', 'bl', 'br'].map((c) => `<i class="mark ${c}" aria-hidden="true"></i>`).join('')}`
+    + `<div class="cover-text"><p class="kicker">${escapeHtml(meta.kicker)}</p><h1>${escapeHtml(meta.title)}</h1>`
     + `<p class="subtitle">${escapeHtml(meta.subtitle)}</p><p class="byline"><img class="avatar" src="media/graham-hosking-headshot-192.jpg" alt="" width="48" height="48">`
     + `<span><strong>${escapeHtml(meta.author)}</strong><br>${escapeHtml(meta.affiliation)}</span></p><p class="thesis">${escapeHtml(meta.thesis)}</p>`
     + `<p class="actions"><a class="btn primary" href="#p02">Read the paper</a><a class="btn" href="${SHORT_PDF}" download>Download the PDF, ${printedCount} pages</a>`
     + `<a class="btn" href="governance-doesnt-copy.pdf" download>Full edition, 33 pages</a></p><p class="note">${textOf(meta.web_note)}</p></div>`
-    + `<div class="cover-art anim">${renderZone(cover.visual, 'web')}</div>`
-    + `<nav class="chapters" id="contents" aria-label="Contents">${chapters}</nav></section>`
+    // The chapter strip comes before the large drawing in the source, so a page painted before the drawing has
+    // arrived already has its strip and nothing moves when the rest loads; the stylesheet places both.
+    + `<nav class="chapters" id="contents" aria-label="Contents">${chapters}</nav>`
+    // The cover drawing has its own intro (site.js), so it stays out of the general reveal.
+    + `<div class="cover-art">${renderZone(cover.visual, 'web')}</div></section>`
     + sections
     // The Close button calls close() itself: the site's content security policy allows no form submissions.
     + '<dialog class="lightbox" aria-label="Enlarged figure"><button class="close" type="button">Close</button><div class="pan in"></div><p class="cap"></p></dialog>'

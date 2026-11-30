@@ -152,7 +152,8 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 
 /* The hero's chapter strip: the summary, each numbered section and the PDF. */
 .cover-hero { grid-template-rows: 1fr auto; }
-.cover-hero .chapters { grid-column: 1 / -1; align-self: end; display: flex; margin-top: 18px; border-top: 1px solid var(--frame); border-bottom: 1px solid var(--frame); background: rgba(246, 248, 250, 0.86); font-family: var(--display); }
+.cover-hero .cover-art { grid-column: 2; grid-row: 1; }
+.cover-hero .chapters { grid-column: 1 / -1; grid-row: 2; align-self: end; display: flex; margin-top: 18px; border-top: 1px solid var(--frame); border-bottom: 1px solid var(--frame); background: rgba(246, 248, 250, 0.86); font-family: var(--display); }
 .chapters a { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 12px 13px; border-left: 1px solid var(--frame); color: var(--ink); text-decoration: none; font-size: 13px; line-height: 1.3; transition: background 0.2s; }
 .chapters a:first-child { border-left: 0; }
 .chapters a:hover { background: #fff; }
@@ -171,6 +172,55 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
   .cover-hero .note { display: none; }
   .cover-hero .cover-art svg.iso { max-height: 46vh; }
   .chapters a { padding: 9px 10px 10px; }
+}
+
+/* The cover is an ink plate, like the full edition's title plate. Screen only: printed, the page keeps the paper.
+   The drawing is shared with the PDF, so it is recoloured here by matching its own colours: dark labels and leaders
+   turn light, the cyan-ink labels and the dashed approver checks turn bright cyan, and the floor grid turns cyan. */
+@media screen {
+  .topbar { box-shadow: inset 0 -1px 0 rgba(92, 200, 232, 0.18); }
+  .cover-hero { background-color: var(--ink); color: #DCE6EF;
+    background-image: linear-gradient(rgba(92, 200, 232, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 200, 232, 0.13) 1px, transparent 1px),
+      linear-gradient(rgba(92, 200, 232, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 200, 232, 0.05) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+  .cover-hero::after { border-color: rgba(92, 200, 232, 0.28); }
+  .cover-hero .mark { position: absolute; z-index: 1; width: 16px; height: 16px; border: 0 solid var(--cyan); pointer-events: none; }
+  .cover-hero .mark.tl { left: 28px; top: 28px; border-width: 2px 0 0 2px; --mx: -10px; --my: -10px; }
+  .cover-hero .mark.tr { right: 28px; top: 28px; border-width: 2px 2px 0 0; --mx: 10px; --my: -10px; }
+  .cover-hero .mark.bl { left: 28px; bottom: 28px; border-width: 0 0 2px 2px; --mx: -10px; --my: 10px; }
+  .cover-hero .mark.br { right: 28px; bottom: 28px; border-width: 0 2px 2px 0; --mx: 10px; --my: 10px; }
+  .cover-hero .kicker { color: var(--cyan); }
+  .cover-hero .kicker::before { background: var(--cyan); }
+  .cover-hero h1 { color: #fff; }
+  .cover-hero .subtitle { color: var(--soft); }
+  .cover-hero .byline { color: #C5D3E0; }
+  .cover-hero .byline strong { color: #fff; }
+  .cover-hero .avatar { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--cyan); }
+  .cover-hero .thesis { position: relative; color: #fff; border-top: 0; padding-top: 12px; }
+  .cover-hero .thesis::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--cyan); transform-origin: left center; }
+  .cover-hero .note { color: #A9BCCD; }
+  .cover-hero .btn { background: transparent; color: #fff; border-color: var(--soft); }
+  .cover-hero .btn.primary { background: var(--cyan); color: var(--ink); border-color: var(--cyan); }
+  .cover-hero .btn:hover { border-color: #fff; }
+  .cover-hero a:focus-visible { outline-color: var(--soft); }
+  .cover-hero .chapters { background: rgba(18, 48, 90, 0.92); border-color: rgba(92, 200, 232, 0.28); }
+  .cover-hero .chapters a { color: #fff; border-color: rgba(92, 200, 232, 0.22); }
+  .cover-hero .chapters a:hover { background: #1A3E70; }
+  .cover-hero .chapters b { color: var(--cyan); }
+  .cover-hero .chapters .pdf { background: var(--cyan); color: var(--ink); }
+  .cover-hero .chapters .pdf b { color: var(--ink); }
+  .cover-hero .chapters .pdf:hover { background: var(--soft); }
+  .cover-hero svg.iso [fill="#0A1A33"] { fill: #DCE6EF; }
+  .cover-hero svg.iso [stroke="#0A1A33"] { stroke: #9FB3C8; }
+  .cover-hero svg.iso [fill="#0A6F96"] { fill: var(--cyan); }
+  .cover-hero svg.iso [stroke="#0A6F96"] { stroke: var(--soft); }
+  .cover-hero svg.iso [stroke="#8FA6BC"] { stroke: var(--cyan); }
+}
+@media screen and (max-width: 900px) {
+  .cover-hero .mark.tl, .cover-hero .mark.tr { top: 18px; }
+  .cover-hero .mark.bl, .cover-hero .mark.br { bottom: 18px; }
+  .cover-hero .mark.tl, .cover-hero .mark.bl { left: 18px; }
+  .cover-hero .mark.tr, .cover-hero .mark.br { right: 18px; }
 }
 
 /* On a section's first page: its number in outline, its name, and a construction line that draws itself once. */
@@ -250,7 +300,9 @@ figure.bars figcaption { margin-top: 2px; }
 
 @media (max-width: 900px) {
   .cover-hero, .page-body, .page-body.solo { grid-template-columns: 1fr; }
-  .cover-hero { padding: 40px 26px 18px; }
+  .cover-hero { padding: 40px 26px 40px; }
+  .cover-hero .cover-art { grid-column: 1; grid-row: 2; }
+  .cover-hero .chapters { grid-row: 3; }
   .cover-hero::after { inset: 10px; }
   .visual { position: static; }
   .l-summary .page-body .visual { order: -1; }
@@ -294,6 +346,34 @@ svg.iso .a-flow line { stroke-dashoffset: 0; }
 .js svg.iso .a-blink { opacity: 0; }
 .js .in svg.iso .a-blink { animation: blink 4.8s ease-in-out var(--d, 0s) 1; }
 @keyframes blink { 0%, 100% { opacity: 0; } 15%, 60% { opacity: 1; } 75% { opacity: 0; } }
+/* The cover's intro: the copy is rebuilt from the blueprint. The source is finished from the start; the links draw
+   across, the copy appears as dashed outlines with its labels, then fills layer by layer, the guard last. Its
+   approver check stays an outline throughout, and both approver checks dim twice together before the line above the
+   thesis draws in. About 2.6 s, once: js.js adds .intro only for a fresh visit at the top, site.js adds .play when
+   half the drawing is on screen and .done at 2.7 s or at the first click or key press. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.intro .cover-hero:not(.done) svg.iso .c-link { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; }
+  html.intro .cover-hero:not(.done) svg.iso :is(.c-new, .c-cpy, .c-cgap, .c-clab) { opacity: 0; }
+  /* The crop marks settle as the page opens, wherever the drawing is. */
+  html.intro .cover-hero:not(.done) .mark { animation: c-mark 0.5s cubic-bezier(.2,.7,.2,1) 0.1s backwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-link { animation: c-draw 0.35s cubic-bezier(.2,.7,.2,1) calc(0.15s + var(--i) * 0.05s) forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-new { animation: c-in 0.25s ease 0.2s forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy { animation: c-in 0.25s ease calc(0.35s + var(--i) * 0.05s) forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cpy > * { animation: c-build 0.45s cubic-bezier(.2,.7,.2,1) calc(0.8s + var(--i) * 0.12s) backwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-clab { animation: c-in 0.25s ease 0.45s forwards; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-gap { animation: c-dim 0.8s ease-in-out 1.7s; }
+  html.intro .cover-hero.play:not(.done) svg.iso .c-cgap { animation: c-in 0.25s ease 0.45s forwards, c-dim 0.8s ease-in-out 1.7s; }
+}
+/* On a phone the thesis sits above the drawing, so its line is there from the start. */
+@media screen and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html.intro .cover-hero:not(.done) .thesis::before { transform: scaleX(0); }
+  html.intro .cover-hero.play:not(.done) .thesis::before { animation: c-draw 0.6s cubic-bezier(.2,.7,.2,1) 2s forwards; }
+}
+@keyframes c-in { to { opacity: 1; } }
+@keyframes c-draw { to { transform: none; } }
+@keyframes c-mark { from { opacity: 0; translate: var(--mx, 0) var(--my, 0); } to { opacity: 1; translate: 0 0; } }
+@keyframes c-build { from { fill-opacity: 0; stroke: #9FDDF2; stroke-dasharray: 4 3; } }
+@keyframes c-dim { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, svg.iso .a-rise, svg.iso .a-pop, svg.iso .a-fade, svg.iso .a-spawn, svg.iso .a-ghost, svg.iso .a-blink { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
@@ -302,7 +382,7 @@ svg.iso .a-flow line { stroke-dashoffset: 0; }
   dialog.lightbox[open] { animation: none; }
 }
 @media print {
-  .topbar, .rail, .chapters, .skip, .zoom, dialog { display: none !important; }
+  .topbar, .rail, .chapters, .skip, .zoom, dialog, .cover-hero .mark { display: none !important; }
   .zoomwrap { padding-top: 0; }
   .reveal, svg.iso .a-rise, svg.iso .a-pop, svg.iso .a-fade, svg.iso .a-spawn, svg.iso .a-ghost { opacity: 1 !important; transform: none !important; }
   .opener .rule, .bar .track i { transform: none !important; }

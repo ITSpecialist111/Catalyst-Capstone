@@ -1,6 +1,6 @@
-// Web edition behaviour: reveal blocks as they scroll into view, count single-figure hero numbers up, light the page
-// rail, name the section in the top bar, open figures full size, play the excerpt while it is on screen and fill the
-// progress bar. No libraries, no cookies, no tracking.
+// Web edition behaviour: the cover's intro, reveal blocks as they scroll into view, count single-figure hero numbers
+// up, light the page rail, name the section in the top bar, open figures full size, play the excerpt while it is on
+// screen and fill the progress bar. No libraries, no cookies, no tracking.
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -39,6 +39,33 @@
     }
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal, .anim').forEach((el) => io.observe(el));
+
+  // The cover's intro (js.js decides whether it plays, and records that it has): it starts once at least half the
+  // drawing is in the top four-fifths of the screen, ends at 2.7 s, and any click or key press, or leaving the page,
+  // ends it at once.
+  const hero = document.querySelector('.cover-hero');
+  if (hero && document.documentElement.classList.contains('intro')) {
+    let timer = 0;
+    const start = new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio < 0.5) return;
+      start.disconnect();
+      hero.classList.add('play');
+      timer = setTimeout(finish, 2700);
+    }, { threshold: [0, 0.5], rootMargin: '0px 0px -20% 0px' });
+    const finish = () => {
+      clearTimeout(timer);
+      start.disconnect();
+      hero.classList.add('done');
+      document.documentElement.classList.remove('intro');
+      removeEventListener('click', finish, true);
+      removeEventListener('keydown', finish, true);
+      removeEventListener('pagehide', finish);
+    };
+    addEventListener('click', finish, true);
+    addEventListener('keydown', finish, true);
+    addEventListener('pagehide', finish);
+    start.observe(hero.querySelector('.cover-art'));
+  }
 
   // Loops in a graphic run only while it is on screen (site.css pauses them otherwise).
   const onscreen = new IntersectionObserver((entries) => {

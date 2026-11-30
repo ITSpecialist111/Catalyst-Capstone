@@ -4,7 +4,11 @@ The 15-page edition of *Governance Doesn't Copy* as one scrolling page, in the m
 
 It opens for anyone signed in with a Microsoft work account (an address ending in @microsoft.com), so colleagues need no invitation. Who reads it is still my choice: I send the link only to the people who receive the paper until the intellectual-property review clears internal sharing. Nothing here is public.
 
-## Motion, a light touch
+## The cover and its intro
+
+The cover is an ink plate, like the full edition's title plate: a blueprint grid, a frame and crop marks, with the cover drawing in cyan line. On a first visit it tells the drawing's story in about 2.6 seconds, while the title, the buttons and the chapter strip already work. The source stack is there from the start; the links draw across; the copy appears as a dashed blueprint, then fills layer by layer, the amber guard against self-approval last; its approver check stays an outline, and both approver checks dim twice together, because the gap arrived too; then the line above the thesis draws in. It plays once per browser tab, only when the page opens at the top, and any click or key press finishes it. Reloads, links to a section, readers who ask for less motion and browsers without scripts get the finished cover. Printed, the cover keeps the paper look. Nothing on the cover moves while the page loads: the chapter strip comes before the drawing in the page's source, and the stylesheet places each in its row.
+
+## Motion inside the paper, a light touch
 
 - Each block fades up once as it comes into view; each isometric drawing builds once, in the order the paper explains it.
 - The two loops stop within five seconds: the dashed outline of the approver check that never arrived pulses twice, and the rail's dashes run four times. Both run only while on screen.
