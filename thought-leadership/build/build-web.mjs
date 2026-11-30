@@ -2,7 +2,8 @@
 // Builds the web edition of the 15-page paper into ../web/dist: one scrolling page whose sections reveal and animate as
 // they come into view, with both PDFs to download, the Catalyst section and the Dragon's Den excerpt.
 //   node build-web.mjs            (run build-short.mjs first so the PDF is current)
-// Deploy: see ../web/README.md. The site is for invited reviewers only (staticwebapp.config.json).
+// Deploy: see ../web/README.md. Only readers signed in with a Microsoft work account, or invited, can open it: the
+// sign-in rules are in ../web/staticwebapp.config.json and the gate in ../web/api.
 //
 // Beyond the 15-page edition's sheets, the web edition adds a chapter strip in the hero, the current section's name in
 // the top bar, an opener where each numbered section starts, the statement sections in the source (<!-- web: ... |

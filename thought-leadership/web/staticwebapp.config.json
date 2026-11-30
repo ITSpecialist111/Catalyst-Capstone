@@ -7,13 +7,15 @@
     { "route": "/favicon.svg", "allowedRoles": ["anonymous"] },
     { "route": "/.auth/login/github", "statusCode": 404 },
     { "route": "/.auth/login/twitter", "statusCode": 404 },
-    { "route": "/*", "allowedRoles": ["reviewer"] }
+    { "route": "/api/*", "allowedRoles": ["authenticated"] },
+    { "route": "/*", "rewrite": "/api/paper", "allowedRoles": ["authenticated"] }
   ],
   "responseOverrides": {
     "401": { "redirect": "/.auth/login/aad?post_login_redirect_uri=.referrer", "statusCode": 302 },
     "403": { "rewrite": "/denied.html" },
     "404": { "rewrite": "/denied.html" }
   },
+  "platform": { "apiRuntime": "node:22" },
   "globalHeaders": {
     "X-Robots-Tag": "noindex, nofollow, noarchive",
     "Referrer-Policy": "no-referrer",

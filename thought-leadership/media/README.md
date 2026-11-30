@@ -41,8 +41,8 @@ Why this passage: it is the distinction sheet 4 draws, in my voice, in front of 
 - **No passage about Morgan's approval controls or safeguards.** I leave out 14:20 to 14:41 ("autonomous internally, gated externally ... a human in the loop to authorise that request") and 16:16 to 16:37 ("a reusable chassis with ... the governance, the human in the loop, and all the security built in"). The paper describes the August audit of the ECIF Director fork and keeps it apart from the Dragon's Den build; a promise of those controls on camera would join the two. The second passage also calls my SDK "Microsoft CorpGen", which it is not.
 - **No demonstration screens.** Morgan's screens in the recording carry an internal confidentiality marking and the names of real companies in demonstration cases.
 - **Evidence.** The paper's labels do not change. E3 is the Dragon's Den submission in Morgan's repository history; E18 is my own record of the outcome and the feedback. The full recording shows the three finalists and the result, but not the feedback I record in E18, and this excerpt shows only my pitch.
-- **Permission.** Before I invite anyone to the web edition or file a PDF that carries these stills, the event team agrees to their reuse for programme reviewers and my panel; I record their answer here. Anything public waits for that agreement, release approval and the intellectual-property review.
-- **Permission record:** not yet asked.
+- **Permission.** The event team's agreement to reuse the stills and the excerpt comes before anyone sees them; I record it here. Anything public also waits for release approval and the intellectual-property review.
+- **Permission record:** given. On 30 November 2026 I confirmed that the event team has given permission to use the Dragon's Den stills and video. Keep their written confirmation with this record, and check that it covers public use before anything from the recording goes outside Microsoft.
 
 ## How the excerpt was made
 

@@ -22,7 +22,7 @@ The paper traces that chassis back through a fork and an agent factory, the Corp
 | [`governance-doesnt-copy.pdf`](governance-doesnt-copy.pdf) | The full edition, 33 pages, with every receipt, the evidence register, the templates and Catalyst's copy-test record |
 | [`governance-doesnt-copy.docx`](governance-doesnt-copy.docx) | The full edition as a Word document |
 | [`governance-doesnt-copy-short.md`](governance-doesnt-copy-short.md), [`governance-doesnt-copy.md`](governance-doesnt-copy.md) | The two sources; the PDFs, the DOCX and the web edition are generated from them |
-| [Web edition](https://lively-mud-05fffaa0f.6.azurestaticapps.net/) | The 15-page edition as one animated page, with 20 seconds of my pitch at the Dragon's Den final; for invited reviewers only ([`web/README.md`](web/README.md)) |
+| [Web edition](https://lively-mud-05fffaa0f.6.azurestaticapps.net/) | The 15-page edition as one animated page, with 20 seconds of my pitch at the Dragon's Den final; opens for anyone signed in with a Microsoft work account ([`web/README.md`](web/README.md)) |
 
 In ten minutes: the 15-page edition, or the full edition's executive summary and then Sections 1, 3 and 7 (the business case, the economics and the pilot). In twenty: add Table 2 and Table 3a in Section 2 (the brief's five agents and what Flux does for the sponsor), Figure 3 in Section 4 (the 21 November review), Table 4 in Section 6 (the copy test), Tables 5 and 1 for the pilot's exit criteria and what it records, and Appendices C and D (the worked probe, Catalyst's results and the receipts).
 
@@ -32,7 +32,7 @@ In ten minutes: the 15-page edition, or the full edition's executive summary and
 |---|---|
 | [`figures/`](figures) | The five figures, as SVG source and PNG renders, and in [`figures/art/`](figures/art) the 15-page edition's four isometric illustrations |
 | [`media/`](media/README.md) | Stills and a 20-second excerpt of my pitch at the Dragon's Den final, with captions and the record of where each came from and how it may be used |
-| [`web/`](web/README.md) | The web edition's styles, script, access rules and reviewer invitations; `web/dist/` is built, not edited |
+| [`web/`](web/README.md) | The web edition's styles, script, sign-in gate, access rules, deployment and invitations; `web/dist/` and `web/out/` are built, not edited |
 | [`evidence/`](evidence) | Excerpts and SHA-256 hashes of the working records; the receipts of the 27 November runs and of the 28 November re-runs after the fixes (governance tests, worker-plane tests, both deployed hosts' smokes and the local decision probe); and the 28 November re-run of Flux's clean-copy acceptance |
 | [`dissemination/`](dissemination) | Drafts for Tech Community and LinkedIn, and a kit for a 20-minute guild session |
 | [`submission/submission-pack.md`](submission/submission-pack.md) | Cover note, ownership and AI-use statements, data statement, the publication path, the D3 tracker and the receipt log |
@@ -56,6 +56,7 @@ npm ci
 node build.mjs            # the full edition: both; or --pdf or --docx
 node build-short.mjs      # the 15-page edition
 node build-web.mjs        # the web edition, into web/dist (after build-short.mjs)
+../web/deploy.ps1         # deploys it behind the sign-in gate and checks it signed out
 ```
 
 The 15-page edition's source, `governance-doesnt-copy-short.md`, is Markdown in sheets: each `<!-- sheet: -->` marker starts a page, and `:::` blocks place its numbers, tables, figures and the excerpt (the format is described at the top of `build/sheets.mjs`). Blocks that would overflow a sheet are scaled down, never below 80%, and the build names each one it scaled.

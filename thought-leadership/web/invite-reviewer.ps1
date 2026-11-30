@@ -1,16 +1,17 @@
 <#
 .SYNOPSIS
-Invites one named reviewer to the web edition of Governance Doesn't Copy.
+Invites one reader who does not have a Microsoft work account to the web edition of Governance Doesn't Copy.
 
 .DESCRIPTION
-The site admits only people who sign in with Microsoft Entra ID and hold the custom "reviewer" role
-(staticwebapp.config.json). An invitation gives that role to one person and returns a link. The reviewer opens the link
-once and signs in with the account it names. Invitations last at most 168 hours.
+The site opens for anyone who signs in with Microsoft Entra ID using an address in a domain listed in access.json
+(@microsoft.com), so colleagues need no invitation. For anyone else, an invitation gives the custom "reviewer" role,
+which the gate (api/src/gate.js) also admits, and returns a link. The reader opens the link once and signs in with the
+account it names. Invitations last at most 168 hours, and at most 25 people can hold the role.
 
 To remove someone, run: az staticwebapp users update -n <app> -g <group> --authentication-provider aad --user-details <email> --roles authenticated
 
 .EXAMPLE
-./invite-reviewer.ps1 -Email reviewer@microsoft.com
+./invite-reviewer.ps1 -Email reader@example.org
 #>
 param(
   [Parameter(Mandatory)] [string] $Email,

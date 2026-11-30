@@ -1,0 +1,13 @@
+{
+  "name": "governance-doesnt-copy-gate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admits anyone signed in with a Microsoft work account, or invited, to the web edition of Governance Doesn't Copy.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1"
+  }
+}
