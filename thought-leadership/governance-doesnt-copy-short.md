@@ -106,7 +106,7 @@ length: 20 seconds
 From my pitch at the final of the EMEA Dragon’s Den AI Agent Challenge.
 print: Watch it in the web edition (reviewer sign-in).
 web: It starts without sound, with captions on.
-alt: Graham Hosking on stage at the Dragon’s Den final, smiling, one hand open as he explains.
+alt: Graham Hosking on stage at the Dragon’s Den final, calm, one hand raised as he explains.
 :::
 
 <!-- sheet: p05 | split | 2 · Catalyst on Azure -->

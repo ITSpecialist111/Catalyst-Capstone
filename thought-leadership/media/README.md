@@ -16,15 +16,15 @@ This file is the Markdown record of every asset in this folder, so the content s
 |---|---|---|
 | `dragons-den-clip.mp4` | 20-second excerpt, 1280 × 720, H.264 and AAC, about 3.4 MB | 13:35.72 to 13:55.30, on camera from cut to cut |
 | `dragons-den-clip.vtt` | Verbatim captions for the excerpt | Word-level transcript of the same span |
-| `dragons-den-poster.jpg` | Poster for the excerpt and the still on sheet 4: on stage, smiling, one hand open | 13:38.50, inside the excerpt |
-| `graham-hosking-headshot.jpg` | Square headshot, warm smile, 900 × 900 | Interview, 12:28.77 |
-| `graham-hosking-headshot-192.jpg` | The same headshot at 192 × 192, for the web edition | Interview, 12:28.77 |
-| `graham-hosking-headshot-alt.jpg` | Alternative square headshot | Interview, 12:31.10 |
-| `graham-hosking-on-stage-smile-16x9.jpg`, `-4x5.jpg` | On stage, relaxed, smiling, holding the clicker | Pitch, 12:57.61 |
-| `graham-hosking-on-stage-presenting-16x9.jpg`, `-4x5.jpg` | On stage, open hands, mid-explanation | Questions, 16:58.22 |
-| `graham-hosking-on-stage-warm-16x9.jpg`, `-4x5.jpg` | On stage, broad smile, hands together | Questions, 17:05.72 |
+| `dragons-den-poster.jpg` | Poster for the excerpt and the still on sheet 4: on stage, calm, mouth closed, one hand raised as I explain | 13:47.36, inside the excerpt |
+| `graham-hosking-headshot.jpg` | Square headshot, a relaxed closed-mouth smile towards the camera, 600 × 600 | Pitch, 16:45.84, the moment I finished |
+| `graham-hosking-headshot-192.jpg` | The same headshot at 192 × 192, for the web edition | Pitch, 16:45.84 |
+| `graham-hosking-headshot-alt.jpg` | Alternative square headshot, neutral, mouth closed, towards the camera, 600 × 600 | Pitch, 15:13.84 |
+| `graham-hosking-on-stage-smile-16x9.jpg`, `-4x5.jpg` | On stage, relaxed closed-mouth smile, holding the clicker | Pitch, 16:45.84 |
+| `graham-hosking-on-stage-presenting-16x9.jpg`, `-4x5.jpg` | On stage, calm, one hand open as I explain | Pitch, 15:13.84 |
+| `graham-hosking-on-stage-calm-16x9.jpg`, `-4x5.jpg` | On stage, calm, hands together, answering a question | Questions, 17:03.14 |
 
-I chose the stills for a natural expression: every frame of my solo shots was scored for eyes open, mouth relaxed or smiling, head roughly towards the camera and a sharp face, and I checked the shortlist by eye. The excerpt and its poster crop the right 3.4% of the frame, where the edge of the presentation screen shows.
+I chose the stills for a calm, neutral expression. On 30 November I replaced an earlier set whose faces were caught mid-word, with raised brows or a broad grin. Every frame of my solo shots was scored for brows at rest, eyes open but not wide, mouth closed or a soft smile, eyes and head towards the camera and a sharp face, and I checked the shortlist by eye, frame by frame. The to-camera interview has no closed-mouth moment, so both headshots now come from the stage shots: about 360 pixels of face, which is plenty for the PDF's 42-point circle and the web's 96-pixel one, but not for a large print. The excerpt and its poster crop the right 3.4% of the frame, where the edge of the presentation screen shows.
 
 ## The excerpt
 

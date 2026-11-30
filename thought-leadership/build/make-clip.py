@@ -11,7 +11,7 @@ poster = sys.argv[3] if len(sys.argv) > 3 else None
 FONT = "C\\:/Windows/Fonts/bahnschrift.ttf"
 A0, A1 = 815.72, 835.30            # camera cut to camera cut; speech starts at 815.76 and ends at 835.00
 LEN = round(A1 - A0, 2)
-POSTER_T = 818.50                  # 13:38.50, inside the excerpt: a natural smile
+POSTER_T = 827.36                  # 13:47.36, inside the excerpt: calm, mouth closed, towards the camera
 # The right 3.4% of the frame shows the edge of the presentation screen; crop it and keep 16:9.
 CROP = "crop=1854:1042:0:19,scale=1280:720:flags=lanczos,setsar=1"
 
