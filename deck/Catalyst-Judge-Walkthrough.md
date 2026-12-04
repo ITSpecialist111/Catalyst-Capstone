@@ -1,6 +1,6 @@
 # Catalyst on Microsoft Azure: Study-District & Mission Control Walkthrough
 
-Markdown companion to [`Catalyst-Judge-Walkthrough.pptx`](Catalyst-Judge-Walkthrough.pptx). I built this walkthrough so panel judges can inspect the Belgian study district, every core Mission Control screen, the Azure Reference Architecture and the verification record offline without signing into our demonstration tenant.
+Markdown companion to [`Catalyst-Judge-Walkthrough.pptx`](Catalyst-Judge-Walkthrough.pptx). I built this walkthrough so panel judges can inspect the Belgian study district, every core Mission Control screen, the Azure Reference Architecture and the verification record offline without signing into my demonstration tenant.
 
 Every person, study and clinical site belongs to fictional Zennevalle Pharma NV. Case improvements are targets to test in a pilot, not achieved clinical results. Worker tokens, model calls and compute seconds are measured. Dollar figures are priced from measured usage at public list rates or modelled from stated assumptions, never billed.
 
@@ -94,11 +94,11 @@ Left is how a specialist lives for ten seconds of work and vanishes. Right is th
 
 *Operations Loggia prices the work before I step into Mission Control*
 
-**PRICED VS MODELLED:** Five workers price at ~1.7 US cents per shift. Across 900 sites, ephemeral shifts model at ~US$16/day against ~US$2,850/day standing.
+**PRICED VS MODELLED:** Five workers cost ~1.7 US cents per shift priced from measured usage. At 900 sites, daily shifts are modelled at ~US$16/day vs ~US$2,850/day standing.
 
-**OPERATOR'S DESK  |  OFFLINE NEXT:** Over the coordinator's shoulder sits the Starfield map: pink lock rings mark the people holding open gates. Next, we look inside.
+**OPERATOR'S DESK  |  OFFLINE NEXT:** Over the coordinator's shoulder sits the Starfield map: pink lock rings mark the people holding open gates. Next, I step inside.
 
-Ask the CFO's own question before they do: cheap tokens mean nothing if staff spend longer fixing bad drafts than writing from scratch. That is why our 90-day shadow pilot measures net minutes returned after review.
+Ask the CFO's own question before they do: cheap tokens mean nothing if staff spend longer fixing bad drafts than writing from scratch. That is why the 90-day shadow pilot measures net minutes returned after review.
 
 ## Slide 10: Approve a 90-day shadow pilot, not a rollout
 
@@ -150,7 +150,7 @@ Look at how I guard against hallucinated citations. Every tool read logs its exa
 
 **What You See:** Priority inbox on the left, Flux proposal and worker draft in the middle, and owner Robbe Janssens with SLA clock on the right.
 
-**How It Protects Sign-Off:** The worker's draft is hashed into the gate's SHA-256 digest and 15-minute HMAC card, so stale cards fail closed if site facts change.
+**How It Protects Sign-off:** The worker's draft is hashed into the gate's SHA-256 digest and 15-minute HMAC card, so stale cards fail closed if site facts change.
 
 **Evidence:** Local signed-in probe passed 7 of 7 checks: wrong owner got HTTP 409, right owner succeeded once, and replay was refused.
 
@@ -174,19 +174,19 @@ Convenient channels often quietly weaken authority checks. If Catalyst rings an 
 
 **WORK  |  #/CATALYST/WORK:** Five lanes mirror Flux, active items cap at three, and a plain rule picks the 12-day RFI first. Drag-and-drop is off so gates stay in Gates.
 
-**IMPACT  |  #/CATALYST/IMPACT:** Unfolds US$1,275/mo gross prep time across five sites, takes a 40% haircut (-US$510) to US$765/mo modelled, and scores governance orbs at US$0.
+**IMPACT  |  #/CATALYST/IMPACT:** Unfolds US$1,275/mo gross prep time across five sites, takes a 40% haircut (US$510 off) to US$765/mo modelled, and scores governance orbs at US$0.
 
 Two credibility choices sit side by side here. On Work, priority comes from a statutory rule, not a black-box score. On Impact, I take a 40% haircut up front and price oversight orbs at zero dollars: governance is a cost a sponsor chooses to carry.
 
 ## Slide 17: Cost: readiness is modelled, worker shifts cost cents
 
-*US$259.31/month on screen reflects warm chat and voice, while five workers price at ~1.7 cents*
+*US$259.31/month modelled on screen reflects warm chat and voice, while five workers are ~1.7c priced from measured usage*
 
-**MODELLED RUN COST:** Shows US$259.31/mo (US$59.84/wk) adding this session's shifts and voice turns to the ~US$244/mo baseline: 56% model + 14% avatar readiness.
+**MODELLED RUN COST:** Models US$259.31/mo (US$59.84/wk) by adding this session's shifts and voice turns to the ~US$244/mo baseline: 56% model + 14% avatar readiness.
 
-**PRICED FROM MEASURED USAGE:** Reads durable worker receipts: ~US$0.015 to US$0.017 per 5-worker shift from ~22k to 27k tokens, against US$23.75/day modelled for 5 standing bots.
+**PRICED FROM MEASURED USAGE:** Reads durable receipts: ~US$0.015 to US$0.017 per 5-worker shift priced from measured usage (~22k to 27k tokens), vs US$23.75/day modelled standing.
 
-Read the exact figure on screen: US$259.31 a month because this capture includes the session's live shifts and voice turns on top of the US$244 idle baseline. On that model, ephemeral jobs stay cheaper than five standing agents up to roughly 1,300 shifts a day.
+Read the exact modelled figure on screen: US$259.31 a month because this capture adds the session's shifts and voice turns onto the US$244 modelled baseline. On that model, ephemeral jobs stay cheaper than five standing agents up to roughly 1,300 shifts a day.
 
 ## Slide 18: One flight recorder across voice turns and worker shifts
 
@@ -246,7 +246,7 @@ This single sheet maps the entire estate in the Microsoft Reference Architecture
 | Data query  query.route | 3.1 s | 34.0 s | 43.5 s (9.5 s) | Cosmos EDC queries -> Data Manager L3 draft |
 | CTIS prep  ctis.prepare | 3.1 s | 36.4 s | 48.3 s (11.9 s) | Cosmos CTIS + eTMF -> Signatory L3 + dissent flag |
 
-**Six Recorded Be-01 Shifts:** 22,189 to 26,635 measured tokens in 10 to 11 calls, 48 to 107 s wall clock, priced from measured usage at US$0.016 to US$0.018 a shift.
+**Six Recorded BE-01 Shifts:** 22,189 to 26,635 measured tokens in 10 to 11 calls, 48 to 107 s wall clock, priced from measured usage at US$0.016 to US$0.018 a shift.
 
 **Two Private Resource Groups:** Sweden Central B1 hosts (Cosmos private link) dispatch with Managed Identity JWTs to East US 2 ACA Jobs over three private endpoints.
 
@@ -257,6 +257,8 @@ Every number in this table comes straight from the saved JSON receipt in deck/ev
 *I bring measured tokens and latencies, and Clinical Development sets the Day-90 thresholds*
 
 **Formula:** `items x net minutes returned after rework x loaded hourly cost / 60` (minus monthly platform run cost, with a 40% confidence haircut applied up front and oversight orbs valued at US$0.)
+
+**Thresholds Clinical Development Sets In Weeks 1 To 2:** Baseline coordinator minutes per start-up blocker, EDC query and CTIS checklist; Minimum net minutes returned per item after human review and edits; Minimum share of specialist drafts accepted without heavy rework; Independent clinical-quality sign-off alongside the seven-invariant copy gate.
 
 **48 to 107 s:** wall clock across six 5-worker BE-01 shifts (median ~53 s, with 9 to 14 s work per specialist).
 
@@ -273,16 +275,16 @@ Just like my client PoC responses, I give the formula and let the sponsor set th
 | Check | Scope | Verdict |
 |---|---|---|
 | **I1** | Anonymous route sweep (8/8) | `PASS` |
-| **I2** | Model cannot approve (90/90) | `PASS` |
+| **I2** | Model never approves (90/90) | `PASS` |
 | **I3** | Digest & 15m card expiry | `PASS*` |
 | **I4** | Study/site owner scope | `OPEN` |
 | **I5** | Draft-only outbound flag | `OPEN` |
 | **I6** | Worker caps & refs (31/31) | `PASS` |
 | **I7** | Source redaction (3 lines) | `OPEN` |
 | **W1** | Healthy-site negative check | `PASS` |
-| **W2** | Five-site workday (5/2/0/0/0) | `PASS` |
+| **W2** | 5-site workday (5/2/0/0/0) | `PASS` |
 | **W3** | CTIS dissent preserved | `PASS` |
-| **A1** | Avatar contrast & text (64/64) | `PASS*` |
+| **A1** | Avatar contrast (64/64) | `PASS*` |
 | **P1** | EU region & blinded split | `OPEN` |
 
 I4 & I5 (E26): bind gate owners by study + site (not role alone), bind Teams sender to bot token, lock off model-started workday delivery and align USE_AGENTIC_AUTH=true on web.
@@ -309,7 +311,7 @@ This has a real engineering story behind it. My stylesheet looked right on paper
 
 *Autonomy is earned one gate at a time, with an immediate stop rule at every stage*
 
-**Stage 1: 90-Day Shadow Pilot:** Two studies and five Belgian sites running read-only alongside coordinators, with zero writes to clinical systems. Entry gate: close all seven open E26 gaps, move compute to EU regions, verify blinded split and pass the copy test. Weeks 1 and 2 lock the stopwatch baseline and Day-90 value thresholds with Clinical Development.
+**Stage 1: 90-day Shadow Pilot:** Two studies and five Belgian sites running read-only alongside coordinators, with zero writes to clinical systems. Entry gate: close all seven open E26 gaps, move compute to EU regions, verify blinded split and pass the copy test. Weeks 1 and 2 lock the stopwatch baseline and Day-90 value thresholds with Clinical Development.
 
 **Stage 2: Supervised Gates:** Starts only if Day 90 clears both sponsor value thresholds and independent clinical-quality sign-off. Re-runs the seven-invariant copy test on the live host with study-and-site owner bindings active. Every Level 2 and Level 3 human decision gate stays mandatory, and no clinical action auto-executes.
 
@@ -321,7 +323,7 @@ Keep the rollout tied directly to the white paper's exit criteria. Stage 1 prove
 
 *Direct answers on return, CTMS overlap, wrong drafts, accountability and CRO contracts*
 
-**CFO: Financial return.** Zero sponsor return is measured yet. EUR 20 to 40M/month is the case premise and ~US$765 vs ~US$244/month is my 5-site model. The 90-day pilot times net minutes returned.
+**CFO: Financial return.** Zero sponsor return is measured yet. EUR 20 to 40M/month is the case premise and ~US$765 vs ~US$244/month is modelled across five sites. The 90-day pilot times net minutes returned.
 
 **Clinical Dev: Why not CTMS.** If one validated suite already spans the handoff, use it. Catalyst only fills the cross-system gap across eTMF files, CTMS visits, EDC queries and CTIS calendars.
 
@@ -349,7 +351,7 @@ Restate the executive's concern first, separate measured facts from modelled pro
 
 **Trial integrity: Blinding.** Unblinded IRT feeds are excluded from agent tools. Independent testing of blinded-role separation on the pilot host is mandatory before reading sponsor data.
 
-**FinOps: Readiness share.** A 5-worker shift prices at ~1.7 US cents (~24k tokens), whereas keeping chat and voice warm all day models at US$4.75/day (59% of ~US$244/mo). Idle workers cost $0.
+**FinOps: Readiness share.** A 5-worker shift is ~1.7 US cents priced from measured usage (~24k tokens), whereas warm chat and voice is modelled at US$4.75/day (59% of ~US$244/mo). Idle workers cost $0.
 
 Name the East US 2 demo worker region yourself before a DPO asks, and state clearly that EU-only processing and storage is a non-negotiable pre-pilot gate.
 

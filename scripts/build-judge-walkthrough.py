@@ -187,15 +187,11 @@ class TemenosSlide:
         )
 
     def framed_image(self, x: int, y: int, w: int, h: int, disk_path: str, *, pad: int = 36576, mat_dark: bool = False) -> None:
-        """Draws a soft-shadowed white rounded frame and fits the image inside with exact native aspect ratio."""
-        self.card(x, y, w, h, adj=2000, shadow=True, fill="FFFFFF", border="D9D9D9")
+        """Fits the image inside (x, y, w, h) preserving exact aspect ratio and hugs the white rounded card tightly to the image."""
         ix, iy, iw, ih = x + pad, y + pad, w - 2 * pad, h - 2 * pad
         rid, pw, ph = self.embed_image(disk_path)
         img_ratio = pw / ph
         box_ratio = iw / ih
-        if mat_dark and abs(img_ratio - box_ratio) > 0.08:
-            # Subtle dark inner canvas so non-16:9 dark UI crops sit cleanly inside the white frame
-            self.card(ix, iy, iw, ih, adj=1200, shadow=False, fill="0B1628", border=None)
         if img_ratio > box_ratio:
             fw = iw
             fh = int(round(iw / img_ratio))
@@ -206,6 +202,8 @@ class TemenosSlide:
             fw = int(round(ih * img_ratio))
             fy = iy
             fx = ix + (iw - fw) // 2
+        # Hug the soft-shadowed white card tightly around the fitted image (zero letterbox/pillarbox bars, matching Temenos Slide 15/20)
+        self.card(fx - pad, fy - pad, fw + 2 * pad, fh + 2 * pad, adj=2000, shadow=True, fill="FFFFFF", border="D9D9D9")
         sid = self.next_id
         self.next_id += 1
         descr = os.path.basename(disk_path)
@@ -326,9 +324,14 @@ def render_content_slide(spec: dict, wash_xml: str, media_store: dict[str, str],
         for idx, (qhead, qimg, qcap) in enumerate(spec["quads"]):
             cx, cy = coords[idx]
             s.card(cx, cy, cw, ch, adj=3000, shadow=True)
-            s.textbox(cx + 160000, cy + 90000, cw - 320000, 210000, [(qhead, 920, "0F6CBD", "Segoe Sans Display Semibold", True, False, 120)], spc_aft=0)
-            s.framed_image(cx + 140000, cy + 320000, cw - 280000, 1440000, resolve_img(qimg), pad=18288, mat_dark=True)
-            s.textbox(cx + 160000, cy + 1810000, cw - 320000, 430000, [(qcap, 1020, "1A1A1A", "Segoe Sans Display", False, False, 0)], spc_aft=0, ln_pct=106000)
+            # Left 16:9 image (~3.45" wide x 1.94" tall) + Right title & description (zero pillarbox waste)
+            s.framed_image(cx + 120000, cy + 160000, 3180000, 1970000, resolve_img(qimg), pad=18288)
+            short_head = qhead.split("|")[0].strip()
+            route_sub = qhead.split("|")[1].strip() if "|" in qhead else ""
+            s.textbox(cx + 3410000, cy + 185000, 1790000, 220000, [(short_head, 1050, "0F6CBD", "Segoe Sans Display Semibold", True, False, 120)], spc_aft=0)
+            if route_sub:
+                s.textbox(cx + 3410000, cy + 410000, 1790000, 200000, [(route_sub, 850, "5E5E5E", "Segoe Sans Display", False, False, 0)], spc_aft=0)
+            s.textbox(cx + 3410000, cy + 660000, 1790000, 1480000, [(qcap, 1040, "1A1A1A", "Segoe Sans Display", False, False, 0)], spc_aft=0, ln_pct=108000)
 
     elif kind == "full_arch":
         s.framed_image(612648, 1540000, 10972800, 4780000, resolve_img("arch/catalyst-reference-architecture.png"), pad=36576, mat_dark=False)
@@ -393,9 +396,9 @@ def render_content_slide(spec: dict, wash_xml: str, media_store: dict[str, str],
             cx = xs[idx % 3]
             cy = ys[idx // 3]
             s.card(cx, cy, cw, ch, adj=4000, shadow=False)
-            s.textbox(cx + 137160, cy + 91440, 520000, 447000, [(code, 1350, "0F6CBD", "Segoe Sans Display Semibold", True, False, 0)], anchor="ctr", spc_aft=0)
-            s.textbox(cx + 660000, cy + 91440, 1850000, 447000, [(label, 1080, "1A1A1A", "Segoe Sans Display", False, False, 0)], anchor="ctr", spc_aft=0)
-            s.pill(cx + 2520000, cy + 178000, 920000, 274320, status, scol, sz=880)
+            s.textbox(cx + 125000, cy + 91440, 460000, 447000, [(code, 1320, "0F6CBD", "Segoe Sans Display Semibold", True, False, 0)], anchor="ctr", spc_aft=0)
+            s.textbox(cx + 595000, cy + 91440, 1820000, 447000, [(label, 1020, "1A1A1A", "Segoe Sans Display", False, False, 0)], anchor="ctr", spc_aft=0)
+            s.pill(cx + 2560000, cy + 178000, 880000, 274320, status, scol, sz=880)
 
         s.textbox(612648, 4710000, 10972800, 240000, [(spec["notes_head"], 980, "0F6CBD", "Segoe Sans Display Semibold", True, False, 140)], spc_aft=0)
         ncoords = [(612648, 5000000), (6190488, 5000000), (612648, 5690000), (6190488, 5690000)]
@@ -439,11 +442,29 @@ def patch_agent365_slide(slide48_xml: str, spec: dict) -> str:
         slide48_xml = slide48_xml.replace(old, esc(new))
     # Strip vertical-tab linebreaks left before emptied second lines
     slide48_xml = slide48_xml.replace("&#11;<", "<").replace("\x0b", "")
+    slide48_xml = re.sub(
+        r'(<p:pic><p:nvPicPr><p:cNvPr\b(?![^>]*\bdescr=)[^>]*)(/?>)',
+        r'\1 descr="Agent 365 illustration"\2',
+        slide48_xml,
+    )
     return slide48_xml
 
 
 def patch_thankyou_slide(slide73_xml: str, spec: dict) -> str:
     return slide73_xml
+
+
+def smart_heading(s: str) -> str:
+    keep = {"BE-01", "DE-01", "NL-01", "ES-01", "PL-01", "CTIS", "CTMS", "EDC", "MCP", "AI", "EU", "Q3", "RFI", "SLA"}
+    words = s.split()
+    out = []
+    for w in words:
+        clean = w.strip(":,()")
+        if clean.upper() in keep or re.match(r"^[A-Z]{2}-\d{2}$", clean.upper()):
+            out.append(w.upper())
+        else:
+            out.append(w.capitalize())
+    return " ".join(out)
 
 
 def write_markdown_companion() -> None:
@@ -452,7 +473,7 @@ def write_markdown_companion() -> None:
         "",
         "Markdown companion to [`Catalyst-Judge-Walkthrough.pptx`](Catalyst-Judge-Walkthrough.pptx). "
         "I built this walkthrough so panel judges can inspect the Belgian study district, every core Mission Control screen, "
-        "the Azure Reference Architecture and the verification record offline without signing into our demonstration tenant.",
+        "the Azure Reference Architecture and the verification record offline without signing into my demonstration tenant.",
         "",
         "Every person, study and clinical site belongs to fictional Zennevalle Pharma NV. "
         "Case improvements are targets to test in a pilot, not achieved clinical results. "
@@ -479,7 +500,7 @@ def write_markdown_companion() -> None:
 
         if kind == "three_col":
             for head, _, paras in sp["cols"]:
-                sections.append(f"**{head.title()}:** " + " ".join(paras))
+                sections.append(f"**{smart_heading(head)}:** " + " ".join(paras))
                 sections.append("")
         elif kind == "kpis_and_rows":
             sections.append(
@@ -489,11 +510,11 @@ def write_markdown_companion() -> None:
             )
             sections.append("")
             for plbl, _, rtxt in sp["rows"]:
-                sections.append(f"**{plbl.title()}:** {rtxt}")
+                sections.append(f"**{smart_heading(plbl)}:** {rtxt}")
                 sections.append("")
         elif kind == "single_shot":
             for nhead, nbody in sp["notes_col"]:
-                sections.append(f"**{nhead.title()}:** {nbody}")
+                sections.append(f"**{smart_heading(nhead)}:** {nbody}")
                 sections.append("")
         elif kind == "dual_shot":
             sections.append(f"**{sp['left']['pill'][0]}:** {sp['left']['text']}")
@@ -518,10 +539,12 @@ def write_markdown_companion() -> None:
                 sections.append("| " + " | ".join(r) + " |")
             sections.append("")
             for bh, _, bb in sp["bottom_cards"]:
-                sections.append(f"**{bh.title()}:** {bb}")
+                sections.append(f"**{smart_heading(bh)}:** {bb}")
                 sections.append("")
         elif kind == "value_model":
             sections.append(f"**Formula:** `{sp['formula']}` ({sp['formula_sub']})")
+            sections.append("")
+            sections.append(f"**{smart_heading(sp['inputs_head'])}:** " + "; ".join(sp["inputs"]) + ".")
             sections.append("")
             for obig, odesc in sp["obs"]:
                 sections.append(f"**{obig}:** {odesc}.")

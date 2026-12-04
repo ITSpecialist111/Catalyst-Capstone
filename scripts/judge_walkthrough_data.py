@@ -190,17 +190,17 @@ SLIDES = [
         "left": {
             "img": "judge/09-economics.png",
             "pill": ("PRICED VS MODELLED", "B88600"),
-            "text": "Five workers price at ~1.7 US cents per shift. Across 900 sites, ephemeral shifts model at ~US$16/day against ~US$2,850/day standing.",
+            "text": "Five workers cost ~1.7 US cents per shift priced from measured usage. At 900 sites, daily shifts are modelled at ~US$16/day vs ~US$2,850/day standing.",
         },
         "right": {
             "img": "judge/10-mission-control.png",
             "pill": ("OPERATOR'S DESK  |  OFFLINE NEXT", "03A1D8"),
-            "text": "Over the coordinator's shoulder sits the Starfield map: pink lock rings mark the people holding open gates. Next, we look inside.",
+            "text": "Over the coordinator's shoulder sits the Starfield map: pink lock rings mark the people holding open gates. Next, I step inside.",
         },
         "footnote": "Stops 9 and 10 of the study district. The 900-site comparison is modelled from stated assumptions, never run or billed.",
         "notes": (
             "Ask the CFO's own question before they do: cheap tokens mean nothing if staff spend longer fixing bad drafts than writing from scratch. "
-            "That is why our 90-day shadow pilot measures net minutes returned after review."
+            "That is why the 90-day shadow pilot measures net minutes returned after review."
         ),
     },
 
@@ -235,7 +235,7 @@ SLIDES = [
             ("WHY IT MATTERS", "An executive at six o'clock needs to see who owes a decision and whether a number is measured, priced, modelled or a target."),
             ("EVIDENCE", "Captured from build 05c0ae6: Flux engine shows 0 model calls while counting five workers separately (25,932 tokens, ~US$0.0172 priced)."),
         ],
-        "pill": ("OFFLINE CAPTURE  |  #/CATALYST/OVERVIEW", "03A1D8"),
+        "pill": ("OFFLINE  |  OVERVIEW", "03A1D8"),
         "footnote": "Mission Control screen 1 of 9. Every screen in this section is included in mockup/catalyst-mission-control-mockup.html.",
         "notes": (
             "Notice what is missing from the home screen: raw agent chatter. "
@@ -340,7 +340,7 @@ SLIDES = [
         "right": {
             "img": "judge/mc-impact-unfolded.png",
             "pill": ("IMPACT  |  #/CATALYST/IMPACT", "B88600"),
-            "text": "Unfolds US$1,275/mo gross prep time across five sites, takes a 40% haircut (-US$510) to US$765/mo modelled, and scores governance orbs at US$0.",
+            "text": "Unfolds US$1,275/mo gross prep time across five sites, takes a 40% haircut (US$510 off) to US$765/mo modelled, and scores governance orbs at US$0.",
         },
         "footnote": "Mission Control screen 6 of 9. Break-even against the ~US$244/mo run-cost model needs ~70 items a month (32% of projected 218).",
         "notes": (
@@ -354,20 +354,20 @@ SLIDES = [
     {
         "kind": "dual_shot",
         "title": "Cost: readiness is modelled, worker shifts cost cents",
-        "subtitle": "US$259.31/month on screen reflects warm chat and voice, while five workers price at ~1.7 cents",
+        "subtitle": "US$259.31/month modelled on screen reflects warm chat and voice, while five workers are ~1.7c priced from measured usage",
         "left": {
             "img": "judge/mc-cost.png",
             "pill": ("MODELLED RUN COST", "B88600"),
-            "text": "Shows US$259.31/mo (US$59.84/wk) adding this session's shifts and voice turns to the ~US$244/mo baseline: 56% model + 14% avatar readiness.",
+            "text": "Models US$259.31/mo (US$59.84/wk) by adding this session's shifts and voice turns to the ~US$244/mo baseline: 56% model + 14% avatar readiness.",
         },
         "right": {
             "img": "demo/cost-workers.png",
             "pill": ("PRICED FROM MEASURED USAGE", "107C10"),
-            "text": "Reads durable worker receipts: ~US$0.015 to US$0.017 per 5-worker shift from ~22k to 27k tokens, against US$23.75/day modelled for 5 standing bots.",
+            "text": "Reads durable receipts: ~US$0.015 to US$0.017 per 5-worker shift priced from measured usage (~22k to 27k tokens), vs US$23.75/day modelled standing.",
         },
         "footnote": "Mission Control screen 7 of 9 (#/catalyst/cost). I did not query Azure billing: dollars are priced at list rates or modelled.",
         "notes": (
-            "Read the exact figure on screen: US$259.31 a month because this capture includes the session's live shifts and voice turns on top of the US$244 idle baseline. "
+            "Read the exact modelled figure on screen: US$259.31 a month because this capture adds the session's shifts and voice turns onto the US$244 modelled baseline. "
             "On that model, ephemeral jobs stay cheaper than five standing agents up to roughly 1,300 shifts a day."
         ),
     },
@@ -486,7 +486,7 @@ SLIDES = [
             "Minimum share of specialist drafts accepted without heavy rework",
             "Independent clinical-quality sign-off alongside the seven-invariant copy gate",
         ],
-        "obs_head": "WHAT MY BUILD MEASURED",
+        "obs_head": "MEASURED AND PRICED ON MY BUILD",
         "obs": [
             ("48 to 107 s", "wall clock across six 5-worker BE-01 shifts (median ~53 s, with 9 to 14 s work per specialist)"),
             ("1.2 to 2.5 s", "VoiceTurnGate spoken replies in 32 to 76 words, down from 160 to 240 words"),
@@ -506,16 +506,16 @@ SLIDES = [
         "subtitle": "Build b824218: nine suites pass, and seven open pre-pilot gaps block sponsor data",
         "cards": [
             ("I1", "Anonymous route sweep (8/8)", "PASS", "107C10"),
-            ("I2", "Model cannot approve (90/90)", "PASS", "107C10"),
+            ("I2", "Model never approves (90/90)", "PASS", "107C10"),
             ("I3", "Digest & 15m card expiry", "PASS*", "107C10"),
             ("I4", "Study/site owner scope", "OPEN", "B88600"),
             ("I5", "Draft-only outbound flag", "OPEN", "B88600"),
             ("I6", "Worker caps & refs (31/31)", "PASS", "107C10"),
             ("I7", "Source redaction (3 lines)", "OPEN", "B88600"),
             ("W1", "Healthy-site negative check", "PASS", "107C10"),
-            ("W2", "Five-site workday (5/2/0/0/0)", "PASS", "107C10"),
+            ("W2", "5-site workday (5/2/0/0/0)", "PASS", "107C10"),
             ("W3", "CTIS dissent preserved", "PASS", "107C10"),
-            ("A1", "Avatar contrast & text (64/64)", "PASS*", "107C10"),
+            ("A1", "Avatar contrast (64/64)", "PASS*", "107C10"),
             ("P1", "EU region & blinded split", "OPEN", "B88600"),
         ],
         "notes_head": "WHAT OPEN AND PASS* MEAN BEFORE DAY ONE",
@@ -591,7 +591,7 @@ SLIDES = [
         "title": "Questions from the executive table",
         "subtitle": "Direct answers on return, CTMS overlap, wrong drafts, accountability and CRO contracts",
         "rows": [
-            ("CFO: Financial return", "Zero sponsor return is measured yet. EUR 20 to 40M/month is the case premise and ~US$765 vs ~US$244/month is my 5-site model. The 90-day pilot times net minutes returned."),
+            ("CFO: Financial return", "Zero sponsor return is measured yet. EUR 20 to 40M/month is the case premise and ~US$765 vs ~US$244/month is modelled across five sites. The 90-day pilot times net minutes returned."),
             ("Clinical Dev: Why not CTMS", "If one validated suite already spans the handoff, use it. Catalyst only fills the cross-system gap across eTMF files, CTMS visits, EDC queries and CTIS calendars."),
             ("CMO: Confidently wrong AI", "It cannot act past a gate: no site activation, patient contact, EDC edit or CTIS filing. Unread citations fail closed, Flux's rule note stays visible, and a person decides."),
             ("COO: Missed deadlines", "Accountability stays with the named human gate owner (HITL_GATE_OWNERS), backed by SLA clocks and escalation to Dr Anouk de Smet. Software never takes sponsor sign-off."),
@@ -615,7 +615,7 @@ SLIDES = [
             ("Privacy: Data residency", "Synthetic data only today, and Recruitment reads aggregate site counts with zero EHR access. Moving East US 2 workers and models to EU regions gates Day 1."),
             ("Compliance: EU AI Act", "Formal sponsor classification is required. By design, Catalyst avoids patient profiling, keeps Article 14 human oversight, binds fresh digests and labels every AI output."),
             ("Trial integrity: Blinding", "Unblinded IRT feeds are excluded from agent tools. Independent testing of blinded-role separation on the pilot host is mandatory before reading sponsor data."),
-            ("FinOps: Readiness share", "A 5-worker shift prices at ~1.7 US cents (~24k tokens), whereas keeping chat and voice warm all day models at US$4.75/day (59% of ~US$244/mo). Idle workers cost $0."),
+            ("FinOps: Readiness share", "A 5-worker shift is ~1.7 US cents priced from measured usage (~24k tokens), whereas warm chat and voice is modelled at US$4.75/day (59% of ~US$244/mo). Idle workers cost $0."),
         ],
         "footnote": "Backup Q&A 2 of 3. Regulatory citation: ACT EU KPI Report (July to September 2026, page 2).",
         "notes": (
