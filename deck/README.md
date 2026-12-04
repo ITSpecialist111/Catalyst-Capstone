@@ -1,20 +1,27 @@
 # Decks, evidence and visuals
 
-The capstone is presented from four decks and a Q&A sheet. Every deck has a Markdown copy beside it with the same text and the full speaker notes, so nothing depends on a PPTX opening. All sponsor data in them is synthetic, targets are called targets, and modelled values are called estimates; each deck says so in its first lines.
+**For offline panel judge review:** start with [`Catalyst-Judge-Walkthrough.pptx`](Catalyst-Judge-Walkthrough.pptx) ([Markdown companion](Catalyst-Judge-Walkthrough.md)), which combines all 11 Belgian study-district stops, 9 annotated Catalyst Mission Control screen guides, the Catalyst Reference Architecture, and 6 backup slides (rollout Copy Gate, executive/regulatory/technical Q&A, accessibility, and the transparency ledger) without requiring live tenant sign-in.
+
+**For the executive PowerPoint route, use [Catalyst: the conditional shadow pilot](cxo-fallback/Catalyst-Capstone-CXO-Fallback.pptx) · [matching offline script](cxo-fallback/Catalyst-Capstone-CXO-Fallback.md) · [slide-level audit against the paper and receipts](cxo-fallback/delivery-audit.md).** It keeps the original Live artwork, six embedded films and five existing Morph transitions, then moves one native decision card from the demo tenant to the pilot host. The conditional ask is slide 16, **before** the demo. Slides 1–17: 13:09 spoken at 144 wpm, 16:50 stage budget in 20:00. The separate 15:00 product slot can run entirely from the local Demo Backup. Return to 20; 18–19 are hidden unless requested. This is a reviewer fallback, not a release or authorisation to read sponsor records.
+
+The four original decks below are preserved, with their original notes, slide numbers, dates and Markdown companions. All sponsor data is synthetic. Read historical control claims against the [current Q&A](Catalyst-Capstone-QA-Prep.md), not as the verdict on a new host.
 
 ## The decks
 
 | Deck | Slides | Use | Timing |
 |---|---:|---|---|
-| [Live-Visual](Catalyst-Capstone-Live-Visual.pptx) · [Markdown](Catalyst-Capstone-Live-Visual.md) | 17 | The on-stage business talk, built on the Monday-morning story: the problem, the stakes, the engine, the proof, the economics | 15:15 spoken at 144 words a minute for the 20-minute slot; the slides after the demo add 3:00 |
+| [Judge Walkthrough](Catalyst-Judge-Walkthrough.pptx) · [Markdown](Catalyst-Judge-Walkthrough.md) | 29 | Self-contained offline review deck for panel judges: all 11 Belgian study-district stops, 9 annotated Mission Control screen guides, the Catalyst Reference Architecture, and 6 consolidated Q&A, accessibility, and transparency backup slides | Offline review |
+| [Original Live-Visual](Catalyst-Capstone-Live-Visual.pptx) · [Markdown](Catalyst-Capstone-Live-Visual.md) | 17 | Source of the on-stage Monday-morning story, art and measured shift chart; predates the 28 Nov copy-test verdict | 15:15 spoken at 144 words a minute for the 20-minute slot; the slides after the demo add 3:00 |
 | [Take-away](Catalyst-Capstone-Takeaway.pptx) · [Markdown](Catalyst-Capstone-Takeaway.md) | 48 | Visual slides with the detail behind them, for the panel to review afterwards. Its screenshots are real captures of build `c797907` on 21 November 2026, before the live workers; each screenshot slide names its build and day | Not timed |
 | [Panel deck](Catalyst-Capstone-Panel-Deck.pptx) · [Markdown](Catalyst-Capstone-Panel-Deck.md) | 30 | The longer written case in parts. Part 1 (the problem and the business case) is about 20 minutes on stage, and 23:00 if every note is read | The Live-Visual deck is the timed on-stage version of Part 1 |
 | [Demo back-up](Catalyst-Capstone-Demo-Backup.pptx) · [Markdown](Catalyst-Capstone-Demo-Backup.md) | 23 | A 15-minute walk through Mission Control for when the live demo cannot run. Every picture is a real capture of the product (build `8f252e8`, 24 November 2026) wired to the live worker plane. Each screen is read through four lenses: AI, cost, oversight and what to consider. The notes include what the presenter says to the avatar and in Teams | Exactly 15:00 |
-| [Q&A prep](Catalyst-Capstone-QA-Prep.md) | n/a | Questions by audience (executive and business, regulatory and risk, technical, token economics), what the live worker plane proves, one-line answers to the hard questions, demo watch-outs and the voice moments | n/a |
+| [Q&A prep](Catalyst-Capstone-QA-Prep.md) | n/a | Current decision, deployed-vs-local proof, hard questions and interpretation of the dated product captures | n/a |
 
 The timing tags on the Live-Visual and Panel decks are generated from the speaker notes (at 144 words a minute), not typed in, so they cannot drift from the words. The Demo back-up is different: its slide times are set as data in `demo-script.js`, the build stops unless they add up to exactly 15:00, and its notes are written at about 140 words a minute.
 
 ## How they are built
+
+The distinct executive fallback builds from the **audited original package**, never via Office, and does not rewrite any of the four originals. See [source, rebuild and visual validation](cxo-fallback/README.md). The commands below are the original **four-deck** generator; do not run it to update the fallback or overwrite a labelled/author-edited original.
 
 ```powershell
 npm --prefix deck ci                  # pptxgenjs, sharp, playwright-core and the rest of deck/package.json

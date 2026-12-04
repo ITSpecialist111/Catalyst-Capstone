@@ -12,6 +12,16 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FILES = [
   ...fs.readdirSync(__dirname).filter((f) => /^Catalyst-Capstone-.*\.md$/.test(f)).map((f) => path.join(__dirname, f)),
+  path.join(__dirname, 'Catalyst-Judge-Walkthrough.md'),
+  path.join(ROOT, 'docs', 'Catalyst-Reference-Architecture.md'),
+  path.join(__dirname, 'cxo-fallback', 'Catalyst-Capstone-CXO-Fallback.md'),
+  ...[
+    path.join(__dirname, 'frontier', 'Presenter-brief.md'),
+    path.join(__dirname, 'frontier', 'README.md'),
+    path.join(__dirname, 'frontier', 'rehearsal', 'Catalyst-The-Monday-Shift-Rehearsal.md'),
+    path.join(__dirname, 'frontier', 'rehearsal', 'Catalyst-The-Monday-Shift-Presenter-Cut.md'),
+    path.join(__dirname, 'frontier', 'rehearsal', 'Catalyst-Architecture-and-Design-Choices.md'),
+  ].filter((p) => fs.existsSync(p)),
   // The text read out of each Demo capture is the product's own wording: a wrong claim on the screen is caught here too.
   ...(fs.existsSync(path.join(__dirname, 'shots', 'demo')) ? fs.readdirSync(path.join(__dirname, 'shots', 'demo')).filter((f) => f.endsWith('.png.md')).map((f) => path.join(__dirname, 'shots', 'demo', f)) : []),
   path.join(ROOT, 'README.md'),

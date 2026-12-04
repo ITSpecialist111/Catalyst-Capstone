@@ -6,6 +6,7 @@ Start with [the README](../README.md). This folder holds the longer write-ups be
 
 | Document | What it is |
 |---|---|
+| [Catalyst-Reference-Architecture.pptx](Catalyst-Reference-Architecture.pptx) · [Markdown](Catalyst-Reference-Architecture.md) | The 4-slide editable Microsoft-style Reference Architecture (hover tooltips + external links) covering Mission Control, the deterministic 0-LLM Flux engine, ephemeral Python Agent Framework workers, Cost Management, Agent 365 observability, Entra ID, and the 7-invariant Copy Gate |
 | [architecture.md](architecture.md) | The topology of Catalyst on Azure, the layers and their state, one live shift as a sequence, how an action is governed, the provenance labels, and a table of the decisions and the alternatives that were rejected |
 | [security-and-responsible-ai.md](security-and-responsible-ai.md) | The stated threat model: what is protected, the trust boundaries, each threat with its control and how it was verified, the responsible-AI measures, and what is not covered |
 | [panel-evidence.md](panel-evidence.md) | The earlier evidence index for the twenty criteria, with the under-two-minute demonstration. The [README's rubric alignment](../README.md#6-rubric-alignment) supersedes it for navigation; it remains the source of the demo sequence |

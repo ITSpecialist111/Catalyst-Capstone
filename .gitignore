@@ -4,6 +4,8 @@
 .local/
 receipts/
 node_modules/
+__pycache__/
+*.py[cod]
 *.pem
 *.key
 a365.config.json
@@ -20,7 +22,12 @@ deck/node_modules/
 # non-repeatable voice exchange and the highlight boxes the deck draws (deck/capture-demo.js); only their debug overlays are ignored.
 deck/shots/*
 !deck/shots/demo/
+!deck/shots/judge/
 deck/shots/demo/debug/
+
+# Presenter-only live stage 3D browser walk-through (links to live Mission Control and holds ~280 MB rehearsal films);
+# panel judges receive the self-contained 29-slide deck/Catalyst-Judge-Walkthrough.pptx built from deck/shots/judge/ instead.
+deck/frontier/
 
 # 4K photoreal originals (about 30 MB each, regenerated from the Blender projects). The 1080 plates, cut-outs and films are tracked.
 deck/art/photoreal/*_2160.png
