@@ -348,7 +348,7 @@ def build_slide1_mcra(media_dir: str | None = None) -> SlideBuilder:
     )
     artefact_links = [
         (1.42, "1. White Paper (Web)", WEB_ARTEFACT_URL, "Open the gated Section D White Paper web edition (@microsoft.com Entra sign-in)."),
-        (1.62, "2. Judge Walkthrough", WALKTHROUGH_URL, "Open the 29-slide Belgian Study District & Mission Control Judge Walkthrough PPTX."),
+        (1.62, "2. Judge Walkthrough", WALKTHROUGH_URL, "Open the 30-slide Belgian Study District & Mission Control Judge Walkthrough PPTX."),
         (1.82, "3. Security & Copy Gate", SEC_DOC_URL, "Open the Catalyst threat model, trust boundaries, and responsible AI write-up."),
     ]
     for ay, atxt, aurl, atip in artefact_links:
